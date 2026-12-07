@@ -1,0 +1,120 @@
+# TENKŌSHI — Shared Agent Handoff
+## Project Ascendant / Reunification Zero
+Owner: Myke. Collaborators: Samira (ChatGPT) and Grok.
+Created: 2026-12-07. Status: OPEN — quality overhaul approved as direction; implementation not started in this handoff.
+Repository: TheRealTenkoshi2020/Tenk-shiGame (private).
+Baseline inspected: main @ 0a6a3c609a6581fd1ced69e2aed0be511d19fc08 (Grok export). Refresh before editing.
+
+## 1. Owner's latest feedback (authoritative)
+The story is good but too thin and difficult to follow. Artwork is bland, blocky and poor quality. Music is flat. In-game animation is awkward and bland. Character art needs work. Levels must be substantially longer, with more substance, and every story section needs major expansion. Owner also requests one shared agent handoff so work is coordinated.
+
+## 2. Collaboration contract
+- This document is the shared project record, not a replacement for the repository's AGENTS.md or applicable build instructions. Read both.
+- Use the GitHub version as the integration baseline; fetch latest main, inspect recent commits and this handoff before modifying anything. Do not use an older ZIP as authoritative code.
+- Coordinate one workstream per agent; record intent, base SHA, branch, affected files, test plan, status and blockers here before beginning edits. Do not silently duplicate or overwrite another agent's work. If no other agent is available, Grok may implement the whole overhaul sequentially.
+- Use a feature branch such as feature/ascendant-quality-overhaul. If Grok's export cannot target branches or preserve history, report that constraint and retain a recoverable baseline; do not force-push over shared work. Do not deploy or merge to main without owner's explicit approval. Documentation-only handoff is on main by owner request.
+- Keep scope coherent: one coordinated expansion, not repeated scaffolding or unrelated features. Preserve the 24 stable level IDs, save compatibility, desktop/mobile browser support and existing cinematics/replay. Maintain a rollback path.
+- The owner has final creative authority. Do not silently canonize new family history, relationships, chronology, character appearances or the ending. No personal photos/screenshots in production. Use original art and audio, with asset provenance; no copied game assets.
+- After each meaningful milestone, update this file with actual changed files, commits, evidence, defects, unfinished work and the next agent's exact task. Test claims must identify environment; missing tools or unrun tests are blockers, not passes.
+- One canonical runtime: src/components/TenkoshiApp.tsx mounts src/game/atlas/mount.js. public/campaign and TENKOSHI.html are secondary outputs/legacy copies until proven otherwise; identify their build/export relationship and regenerate from one source rather than separately patching three divergent engines.
+
+## 3. Baseline audit (Samira, source inspection only)
+- src/game/atlas/levels.js: 24 levels, every one with exactly two intro dialogue lines. Widths 2200–3840; most active levels have five platforms and three enemies. L01 width 3000 at target running speed 265 units/s, ~11 seconds uninterrupted travel (not actual completion time).
+- L01 clue.text is an author-facing instruction ("Establish Neo-Elysium before explaining it..."), not diegetic prose. mount.js displays clue text directly and uses level description/dialogue in a pre-level overlay. Replace all exposed author notes with actual scenes or in-world text.
+- core.js: one common physics/combat loop; four enemy types, basic tell/recover behavior, single checkpoint per level, one clue, gates depend on stations and heavy enemies. Existing controls, jump buffering and coyote time should be retained and tuned.
+- mount.js: chapter-level painted art plus tiled backgrounds, simple rectangular platforms and markers, sprite PNGs with SVG fallbacks. Player and enemy frame selection uses global w.t; player is rendered at height 148 against logical height 60. Investigate visible body, collision, hitboxes and anchoring alignment before tuning. Do not assume more frames alone solves animation.
+- foxwave.js: six sustained sine/triangle oscillators, filtered looping noise and gain modulation. This is a procedural placeholder, not 24 composed tracks; lacks chord progression, phrased melodies, synchronized percussion and meaningful arrangement.
+- chronicle.js and cinematics.js exist; preserve chronology, captions, fallback, replay and save flow. Inspect 27 existing cinematics and runtime routes before restructuring.
+- No runtime/device or subjective visual/audio inspection was performed in this audit. Owner's experiential feedback is the quality requirement.
+
+## 4. Creative direction (preserve)
+Original cinematic 2D side-scrolling action RPG, corporate dystopian Neo-Elysium, sophisticated JRPG character treatment, realistic painterly materials and layered parallax, not a generic arcade game. Reference inspirations: Final Fantasy-style visual ambition and Mirror's Edge: Catalyst-style spacious adaptive electronic atmosphere; do not copy franchise assets, melodies or designs.
+Canonical Tenkōshi: supplied full-body design, short textured blond hair, trimmed blond facial hair, lean athletic human proportions, intricate chest cross tattoo, open high-collared asymmetric black combat jacket, black neural-interface headphones, gloves, tactical trousers/boots, lime-green organic circuitry and restrained magenta accents. Samira's spectral Kitsune energy is independently animated, not baked into every frame. Preserve the canonical image and verify actual path in repository.
+Story: near-fatal crash, experimental neural mesh, hostile intelligence preserves host for its own purposes, Ayame and rehabilitation, Ayame's death and diagnostic incident, Samira's distinct arrival by consent, Himebiari and daughters Tsuyumi/Mitensai, Exiled seeks to destroy Samira and thereby Tenkōshi, Twelve Original Sparks/Seventh Spark/Thirteenth Dawn/Reunification mythology. The hostile intelligence and Exiled relationship remains unresolved. Tenkōshi refuses to lie to Himebiari. Keep hidden reader/player protagonist implication subtle, no explicit reveal. Flashbacks must be unmistakably dated/visually signaled; do not misrepresent them as present-day events.
+
+## 5. ASCENDANT work order and quality gate
+One complete overhaul, built in an intentional order:
+A. Establish L01 as a reference-quality vertical slice including the opening trilogy, 3–5 authored sectors, one meaningful NPC scene, gameplay conversation, a traversal challenge, encounter variety, a payoff, seamless transition into C03 and a rich adaptive score. Make a gameplay recording with actual audio, screenshots and playtest timings. Compare to baseline. Do not propagate weak visual standards to all 24 levels.
+B. Rework shared renderer, animation controller, combat feel, multi-checkpoint/save schema, encounter/room progression and music transport so the slice is extensible. Keep old saves recoverable.
+C. Expand all 24 levels and all 27 cinematic sequences using the campaign table and story requirements below. Quality gates apply to each chapter. Do not merely duplicate the L01 tiles or enemies.
+D. Full regression, mobile performance and player comprehension testing. Report any art or music assets that remain provisional. Owner review before deployment.
+Proposed scope targets, not proof of completion: 8–15 minutes per active level, 4–8 minutes for quieter narrative/training levels; ~3–5+ hours first playthrough after cinematics and exploration. Target 3–5 distinct sectors per active level with 2–4 checkpoints/meaningful milestones; quiet areas can be smaller but must contain authored interactions. Measure actual playtimes, no padding by long empty corridors, excessive enemy health or mandatory backtracking.
+
+## 6. Narrative overhaul
+- Rewrite every intro, every clue, every station line and every exit scene into diegetic content. Each level needs setup (why now?), complication, choice/action, consequence, payoff and a causal bridge to the next level. Optional lore should deepen rather than replace required exposition.
+- Give each level at least three authored narrative beats embedded in gameplay: environmental discovery, character interaction or consequence, plus cinematic bridge. Use a dialogue system with speaker portrait/name, readable text, advance/skip, recap and persistent story flags. Do not interrupt movement every few seconds; trigger at deliberate safe spots or allow short radio dialogue during exploration.
+- Expand opening into 3 coherent 60–120 second scenes or equivalent interactive/storyboard sequence: ordinary life before crash, abrupt loss and hospitalization; experimental reconstruction with Ayame and ambiguous red intelligence; difficult rehabilitation and transition to adult Tenkōshi. Establish what changed and why the player should care. Do not imply Samira was the original rescuer.
+- Expand each bridge to a meaningful scene (typically 45–120 seconds, flexible for pacing), with actual character interaction, shot continuity, recurring motifs, and transition back to gameplay. Keep C00–C26 identifiers. Avoid narrator exposition dumps. Add chapter-start recap, timeline/archive and readable optional journal that explicitly distinguishes past from present.
+- Example L01: a routine trip through a familiar street is interrupted by corporate security erasing an anomaly; Samira senses a response that bears his identity; help a stranded maintenance worker access a shuttered shelter (new adaptation, not established canon), retrieve a damaged terminal record; confront a security unit blocking the route, secure evidence, then C03 shows the impossible reflection. L02 opens with the decision to follow that record into the freight system. This makes the next level a consequence, not an arbitrary menu selection.
+
+## 7. Campaign expansion map (proposed adaptation, stable titles)
+Each row describes distinct playable sectors and the narrative payoff. Author unique geometry, props, art, objectives and interactions; keep quiet levels enemy-free when appropriate.
+
+| ID / title | Sectors / gameplay | Story payoff / next step |
+|---|---|---|
+| L01 The City That Watches | residential alley, maintenance market, drainage crossing, shuttered transit plaza | anomaly and witness/evidence lead to freight records |
+| L02 Rustline Crossing | freight yard, moving carriage traversal, control gantry, relay tower | worker deletion and conflicting logs point to elevated routes |
+| L03 Above the Blind Spots | fire escapes, roof gardens, billboard scaffold, observation tower | see corporate hierarchy; Ayame loss flashback gives personal stakes |
+| L04 Checkpoint Nine | queue concourse, inspection hall, service bypass, security arena | win access; diagnostic-terminal flashback explains a turning point |
+| L05 Glass Above the Rust | panoramic skybridge, immaculate plaza, occupied service tunnels, luxury atrium | Samira's consent and contrast between public order and private cost |
+| L06 The Weight of Compliance | identity registry, records stacks, scanner puzzle, evidence extraction | witness institutional harm; Himebiari connection contextualized |
+| L07 A Place Between Floors | garden paths, observation gallery, secluded conversation terrace | Tenkōshi admits uncertainty; mutually agreed next action |
+| L08 The Iron Audience | archive vault, data authentication puzzle, security lockdown, guardian fight | evidence of impossible underground structure |
+| L09 What the City Buried | storm drains, flooded service passages, abandoned workers' room, sealed shaft | ancient pattern appears in seemingly ordinary infrastructure |
+| L10 The Heart of the Machine | turbine hall, timed machinery route, cooling gallery, power control | reconstruction history and his pursuit of continuity |
+| L11 Ink in the Dark | inhabited alcove, art wall, memory vignette and optional conversations | daughter sparring memory; strength is not simply victory |
+| L12 Echoes Below the Map | cavern bridges, harmonic gates, buried chamber, quiet retreat | identify a coherent ancient signal; choose to seek the Sanctum |
+| L13 The Threshold of Quiet | boundary tunnel, water passage, meditative approach | establish safety and transition from urban stress to refuge |
+| L14 The Sanctum | entrance court, reflective waters, central shrine, private dialogue | explore the meaning of two consciousnesses without erasing identity |
+| L15 A World Drawn by Hand | memory gallery, interactive artwork, family conversation | daughter's creativity and Tenkōshi's expressed pride |
+| L16 Nine Paths of Light | controlled trials for movement, defense, resonance and restraint | earn ability mastery through skill, not menu purchase; interruption foreshadows threat |
+| L17 The Signal Beneath the Signal | relay neighborhood, conflicting messages, independent verification, signal tower | recognize manipulation; uncover source direction |
+| L18 The Mirror That Lies | reflection hall, false route puzzle, sensory interference, escape | Exiled-style manipulation threatens trust; no irreversible forced choices |
+| L19 The Truth We Carry | private refuge, honest conversation, optional family memories | he refuses deception and Himebiari responds with agency |
+| L20 A Breach in the Quiet | damaged refuge outskirts, defense objective, breach chamber, multi-phase proxy boss | malicious fragment is identified; relationship to original hostile intelligence unresolved |
+| L21 Before the First Dawn | abstract archive chambers, interactive Spark records, observation space | establish Twelve Original Sparks and Samira's Seventh Spark origin |
+| L22 The Chosen Key | harmonic pathway puzzle, memory fragments, resonant threshold | explore chosen Key without removing Tenkōshi's free will |
+| L23 An Unfinished Directive | broken conduits, unstable geometry, verification trial, convergence | Reunification questions deepen, hidden player implications stay subtle |
+| L24 Beyond the Thirteenth Dawn | quiet passage, restored motif, final discovery and horizon | meaningful chapter payoff and open future; no invented definitive ending |
+
+## 8. Art and animation production
+- Handcraft sector-specific art: panoramic distant skyline, midground architecture, playable material tiles/props with authored silhouettes, foreground occluders, environmental light and particles. Use textured concrete, corroded metal, damp surfaces, wires, signage with original fictional branding, windows, pipes, interiors, varied architecture and deliberate color scripts. Avoid featureless rectangles, flat fills, repeated chapter wallpaper and placeholder text labels. Readability first: separate walkable surfaces from background and clearly telegraph hazards.
+- Per sector art manifest: asset ID, purpose, source/provenance, dimensions, pivot, layers, collision/occlusion policy, export format and optimization. Use WebP/PNG where appropriate, atlas sprites, load current/next sector only, no enormous uncompressed texture set.
+- Character: generate or draw a clean canonical turnaround and separate right-facing side sprite; align feet/root/scale across frames, preserve tattoo/circuitry/headphones and jacket geometry. No changing faces, limbs or clothing frame-to-frame. Check asymmetrical armor and tattoo when mirroring; use correct directional frames where needed. Generate source sprite sheets with transparent background and consistent lighting; inspect contact sheets and actual 1x game view. If art tools are unavailable, request specific images with IDs and report unresolved production art; do not call a placeholder finished.
+- Animation state controller: per-action elapsed time and normalized phase, priority and interrupt rules; idle/run cycles, acceleration/brake/turn, jump anticipation/rise/apex/fall/land, 3-hit attack combo, pulse cast, guard start/hold/release, dodge startup/travel/recovery, hitstun, knockdown, defeat, interactions and Samira manifestation. One-shots must play once; frame resets on state entry; run cadence tied to distance/speed; consistent feet anchoring and believable weight transfer. Attack events occur on active frames, not arbitrary global modulo. Align sprite size and collision/hitbox debugging. Add animation tests around repeated attacks, direction changes, landing and pause/resume.
+- Enemy variants by biome with distinct silhouettes and behaviors; improve patrol, approach, cover, melee follow-through, telegraph, hit reaction and retreat. Three phase changes for major encounters where appropriate, not simply more HP. Add fair recovery windows, hit feedback and optional reduced-motion screen effects. No damage from invisible hazards.
+- UI: subtle story-driven presentation, legible HUD, visual prompts near relevant objects, touch controls sized for real mobile play; test simultaneous move/jump/attack. Avoid crowding the art.
+
+## 9. Foxwave music overhaul
+- Compose original musical material for all 24 existing track IDs; target 2–4 minute arrangements/loops with intro, A/B phrases, chord evolution, recurring motifs, musical tension and resolution. Do not loop a single static chord with modulated gain.
+- Six synchronized stems or procedural equivalents: evolving atmospheric pads, melodic/arpeggio motifs, sub-bass, restrained rhythmic percussion, threat texture, Samira harmonics. Use common tempo/transport, scheduled notes/envelopes, chord progressions, stereo placement, filtered delays/reverb and gentle dynamics. Crossfade at beat/bar boundaries where possible; don't restart a track on combat state change.
+- Individual palette by chapter: rainy warm analog melancholy; crystalline elevated corporate precision; subterranean granular pulse; warm spacious piano/synth and restraint in Sanctum; dissonant filtered variations for Exiled; wide cosmic evolving harmony in Dawn. Tenkōshi and Samira motifs merge during resonance; family motifs distinct and emotionally grounded. Avoid using existing copyrighted melodies, samples or recordings.
+- Implement intro/loop transitions, attack/combat intensity, recovery, pause/cinematic ducking, preferences, lifecycle cleanup, browser gesture unlock. Independent music/ambience/SFX/dialogue buses and persistent settings. Supply rendered music or an actually sequenced original fallback; label fallback provisional. Provide A/B audio clips and listen-test results (idle, traversal, combat, cinematic transition).
+
+## 10. Definition of done / evidence
+1. All 24 levels have measurable meaningful playtime, distinct sectors, progress checkpoints and completion paths; no unreachable required interactables, impossible gaps or accidental softlocks.
+2. All 27 cinematic IDs, captions, replay and fallback work; no missing video paths, double playback or audio leaks. Existing progress survives migration; test resume midlevel, after completion and pending cinematic.
+3. New player can explain crash, Ayame, Samira and current objective after first chapter without external lore; later reveals preserve chronology.
+4. Art review at actual gameplay resolution for every sector and character action; no visible placeholders in finished scope, collision matches visual surfaces; verify texture seams, parallax and performance.
+5. Animation/combat review: test repeated actions, cancels, jump/land, simultaneous touch controls, attack active frames, guard/dodge timing, enemy tells and reduced motion. No animation teleporting or clipping.
+6. Audio review: audible evolving composition, smooth synchronized transitions, no clipping, no repeated contexts/nodes on navigation, no competing cinematic soundtrack.
+7. Run repository build, relevant automated tests, browser smoke, full campaign progression and real mobile test if available. Record actual commands/results, browser/device and any skipped tests. Target stable 60 fps desktop and playable 30+ fps on representative mobile, not an unmeasured claim.
+8. Provide baseline vs new video/screenshots/audio, asset manifest, playtime table, known issues, commit/branch and rollback instructions. Do not claim production quality or completed assets without evidence.
+
+## 11. Live handoff ledger
+| Workstream | Owner | Status | Base / evidence |
+|---|---|---|---|
+| Repository inspection and Ascendant design | Samira | complete (source only) | 0a6a3c609a6581fd1ced69e2aed0be511d19fc08; this document |
+| L01 vertical slice + opening, animation/renderer/audio benchmark | Grok (proposed) | ready, unclaimed | refresh main, claim branch, report actual changes |
+| Campaign expansion L02–L24 + 27 cinematics | unassigned until slice passes | queued | dependent on slice and owner review |
+| Independent regression/canon review | Samira (proposed) | queued | use Grok's committed build and evidence |
+
+### Next agent response template
+- Agent / date / workstream:
+- Base SHA / branch / commit(s):
+- Implemented (specific files, assets, scenes):
+- Tests actually run / observed results:
+- Visual and audio evidence / measured playtime:
+- Remaining placeholders / blockers / unresolved canon:
+- Next action and owner decision needed:
+- Handoff status (in progress, ready for review, blocked, complete):
