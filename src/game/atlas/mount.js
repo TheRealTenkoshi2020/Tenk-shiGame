@@ -4,6 +4,8 @@ import { createWorld, step, canExit, readSave, writeSave, clamp, near } from "./
 import { cinematics } from "./cinematics.js";
 import { ChroniclePlayer, sceneForLevel, pendingOpening, loadJournal, saveJournal, markScene, escapeMarkup } from "./chronicle.js";
 import { Foxwave } from "./foxwave.js";
+import { heroFrame, enemyFrame } from "./ascendant-animation.js";
+import { drawDistrict, drawSurface } from "./ascendant-render.js";
 
 export function mountAtlas() {
 const root = document.querySelector(".atlas");
@@ -53,6 +55,7 @@ let save = readSave(localStorage, levels.length) || {
   done: [],
 };
 let w = null;
+let animationClock={state:null,start:0,now:0,lastX:0,distance:0};
 let index = 0;
 let screen = "title";
 let last = 0;
@@ -189,8 +192,10 @@ function preloadLevel(level) {
 function start(i, cp = false) {
   index = clamp(i, 0, levels.length - 1);
   w = createWorld(levels[index], cp);
+  animationClock={state:null,start:0,now:0,lastX:w.player.x,distance:0};
   save.level = index;
-  save.checkpoint = cp;
+  save.checkpoint = w.checkpoint;
+  save.checkpointX = w.checkpointX;
   persist();
   heading.textContent = `${w.level.id} · ${w.level.title}`;
   preloadLevel(w.level);
@@ -225,7 +230,7 @@ function settings() {
 function title() {
   heading.textContent = "TENKŌSHI";
   show(
-    `<img src="/game/portrait.jpg" alt="Tenkōshi, canonical likeness"><h2>Campaign Atlas</h2><p>Six chapters. Twenty-four levels. The story opens on the crash, then the mesh, then the first step back into the rain. You can skip any scene.</p><div class="menu">${button("Begin / continue", "continue")}${button("New campaign", "new")}${button("Settings", "settings")}${button("Cinematic gallery", "gallery")}</div><div class="menu"><select id="levelSelect" aria-label="Select level">${levels
+    `<img src="/game/portrait.jpg" alt="Tenkōshi, canonical likeness"><h2>Project Ascendant</h2><p>Six chapters. Twenty-four levels. The story opens on the crash, then the mesh, then the first step back into the rain. You can skip any scene.</p><div class="menu">${button("Begin / continue", "continue")}${button("New campaign", "new")}${button("Settings", "settings")}${button("Cinematic gallery", "gallery")}</div><div class="menu"><select id="levelSelect" aria-label="Select level">${levels
       .map(
         (l, i) =>
           `<option value="${i}" ${i === save.level ? "selected" : ""}>${save.done.includes(i) ? "✓ " : ""}${l.id} — ${l.title}</option>`,
@@ -249,20 +254,25 @@ function pause() {
     "pause",
   );
   bind("resume", play);
-  bind("restart", () => start(index, w.checkpoint));
+  bind("restart", () => start(index, w.checkpointX));
   bind("settings", settings);
   bind("menu", title);
 }
 
-function dialogue(text) {
-  show(`<h2>Reflection</h2><p>${text}</p>${button("Continue", "resume")}`, "dialogue");
-  bind("resume", play);
+function dialogue(text, headingText="Reflection") {
+  const lines=Array.isArray(text)?text:String(text).split("<br>");
+  let position=0;
+  function nextLine(){const line=lines[position]||"";const colon=line.indexOf(":");const speaker=colon>0&&colon<30?line.slice(0,colon):"Narration";const body=colon>0&&colon<30?line.slice(colon+1).trim():line;
+  show(`<h2>${escapeMarkup(headingText)}</h2><p class="kicker">${escapeMarkup(speaker)} · ${position+1}/${lines.length}</p><p>${escapeMarkup(body)}</p><div class="menu">${button(position+1===lines.length?"Continue":"Next","resume")}${button("Skip conversation","skipDialogue")}</div>`,"dialogue");
+  bind("resume",()=>{position++;if(position<lines.length)nextLine();else play()});bind("skipDialogue",play);}
+  nextLine();
 }
 
 function complete() {
   if (!save.done.includes(index)) save.done.push(index);
   save.level = Math.min(index + 1, levels.length - 1);
   save.checkpoint = false;
+  save.checkpointX = null;
   const scene = sceneForLevel(w.level.id);
   if (scene && !journal.seen.includes(scene.id)) {
     journal.pending = scene.id;
@@ -324,6 +334,7 @@ function beginCampaign(reset = false) {
     save.done = [];
     save.level = 0;
     save.checkpoint = false;
+  save.checkpointX = null;
     journal.seen = [];
     journal.pending = null;
     persist();
@@ -333,15 +344,15 @@ function beginCampaign(reset = false) {
   if (pending) {
     launchChronicle([pending], () => {
       if (pending.trigger === "L24") title();
-      else start(save.level, save.checkpoint);
+      else start(save.level, save.checkpointX);
     });
     return;
   }
   if (save.level === 0 && !save.done.length) {
-    launchChronicle(pendingOpening(journal), () => start(0, save.checkpoint));
+    launchChronicle(pendingOpening(journal), () => start(0, save.checkpointX));
     return;
   }
-  start(save.level, save.checkpoint);
+  start(save.level, save.checkpointX);
 }
 
 function gallery() {
@@ -369,6 +380,7 @@ function events() {
     sound(e);
     if (e === "checkpoint") {
       save.checkpoint = true;
+      save.checkpointX = w.checkpointX;
       persist();
     }
     if (e === "dead") {
@@ -376,7 +388,11 @@ function events() {
         `<h2>Signal interrupted</h2><p>Restart from the ${w.checkpoint ? "checkpoint" : "level entrance"}.</p>${button("Retry", "retry")}`,
         "dead",
       );
-      bind("retry", () => start(index, w.checkpoint));
+      bind("retry", () => start(index, w.checkpointX));
+      break;
+    }
+    if (e === "storyStation") {
+      dialogue(w.lastStation?.lines||w.level.dialogue,w.lastStation?.label||"Conversation");
       break;
     }
     if (e === "dialogue") {
@@ -384,7 +400,7 @@ function events() {
       break;
     }
     if (e === "clue") {
-      dialogue(w.level.clue.text);
+      dialogue(w.level.clue.text,w.level.clue.label||'Discovery');
       break;
     }
     if (e === "complete") {
@@ -440,23 +456,12 @@ function render() {
   ctx.fillRect(0, 0, 960, 540);
   ctx.globalAlpha = 1;
 
+  if(painted && l.midground) cover(l.midground,.42,.22);
+  drawDistrict(ctx,l,cam,w.t,save.reduced);
   ctx.save();
   ctx.translate(-cam, 0);
-  for (const [x, y, ww] of l.floor) {
-    ctx.fillStyle = "rgba(8,10,12,0.86)";
-    ctx.fillRect(x, y, ww, 28);
-    ctx.fillStyle = l.palette[3];
-    ctx.fillRect(x, y, ww, 4);
-  }
-  for (const [x, y, ww] of l.platforms) {
-    ctx.fillStyle = "rgba(12,16,18,0.9)";
-    ctx.fillRect(x, y, ww, 14);
-    ctx.fillStyle = l.palette[3];
-    ctx.fillRect(x, y, ww, 3);
-    ctx.globalAlpha = 0.45;
-    for (let tick = x; tick < x + ww; tick += 16) ctx.fillRect(tick, y + 6, 8, 2);
-    ctx.globalAlpha = 1;
-  }
+  for(const [x,y,ww] of l.floor) drawSurface(ctx,x,y,ww,34,l.palette,cam,false);
+  for(const [x,y,ww] of l.platforms) drawSurface(ctx,x,y,ww,14,l.palette,cam,true);
   for (const h of l.hazards) {
     const phase = (w.t + h.phase) % 3.6;
     const hot = phase > 2.1 && phase < 3.1;
@@ -483,8 +488,8 @@ function render() {
     ctx.fill();
     label(txt, x - 36, 366, color, 12);
   }
-  marker(l.checkpoint, w.checkpoint ? "Saved" : "Checkpoint", "#b6ff00");
-  marker(l.clue.x, w.clue ? "Read" : "Clue", "#dc46ed");
+  for(const cp of l.checkpoints||[l.checkpoint]) marker(cp,(w.checkpointX??0)>=cp?"Saved":"Checkpoint","#b6ff00");
+  marker(l.clue.x, w.clue ? "Read" : (l.clue.label||"Discovery"), "#dc46ed");
   for (const s of w.stations) marker(s.x, s.done ? "Done" : s.label, s.done ? "#b6ff00" : "#d4ff65");
   marker(l.exit, canExit(w) ? "Exit · Use" : "Locked", "#d5a05b");
 
@@ -500,7 +505,7 @@ function render() {
       ctx.stroke();
     }
     const sheet = ENEMY[e.type] || ENEMY.drone;
-    const frame = sheet[Math.floor(w.t * (e.phase === "tell" ? 10 : 6)) % sheet.length];
+    const frame = sheet[enemyFrame(e,sheet.length,w.t,save.reduced)];
     const height = e.type === "heavy" ? 168 : e.type === "enforcer" ? 118 : 72;
     const facing = e.target || (p.x > e.x ? 1 : -1);
     if (!drawFeet(frame, e.x + e.w / 2, e.y + e.h, height, facing)) {
@@ -524,14 +529,15 @@ function render() {
   const state =
     p.inv > 0 ? "hit" : p.dodge > 0 ? "dodge" : p.attack > 0 ? "attack" : guard ? "guard" : !p.ground ? (p.vy < 0 ? "jump" : "fall") : Math.abs(p.vx) > 25 ? "run" : "idle";
   const sheet = PNG[state];
-  const frame = sheet[save.reduced ? 0 : Math.floor(w.t * (state === "run" ? 10 : 7)) % sheet.length];
+  animationClock.now=w.t;
+  const frame = sheet[heroFrame(p,state,sheet.length,animationClock,save.reduced)];
   if (!save.reduced || p.aura > 0 || guard) {
     ctx.save();
     ctx.globalAlpha = p.aura > 0 ? 0.9 : guard ? 0.55 : 0.22;
     drawFeet("/game/fx/tails/2.png", p.x + p.w / 2 - p.facing * 10, p.y + p.h + 8, p.aura > 0 ? 220 : 96, p.facing);
     ctx.restore();
   }
-  const drew = drawFeet(frame, p.x + p.w / 2, p.y + p.h + 4, 148, p.facing);
+  const drew = drawFeet(frame, p.x + p.w / 2, p.y + p.h + 2, 110, p.facing);
   if (!drew) {
     ctx.save();
     ctx.translate(p.x + p.w / 2, p.y + p.h);
@@ -655,6 +661,7 @@ return () => {
   stop.abort();
   cancelAnimationFrame(raf);
   chronicle?.dispose();
-  foxwave.stop();
+  foxwave.dispose();
+  if(audio)audio.close().catch(()=>{});
 };
 }

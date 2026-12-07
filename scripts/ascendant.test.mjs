@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {levels} from '../src/game/atlas/levels.js';
+import {createWorld,step,canExit,readSave} from '../src/game/atlas/core.js';
+import {heroFrame} from '../src/game/atlas/ascendant-animation.js';
+import {scoreConfig} from '../src/game/atlas/foxwave.js';
+test('24 stable levels, three sectors, authored scenes and reachable checkpoints',()=>{assert.equal(levels.length,24);for(const [i,l] of levels.entries()){assert.equal(l.id,'L'+String(i+1).padStart(2,'0'));assert.equal(l.sectors.length,3);assert.ok(l.dialogue.length>=3);assert.equal(l.stations.filter(s=>s.story).length,2);assert.ok(l.checkpoints.length>=2);for(const s of l.stations)assert.ok(l.floor.some(([x,y,w])=>s.x>=x&&s.x+30<=x+w),l.id+': '+s.label);for(const cp of l.checkpoints)assert.ok(l.floor.some(([x,y,w])=>cp>=x&&cp+30<=x+w));assert.ok(l.exit<l.width);}});
+test('required interactions, heavy guard and checkpoint reconstruction',()=>{for(const l of levels){let w=createWorld(l);assert.equal(canExit(w),false);for(const s of w.stations)s.done=true;for(const e of w.enemies)e.hp=0;assert.equal(canExit(w),true);const cp=l.checkpoints.at(-1);w=createWorld(l,cp);assert.equal(w.player.x,cp);assert.equal(w.checkpointX,cp);assert.ok(w.stations.filter(s=>s.x<cp).every(s=>s.done));assert.ok(w.stations.filter(s=>s.x>=cp).every(s=>!s.done));}});
+test('legacy save remains readable, numeric checkpoint survives',()=>{const s={version:1,level:2,checkpoint:true,done:[0,1]};assert.equal(readSave({getItem:()=>JSON.stringify(s)},24).checkpointX,null);s.checkpointX=1550;assert.equal(readSave({getItem:()=>JSON.stringify(s)},24).checkpointX,1550);});
+test('attack one-shot follows action timer and reduced motion',()=>{const c={state:null,now:20,start:0,lastX:0,distance:0};const p={x:0,attack:.32};assert.equal(heroFrame(p,'attack',4,c),0);p.attack=.08;assert.equal(heroFrame(p,'attack',4,c),3);assert.equal(heroFrame(p,'attack',4,c,true),0);p.attack=.32;assert.equal(heroFrame(p,'attack',4,c),0);});
+test('score configuration has distinct arrangements and chord changes',()=>{const all=Array.from({length:24},(_,i)=>scoreConfig(i));assert.equal(new Set(all.map(p=>p.bpm+':'+p.root+':'+p.cut)).size,24);assert.ok(all.every(p=>p.chords.length===4&&new Set(p.chords.map(String)).size===4));});

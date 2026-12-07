@@ -1,6 +1,6 @@
 // @ts-nocheck
 export const chapters = ["The City That Watches", "Glass Above the Rust", "What the City Buried", "The Sanctum", "The Signal Beneath the Signal", "Beyond the Thirteenth Dawn"];
-export const levels = [
+const baseLevels = [
   {
     "id": "L01",
     "chapter": 1,
@@ -2426,3 +2426,6 @@ export const levels = [
     "foreground": "assets/backgrounds/L24-fore.svg"
   }
 ];
+
+import { ascendantStory, expandLevel } from './ascendant-story.js';
+export const levels=baseLevels.map((l,i)=>expandLevel(l,ascendantStory[i]));
