@@ -4,6 +4,7 @@ import { createWorld, step, canExit, readSave, writeSave, clamp, near } from "./
 import { cinematics } from "./cinematics.js";
 import { ChroniclePlayer, sceneForLevel, pendingOpening, loadJournal, saveJournal, markScene, escapeMarkup } from "./chronicle.js";
 import { Foxwave } from "./foxwave.js";
+import { canLoadLevel,bondedForLevel,downloadCode,acceptBond,resetBond,resumeLevel } from "./samira-progression.js";
 import { heroFrame, enemyFrame } from "./ascendant-animation.js";
 import { drawDistrict, drawSurface } from "./ascendant-render.js";
 
@@ -107,13 +108,14 @@ function drawImg(src, x, y, ww, hh) {
   if (im.complete && im.naturalWidth) ctx.drawImage(im, x, y, ww, hh);
 }
 
-function drawFeet(src, feetX, feetY, height, facing) {
+function drawFeet(src, feetX, feetY, height, facing, neutral=false) {
   const im = image(src);
   if (!im.complete || !im.naturalWidth) return false;
   const width = height * (im.naturalWidth / im.naturalHeight);
   ctx.save();
   ctx.translate(feetX, feetY);
   ctx.scale(facing || 1, 1);
+  if(neutral)ctx.filter='grayscale(1)';
   ctx.drawImage(im, -width / 2, -height, width, height);
   ctx.restore();
   return true;
@@ -190,8 +192,12 @@ function preloadLevel(level) {
 }
 
 function start(i, cp = false) {
-  index = clamp(i, 0, levels.length - 1);
-  w = createWorld(levels[index], cp);
+  const requested=clamp(i,0,levels.length-1);
+  index=resumeLevel(requested,journal);
+  if(index!==requested)cp=false;
+  if(index===3&&!journal.codeDownloaded)cp=false;
+  w = createWorld(levels[index], cp, bondedForLevel(index,journal));
+  updateAuraControl(w.bonded);
   animationClock={state:null,start:0,now:0,lastX:w.player.x,distance:0};
   save.level = index;
   save.checkpoint = w.checkpoint;
@@ -227,13 +233,15 @@ function settings() {
   });
 }
 
+function updateAuraControl(enabled){const b=root.querySelector('[data-action="manifest"]');if(b){b.disabled=!enabled;b.textContent=enabled?'Aura':'Aura locked';b.title=enabled?'Samira manifestation':'Unavailable before the bond';}const help=root.querySelector('.help');if(help)help.textContent='A/D move · Space jump · J strike · Shift dodge · L guard · E mesh pulse · F use'+(enabled?' · Q aura':'');}
 function title() {
+  updateAuraControl(false);
   heading.textContent = "TENKŌSHI";
   show(
     `<img src="/game/portrait.jpg" alt="Tenkōshi, canonical likeness"><h2>Project Ascendant</h2><p>Six chapters. Twenty-four levels. The story opens on the crash, then the mesh, then the first step back into the rain. You can skip any scene.</p><div class="menu">${button("Begin / continue", "continue")}${button("New campaign", "new")}${button("Settings", "settings")}${button("Cinematic gallery", "gallery")}</div><div class="menu"><select id="levelSelect" aria-label="Select level">${levels
       .map(
         (l, i) =>
-          `<option value="${i}" ${i === save.level ? "selected" : ""}>${save.done.includes(i) ? "✓ " : ""}${l.id} — ${l.title}</option>`,
+          `<option value="${i}" ${!canLoadLevel(i,journal)?"disabled":""} ${i === resumeLevel(save.level,journal) ? "selected" : ""}>${save.done.includes(i) ? "✓ " : ""}${l.id} — ${l.title}${!canLoadLevel(i,journal)?' · locked':''}</option>`,
       )
       .join("")}</select>${button("Load level", "load")}</div>`,
     "title",
@@ -274,7 +282,7 @@ function complete() {
   save.checkpoint = false;
   save.checkpointX = null;
   const scene = sceneForLevel(w.level.id);
-  if (scene && !journal.seen.includes(scene.id)) {
+  if (scene && (!journal.seen.includes(scene.id)||(scene.id==='C07'&&!journal.samiraBonded))) {
     journal.pending = scene.id;
     persistJournal();
   }
@@ -320,6 +328,7 @@ function launchChronicle(scenes, after, record = true) {
     music: journal.music,
     onSeen: (id) => {
       if (!record) return;
+      if(id==='C07')acceptBond(journal);
       markScene(journal, id);
       if (journal.pending === id) journal.pending = null;
       persistJournal();
@@ -337,10 +346,11 @@ function beginCampaign(reset = false) {
   save.checkpointX = null;
     journal.seen = [];
     journal.pending = null;
+    resetBond(journal);
     persist();
     persistJournal();
   }
-  const pending = cinematics.find((scene) => scene.id === journal.pending);
+  const pending = cinematics.find((scene) => scene.id === journal.pending&&((scene.id!=='C06'&&scene.id!=='C07')||journal.codeDownloaded));
   if (pending) {
     launchChronicle([pending], () => {
       if (pending.trigger === "L24") title();
@@ -358,6 +368,7 @@ function beginCampaign(reset = false) {
 function gallery() {
   show(
     `<h2>Cinematic gallery</h2><p>Replay any scene without changing where you are in the campaign. The opening includes a crash, medical recovery, and a death in the family. Every scene can be skipped.</p><div class="chronicle-list">${cinematics
+      .filter(scene=>Number(scene.id.slice(1))<6||scene.id==='C06'&&journal.codeDownloaded||journal.samiraBonded)
       .map(
         (scene) =>
           `<button type="button" data-scene="${scene.id}">${journal.seen.includes(scene.id) ? "✓ " : ""}${scene.id} — ${escapeMarkup(scene.title)} <small>${escapeMarkup(scene.period)}</small></button>`,
@@ -389,6 +400,11 @@ function events() {
         "dead",
       );
       bind("retry", () => start(index, w.checkpointX));
+      break;
+    }
+    if (e === "codeDownload") {
+      downloadCode(journal);persistJournal();
+      dialogue(w.lastStation.lines,"Ayame’s computer — code download");
       break;
     }
     if (e === "storyStation") {
@@ -515,8 +531,8 @@ function render() {
   }
   for (const b of w.projectiles) {
     if (b.team === "player") {
-      if (!drawFeet("/game/fx/pulse/0.png", b.x, b.y + 8, 42, b.vx > 0 ? 1 : -1)) {
-        ctx.fillStyle = "#b6ff00";
+      if (!drawFeet("/game/fx/pulse/0.png", b.x, b.y + 8, 42, b.vx > 0 ? 1 : -1,!w.bonded)) {
+        ctx.fillStyle = w.bonded?"#b6ff00":"#b8c4ce";
         ctx.fillRect(b.x - 7, b.y - 3, 14, 6);
       }
     } else {
@@ -531,22 +547,23 @@ function render() {
   const sheet = PNG[state];
   animationClock.now=w.t;
   const frame = sheet[heroFrame(p,state,sheet.length,animationClock,save.reduced)];
-  if (!save.reduced || p.aura > 0 || guard) {
+  if (w.bonded && (!save.reduced || p.aura > 0 || guard)) {
     ctx.save();
     ctx.globalAlpha = p.aura > 0 ? 0.9 : guard ? 0.55 : 0.22;
     drawFeet("/game/fx/tails/2.png", p.x + p.w / 2 - p.facing * 10, p.y + p.h + 8, p.aura > 0 ? 220 : 96, p.facing);
     ctx.restore();
   }
-  const drew = drawFeet(frame, p.x + p.w / 2, p.y + p.h + 2, 110, p.facing);
+  const drew = drawFeet(frame, p.x + p.w / 2, p.y + p.h + 2, 110, p.facing,!w.bonded);
   if (!drew) {
     ctx.save();
     ctx.translate(p.x + p.w / 2, p.y + p.h);
     ctx.scale(p.facing, 1);
+    if(!w.bonded)ctx.filter="grayscale(1)";
     drawImg(`/campaign/assets/sprites/tenkoshi-${state}-0.svg`, -34, -76, 72, 80);
     ctx.restore();
   }
   if (p.attack > 0.08 && p.attack < 0.24) {
-    drawFeet("/game/fx/slash/1.png", p.x + p.w / 2 + p.facing * 28, p.y + 46, 70, p.facing);
+    drawFeet("/game/fx/slash/1.png", p.x + p.w / 2 + p.facing * 28, p.y + 46, 70, p.facing,!w.bonded);
   }
   ctx.restore();
 
@@ -562,7 +579,7 @@ function render() {
   ctx.fillRect(14, 14, 520, 64);
   label(`${l.id}  ${l.title}`, 24, 36, "#e7efe4", 16);
   bar(24, 46, 180, 8, p.hp, 100, "#e25b4a");
-  bar(220, 46, 140, 8, p.res, 100, "#b6ff00");
+  if(w.bonded)bar(220,46,140,8,p.res,100,"#b6ff00");else label("Neural mesh · unbonded",220,55,"#b8c4ce",12);
   label(`${save.done.length}/24`, 390, 58, "#93a199", 13);
   if (w.noticeTime > 0) {
     ctx.fillStyle = "#0c141ce6";
@@ -616,7 +633,7 @@ addEventListener("keydown", (e) => {
     return;
   }
   const a = keymap[e.code];
-  if (!a || screen !== "play") return;
+  if (!a || screen !== "play" || a==="manifest"&&!w?.bonded) return;
   e.preventDefault();
   if (!keys.has(e.code)) pressed.add(a);
   keys.set(e.code, a);
@@ -636,7 +653,7 @@ root.querySelectorAll("[data-action]").forEach((b) => {
     if (![...pointers.values()].includes(b.dataset.action)) b.classList.remove("active");
   };
   b.addEventListener("pointerdown", (e) => {
-    if (screen !== "play") return;
+    if (screen !== "play" || b.dataset.action==="manifest"&&!w?.bonded) return;
     e.preventDefault();
     b.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, b.dataset.action);

@@ -8,17 +8,16 @@ export const ascendantStory=[
       "Maintenance market",
       "Shuttered transit plaza"
     ],
-    "setup": "A routine walk through the lower city ends when a public display answers a signal Samira never sent. The image has Tenkōshi's face; the corporation's network denies anything appeared.",
+    "setup": "Years after the crash, before Samira enters his life, Tenkōshi navigates the lower city with the experimental mesh his mother helped develop. A public display suddenly shows his face. The corporate network denies anything appeared.",
     "intro": [
-      "Samira: I received an acknowledgment, but I sent no request.",
-      "Tenkōshi: Then someone knows which channel to answer.",
-      "Samira: We should find a record that exists outside their network."
+      "Tenkōshi: That display recognized me before I approached.",
+      "Mesh diagnostic: Unexpected external acknowledgment. Source unidentified.",
+      "Tenkōshi: I need a record they cannot rewrite."
     ],
     "clue": {
       "label": "Damaged street terminal",
       "lines": [
-        "Tenkōshi: This timestamp is ahead of the broadcast.",
-        "Samira: The display prepared your face before you arrived. Save the local record; do not let them rewrite it."
+        "Tenkōshi: This timestamp is ahead of the broadcast. Someone prepared my face before I arrived."
       ]
     },
     "beats": [
@@ -26,19 +25,18 @@ export const ascendantStory=[
         "label": "Maintenance worker",
         "lines": [
           "Worker: They closed the shelter when our access cards stopped working. I watched the display change, too.",
-          "Tenkōshi: Take the service passage. I will keep the record safe.",
-          "Samira: The worker's account and the terminal agree."
+          "Tenkōshi: Take the service passage. I'll keep the record safe.",
+          "Tenkōshi: Two independent accounts. That's a start."
         ]
       },
       {
         "label": "Transit evidence locker",
         "lines": [
-          "Samira: The record points to the freight line. It is not proof of who sent it.",
-          "Tenkōshi: No. But it gives us somewhere to start."
+          "Tenkōshi: The record points to the freight line. Not proof of who sent it, but somewhere to start."
         ]
       }
     ],
-    "bridge": "Present day. The lower city is not simply dangerous: it is a system that decides what counts as real. The impossible reflection will follow us into the next district."
+    "bridge": "Earlier Neo-Elysium, before the bond. The impossible reflection leads Tenkōshi toward the freight records."
   },
   {
     "id": "L02",
@@ -49,9 +47,9 @@ export const ascendantStory=[
     ],
     "setup": "The anomaly's timestamp matches a freight manifest. Follow the route before the next scheduled purge.",
     "intro": [
-      "Samira: A maintenance identity was removed from the registry while the shift was still in progress.",
+      "Tenkōshi: The manifest erased a worker while the shift was still in progress.",
       "Tenkōshi: A person cannot disappear because a ledger says so.",
-      "Samira: The rail controls may still contain the old record."
+      "Mesh diagnostic: Local rail records available."
     ],
     "clue": {
       "label": "Discarded shift log",
@@ -63,19 +61,17 @@ export const ascendantStory=[
       {
         "label": "Carriage control",
         "lines": [
-          "Samira: Local carriage telemetry matches the missing worker's route.",
-          "Tenkōshi: Then copy both sources. One may be destroyed."
+          "Tenkōshi: The carriage telemetry matches the missing worker's route. Copy both sources."
         ]
       },
       {
         "label": "Dispatch tower",
         "lines": [
-          "Samira: The next relay is above the public surveillance grid.",
-          "Tenkōshi: We take the roof. I want to see the city from outside its cameras."
+          "Tenkōshi: The next relay is above the surveillance grid. I need to see the city from outside its cameras."
         ]
       }
     ],
-    "bridge": "The evidence survives. The cost of being useful to the corporate system becomes tangible."
+    "bridge": "The evidence survives; Tenkōshi follows the independent record to the rooftops."
   },
   {
     "id": "L03",
@@ -87,13 +83,14 @@ export const ascendantStory=[
     "setup": "The freight trace leads above the blind spots, revealing the division between the lower city and the corporate towers.",
     "intro": [
       "Tenkōshi: Up here the city almost looks clean.",
-      "Samira: Only from a distance. The same networks control both sides.",
+      "Tenkōshi: Only from a distance. The same networks control both sides.",
       "Tenkōshi: I remember waiting for a call on a night like this."
     ],
     "clue": {
       "label": "Rooftop receiver",
       "lines": [
-        "Samira: This receiver routes calls independently of the central registry. The signal is stronger here."
+        "Mesh diagnostic: Receiver isolated from municipal registry. Signal strength increased.",
+        "Tenkōshi: That's the direction I need."
       ]
     },
     "beats": [
@@ -101,31 +98,30 @@ export const ascendantStory=[
         "label": "Abandoned garden",
         "lines": [
           "Tenkōshi: Someone planted these before the building was condemned. They still come back to water them.",
-          "Samira: Not everything obeys a directive."
+          "Tenkōshi: Not everything obeys a directive."
         ]
       },
       {
         "label": "Observation terminal",
         "lines": [
-          "Samira: We can reach Checkpoint Nine through the service bridge.",
-          "Tenkōshi: Let's go. I have had enough of waiting for the next bad call."
+          "Tenkōshi: The service bridge leads toward Checkpoint Nine. I have had enough of waiting for the next bad call."
         ]
       }
     ],
-    "bridge": "The rooftop silence evokes the day Ayame died. The next cinematic is a memory, not an event happening now."
+    "bridge": "Memory of Ayame's death. Her computer and unfinished work become the next personal objective."
   },
   {
     "id": "L04",
     "sectors": [
       "Inspection concourse",
       "Service bypass",
-      "Security arena"
+      "Return to Ayame's study"
     ],
-    "setup": "The rooftop receiver points to a corporate checkpoint. Access requires reaching the local security controller and surviving its defender.",
+    "setup": "After the news of Ayame's death, Tenkōshi follows the mesh signature through corporate security and returns to her study. Her computer holds the unfinished code he needs to investigate.",
     "intro": [
-      "Samira: The checkpoint has flagged the same signature.",
+      "Tenkōshi: The checkpoint has flagged the mesh signature.",
       "Tenkōshi: They were waiting for something, not necessarily for me.",
-      "Samira: Let us find out what the scanner actually measures."
+      "Tenkōshi: I need to get back to my mother's computer."
     ],
     "clue": {
       "label": "Inspection notice",
@@ -137,19 +133,21 @@ export const ascendantStory=[
       {
         "label": "Service controller",
         "lines": [
-          "Samira: The scanner recognizes the mesh. Its records predate the green pathways.",
-          "Tenkōshi: I remember a terminal that behaved like this after Ayame died."
+          "Mesh diagnostic: Scanner recognizes the experimental neural interface.",
+          "Tenkōshi: Mom's records might explain what they see."
         ]
       },
       {
-        "label": "Gate evidence",
+        "label": "Download code from Ayame's computer",
         "lines": [
-          "Tenkōshi: The route is open. Keep the diagnostic signature isolated.",
-          "Samira: Agreed. We will examine it on our own terms."
-        ]
+          "Tenkōshi: Her workstation is still here. Her unfinished code is all that remains of the work we shared.",
+          "Computer: Local code archive located. Transfer to neural interface requested.",
+          "Tenkōshi: Download it. I need to know what she left behind."
+        ],
+        "download": true
       }
     ],
-    "bridge": "Flashback: Ayame's diagnostic terminal, the red error, and the first green trace. The security fight is present-day; the terminal incident is not."
+    "bridge": "The player initiates the code download from Ayame's computer. Only afterward does the diagnostic terminal fail. The green trace is a first indication of a new process, not an established companion."
   },
   {
     "id": "L05",
@@ -158,11 +156,11 @@ export const ascendantStory=[
       "Public plaza",
       "Luxury service atrium"
     ],
-    "setup": "Above the checkpoint, polished surfaces conceal the workers and machinery keeping the district alive.",
+    "setup": "After the download and diagnostic failure, Tenkōshi regains consciousness. Something has changed in the mesh, but he has not yet met or accepted a new intelligence. He follows the surviving trace into the elevated district.",
     "intro": [
-      "Samira: The signature predates my arrival.",
-      "Tenkōshi: I know. You never claimed to be what kept me alive.",
-      "Samira: What matters is that you chose what happened next."
+      "Tenkōshi: I copied the code from Mom's computer. Then the terminal went dark.",
+      "Mesh diagnostic: Imported process detected. Interface not yet authorized.",
+      "Tenkōshi: Until I understand what it is, I make my own decisions."
     ],
     "clue": {
       "label": "Public registry",
@@ -175,18 +173,19 @@ export const ascendantStory=[
         "label": "Service gallery",
         "lines": [
           "Tenkōshi: The people who maintain this view never get to enjoy it.",
-          "Samira: The division is architectural as well as administrative."
+          "Tenkōshi: The division is architectural as well as administrative."
         ]
       },
       {
         "label": "Atrium terminal",
         "lines": [
-          "Samira: The anomaly leads into the identity records annex.",
-          "Tenkōshi: Let's find the person behind the records, not just the record."
+          "Tenkōshi: The trace is leading into the identity records annex.",
+          "Mesh diagnostic: Imported process requesting communication.",
+          "Tenkōshi: All right. Let's find out what you are."
         ]
       }
     ],
-    "bridge": "Flashback: Samira's request to enter the mesh is separate from the earlier hostile intelligence."
+    "bridge": "After the code has been downloaded, Samira makes first contact and requests permission. The symbiotic bond is established only when Tenkōshi accepts."
   },
   {
     "id": "L06",
@@ -894,7 +893,7 @@ export const ascendantStory=[
 ];
 export function expandLevel(l,r){
  const active=l.enemies.length>0, extra=active?2400:1600, start=l.width, width=start+extra*2;
- const addStations=r.beats.map((b,i)=>({x:start+extra*i+Math.floor(extra*.60),label:b.label,lines:b.lines,story:true}));
+ const addStations=r.beats.map((b,i)=>({x:start+extra*i+Math.floor(extra*.60),label:b.label,lines:b.lines,story:true,download:b.download===true}));
  const original=l.stations.map(s=>({...s,lines:l.mode==="safe"?r.intro.slice(-2):undefined}));
  const enemies=l.enemies.map(e=>({...e,x:e.type==="heavy"&&l.mode==="boss"?width-430:e.x}));
  if(active){
