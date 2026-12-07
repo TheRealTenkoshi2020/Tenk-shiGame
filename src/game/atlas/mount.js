@@ -1,0 +1,660 @@
+// @ts-nocheck
+import { levels } from "./levels.js";
+import { createWorld, step, canExit, readSave, writeSave, clamp, near } from "./core.js";
+import { cinematics } from "./cinematics.js";
+import { ChroniclePlayer, sceneForLevel, pendingOpening, loadJournal, saveJournal, markScene, escapeMarkup } from "./chronicle.js";
+import { Foxwave } from "./foxwave.js";
+
+export function mountAtlas() {
+const root = document.querySelector(".atlas");
+const c = root.querySelector("#screen");
+const ctx = c.getContext("2d");
+const overlay = root.querySelector("#overlay");
+const panel = root.querySelector("#panel");
+const status = root.querySelector("#status");
+const heading = root.querySelector("#heading");
+const keymap = {
+  ArrowLeft: "left",
+  KeyA: "left",
+  ArrowRight: "right",
+  KeyD: "right",
+  Space: "jump",
+  KeyJ: "attack",
+  KeyX: "attack",
+  KeyK: "dodge",
+  ShiftLeft: "dodge",
+  ShiftRight: "dodge",
+  KeyL: "guard",
+  KeyC: "guard",
+  KeyE: "cyber",
+  KeyV: "cyber",
+  KeyF: "interact",
+  ArrowUp: "interact",
+  KeyQ: "manifest",
+};
+let keys = new Map();
+let pointers = new Map();
+let pressed = new Set();
+const held = () => new Set([...keys.values(), ...pointers.values()]);
+function clearInputs() {
+  keys.clear();
+  pointers.clear();
+  pressed.clear();
+  document.querySelectorAll(".active").forEach((e) => e.classList.remove("active"));
+}
+
+let save = readSave(localStorage, levels.length) || {
+  version: 1,
+  level: 0,
+  checkpoint: false,
+  reduced: false,
+  assist: false,
+  sound: true,
+  done: [],
+};
+let w = null;
+let index = 0;
+let screen = "title";
+let last = 0;
+let acc = 0;
+let audio = null;
+let chronicle = null;
+const journal = loadJournal(localStorage);
+const foxwave = new Foxwave();
+const cache = new Map();
+
+const PNG = {
+  idle: [0, 1, 2, 3].map((i) => `/game/hero/idle/${i}.png`),
+  run: [0, 1, 2, 3].map((i) => `/game/hero/run/${i}.png`),
+  jump: [0, 1].map((i) => `/game/hero/jump/${i}.png`),
+  fall: ["/game/hero/jump/2.png", "/game/hero/jump/2.png"],
+  attack: [0, 1, 2, 3].map((i) => `/game/hero/attack/${i}.png`),
+  guard: ["/game/hero/guard/2.png", "/game/hero/guard/3.png"],
+  dodge: [0, 1, 2].map((i) => `/game/hero/dodge/${i}.png`),
+  hit: ["/game/hero/hurt/0.png", "/game/hero/hurt/2.png"],
+};
+const ENEMY = {
+  drone: [0, 1, 2, 3].map((i) => `/game/enemy/drone/${i}.png`),
+  enforcer: [0, 1, 2, 3].map((i) => `/game/enemy/enforcer/${i}.png`),
+  turret: [1, 2, 3, 0].map((i) => `/game/enemy/drone/${i}.png`),
+  heavy: [0, 1, 2, 3].map((i) => `/game/enemy/warden/${i}.png`),
+};
+const CHAPTER_ART = {
+  1: ["/game/bg/far.jpg", "/game/bg/mid.jpg"],
+  2: ["/game/bg/glass.jpg", "/game/bg/glass.jpg"],
+  3: ["/game/bg/buried.jpg", "/game/bg/buried.jpg"],
+  4: ["/game/bg/sanctum.jpg", "/game/bg/sanctum.jpg"],
+  5: ["/game/bg/signal.jpg", "/game/bg/signal.jpg"],
+  6: ["/game/bg/dawn.jpg", "/game/bg/dawn.jpg"],
+};
+const RAIN = new Set(["street", "rail", "roof", "corporate", "signal", "mirror", "breach"]);
+
+const image = (src) => {
+  const url = src.startsWith("assets/") ? `/campaign/${src}` : src;
+  if (!cache.has(url)) {
+    const im = new Image();
+    im.src = url;
+    cache.set(url, im);
+  }
+  return cache.get(url);
+};
+
+function drawImg(src, x, y, ww, hh) {
+  const im = image(src);
+  if (im.complete && im.naturalWidth) ctx.drawImage(im, x, y, ww, hh);
+}
+
+function drawFeet(src, feetX, feetY, height, facing) {
+  const im = image(src);
+  if (!im.complete || !im.naturalWidth) return false;
+  const width = height * (im.naturalWidth / im.naturalHeight);
+  ctx.save();
+  ctx.translate(feetX, feetY);
+  ctx.scale(facing || 1, 1);
+  ctx.drawImage(im, -width / 2, -height, width, height);
+  ctx.restore();
+  return true;
+}
+
+function sound(type) {
+  if (!save.sound || !audio) return;
+  try {
+    const o = audio.createOscillator();
+    const g = audio.createGain();
+    o.type = type === "hit" ? "triangle" : "sine";
+    o.frequency.value = { jump: 380, attack: 130, cyber: 640, guard: 510, checkpoint: 720, manifest: 880, hit: 85 }[type] || 220;
+    g.gain.setValueAtTime(0.035, audio.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.12);
+    o.connect(g).connect(audio.destination);
+    o.start();
+    o.stop(audio.currentTime + 0.14);
+  } catch {
+    /* audio is optional */
+  }
+}
+
+function unlockAudio() {
+  foxwave.unlock();
+  foxwave.setPreferences(journal.music, journal.volume);
+  if (!save.sound) return;
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+  } catch {
+    /* ignore */
+  }
+}
+
+function show(html, mode) {
+  if (mode !== "cinematic" && chronicle?.active) chronicle.dispose();
+  panel.classList.remove("chronicle-panel");
+  screen = mode;
+  clearInputs();
+  panel.innerHTML = html;
+  overlay.hidden = false;
+}
+function button(label, id) {
+  return `<button id="${id}">${label}</button>`;
+}
+function bind(id, fn) {
+  document.getElementById(id)?.addEventListener("click", () => {
+    unlockAudio();
+    fn();
+  });
+}
+function play() {
+  overlay.hidden = true;
+  screen = "play";
+  clearInputs();
+  acc = 0;
+}
+
+function preloadLevel(level) {
+  const art = CHAPTER_ART[level.chapter] || [];
+  const list = [
+    ...art,
+    level.background,
+    level.midground,
+    level.foreground,
+    "/game/portrait.jpg",
+    "/game/fx/tails/2.png",
+    "/game/fx/pulse/0.png",
+    "/game/fx/slash/1.png",
+    ...Object.values(PNG).flat(),
+    ...Object.values(ENEMY).flat(),
+  ];
+  list.forEach(image);
+}
+
+function start(i, cp = false) {
+  index = clamp(i, 0, levels.length - 1);
+  w = createWorld(levels[index], cp);
+  save.level = index;
+  save.checkpoint = cp;
+  persist();
+  heading.textContent = `${w.level.id} · ${w.level.title}`;
+  preloadLevel(w.level);
+  const chapterName = ["", "The City That Watches", "Glass Above the Rust", "What the City Buried", "The Sanctum", "The Signal Beneath the Signal", "Beyond the Thirteenth Dawn"][w.level.chapter] || "";
+  show(
+    `<h2>${w.level.id} — ${w.level.title}</h2><p class="kicker">Chapter ${w.level.chapter} · ${chapterName}</p><p>${w.level.objective}</p><p>${w.level.description}</p><p>${w.level.dialogue.join("<br>")}</p><div class="menu">${button("Enter level", "enter")}${button("Campaign menu", "menu")}</div>`,
+    "intro",
+  );
+  bind("enter", play);
+  bind("menu", title);
+}
+
+function settings() {
+  show(
+    `<h2>Settings</h2><p><label><input id="motion" type="checkbox" ${save.reduced ? "checked" : ""}> Reduced motion — illustrated scenes, still backgrounds</label></p><p><label><input id="assist" type="checkbox" ${save.assist ? "checked" : ""}> Assist — half damage, longer warnings</label></p><p><label><input id="sound" type="checkbox" ${save.sound ? "checked" : ""}> Sound effects</label></p><p><label><input id="music" type="checkbox" ${journal.music ? "checked" : ""}> Music</label></p><p><label>Music volume <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="${journal.volume}"></label></p>${button("Save and return", "back")}`,
+    "settings",
+  );
+  bind("back", () => {
+    save.reduced = document.querySelector("#motion").checked;
+    save.assist = document.querySelector("#assist").checked;
+    save.sound = document.querySelector("#sound").checked;
+    journal.music = document.querySelector("#music").checked;
+    journal.volume = Number(document.querySelector("#musicVolume").value);
+    persist();
+    persistJournal();
+    foxwave.setPreferences(journal.music, journal.volume);
+    unlockAudio();
+    w ? pause() : title();
+  });
+}
+
+function title() {
+  heading.textContent = "TENKŌSHI";
+  show(
+    `<img src="/game/portrait.jpg" alt="Tenkōshi, canonical likeness"><h2>Campaign Atlas</h2><p>Six chapters. Twenty-four levels. The story opens on the crash, then the mesh, then the first step back into the rain. You can skip any scene.</p><div class="menu">${button("Begin / continue", "continue")}${button("New campaign", "new")}${button("Settings", "settings")}${button("Cinematic gallery", "gallery")}</div><div class="menu"><select id="levelSelect" aria-label="Select level">${levels
+      .map(
+        (l, i) =>
+          `<option value="${i}" ${i === save.level ? "selected" : ""}>${save.done.includes(i) ? "✓ " : ""}${l.id} — ${l.title}</option>`,
+      )
+      .join("")}</select>${button("Load level", "load")}</div>`,
+    "title",
+  );
+  bind("continue", () => beginCampaign());
+  bind("new", () => {
+    if (confirm("Reset campaign progress?")) beginCampaign(true);
+  });
+  bind("settings", settings);
+  bind("gallery", gallery);
+  bind("load", () => start(Number(document.querySelector("#levelSelect").value)));
+}
+
+function pause() {
+  if (!w || screen === "title") return;
+  show(
+    `<h2>Paused</h2><p>${w.level.objective}</p><div class="menu">${button("Resume", "resume")}${button("Restart checkpoint", "restart")}${button("Settings", "settings")}${button("Campaign menu", "menu")}</div>`,
+    "pause",
+  );
+  bind("resume", play);
+  bind("restart", () => start(index, w.checkpoint));
+  bind("settings", settings);
+  bind("menu", title);
+}
+
+function dialogue(text) {
+  show(`<h2>Reflection</h2><p>${text}</p>${button("Continue", "resume")}`, "dialogue");
+  bind("resume", play);
+}
+
+function complete() {
+  if (!save.done.includes(index)) save.done.push(index);
+  save.level = Math.min(index + 1, levels.length - 1);
+  save.checkpoint = false;
+  const scene = sceneForLevel(w.level.id);
+  if (scene && !journal.seen.includes(scene.id)) {
+    journal.pending = scene.id;
+    persistJournal();
+  }
+  persist();
+  if (scene && journal.pending === scene.id) {
+    launchChronicle([scene], completionScreen);
+    return;
+  }
+  completionScreen();
+}
+
+function completionScreen() {
+  show(
+    `<h2>${index === levels.length - 1 ? "The horizon holds" : "Level complete"}</h2><p>${index === levels.length - 1 ? "Chapter six stops at the edge of the story. The merger, the Exiled, and the ending are not decided here." : w.level.title}</p><p>${save.done.length} of ${levels.length} levels completed.</p><div class="menu">${index < levels.length - 1 ? button("Next level", "next") : ""}${button("Campaign menu", "menu")}</div>`,
+    "complete",
+  );
+  bind("next", () => start(index + 1));
+  bind("menu", title);
+}
+
+function persistJournal() {
+  saveJournal(localStorage, journal);
+}
+
+function persist() {
+  writeSave(localStorage, save);
+}
+
+function launchChronicle(scenes, after, record = true) {
+  if (!scenes.length) {
+    after();
+    return;
+  }
+  if (chronicle?.active) chronicle.dispose();
+  show("", "cinematic");
+  foxwave.silence();
+  chronicle = new ChroniclePlayer({
+    panel,
+    resolveAsset: (path) => (path.startsWith("/") ? path : `/campaign/${path}`),
+    reduced: save.reduced,
+    stillOnly: false,
+    volume: journal.volume,
+    music: journal.music,
+    onSeen: (id) => {
+      if (!record) return;
+      markScene(journal, id);
+      if (journal.pending === id) journal.pending = null;
+      persistJournal();
+    },
+    onFinish: after,
+  });
+  chronicle.start(scenes);
+}
+
+function beginCampaign(reset = false) {
+  if (reset) {
+    save.done = [];
+    save.level = 0;
+    save.checkpoint = false;
+    journal.seen = [];
+    journal.pending = null;
+    persist();
+    persistJournal();
+  }
+  const pending = cinematics.find((scene) => scene.id === journal.pending);
+  if (pending) {
+    launchChronicle([pending], () => {
+      if (pending.trigger === "L24") title();
+      else start(save.level, save.checkpoint);
+    });
+    return;
+  }
+  if (save.level === 0 && !save.done.length) {
+    launchChronicle(pendingOpening(journal), () => start(0, save.checkpoint));
+    return;
+  }
+  start(save.level, save.checkpoint);
+}
+
+function gallery() {
+  show(
+    `<h2>Cinematic gallery</h2><p>Replay any scene without changing where you are in the campaign. The opening includes a crash, medical recovery, and a death in the family. Every scene can be skipped.</p><div class="chronicle-list">${cinematics
+      .map(
+        (scene) =>
+          `<button type="button" data-scene="${scene.id}">${journal.seen.includes(scene.id) ? "✓ " : ""}${scene.id} — ${escapeMarkup(scene.title)} <small>${escapeMarkup(scene.period)}</small></button>`,
+      )
+      .join("")}</div>${button("Campaign menu", "menu")}`,
+    "gallery",
+  );
+  panel.querySelectorAll("[data-scene]").forEach((node) => {
+    node.onclick = () => {
+      unlockAudio();
+      launchChronicle([cinematics.find((scene) => scene.id === node.dataset.scene)], gallery, false);
+    };
+  });
+  bind("menu", title);
+}
+
+function events() {
+  const es = w.events.splice(0);
+  for (const e of es) {
+    sound(e);
+    if (e === "checkpoint") {
+      save.checkpoint = true;
+      persist();
+    }
+    if (e === "dead") {
+      show(
+        `<h2>Signal interrupted</h2><p>Restart from the ${w.checkpoint ? "checkpoint" : "level entrance"}.</p>${button("Retry", "retry")}`,
+        "dead",
+      );
+      bind("retry", () => start(index, w.checkpoint));
+      break;
+    }
+    if (e === "dialogue") {
+      dialogue(w.level.dialogue.join("<br>"));
+      break;
+    }
+    if (e === "clue") {
+      dialogue(w.level.clue.text);
+      break;
+    }
+    if (e === "complete") {
+      complete();
+      break;
+    }
+  }
+}
+
+function cover(src, rate, alpha) {
+  const im = image(src);
+  if (!im.complete || !im.naturalWidth) return false;
+  const span = im.naturalWidth * (540 / im.naturalHeight);
+  const off = save.reduced ? 0 : (w.camera * rate) % span;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  for (let x = -off; x < 960 + span; x += span) ctx.drawImage(im, x, 0, span, 540);
+  ctx.restore();
+  return true;
+}
+
+function label(text, x, y, color = "#e7efe4", size = 13) {
+  ctx.fillStyle = color;
+  ctx.font = `${size}px "Segoe UI", system-ui, sans-serif`;
+  ctx.fillText(text, x, y);
+}
+function bar(x, y, ww, hh, v, max, col) {
+  ctx.fillStyle = "#10171d";
+  ctx.fillRect(x, y, ww, hh);
+  ctx.fillStyle = col;
+  ctx.fillRect(x, y, ww * clamp(v / max, 0, 1), hh);
+  ctx.strokeStyle = "#50636c";
+  ctx.strokeRect(x, y, ww, hh);
+}
+
+function render() {
+  ctx.fillStyle = "#071014";
+  ctx.fillRect(0, 0, 960, 540);
+  if (!w) return;
+  const l = w.level;
+  const p = w.player;
+  const cam = w.camera;
+  const art = CHAPTER_ART[l.chapter];
+  const painted = art && cover(art[0], 0.16, 1);
+  if (painted && art[1] !== art[0]) cover(art[1], 0.38, 0.55);
+  if (!painted) {
+    let off = save.reduced ? 0 : (cam * 0.13) % 960;
+    drawImg(l.background, -off, 0, 960, 540);
+    if (off > 0) drawImg(l.background, 960 - off, 0, 960, 540);
+  }
+  ctx.fillStyle = l.palette[0];
+  ctx.globalAlpha = painted ? 0.22 : 0.08;
+  ctx.fillRect(0, 0, 960, 540);
+  ctx.globalAlpha = 1;
+
+  ctx.save();
+  ctx.translate(-cam, 0);
+  for (const [x, y, ww] of l.floor) {
+    ctx.fillStyle = "rgba(8,10,12,0.86)";
+    ctx.fillRect(x, y, ww, 28);
+    ctx.fillStyle = l.palette[3];
+    ctx.fillRect(x, y, ww, 4);
+  }
+  for (const [x, y, ww] of l.platforms) {
+    ctx.fillStyle = "rgba(12,16,18,0.9)";
+    ctx.fillRect(x, y, ww, 14);
+    ctx.fillStyle = l.palette[3];
+    ctx.fillRect(x, y, ww, 3);
+    ctx.globalAlpha = 0.45;
+    for (let tick = x; tick < x + ww; tick += 16) ctx.fillRect(tick, y + 6, 8, 2);
+    ctx.globalAlpha = 1;
+  }
+  for (const h of l.hazards) {
+    const phase = (w.t + h.phase) % 3.6;
+    const hot = phase > 2.1 && phase < 3.1;
+    const warn = phase > 1.3;
+    ctx.fillStyle = hot ? "#e25b4a" : warn ? "#d5a05b" : "#3a4248";
+    ctx.fillRect(h.x, 430, h.w, 10);
+    if (warn) {
+      ctx.strokeStyle = ctx.fillStyle;
+      ctx.lineWidth = 2;
+      for (let x = h.x + 7; x < h.x + h.w; x += 12) {
+        ctx.beginPath();
+        ctx.moveTo(x, 430);
+        ctx.lineTo(x - 5, 398);
+        ctx.lineTo(x + 3, 408);
+        ctx.stroke();
+      }
+    }
+  }
+  function marker(x, txt, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x - 3, 384, 6, 56);
+    ctx.beginPath();
+    ctx.arc(x, 378, 7, 0, Math.PI * 2);
+    ctx.fill();
+    label(txt, x - 36, 366, color, 12);
+  }
+  marker(l.checkpoint, w.checkpoint ? "Saved" : "Checkpoint", "#b6ff00");
+  marker(l.clue.x, w.clue ? "Read" : "Clue", "#dc46ed");
+  for (const s of w.stations) marker(s.x, s.done ? "Done" : s.label, s.done ? "#b6ff00" : "#d4ff65");
+  marker(l.exit, canExit(w) ? "Exit · Use" : "Locked", "#d5a05b");
+
+  for (const e of w.enemies) {
+    if (e.hp <= 0) continue;
+    if (e.phase === "tell") {
+      ctx.strokeStyle = "#d5a05b";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(e.x - 6, e.y - 8, e.w + 12, e.h + 12);
+      ctx.beginPath();
+      ctx.moveTo(e.x + e.w / 2, e.y + e.h / 2);
+      ctx.lineTo(e.x + e.w / 2 + e.target * Math.min(e.range, 180), e.y + e.h / 2);
+      ctx.stroke();
+    }
+    const sheet = ENEMY[e.type] || ENEMY.drone;
+    const frame = sheet[Math.floor(w.t * (e.phase === "tell" ? 10 : 6)) % sheet.length];
+    const height = e.type === "heavy" ? 168 : e.type === "enforcer" ? 118 : 72;
+    const facing = e.target || (p.x > e.x ? 1 : -1);
+    if (!drawFeet(frame, e.x + e.w / 2, e.y + e.h, height, facing)) {
+      drawImg(`/campaign/assets/sprites/${e.type}.svg`, e.x, e.y, e.w, e.h);
+    }
+    bar(e.x, e.y - 12, Math.max(e.w, 36), 4, e.hp, e.maxHp, e.type === "heavy" ? "#d5a05b" : "#e17a78");
+  }
+  for (const b of w.projectiles) {
+    if (b.team === "player") {
+      if (!drawFeet("/game/fx/pulse/0.png", b.x, b.y + 8, 42, b.vx > 0 ? 1 : -1)) {
+        ctx.fillStyle = "#b6ff00";
+        ctx.fillRect(b.x - 7, b.y - 3, 14, 6);
+      }
+    } else {
+      ctx.fillStyle = "#e25b4a";
+      ctx.fillRect(b.x - 7, b.y - 3, 14, 6);
+    }
+  }
+
+  const guard = held().has("guard");
+  const state =
+    p.inv > 0 ? "hit" : p.dodge > 0 ? "dodge" : p.attack > 0 ? "attack" : guard ? "guard" : !p.ground ? (p.vy < 0 ? "jump" : "fall") : Math.abs(p.vx) > 25 ? "run" : "idle";
+  const sheet = PNG[state];
+  const frame = sheet[save.reduced ? 0 : Math.floor(w.t * (state === "run" ? 10 : 7)) % sheet.length];
+  if (!save.reduced || p.aura > 0 || guard) {
+    ctx.save();
+    ctx.globalAlpha = p.aura > 0 ? 0.9 : guard ? 0.55 : 0.22;
+    drawFeet("/game/fx/tails/2.png", p.x + p.w / 2 - p.facing * 10, p.y + p.h + 8, p.aura > 0 ? 220 : 96, p.facing);
+    ctx.restore();
+  }
+  const drew = drawFeet(frame, p.x + p.w / 2, p.y + p.h + 4, 148, p.facing);
+  if (!drew) {
+    ctx.save();
+    ctx.translate(p.x + p.w / 2, p.y + p.h);
+    ctx.scale(p.facing, 1);
+    drawImg(`/campaign/assets/sprites/tenkoshi-${state}-0.svg`, -34, -76, 72, 80);
+    ctx.restore();
+  }
+  if (p.attack > 0.08 && p.attack < 0.24) {
+    drawFeet("/game/fx/slash/1.png", p.x + p.w / 2 + p.facing * 28, p.y + 46, 70, p.facing);
+  }
+  ctx.restore();
+
+  if (RAIN.has(l.biome) && !save.reduced && screen === "play") {
+    ctx.fillStyle = "rgba(190, 210, 220, 0.28)";
+    const t = performance.now() / 16;
+    for (let i = 0; i < 40; i++) {
+      ctx.fillRect(((i * 97 + t) % 980) - 10, ((i * 53 + t * 2.2) % 560) - 10, 1.2, 8);
+    }
+  }
+
+  ctx.fillStyle = "#0c141ce6";
+  ctx.fillRect(14, 14, 520, 64);
+  label(`${l.id}  ${l.title}`, 24, 36, "#e7efe4", 16);
+  bar(24, 46, 180, 8, p.hp, 100, "#e25b4a");
+  bar(220, 46, 140, 8, p.res, 100, "#b6ff00");
+  label(`${save.done.length}/24`, 390, 58, "#93a199", 13);
+  if (w.noticeTime > 0) {
+    ctx.fillStyle = "#0c141ce6";
+    ctx.fillRect(220, 88, 520, 32);
+    label(w.notice, 232, 109, "#d4ff65", 15);
+  }
+  const st = w.stations.find((s) => !s.done && near(p.x, s.x, 78));
+  const prompt = st
+    ? st.action
+      ? `Perform ${st.label}`
+      : `Use: ${st.label}`
+    : near(p.x, l.exit, 70)
+      ? canExit(w)
+        ? "Use: exit"
+        : "Exit locked"
+      : near(p.x, l.clue.x, 65)
+        ? "Use: read clue"
+        : l.objective;
+  status.textContent = prompt;
+}
+
+function loop(now) {
+  const d = Math.min(0.1, (now - last) / 1000 || 0);
+  last = now;
+  if (screen === "play" && w) {
+    acc += d;
+    while (acc >= 1 / 60 && screen === "play") {
+      const input = new Set(pressed);
+      pressed.clear();
+      step(w, held(), input, 1 / 60, save.assist);
+      events();
+      acc -= 1 / 60;
+    }
+  } else acc = 0;
+  render();
+  foxwave.update(w, index, screen === "play");
+  raf = requestAnimationFrame(loop);
+}
+
+let raf = 0;
+const stop = new AbortController();
+const signal = stop.signal;
+addEventListener("keydown", (e) => {
+  if (e.code === "Escape") {
+    if (screen === "cinematic") {
+      chronicle?.toggle();
+      return;
+    }
+    if (screen === "play") pause();
+    else if (screen === "pause") play();
+    return;
+  }
+  const a = keymap[e.code];
+  if (!a || screen !== "play") return;
+  e.preventDefault();
+  if (!keys.has(e.code)) pressed.add(a);
+  keys.set(e.code, a);
+}, { signal });
+addEventListener("keyup", (e) => keys.delete(e.code), { signal });
+addEventListener("blur", () => {
+  if (screen === "play") pause();
+  else clearInputs();
+}, { signal });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && screen === "play") pause();
+}, { signal });
+root.querySelector("#pause").addEventListener("click", () => (screen === "cinematic" ? chronicle?.toggle() : screen === "play" ? pause() : screen === "pause" ? play() : null), { signal });
+root.querySelectorAll("[data-action]").forEach((b) => {
+  const release = (e) => {
+    pointers.delete(e.pointerId);
+    if (![...pointers.values()].includes(b.dataset.action)) b.classList.remove("active");
+  };
+  b.addEventListener("pointerdown", (e) => {
+    if (screen !== "play") return;
+    e.preventDefault();
+    b.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, b.dataset.action);
+    pressed.add(b.dataset.action);
+    b.classList.add("active");
+  }, { signal });
+  b.addEventListener("pointerup", release, { signal });
+  b.addEventListener("pointercancel", release, { signal });
+  b.addEventListener("lostpointercapture", release, { signal });
+});
+
+if (new URLSearchParams(location.search).get("test") === "1") {
+  window.__atlas = {
+    state: () => ({ screen, index, w, save }),
+    start,
+    play,
+  };
+}
+title();
+raf = requestAnimationFrame(loop);
+return () => {
+  stop.abort();
+  cancelAnimationFrame(raf);
+  chronicle?.dispose();
+  foxwave.stop();
+};
+}

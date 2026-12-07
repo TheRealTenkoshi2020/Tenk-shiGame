@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:07,000
+Unknown signal: Cut the connection and you will be free.
+
+2
+00:00:07,000 --> 00:00:15,000
+Samira: Something is testing the channels between us. I am isolating the intrusion.
+
+3
+00:00:15,000 --> 00:00:22,000
+Tenkōshi: I need to tell her before I pretend I have this under control.

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,000
+Narration: He returned to the only language his mother had left him: code.
+
+2
+00:00:07,000 --> 00:00:14,000
+Unknown system: A.I. Logic: directive does not match
+
+3
+00:00:14,000 --> 00:00:22,000
+Narration: A metallic scream rose from the speakers. Green swallowed the screen. The terminal went silent.
+
+4
+00:00:22,000 --> 00:00:28,000
+Narration: He never saw the final line.

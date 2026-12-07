@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:08,000
+Narration: The worker’s record ended three hours before the system reported a successful shift.
+
+2
+00:00:08,000 --> 00:00:15,000
+Samira: Someone erased the person, but kept the productivity.
+
+3
+00:00:15,000 --> 00:00:22,000
+Tenkōshi: Keep both versions. We are not letting the first one disappear.

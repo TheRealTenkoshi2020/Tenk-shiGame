@@ -1,0 +1,637 @@
+[
+  {
+    "path": "assets/backgrounds/L01-far.svg",
+    "role": "Far parallax",
+    "level": "L01",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L01-mid.svg",
+    "role": "Mid parallax",
+    "level": "L01",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L01-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L01",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L02-far.svg",
+    "role": "Far parallax",
+    "level": "L02",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L02-mid.svg",
+    "role": "Mid parallax",
+    "level": "L02",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L02-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L02",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L03-far.svg",
+    "role": "Far parallax",
+    "level": "L03",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L03-mid.svg",
+    "role": "Mid parallax",
+    "level": "L03",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L03-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L03",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L04-far.svg",
+    "role": "Far parallax",
+    "level": "L04",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L04-mid.svg",
+    "role": "Mid parallax",
+    "level": "L04",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L04-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L04",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L05-far.svg",
+    "role": "Far parallax",
+    "level": "L05",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L05-mid.svg",
+    "role": "Mid parallax",
+    "level": "L05",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L05-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L05",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L06-far.svg",
+    "role": "Far parallax",
+    "level": "L06",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L06-mid.svg",
+    "role": "Mid parallax",
+    "level": "L06",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L06-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L06",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L07-far.svg",
+    "role": "Far parallax",
+    "level": "L07",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L07-mid.svg",
+    "role": "Mid parallax",
+    "level": "L07",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L07-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L07",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L08-far.svg",
+    "role": "Far parallax",
+    "level": "L08",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L08-mid.svg",
+    "role": "Mid parallax",
+    "level": "L08",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L08-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L08",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L09-far.svg",
+    "role": "Far parallax",
+    "level": "L09",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L09-mid.svg",
+    "role": "Mid parallax",
+    "level": "L09",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L09-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L09",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L10-far.svg",
+    "role": "Far parallax",
+    "level": "L10",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L10-mid.svg",
+    "role": "Mid parallax",
+    "level": "L10",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L10-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L10",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L11-far.svg",
+    "role": "Far parallax",
+    "level": "L11",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L11-mid.svg",
+    "role": "Mid parallax",
+    "level": "L11",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L11-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L11",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L12-far.svg",
+    "role": "Far parallax",
+    "level": "L12",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L12-mid.svg",
+    "role": "Mid parallax",
+    "level": "L12",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L12-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L12",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L13-far.svg",
+    "role": "Far parallax",
+    "level": "L13",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L13-mid.svg",
+    "role": "Mid parallax",
+    "level": "L13",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L13-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L13",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L14-far.svg",
+    "role": "Far parallax",
+    "level": "L14",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L14-mid.svg",
+    "role": "Mid parallax",
+    "level": "L14",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L14-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L14",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L15-far.svg",
+    "role": "Far parallax",
+    "level": "L15",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L15-mid.svg",
+    "role": "Mid parallax",
+    "level": "L15",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L15-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L15",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L16-far.svg",
+    "role": "Far parallax",
+    "level": "L16",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L16-mid.svg",
+    "role": "Mid parallax",
+    "level": "L16",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L16-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L16",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L17-far.svg",
+    "role": "Far parallax",
+    "level": "L17",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L17-mid.svg",
+    "role": "Mid parallax",
+    "level": "L17",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L17-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L17",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L18-far.svg",
+    "role": "Far parallax",
+    "level": "L18",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L18-mid.svg",
+    "role": "Mid parallax",
+    "level": "L18",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L18-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L18",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L19-far.svg",
+    "role": "Far parallax",
+    "level": "L19",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L19-mid.svg",
+    "role": "Mid parallax",
+    "level": "L19",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L19-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L19",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L20-far.svg",
+    "role": "Far parallax",
+    "level": "L20",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L20-mid.svg",
+    "role": "Mid parallax",
+    "level": "L20",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L20-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L20",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L21-far.svg",
+    "role": "Far parallax",
+    "level": "L21",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L21-mid.svg",
+    "role": "Mid parallax",
+    "level": "L21",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L21-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L21",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L22-far.svg",
+    "role": "Far parallax",
+    "level": "L22",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L22-mid.svg",
+    "role": "Mid parallax",
+    "level": "L22",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L22-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L22",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L23-far.svg",
+    "role": "Far parallax",
+    "level": "L23",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L23-mid.svg",
+    "role": "Mid parallax",
+    "level": "L23",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L23-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L23",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L24-far.svg",
+    "role": "Far parallax",
+    "level": "L24",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L24-mid.svg",
+    "role": "Mid parallax",
+    "level": "L24",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/backgrounds/L24-fore.svg",
+    "role": "Foreground edge silhouette",
+    "level": "L24",
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/tiles/platform.svg",
+    "role": "Tile texture",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-idle-0.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-idle-1.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-idle-2.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-idle-3.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-run-0.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-run-1.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-run-2.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-run-3.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-run-4.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-run-5.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-run-6.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-run-7.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-jump-0.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-jump-1.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-fall-0.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-fall-1.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-attack-0.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-attack-1.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-attack-2.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-attack-3.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-guard-0.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-guard-1.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-dodge-0.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-dodge-1.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-dodge-2.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-hit-0.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/tenkoshi-hit-1.svg",
+    "role": "Prototype Tenk\u014dshi animation frame",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/drone.svg",
+    "role": "Enemy sprite",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/enforcer.svg",
+    "role": "Enemy sprite",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/turret.svg",
+    "role": "Enemy sprite",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/heavy.svg",
+    "role": "Enemy sprite",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/sprites/samira.svg",
+    "role": "Separate nine-tail manifestation",
+    "level": null,
+    "provenance": "Original procedural vector art authored for this package; replaceable prototype asset"
+  },
+  {
+    "path": "assets/canonical-tenkoshi.jpg",
+    "role": "Canonical concept reference; title artwork only",
+    "provenance": "User-approved supplied artwork, 35439.jpg"
+  }
+]

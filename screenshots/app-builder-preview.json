@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "TENKŌSHI",
+      "hasCanvas": true,
+      "bodyTextLen": 218,
+      "bodyTextHash": "147ba8f4c91e04d171a9c886c0c4b867c569573dbb92fe4ab943871fe51a17e6",
+      "bodyTextPrefix": "CANONICAL LIKENESS NEO-ELYSIUM · CHAPTER I TENKŌSHI The City Tha",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "TENKŌSHI",
+      "hasCanvas": true,
+      "bodyTextLen": 218,
+      "bodyTextHash": "147ba8f4c91e04d171a9c886c0c4b867c569573dbb92fe4ab943871fe51a17e6",
+      "bodyTextPrefix": "CANONICAL LIKENESS NEO-ELYSIUM · CHAPTER I TENKŌSHI The City Tha",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
