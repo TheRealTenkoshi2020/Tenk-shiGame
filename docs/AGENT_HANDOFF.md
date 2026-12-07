@@ -128,3 +128,31 @@ Each row describes distinct playable sectors and the narrative payoff. Author un
 - Replaced sustained-tone Foxwave with original scheduled six-layer arrangements, four-chord progressions, per-level tempo/root, rhythmic/melodic layers, delay and gain mixing. Real listening, transitions and mobile audio unverified; no finished recorded tracks.
 - Verified in connector execution: 74 direct data/core/animation/score checks and syntax parsing of 9 JS modules. Added scripts/ascendant.test.mjs (not executed via Node here). Full build/browser/physical device not run; private repo connector is not a browser runner. No final-quality claim.
 - Next agent: Grok must check this branch and handoff, review changes, run Node tests/build, load live preview, test actual opening, dialogue, routes, checkpoint reload and audio, and show owner the game. Resolve blocking errors only; do not merge/deploy. After owner testing, continue production art, longer authored levels, cinematic animation and music.
+
+## 13. Grok playtest — 2026-12-07
+- Agent: Grok. Workstream: integrate `feature/ascendant-quality-overhaul` into the live preview and test it. No redesign. No merge. No deploy.
+- Base / code under test: `dfb4593c59e07aca60b0ab1399cac5cfc06ef086` (`dfb4593 Ascendant: expand campaign narrative, sectors, animation and adaptive score`). Retrieved with `git clone --branch feature/ascendant-quality-overhaul`. `git rev-parse HEAD` matched the owner-specified commit. `main` was not loaded.
+- Integrated by copying that commit's `src/game/atlas/*` and `scripts/ascendant.test.mjs` into the running preview. `TenkoshiApp.tsx`, `src/styles.css`, and `public/` were already identical to the branch. No gameplay source was rewritten.
+
+### Tests actually run
+- `node --test scripts/ascendant.test.mjs` in the preview workspace: 5/5 pass (24 levels, 3 sectors, authored stations on reachable floor, checkpoint reconstruction, legacy save, attack frame timer, 24 distinct score configs).
+- `npx tsc --noEmit`: pass.
+- Browser, desktop Chromium via the local preview at the app root, after `localStorage.clear()`:
+  - Title reads Project Ascendant. Begin / continue, gallery, and level list render. No console errors reported by the browser harness.
+  - Opening cinematic C00 Impact starts, video src `/campaign/assets/cinematics/video/C00.mp4`, video error code 0, caption: "Before Neo-Elysium knew his name, he was simply a passenger in Kaito's car."
+  - Skip scene advances C00 → C01 (The Machine That Would Not Let Him Die) → C02 → L01 card. L01 objective is the new line: explore all three sectors, complete the marked interactions, and reach the exit. Setup text is diegetic, not the old author note.
+  - Enter level: street draws, Tenkōshi is on the ground, HUD and objective are visible. Holding D moves him into the run cycle toward the right.
+- Not run: full 24-level human playthrough, measured sector playtimes, physical phone frame rate, audio listening test, every dialogue beat, every checkpoint reload in the browser, Safari. Those remain open for the owner's playtest.
+
+### Corrections
+- None. No reproducible error blocked startup, the opening trilogy, the L01 handoff, or movement. Samira's implementation was left intact.
+
+### Remaining issues (not blockers for owner testing)
+- Character draw height is the new 110, and the figure reads smaller than the previous 148. Existing PNG sheets, not new finished character art.
+- Platforms and district dressing are procedural textures over the retained geometry. Not final painted environments.
+- Foxwave is the new scheduled arrangement. It was not listen-tested here. No finished recorded tracks.
+- Cinematic MP4s are the existing motion comics. Story-context panels were not separately exercised beyond C00 playback and skip.
+- Actual minutes-per-level were not measured.
+
+### Owner action
+Play the live preview. Begin / continue for the crash, the mesh, and the first step, then L01. Skip scene is available. The level list still opens any level without forcing the opening. Do not merge or deploy until the owner says so.
