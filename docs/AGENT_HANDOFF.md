@@ -213,3 +213,7 @@ Grok: fetch this branch, copy the supplied reference asset pack if available, ru
 - The first Genesis films were cropped from the left edge, so the person slid off center. All 27 films were rebuilt at 1280x720 from a centered frame. The approved Explorer shot and the approved adult portrait are fitted whole and centered, not sliced.
 - Eight cornered shots were recomposed so the person sits in the middle: the car window, the jolt, Ayame's red process close-up, the rainy glass, the phone call, both study shots, and the consent question. Wide shots such as the road and the distant aftermath stay wide on purpose.
 - Video and still paths now end in `?v=2` so a phone does not keep the old cropped file. Reload the preview. No merge, no deploy. These are still timed pictures, not finished character animation.
+
+
+## 18. Grok display correction — picture shoved right
+The continuity player was cropping every shot with `object-fit: cover` and sliding the window to the shot's saved anchor. Several anchors are 75% to 85% across, then zoomed. On a tall phone that puts the picture on the right edge of the screen. Playback now uses the whole frame: contain, 50% 50%, no scale. The panel image rule that floated pictures right is also overridden. Reload the preview. No merge.

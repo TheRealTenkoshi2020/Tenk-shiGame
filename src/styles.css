@@ -231,17 +231,19 @@
   background: #060b10;
 }
 
-.atlas .chronicle-media video,
-.atlas .chronicle-panel .chronicle-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center center;
+.atlas #panel.chronicle-panel img,
+.atlas #panel.continuity-panel img,
+.atlas #panel.chronicle-panel .chronicle-media video {
   display: block;
   float: none;
-  margin: 0 auto;
-  border-radius: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
   max-height: none;
+  margin: 0;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center center;
 }
 
 .atlas .chronicle-media [hidden] {
@@ -322,7 +324,7 @@
 .atlas .continuity-panel .chronicle-top{align-items:center;color:#b7c5ca;background:#0a1118;padding:6px 12px;font-size:12px}
 .atlas .continuity-panel .chronicle-top strong{color:#e8edea}
 .atlas .continuity-panel .chronicle-media{overflow:hidden;isolation:isolate;background:#06090c}
-.atlas .continuity-panel .chronicle-media .continuity-image{transition:opacity .12s linear;will-change:opacity;object-fit:cover}
+.atlas .continuity-panel .chronicle-media .continuity-image{transition:opacity .12s linear;will-change:opacity;object-fit:contain;object-position:center center}
 .atlas .continuity-panel .chronicle-media[data-tone="neutral"] .continuity-image{filter:saturate(.45)}
 .atlas .continuity-panel .chronicle-media[data-tone="clinical"] .continuity-image{filter:saturate(.85)}
 .atlas .continuity-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.26) 100%)}
@@ -338,3 +340,14 @@
 .atlas .continuity-progress i{display:block;height:100%;background:#a7cf99}
 @media(max-height:500px){.atlas .continuity-panel .chronicle-caption{min-height:45px;font-size:14px;padding:3px 10px}.atlas .continuity-panel .chronicle-controls button,.atlas .continuity-panel .chronicle-controls select{min-height:36px;padding:3px 7px}.atlas .continuity-panel .chronicle-top{padding:2px 8px}}
 @media(prefers-reduced-motion:reduce){.atlas .continuity-panel .chronicle-media .continuity-image{transition:none}}
+
+.atlas #panel img.continuity-image {
+  float: none;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+  object-position: center center;
+}
