@@ -246,7 +246,7 @@ This section supersedes all earlier agent assignments, including the Kagami impl
 
 
 ## 24. Grok Build — Odyssey imported and playable — 2026-12-08
-- Agent: Grok Build. Branch `feature/odyssey-the-source`. Base `a875979f15b0955239f3f93f72e6c9dc3ea6c0c2`. No merge, no deploy, no force-push. Atlas remains on `main` and on `feature/ascendant-quality-overhaul` at `1b184b3`.
+- Agent: Grok Build. Branch `feature/odyssey-the-source`. Implementation commit `5a69583276e9d2145935f93609f54ac036981f99`, based on `a875979f15b0955239f3f93f72e6c9dc3ea6c0c2`. No merge, no deploy, no force-push. Atlas remains on `main` and on `feature/ascendant-quality-overhaul` at `1b184b3`.
 - Import: `python3.11 scripts/import_odyssey.py` (system `python3` is 3.10 and lacks `hashlib.file_digest`). Archives matched the manifest. Extracted to `odyssey/`. `public/odyssey` is a symlink to `odyssey/game` so the preview can serve it without a second copy.
 - Preview: the live app opens `/odyssey/index.html`. `/odyssey` without the file name is swallowed by the SPA, so the entry uses `index.html`. The previous campaign is still playable at `/?atlas=1`. Odyssey saves use `tenkoshi.odyssey.v1` and do not touch the Atlas save.
 - Display fix: the playfield stays 16:9 and `object-fit: contain`, including phones. The title portrait stacks above the text on a narrow screen instead of sitting in a side column.
