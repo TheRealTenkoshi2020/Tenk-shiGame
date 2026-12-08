@@ -356,3 +356,23 @@
 .atlas #touch button[data-action="manifest"]:disabled { color: #7f8f97; border-color: #3a4a52; }
 /* Kagami D-01: memory grade (reversible, see MEMORY_GRADE in cinematics-live.js). */
 .atlas .continuity-panel .chronicle-media[data-tone="memory"] .continuity-image { filter: grayscale(1) sepia(.18) contrast(1.04); }
+
+/* Kagami D-18: phone landscape — controls in side columns so the playfield uses the full height. */
+@media (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
+  .atlas { display: grid; grid-template-columns: minmax(104px, 15vw) 1fr minmax(132px, 19vw); grid-template-rows: auto 1fr auto; gap: 4px; padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+  .atlas header { grid-column: 3; grid-row: 1; margin: 0; justify-content: flex-end; }
+  .atlas header > div { display: none; }
+  .atlas header #pause { min-height: 36px; padding: 4px 10px; font-size: 13px; }
+  .atlas .stage { grid-column: 2; grid-row: 1 / span 3; }
+  .atlas:has(#overlay:not([hidden])) .stage { grid-column: 1 / -1; grid-row: 2 / span 2; }
+  .atlas #status { grid-column: 1; grid-row: 1; margin: 0; font-size: 11px; line-height: 1.25; min-height: 0; overflow: hidden; max-height: 7.5em; }
+  .atlas .help { display: none; }
+  .atlas #touch { display: contents; }
+  .atlas .pad.move { grid-column: 1; grid-row: 2 / span 2; align-self: end; grid-template-columns: 1fr 1fr; grid-template-areas: "l r" "j j"; }
+  .atlas .pad.move [data-action="left"] { grid-area: l; }
+  .atlas .pad.move [data-action="right"] { grid-area: r; }
+  .atlas .pad.move [data-action="jump"] { grid-area: j; }
+  .atlas .pad.act { grid-column: 3; grid-row: 2 / span 2; align-self: end; grid-template-columns: 1fr 1fr; }
+  .atlas #touch button { min-height: 52px; font-size: 13px; padding: 4px 2px; }
+  .atlas:has(#overlay:not([hidden])) #touch { display: none; }
+}
