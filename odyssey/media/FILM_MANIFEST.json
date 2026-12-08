@@ -1,0 +1,488 @@
+[
+  {
+    "id": "C00",
+    "duration": 61.333333,
+    "file": "game/assets/films/C00.mp4",
+    "bytes": 6980937,
+    "spokenLines": 7,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C01",
+    "duration": 46.333333,
+    "file": "game/assets/films/C01.mp4",
+    "bytes": 10774939,
+    "spokenLines": 9,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C02",
+    "duration": 57.333333,
+    "file": "game/assets/films/C02.mp4",
+    "bytes": 5173757,
+    "spokenLines": 10,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C03",
+    "duration": 17.867,
+    "file": "game/assets/films/C03.mp4",
+    "bytes": 1801487,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C04",
+    "duration": 15.533333,
+    "file": "game/assets/films/C04.mp4",
+    "bytes": 1397069,
+    "spokenLines": 3,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C05",
+    "duration": 23.733333,
+    "file": "game/assets/films/C05.mp4",
+    "bytes": 3188635,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C06",
+    "duration": 25.467,
+    "file": "game/assets/films/C06.mp4",
+    "bytes": 3298424,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C07",
+    "duration": 27.4,
+    "file": "game/assets/films/C07.mp4",
+    "bytes": 3222072,
+    "spokenLines": 6,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C08",
+    "duration": 18.067,
+    "file": "game/assets/films/C08.mp4",
+    "bytes": 2625742,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C09",
+    "duration": 21.467,
+    "file": "game/assets/films/C09.mp4",
+    "bytes": 2445172,
+    "spokenLines": 5,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C10",
+    "duration": 18.0,
+    "file": "game/assets/films/C10.mp4",
+    "bytes": 1978097,
+    "spokenLines": 5,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C11",
+    "duration": 19.267,
+    "file": "game/assets/films/C11.mp4",
+    "bytes": 1757009,
+    "spokenLines": 5,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C12",
+    "duration": 18.6,
+    "file": "game/assets/films/C12.mp4",
+    "bytes": 2653989,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C13",
+    "duration": 17.2,
+    "file": "game/assets/films/C13.mp4",
+    "bytes": 2537928,
+    "spokenLines": 5,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C14",
+    "duration": 15.133333,
+    "file": "game/assets/films/C14.mp4",
+    "bytes": 1653111,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C15",
+    "duration": 15.6,
+    "file": "game/assets/films/C15.mp4",
+    "bytes": 1886627,
+    "spokenLines": 3,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C16",
+    "duration": 16.6,
+    "file": "game/assets/films/C16.mp4",
+    "bytes": 1948297,
+    "spokenLines": 5,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C17",
+    "duration": 21.067,
+    "file": "game/assets/films/C17.mp4",
+    "bytes": 2907816,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C18",
+    "duration": 14.6,
+    "file": "game/assets/films/C18.mp4",
+    "bytes": 1666938,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C19",
+    "duration": 14.933333,
+    "file": "game/assets/films/C19.mp4",
+    "bytes": 1158536,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C20",
+    "duration": 18.133333,
+    "file": "game/assets/films/C20.mp4",
+    "bytes": 1814889,
+    "spokenLines": 5,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C21",
+    "duration": 21.8,
+    "file": "game/assets/films/C21.mp4",
+    "bytes": 1624454,
+    "spokenLines": 5,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C22",
+    "duration": 16.333333,
+    "file": "game/assets/films/C22.mp4",
+    "bytes": 1609358,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C23",
+    "duration": 16.4,
+    "file": "game/assets/films/C23.mp4",
+    "bytes": 2061032,
+    "spokenLines": 5,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C24",
+    "duration": 14.733333,
+    "file": "game/assets/films/C24.mp4",
+    "bytes": 1969813,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C25",
+    "duration": 17.4,
+    "file": "game/assets/films/C25.mp4",
+    "bytes": 2337676,
+    "spokenLines": 4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  },
+  {
+    "id": "C26",
+    "duration": 19.0,
+    "file": "game/assets/films/C26.mp4",
+    "bytes": 2349077,
+    "spokenLines": 5,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "status": "VOICED MOTION ANIMATIC \u2014 temporary synthesized dialogue and procedural environmental effects; not final character animation"
+  }
+]

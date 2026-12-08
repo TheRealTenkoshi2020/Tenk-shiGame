@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "neutral human UX, skating movement, locked aura",
+    "synchronized recorded stems decoded",
+    "actual C00 MP4 decoded and playing in emulated mobile",
+    "movie seek/skip, broken UX, usable emulated landscape",
+    "hostile red UX",
+    "skip C07 requires consent; symbiotic UX; sustained toggle",
+    "no page JS errors"
+  ],
+  "passed": 7,
+  "notes": "Headless Chromium set_content; C00 MP4 embedded solely for test. Fixture saves isolate phases and consent. Local hosted/file navigation blocked by administrator. No physical-device, listening, or full human playthrough."
+}

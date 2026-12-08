@@ -1,0 +1,5 @@
+// Owner-approved four visual states; static decoration never obscures text or input.
+export const themeNames={human:'Human · 17',broken:'Reconstruction · human',hostile:'Neural mesh · hostile process',symbiotic:'Steel and flesh · bonded'};
+export function evolutionForLevel(l,room=0,bonded=false){if(!l||l.era==='teen')return 'human';if(l.era==='medical'&&room<2)return 'broken';if(l.era==='bonded'&&bonded)return 'symbiotic';return 'hostile'}
+export function evolutionForShot(scene,i,bonded=false){const n=Number(scene?.id?.slice(1));if(n===0)return i<8?'human':'broken';if(n===1)return i<5?'broken':'hostile';if(n===2||n<7||n===8)return 'hostile';if(n===7)return bonded&&i===scene.shots.length-1?'symbiotic':'hostile';if([12,13,17].includes(n))return n===12&&i===scene.shots.length-1&&bonded?'symbiotic':'human';return bonded?'symbiotic':'hostile'}
+export function applyEvolution(theme,aura=false,reduced=false){const el=document.documentElement;el.dataset.evolution=theme;el.dataset.aura=String(theme==='symbiotic'&&aura);el.dataset.reduced=String(!!reduced);}

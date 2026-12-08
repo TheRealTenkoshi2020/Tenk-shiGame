@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: stable campaign, 116 authored rooms and all 147 shots have assets
+ok 1 - stable campaign, 116 authored rooms and all 147 shots have assets
+  ---
+  duration_ms: 4.691288
+  type: 'test'
+  ...
+# Subtest: all 29 score sets exist and no early kitsune stem
+ok 2 - all 29 score sets exist and no early kitsune stem
+  ---
+  duration_ms: 0.95743
+  type: 'test'
+  ...
+# Subtest: download and consent lock, old save redirection
+ok 3 - download and consent lock, old save redirection
+  ---
+  duration_ms: 0.459021
+  type: 'test'
+  ...
+# Subtest: early levels no Samira dialogue and C08 stays prebond
+ok 4 - early levels no Samira dialogue and C08 stays prebond
+  ---
+  duration_ms: 0.253531
+  type: 'test'
+  ...
+# Subtest: all 116 room completion conditions exercise real interactions in assist-mode test fixtures
+ok 5 - all 116 room completion conditions exercise real interactions in assist-mode test fixtures
+  ---
+  duration_ms: 6.851318
+  type: 'test'
+  ...
+# Subtest: normal physics walks and lands an ollie
+ok 6 - normal physics walks and lands an ollie
+  ---
+  duration_ms: 0.918372
+  type: 'test'
+  ...
+# Subtest: cannot use resonance before bond; download only after two objects
+ok 7 - cannot use resonance before bond; download only after two objects
+  ---
+  duration_ms: 0.27225
+  type: 'test'
+  ...
+# Subtest: four UX phases follow the actual chronology, including C08 memory
+ok 8 - four UX phases follow the actual chronology, including C08 memory
+  ---
+  duration_ms: 0.167823
+  type: 'test'
+  ...
+# Subtest: Source aura is a persistent voluntary toggle, enables double jump, cannot manifest before consent
+ok 9 - Source aura is a persistent voluntary toggle, enables double jump, cannot manifest before consent
+  ---
+  duration_ms: 0.716468
+  type: 'test'
+  ...
+# Subtest: all 27 voiced movies present and timing matches manifest
+ok 10 - all 27 voiced movies present and timing matches manifest
+  ---
+  duration_ms: 1.340657
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.976663

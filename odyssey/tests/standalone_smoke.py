@@ -1,0 +1,17 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json
+R=Path(__file__).resolve().parents[1];html=(R/'PLAY_ODYSSEY.html').read_text();checks=[];errors=[]
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required']);p=b.new_page(viewport={'width':1200,'height':850});p.on('pageerror',lambda e:errors.append(str(e)))
+ def load(p,fixture=None):
+  h=html
+  if fixture is not None:
+   # Seed only the browser's storage adapter for isolated progression checks.
+   h=h.replace('const safeStorage=(()=>{','const safeStorage=(()=>{return {getItem:()=>'+json.dumps(json.dumps(fixture))+',setItem:()=>{}};')
+  p.set_content(h,wait_until='load',timeout=45000);p.wait_for_function('typeof window.odysseyStatus==="function"',timeout=15000)
+ load(p);assert p.evaluate('odysseyStatus().mode')=='title';checks.append('standalone title');p.screenshot(path=str(R/'docs/title-desktop.png'));p.click('#continue');p.click('#enter');p.wait_for_function("odysseyStatus().mode==='play'");assert p.locator('[data-key=aura]').is_disabled();checks.append('human origin starts with aura locked');p.wait_for_timeout(400);p.screenshot(path=str(R/'docs/skate-desktop.png'));p.keyboard.down('d');p.wait_for_timeout(650);p.keyboard.up('d');p.keyboard.press('Space');p.wait_for_timeout(800);assert p.evaluate('odysseyStatus().world.x')>190;checks.append('keyboard movement and jump');p.wait_for_function("odysseyStatus().audio==='rendered'",timeout=20000);checks.append('recorded stem decode and playback active');
+ # Fresh page per fixture avoids retaining previous module binding.
+ q=b.new_page(viewport={'width':862,'height':369},is_mobile=True,has_touch=True);q.on('pageerror',lambda e:errors.append(str(e)));load(q,{'level':0,'room':3,'pending':['C00'],'seen':[],'completed':['P01'],'pace':'manual'});q.tap('#continue');q.wait_for_function("odysseyStatus().scene==='C00'");q.tap('#next');assert q.evaluate('odysseyStatus().shot')==1;q.tap('#prev');assert q.evaluate('odysseyStatus().shot')==0;q.tap('#skip');q.wait_for_function("odysseyStatus().level==='P02'");checks.append('mobile manual scene controls and transition');q.tap('#enter');q.wait_for_timeout(350);q.screenshot(path=str(R/'docs/phone-landscape.png'));box=q.locator('#viewport').bounding_box();assert box['width']>400 and box['height']>180;checks.append('emulated phone usable viewport');
+ z=b.new_page();z.on('pageerror',lambda e:errors.append(str(e)));load(z,{'level':9,'room':3,'pending':['C07'],'downloaded':True,'seen':[],'completed':['L04','L05']});z.click('#continue');z.click('#skip');z.wait_for_function("odysseyStatus().mode==='consent'");assert z.evaluate('odysseyStatus().bonded')==False;z.click('#accept');z.wait_for_function("odysseyStatus().level==='L06'");z.click('#enter');assert z.evaluate('odysseyStatus().bonded');assert not z.locator('[data-key=aura]').is_disabled();checks.append('skipped cinematic still requires consent, L06 unlocks');assert not errors,errors;checks.append('no page JS exceptions');b.close()
+result={'checks':checks,'passed':len(checks),'notes':'Standalone HTML set_content in headless Chromium. Scene/bond tests seeded fixtures. Normal modular hosted app, real device and audio listening unverified.'};(R/'docs/BROWSER_TEST_RESULTS.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))

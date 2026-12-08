@@ -1,0 +1,2297 @@
+[
+  {
+    "path": "PLAY_ODYSSEY.html",
+    "bytes": 28863823,
+    "sha256": "72e387dec320083aff65dba959b7bade4db9b4e93372502ffac9d55b6a74790c"
+  },
+  {
+    "path": "README.md",
+    "bytes": 3284,
+    "sha256": "fd74bf543695b1bc7287ab558e54a4ce8cb877a4490af30d6cf7dd178230ea90"
+  },
+  {
+    "path": "START_HERE_GROK.md",
+    "bytes": 10290,
+    "sha256": "a85df0dd58e5fc1425918c1e6c431497b100c4f30edc84fca2958072244c8726"
+  },
+  {
+    "path": "docs/ART_AUDIO_PRODUCTION.md",
+    "bytes": 5185,
+    "sha256": "7ca35cc78f581996751e56995d8c2ac134be1ba0df69b26a16ba74b48de081f2"
+  },
+  {
+    "path": "docs/ASSET_MANIFEST.json",
+    "bytes": 265286,
+    "sha256": "e8611c6bc06120f81ef57ce26b9c8152b35515ace5662c404790aa02b2b37568"
+  },
+  {
+    "path": "docs/BROWSER_TEST_RESULTS.json",
+    "bytes": 601,
+    "sha256": "cb2aaf7be4f08b63ef88121f516e63a3976b11623bee2792c2e5eba01c62054c"
+  },
+  {
+    "path": "docs/CAMPAIGN_ATLAS.md",
+    "bytes": 64444,
+    "sha256": "110d6a9446b3594b93c5bed3eb6258e8dab3538899a69b4d6311e5c6dd64eaf8"
+  },
+  {
+    "path": "docs/EVOLUTION_AND_SOURCE.md",
+    "bytes": 3886,
+    "sha256": "05b537c6f964616672a35a3a5f2811acdbb4979483523d5c0f89960c44c32da9"
+  },
+  {
+    "path": "docs/NODE_TEST_RESULTS.txt",
+    "bytes": 2082,
+    "sha256": "ebf31bf9cc06ba9c30dc90fa05042ef28bdc1e7436168a7a42de732f3e93eab2"
+  },
+  {
+    "path": "docs/PRODUCTION_STATUS.md",
+    "bytes": 2424,
+    "sha256": "438ce851b7928314d18fb49d4795e42d76391aadc1d4b9fc9c8c31446eb76215"
+  },
+  {
+    "path": "docs/hostile-desktop.png",
+    "bytes": 432943,
+    "sha256": "05c2fb7b641a590ac6268cdd0c4a526cda85ee8eb12d2c12466583f36c5dcc2d"
+  },
+  {
+    "path": "docs/phone-landscape.png",
+    "bytes": 149561,
+    "sha256": "8505621176749c6c3eafe77c8655897a98f5cce6e318dc91bc84563e5bc561ad"
+  },
+  {
+    "path": "docs/skate-desktop.png",
+    "bytes": 422846,
+    "sha256": "c976147335f30d69d45b1290bb262a5a0b3b2002a6cdf74fa46ad916672beeb2"
+  },
+  {
+    "path": "docs/symbiotic-desktop.png",
+    "bytes": 321825,
+    "sha256": "2565bfedd2a6b9eacc50f79b85d18d2a8f4015741b0bc51a5ab035459a2dc3a0"
+  },
+  {
+    "path": "docs/title-desktop.png",
+    "bytes": 458398,
+    "sha256": "9c9c24bde90a84afcb15b188fba07faca1f4b8a9aaf68d4e1ce9d4c4d625a856"
+  },
+  {
+    "path": "docs/voiced-film-mobile.png",
+    "bytes": 122424,
+    "sha256": "ec7070069152ace6a6383fa897532d38fc6904703a48a16ea7c9f68cd8963c95"
+  },
+  {
+    "path": "game/assets/AYA-ICU-BLONDE-PROPOSED.png",
+    "bytes": 2415156,
+    "sha256": "d603120d4c36bee99e279b32446f621a4481588796093b4d1efa4378e1937708"
+  },
+  {
+    "path": "game/assets/TEN-ADULT-SYMBIOTIC-CANON.jpg",
+    "bytes": 216654,
+    "sha256": "1c6a5d50a6038a9e1d9d4970bd0091e9da9cdb41800590292453841da936f5da"
+  },
+  {
+    "path": "game/assets/TEN-TEEN-EXPLORER-CANON.png",
+    "bytes": 108932,
+    "sha256": "68dd5e788ccf6c2a639ac519965df1f948a7c98db56251dbd92a15fff7d81dfc"
+  },
+  {
+    "path": "game/assets/TEN-TEEN-FULLBODY-APPROVED.png",
+    "bytes": 2198223,
+    "sha256": "3ab1cd132fe06984731cc639d88598381cf6f10dea21afd6e8b1666f679f5dc2"
+  },
+  {
+    "path": "game/assets/films/C00.mp4",
+    "bytes": 6980937,
+    "sha256": "6e1a88950d7c610a8e92d76919a9c7d5e2bb04191d8092073e0b86592d372e7e"
+  },
+  {
+    "path": "game/assets/films/C01.mp4",
+    "bytes": 10774939,
+    "sha256": "21e363a53158fc348deaecc049f8335204abd7ae279bf0cd5e39985dc8ea83b4"
+  },
+  {
+    "path": "game/assets/films/C02.mp4",
+    "bytes": 5173757,
+    "sha256": "baee24b5642bb00f2616a7eea1055e3c94024fa9a08c0d518cf0bd9b557ebf3d"
+  },
+  {
+    "path": "game/assets/films/C03.mp4",
+    "bytes": 1801487,
+    "sha256": "8ad116c893275fee0e3a849346c8b98328a5a4edc8472d9a204c8e3e36f693a9"
+  },
+  {
+    "path": "game/assets/films/C04.mp4",
+    "bytes": 1397069,
+    "sha256": "ad4a3992eec644dafb34f29d06a04d08c56802e0d7eb0b777648a5c9be43b762"
+  },
+  {
+    "path": "game/assets/films/C05.mp4",
+    "bytes": 3188635,
+    "sha256": "fa07ca8f7d57bea449d1485668ba3e6f16c9f8208a62c5096e2667807b8c0f52"
+  },
+  {
+    "path": "game/assets/films/C06.mp4",
+    "bytes": 3298424,
+    "sha256": "29a2a5223af28aaed3545b8ea585b66093011415436a2815acc12bf82b8fe6b1"
+  },
+  {
+    "path": "game/assets/films/C07.mp4",
+    "bytes": 3222072,
+    "sha256": "aeb1b190f504741801db0a8bf959012359bfb08a02e9d60c8aea13e57ebdd509"
+  },
+  {
+    "path": "game/assets/films/C08.mp4",
+    "bytes": 2625742,
+    "sha256": "b044045e4b0dfbba684073af01fcb441748febe8cdfa761de270b70ebbe5ff51"
+  },
+  {
+    "path": "game/assets/films/C09.mp4",
+    "bytes": 2445172,
+    "sha256": "ede52a78853c98efe2de2bd99c3aba9032549e7f07f788f4eb6ab81be9f945f1"
+  },
+  {
+    "path": "game/assets/films/C10.mp4",
+    "bytes": 1978097,
+    "sha256": "2e5ca156a430e80c78f85ab5360b6602e46729d7bb4da53e425fa1080be8d938"
+  },
+  {
+    "path": "game/assets/films/C11.mp4",
+    "bytes": 1757009,
+    "sha256": "55daa7d5e0d82803f5e5dc91426cd7713ff8c9ee4de07789228167e4465cfe72"
+  },
+  {
+    "path": "game/assets/films/C12.mp4",
+    "bytes": 2653989,
+    "sha256": "347066d665a4740db81529709fb7dfdb60e3c9730a8a54d2c4ebbe8df669ef64"
+  },
+  {
+    "path": "game/assets/films/C13.mp4",
+    "bytes": 2537928,
+    "sha256": "14373eae2f62bb8790e8981fc38813a137dd3058b0035abbebede2e1cbfabce9"
+  },
+  {
+    "path": "game/assets/films/C14.mp4",
+    "bytes": 1653111,
+    "sha256": "34550dfd3fb8d27a293be7fad2663e66f5cdcf468f6c2c2c3e4a09cbb2151c33"
+  },
+  {
+    "path": "game/assets/films/C15.mp4",
+    "bytes": 1886627,
+    "sha256": "368fd96bdc76d3bfeb8c2856131310f62dd682b787100832029df1db582717df"
+  },
+  {
+    "path": "game/assets/films/C16.mp4",
+    "bytes": 1948297,
+    "sha256": "eaa27d7bd706c3d9bd364b74d670dbb3b4fdc0dcd05a358157ae16238a5f3679"
+  },
+  {
+    "path": "game/assets/films/C17.mp4",
+    "bytes": 2907816,
+    "sha256": "0685db9b37beab6c010573a5901d8ab61593982b2254e01bde0ad46359abbc93"
+  },
+  {
+    "path": "game/assets/films/C18.mp4",
+    "bytes": 1666938,
+    "sha256": "30e8c9ea4c69ae19e2c6fdb38c0968379cd3a7114cadff759add2603d938e5f3"
+  },
+  {
+    "path": "game/assets/films/C19.mp4",
+    "bytes": 1158536,
+    "sha256": "7284c2ac7dc40507d74da83b61964f89d2722e1e266ac2ca5c4216b7625bd65c"
+  },
+  {
+    "path": "game/assets/films/C20.mp4",
+    "bytes": 1814889,
+    "sha256": "2a780a56b7563f80c3bfed4effcec229cea8d0b99e1299f870e80985b0145bd7"
+  },
+  {
+    "path": "game/assets/films/C21.mp4",
+    "bytes": 1624454,
+    "sha256": "68ed09627dba7bf20c01d27b2968680c6bad7299fb34c4f6ca10c6fe4d7b039a"
+  },
+  {
+    "path": "game/assets/films/C22.mp4",
+    "bytes": 1609358,
+    "sha256": "9868d80f0795f772819461181535f3f0aa7b5c8270618af5c3ac2da0702cc468"
+  },
+  {
+    "path": "game/assets/films/C23.mp4",
+    "bytes": 2061032,
+    "sha256": "3194d6668917d3cf6bc285467b3ed9be28fdd04474e9326bff60698d6c0ea0bf"
+  },
+  {
+    "path": "game/assets/films/C24.mp4",
+    "bytes": 1969813,
+    "sha256": "0fb34dbe4d907323905ead3373c8b4e5e5c617dee5caa5930c6f18c3ba54dc83"
+  },
+  {
+    "path": "game/assets/films/C25.mp4",
+    "bytes": 2337676,
+    "sha256": "58d5a0d89d94a805b85bda94dee9a197f10c94ad7d0ca8a1346b6080c0f923d1"
+  },
+  {
+    "path": "game/assets/films/C26.mp4",
+    "bytes": 2349077,
+    "sha256": "7609f2b23fa45a5a3a8caf0995381cf8ec11d8277dc1d0609b20e4f15a0263c0"
+  },
+  {
+    "path": "game/assets/rooms/L01-1.webp",
+    "bytes": 11696,
+    "sha256": "31b769f7c7e11433edcb04f5588614a4d4e36cf38136a0e6a4197035f77f12d6"
+  },
+  {
+    "path": "game/assets/rooms/L01-2.webp",
+    "bytes": 11406,
+    "sha256": "063b4f00fc3c9db6c8f96fc8cfb68eca899079c3640e61b9cb865383e3c02e27"
+  },
+  {
+    "path": "game/assets/rooms/L01-3.webp",
+    "bytes": 11676,
+    "sha256": "61fb255ba7bebf3d0e9e1038cf48a1577437d7cd020afed6fc8f061465b4a152"
+  },
+  {
+    "path": "game/assets/rooms/L01-4.webp",
+    "bytes": 11458,
+    "sha256": "5f2ca2e48891ebea3dbeb42aba33186865efd212907bb445481dd85629ee21d2"
+  },
+  {
+    "path": "game/assets/rooms/L02-1.webp",
+    "bytes": 11712,
+    "sha256": "7390297f0c8e56de93ccced151bbf253362c5e06e0f5e161a6ee418304499816"
+  },
+  {
+    "path": "game/assets/rooms/L02-2.webp",
+    "bytes": 11216,
+    "sha256": "1f688111ac71be985b44331330de9e68ebbf2825f55d134c6eb1eaf3fa2138d8"
+  },
+  {
+    "path": "game/assets/rooms/L02-3.webp",
+    "bytes": 11978,
+    "sha256": "2311668dc1b626953b72bbd8498f1c871ad8024408790a13a2ded450bbdc6007"
+  },
+  {
+    "path": "game/assets/rooms/L02-4.webp",
+    "bytes": 12064,
+    "sha256": "7f057f9d2674564a18cdd5305bffa8f3c25ba5c4498d43c957ba0004bd180d79"
+  },
+  {
+    "path": "game/assets/rooms/L03-1.webp",
+    "bytes": 11148,
+    "sha256": "7c137858537c28f9a2efe110e54eb1c6c9cd22b31177e02599537f72db1478f9"
+  },
+  {
+    "path": "game/assets/rooms/L03-2.webp",
+    "bytes": 11080,
+    "sha256": "177697af58d2a2eb856a78b752b2a2485f154e864c36d56ea4d01e5878e38081"
+  },
+  {
+    "path": "game/assets/rooms/L03-3.webp",
+    "bytes": 16204,
+    "sha256": "3bdf5b531ec305f714f448a7e18f83d3829fe8639e561d7e0903d48d90668d7a"
+  },
+  {
+    "path": "game/assets/rooms/L03-4.webp",
+    "bytes": 11480,
+    "sha256": "7b1262de02ad753f0009435aff59008b4fa59554a3eaf2eb4c86b4ce93da923b"
+  },
+  {
+    "path": "game/assets/rooms/L04-1.webp",
+    "bytes": 9332,
+    "sha256": "ca909e2d369aa18c61660fffabc10d1cc49bf9b49c1e097f86930ee73349c79c"
+  },
+  {
+    "path": "game/assets/rooms/L04-2.webp",
+    "bytes": 11342,
+    "sha256": "3bd271ed6d7d378376fc92b315eae4379abc51503816f0af99fea601240a7385"
+  },
+  {
+    "path": "game/assets/rooms/L04-3.webp",
+    "bytes": 11174,
+    "sha256": "0a1b3cdd9cb2ce517bd219df8223f446849d8025d1915f3c23aed0f2a7b5f059"
+  },
+  {
+    "path": "game/assets/rooms/L04-4.webp",
+    "bytes": 17180,
+    "sha256": "00bdda46dd18ed8c54a0c45a083dfb766f1666ae15e349e7b2a72e4f35845e1e"
+  },
+  {
+    "path": "game/assets/rooms/L05-1.webp",
+    "bytes": 13962,
+    "sha256": "68df56e6e3c065d26c9d8e49cf552c478b912c2558eeac794a9b94d7933acb55"
+  },
+  {
+    "path": "game/assets/rooms/L05-2.webp",
+    "bytes": 13974,
+    "sha256": "5883a24a0a82061171bc0d477d49c9b8ea4c8516265ad993ce611cb8fa312d51"
+  },
+  {
+    "path": "game/assets/rooms/L05-3.webp",
+    "bytes": 14166,
+    "sha256": "ffa79300e042aab6706c47bb9801e75a1b1380816467be17d73f88e5ffe5a9b5"
+  },
+  {
+    "path": "game/assets/rooms/L05-4.webp",
+    "bytes": 13706,
+    "sha256": "c779a13569c0e76a3ddd26c6dbafe3cfa0f976a15d04e3df50f95317041fff76"
+  },
+  {
+    "path": "game/assets/rooms/L06-1.webp",
+    "bytes": 12096,
+    "sha256": "2b37e36a03fa6e27e4ba92013b5f914ce1c24942f0355fd41509906a4e94d0a4"
+  },
+  {
+    "path": "game/assets/rooms/L06-2.webp",
+    "bytes": 13924,
+    "sha256": "4dae319e5d210defc852610f13395383e3e8d74472e0f0e1d54c0e86f1c7c34f"
+  },
+  {
+    "path": "game/assets/rooms/L06-3.webp",
+    "bytes": 13768,
+    "sha256": "20230d9347f248ced2ec5edc51cd54c6a70fd11d6a67f012f4e5844109454582"
+  },
+  {
+    "path": "game/assets/rooms/L06-4.webp",
+    "bytes": 11912,
+    "sha256": "18a36e31330c18318755e303a21b0c264d3b420216409d3b24f7b8ba06689815"
+  },
+  {
+    "path": "game/assets/rooms/L07-1.webp",
+    "bytes": 13596,
+    "sha256": "d87b3cef782ace081ec3a35f4e5ae3ee469aa8323b6120caafc9dbbb14489dd2"
+  },
+  {
+    "path": "game/assets/rooms/L07-2.webp",
+    "bytes": 11978,
+    "sha256": "ba1cae75144abf307ef3cc5fbef6d71940fff486da081a51a0716a5bb668e4e7"
+  },
+  {
+    "path": "game/assets/rooms/L07-3.webp",
+    "bytes": 12332,
+    "sha256": "4b2aa3365e4e01822627a53972ad0fe033ae839f7a70c719354301cece6d7850"
+  },
+  {
+    "path": "game/assets/rooms/L07-4.webp",
+    "bytes": 13864,
+    "sha256": "406ad3a48a04ebefcc79a2f4b83080a920290074ed32ad1402b4b39b63d7a420"
+  },
+  {
+    "path": "game/assets/rooms/L08-1.webp",
+    "bytes": 11854,
+    "sha256": "3060a01ceda7b6c3a091e4bdb685e10365c731a62400fcb25316d6e1c8775041"
+  },
+  {
+    "path": "game/assets/rooms/L08-2.webp",
+    "bytes": 11912,
+    "sha256": "ac93c7d85d9be40850a624775e6e5a77f9e608678c5619c0c1e9d00dc3aa2efc"
+  },
+  {
+    "path": "game/assets/rooms/L08-3.webp",
+    "bytes": 13748,
+    "sha256": "5a082a637f4ae232caa2e92fcc5bef4a107d2c5aa2dfcd94656388a7988ad6b0"
+  },
+  {
+    "path": "game/assets/rooms/L08-4.webp",
+    "bytes": 11982,
+    "sha256": "b83c594c999325ae2eff92738b6dcbbd979ce34f3e1c75bac5d90e65319b5d48"
+  },
+  {
+    "path": "game/assets/rooms/L09-1.webp",
+    "bytes": 10694,
+    "sha256": "b14f70e6e9a3d222ed005563aea7aa8b986225fa76c5dbb8a759469ffc583d75"
+  },
+  {
+    "path": "game/assets/rooms/L09-2.webp",
+    "bytes": 11666,
+    "sha256": "44e2d67fa28fafd8802cf85a4671a304063e46358c6555b1a082b22e23d66712"
+  },
+  {
+    "path": "game/assets/rooms/L09-3.webp",
+    "bytes": 9308,
+    "sha256": "8ae3b50c659a34a9185f9f02296f0416d86059cf98253cbdc76e46b519e1b63a"
+  },
+  {
+    "path": "game/assets/rooms/L09-4.webp",
+    "bytes": 11808,
+    "sha256": "778fd3b29d83ddb000c4033f941fc78100b4ef8ecf27d883152ac8253870629b"
+  },
+  {
+    "path": "game/assets/rooms/L10-1.webp",
+    "bytes": 9038,
+    "sha256": "b8150d5e7389a93cc73a7efa1ef9616b5f9ba08d861e10829b6d682dd987ff74"
+  },
+  {
+    "path": "game/assets/rooms/L10-2.webp",
+    "bytes": 9270,
+    "sha256": "0f7acccc0c742420f809032c13f8a1db5ced342087a4b7208c4ded7691c63ac4"
+  },
+  {
+    "path": "game/assets/rooms/L10-3.webp",
+    "bytes": 10324,
+    "sha256": "30566c91956812b31bcd8a8e3b4fb52bf67c89baaffc74205c8901c0d91ead19"
+  },
+  {
+    "path": "game/assets/rooms/L10-4.webp",
+    "bytes": 9178,
+    "sha256": "c5918048faec515cc63e536a65aa76c3a7d6aec997b07bffba2fd8c4a39c17ca"
+  },
+  {
+    "path": "game/assets/rooms/L11-1.webp",
+    "bytes": 8972,
+    "sha256": "b91ac0b3f32d3418faf06d22c0a4df19116f8c9f211ae49369f40f6e4a6b3361"
+  },
+  {
+    "path": "game/assets/rooms/L11-2.webp",
+    "bytes": 11550,
+    "sha256": "915b9a8b66d085f19adb3a7f4aff5b15de3d7efc8a666e6c62eb516dbf5e0751"
+  },
+  {
+    "path": "game/assets/rooms/L11-3.webp",
+    "bytes": 16174,
+    "sha256": "294fa3ca74567226686197976fa08ae4cf5eca490f3bb229b234bc87f193b596"
+  },
+  {
+    "path": "game/assets/rooms/L11-4.webp",
+    "bytes": 15816,
+    "sha256": "99f33c15053f1f693ef2d4677d378a2be205c972967652ee3caa377cf297afb7"
+  },
+  {
+    "path": "game/assets/rooms/L12-1.webp",
+    "bytes": 11352,
+    "sha256": "c3b734b2fd11a23b6fbbc279062173efe29fff3b0fca2b8487e9698965da58a0"
+  },
+  {
+    "path": "game/assets/rooms/L12-2.webp",
+    "bytes": 10742,
+    "sha256": "75db60d7048c8a39f3b87c72395a2476e827a97b1b257b3ab0c51314ad3251a2"
+  },
+  {
+    "path": "game/assets/rooms/L12-3.webp",
+    "bytes": 9252,
+    "sha256": "717811776f9e2abf192f94374a40d246c77cb3f8bf4f044ba2f698477d6a6fdb"
+  },
+  {
+    "path": "game/assets/rooms/L12-4.webp",
+    "bytes": 11792,
+    "sha256": "257e410dc8879a7ee41b0e4c258b22f0ee0fef827add9938c0e39d48c026e11a"
+  },
+  {
+    "path": "game/assets/rooms/L13-1.webp",
+    "bytes": 13744,
+    "sha256": "98aa0eca9cf9408ae58071dd447593b4d7f7b0bd88fc0d95043f85b2ed070b75"
+  },
+  {
+    "path": "game/assets/rooms/L13-2.webp",
+    "bytes": 14008,
+    "sha256": "71f508c058b83b8b8c5d01c3b2d91ed1656c46bd8263db8f593cceeeb18c44b9"
+  },
+  {
+    "path": "game/assets/rooms/L13-3.webp",
+    "bytes": 13364,
+    "sha256": "4259306f43ec81d65e52d6bbb5673f7bc541171d80313473ff5e86af8ec47cef"
+  },
+  {
+    "path": "game/assets/rooms/L13-4.webp",
+    "bytes": 14230,
+    "sha256": "cac339915db9a6516beb843a80186962ac2a2004e7d74406963b53d09acf00bf"
+  },
+  {
+    "path": "game/assets/rooms/L14-1.webp",
+    "bytes": 12496,
+    "sha256": "25244fab444e0efe2bd79b73e1f2a78b35be20973c074bb88b9bfd3d6a62cb4a"
+  },
+  {
+    "path": "game/assets/rooms/L14-2.webp",
+    "bytes": 14252,
+    "sha256": "60ef6bd69056b0c4fa76b7855ae87d5971187bc619b0cdc1b9a7ba03878b9f06"
+  },
+  {
+    "path": "game/assets/rooms/L14-3.webp",
+    "bytes": 14046,
+    "sha256": "87324de96e29f4f0d92b199e9aa20494f34d2136999e7bcfd71b052b17e5739f"
+  },
+  {
+    "path": "game/assets/rooms/L14-4.webp",
+    "bytes": 12186,
+    "sha256": "3bf98abdc801eb6371d8dfb332b1d904021e6fd1c4ced1608e1d50bb763df602"
+  },
+  {
+    "path": "game/assets/rooms/L15-1.webp",
+    "bytes": 15928,
+    "sha256": "a80a913e9916f845c68d8b72be7d23fd733d572a40eee8810821a2e03cb7c33c"
+  },
+  {
+    "path": "game/assets/rooms/L15-2.webp",
+    "bytes": 16256,
+    "sha256": "04211708961af83345521c3b4fbc34f1e465b6b0b8aa05f275b62bd6ab763647"
+  },
+  {
+    "path": "game/assets/rooms/L15-3.webp",
+    "bytes": 15976,
+    "sha256": "9cc4d663202bade80642483851ba3ed31b846c12b4b359938c688b5e183eefa2"
+  },
+  {
+    "path": "game/assets/rooms/L15-4.webp",
+    "bytes": 12354,
+    "sha256": "651971cb865425f1c919e5650fcd93ca8d2564d49ea7d8598ff00e643288185c"
+  },
+  {
+    "path": "game/assets/rooms/L16-1.webp",
+    "bytes": 12282,
+    "sha256": "13e14b0db206f6ad50b13af9251e7166c9f74242c7079635484e41bc37c03fed"
+  },
+  {
+    "path": "game/assets/rooms/L16-2.webp",
+    "bytes": 14268,
+    "sha256": "abb6f9b6cb2a947594430f777286bb2226c50f3d29e0e8c201d1c79aee449cd1"
+  },
+  {
+    "path": "game/assets/rooms/L16-3.webp",
+    "bytes": 12304,
+    "sha256": "8819334190f125c60fad1cce8d4b150c9be42519e62ce6dcd00a7e9ed123d31a"
+  },
+  {
+    "path": "game/assets/rooms/L16-4.webp",
+    "bytes": 14102,
+    "sha256": "38b6863766a8b54a7e763c412b6bb5d6cb610e3c0871d4674d0aec6d8cc2837e"
+  },
+  {
+    "path": "game/assets/rooms/L17-1.webp",
+    "bytes": 11106,
+    "sha256": "d434c522ee5ebd50978fa93e86a358773fa1acf2467130835eae51c92f37f18d"
+  },
+  {
+    "path": "game/assets/rooms/L17-2.webp",
+    "bytes": 8410,
+    "sha256": "406ae44eb2957206c447bfffce3ab9d1dec2d8a04253d7ecb302eb8b3e4ced9a"
+  },
+  {
+    "path": "game/assets/rooms/L17-3.webp",
+    "bytes": 11050,
+    "sha256": "a5895691e9ba4415723beb54c3f48fb48cc5062ad5faa636439bd759c6411954"
+  },
+  {
+    "path": "game/assets/rooms/L17-4.webp",
+    "bytes": 10610,
+    "sha256": "3cb05525e5dbee0e5768ff027953bcf75543ecf2d3cdfb469625285ffefd8d56"
+  },
+  {
+    "path": "game/assets/rooms/L18-1.webp",
+    "bytes": 8494,
+    "sha256": "64e1e479f1bd2a55b9340eafbdb7273ed3ede677b2a1ea8e3acfe5e5534d9e93"
+  },
+  {
+    "path": "game/assets/rooms/L18-2.webp",
+    "bytes": 8320,
+    "sha256": "68171c5524d9c08f35842a72ae85ae781546330cbf44a16ffbd88bc03e0308d1"
+  },
+  {
+    "path": "game/assets/rooms/L18-3.webp",
+    "bytes": 10722,
+    "sha256": "c3a6d0b9dd5be43329652575a088a537d6558e841dd69bf0edb9edb8b51e83a1"
+  },
+  {
+    "path": "game/assets/rooms/L18-4.webp",
+    "bytes": 11024,
+    "sha256": "84a9483ad60490e87285b25c918dab9857561c8aba45d9e42a5223cdc80be20b"
+  },
+  {
+    "path": "game/assets/rooms/L19-1.webp",
+    "bytes": 15744,
+    "sha256": "fd2f526e2a34f7231b8017664a63b1f42843e4a2d914e5197f1f6a51c7c12832"
+  },
+  {
+    "path": "game/assets/rooms/L19-2.webp",
+    "bytes": 8466,
+    "sha256": "2597c93e508f6f731d7babfeca4f44e26e8019a0937d8ed149b7dffc9232ff68"
+  },
+  {
+    "path": "game/assets/rooms/L19-3.webp",
+    "bytes": 16074,
+    "sha256": "86b01fab563bec77cad12fee1e083faed8881ad352ce214618d5208574d4f27d"
+  },
+  {
+    "path": "game/assets/rooms/L19-4.webp",
+    "bytes": 11310,
+    "sha256": "5fb311a1718043c08a22101007efdcd3cb861a338eeb9180731d5fe23a79642a"
+  },
+  {
+    "path": "game/assets/rooms/L20-1.webp",
+    "bytes": 10176,
+    "sha256": "ec14e5441ae60fd4667a91ac20ab3200430da962f2f05e97f26771fe3c0b00c2"
+  },
+  {
+    "path": "game/assets/rooms/L20-2.webp",
+    "bytes": 11056,
+    "sha256": "c19550bd40058e4f6beae1ae1bff35ae05ee52ef47138d7ed4edeaf6f673ff14"
+  },
+  {
+    "path": "game/assets/rooms/L20-3.webp",
+    "bytes": 8598,
+    "sha256": "9a055e6adcf6a55201753278965f1997690c13ce39f95989c5522fe0b10cce94"
+  },
+  {
+    "path": "game/assets/rooms/L20-4.webp",
+    "bytes": 10240,
+    "sha256": "c164374ab6d91b926f2803978846a31e59fae20230ea9caa24ae03cb9012006a"
+  },
+  {
+    "path": "game/assets/rooms/L21-1.webp",
+    "bytes": 13674,
+    "sha256": "7e7374c0e473da6c6d1795ab8a363dd7e7812fb79379338d0ab76af576bc3c99"
+  },
+  {
+    "path": "game/assets/rooms/L21-2.webp",
+    "bytes": 15034,
+    "sha256": "d7df71665da6912c0585b70a74a0c6d49134f6fd9479d5e5d119d59977fcc657"
+  },
+  {
+    "path": "game/assets/rooms/L21-3.webp",
+    "bytes": 14550,
+    "sha256": "c1196b64bb0373c5d5f34b693e2cf495519ddbf391fcac9c9f28d8bc58822522"
+  },
+  {
+    "path": "game/assets/rooms/L21-4.webp",
+    "bytes": 14962,
+    "sha256": "e0dc2653e44399101c2d0a42b9ce5a1697b06f3baa6fc1cf0596d80d8a856711"
+  },
+  {
+    "path": "game/assets/rooms/L22-1.webp",
+    "bytes": 14448,
+    "sha256": "fd30680bb12a41e041b9c38ed4414dc62c6a19f6969d1be182359064a15cbe4b"
+  },
+  {
+    "path": "game/assets/rooms/L22-2.webp",
+    "bytes": 16020,
+    "sha256": "ebba59b6e6650ca8732f9da94d07650c28800a496214e58f121054dbb45aba06"
+  },
+  {
+    "path": "game/assets/rooms/L22-3.webp",
+    "bytes": 15296,
+    "sha256": "7996de93770689bbf3b9922c96147029c2779970177d8daa2e61cff43f7b0124"
+  },
+  {
+    "path": "game/assets/rooms/L22-4.webp",
+    "bytes": 15338,
+    "sha256": "82fb50fa56135facf4cf73f52eb13af0040e8ce54730e6306ae6ba244e8939c8"
+  },
+  {
+    "path": "game/assets/rooms/L23-1.webp",
+    "bytes": 15262,
+    "sha256": "918fdc64c15a9d35281772bd8cc5adfabf803ae9728d0e816194074e7c476f0c"
+  },
+  {
+    "path": "game/assets/rooms/L23-2.webp",
+    "bytes": 14612,
+    "sha256": "972d7153d223e274212591914e233a37d86a81fed78a0d121ad969295cb9f557"
+  },
+  {
+    "path": "game/assets/rooms/L23-3.webp",
+    "bytes": 13854,
+    "sha256": "5ad56be3c67f7becf1e46ee8c68a1ac450cea1b8ac80d3d6827beed2f06b04e0"
+  },
+  {
+    "path": "game/assets/rooms/L23-4.webp",
+    "bytes": 15106,
+    "sha256": "7215fc4ea0568e80df4c728ad0ce3a9b48238103685f8c2f6834739561212450"
+  },
+  {
+    "path": "game/assets/rooms/L24-1.webp",
+    "bytes": 14996,
+    "sha256": "f838520b794fed0fba6ba2cea91c33018733c1cca75959af2ae6a49c2762e736"
+  },
+  {
+    "path": "game/assets/rooms/L24-2.webp",
+    "bytes": 14700,
+    "sha256": "0fcdd1bf6450e100a534c673b4be764de0832ee81cf8099ffeb36bafe3157532"
+  },
+  {
+    "path": "game/assets/rooms/L24-3.webp",
+    "bytes": 14792,
+    "sha256": "f1b1747212eccbe9ba39b3969bdd885c978e268054b13282cc72736992b750be"
+  },
+  {
+    "path": "game/assets/rooms/L24-4.webp",
+    "bytes": 15438,
+    "sha256": "bb3bf5bb0f4bef38d431c7b1cf118eb27d3b9c14808610bbe146686bf405264e"
+  },
+  {
+    "path": "game/assets/rooms/P01-1.webp",
+    "bytes": 19640,
+    "sha256": "ff260dd9e57598b7ec6672dc140173d343ae85166c22eb2756cd87c413bf13b9"
+  },
+  {
+    "path": "game/assets/rooms/P01-2.webp",
+    "bytes": 19610,
+    "sha256": "a422a6355256942ff4314a754a35b5d1bb1f03902af29446bd42a425b52be140"
+  },
+  {
+    "path": "game/assets/rooms/P01-3.webp",
+    "bytes": 19628,
+    "sha256": "b2f90065d6fcb753d5df82ef7c905fdf4909462c82eac6a59abd56a5fa9098a6"
+  },
+  {
+    "path": "game/assets/rooms/P01-4.webp",
+    "bytes": 18808,
+    "sha256": "d6a02a9a7b0038f7b9e98232a102a4419c99524225392e64a4af52c07262439d"
+  },
+  {
+    "path": "game/assets/rooms/P02-1.webp",
+    "bytes": 10636,
+    "sha256": "7d14ee601d14078d3e36882aba828c05b62e6ed0fde84878d7002e4af5fa61fe"
+  },
+  {
+    "path": "game/assets/rooms/P02-2.webp",
+    "bytes": 15846,
+    "sha256": "a1cf8e9c6430321baa5314e6489d2a4574c981be152877ac32f8132925bef0be"
+  },
+  {
+    "path": "game/assets/rooms/P02-3.webp",
+    "bytes": 10530,
+    "sha256": "3d246080977bda3a0840988fb13b048dbcb2b7e79d324e710f9da561c0267824"
+  },
+  {
+    "path": "game/assets/rooms/P02-4.webp",
+    "bytes": 16048,
+    "sha256": "c1165d5298d0f89ed8f7fddac3051625e1ee23fa8a73cd8e67746c1d62768957"
+  },
+  {
+    "path": "game/assets/rooms/P03-1.webp",
+    "bytes": 9438,
+    "sha256": "f5dad1f597cb949ccce531e5c28fa6a528bbd968818d356e5274f5fdc2e7a468"
+  },
+  {
+    "path": "game/assets/rooms/P03-2.webp",
+    "bytes": 10960,
+    "sha256": "3be7b0b98c33197ba15e2b6d0073b4ceef1c3cfe7c4e970b5f4663a18e664112"
+  },
+  {
+    "path": "game/assets/rooms/P03-3.webp",
+    "bytes": 15772,
+    "sha256": "b6e0f3a685e1b6fc2673bf21b7edc63d8270235a4c8be5e59e7d536aee4611e0"
+  },
+  {
+    "path": "game/assets/rooms/P03-4.webp",
+    "bytes": 16062,
+    "sha256": "d4129002a06802c628d8b4434344b820fec1ff389ad501225ea809fb3a488a89"
+  },
+  {
+    "path": "game/assets/rooms/P04-1.webp",
+    "bytes": 10426,
+    "sha256": "022f4c9d918785e60820717bcc92f182615d2fc4f2c549b0846a08315b8964b0"
+  },
+  {
+    "path": "game/assets/rooms/P04-2.webp",
+    "bytes": 10622,
+    "sha256": "6bfd90c275b67ec8a5d45720bd4ad59c7fc7a7deaf54ced752ee633ea9190866"
+  },
+  {
+    "path": "game/assets/rooms/P04-3.webp",
+    "bytes": 10672,
+    "sha256": "12dbe3ffd3b0d9d8a1d1f1b78aee3710176c535c5bc620bb733793d50399ebac"
+  },
+  {
+    "path": "game/assets/rooms/P04-4.webp",
+    "bytes": 9660,
+    "sha256": "0d726acccd11590e9820c34aee051b129d5468c71f030bbe3c2a9d72e3dc84bd"
+  },
+  {
+    "path": "game/assets/rooms/P05-1.webp",
+    "bytes": 15770,
+    "sha256": "7aba7e37d6d3aaa3b1d911144043806ff4de2ce5f5ccdc74269a71f834b6d2ce"
+  },
+  {
+    "path": "game/assets/rooms/P05-2.webp",
+    "bytes": 9598,
+    "sha256": "d9db10f96a5bc9c1fd7b1acacd8769da4d474bb60e94b277e86f9ecddd30eb2f"
+  },
+  {
+    "path": "game/assets/rooms/P05-3.webp",
+    "bytes": 9310,
+    "sha256": "858ff44eb79f06b9417749b5c6ccd301567583931497827426c05231a0bda8e1"
+  },
+  {
+    "path": "game/assets/rooms/P05-4.webp",
+    "bytes": 9208,
+    "sha256": "85d5e8684d727b2da99d9fb9abeb599958b6366b4d97ead03dbcb5eeb3059918"
+  },
+  {
+    "path": "game/assets/score/L01-foundation.ogg",
+    "bytes": 196706,
+    "sha256": "1e0a353039fa42b37d206e1dffb3fd2aeae4c1c1294a75b318cf2909cb29cb92"
+  },
+  {
+    "path": "game/assets/score/L01-motion.ogg",
+    "bytes": 99959,
+    "sha256": "e7919232f89c0294e8386ed292b6ffcc57543f3b6f60230d259400d49dbde6fb"
+  },
+  {
+    "path": "game/assets/score/L01-tension.ogg",
+    "bytes": 75358,
+    "sha256": "d96a059fcc502f0c0b0d160e97572d84564fced2db872c7723c8fbe22d8e6ac5"
+  },
+  {
+    "path": "game/assets/score/L02-foundation.ogg",
+    "bytes": 192693,
+    "sha256": "76541f98e36aa6ac0a4ee5eb537fb872e0c4541011f858199c87e02f6cdaeb90"
+  },
+  {
+    "path": "game/assets/score/L02-motion.ogg",
+    "bytes": 99667,
+    "sha256": "4bf22141ff5f22fba0f71587fb1344edbe334a910822fe055a4e36347a83dd13"
+  },
+  {
+    "path": "game/assets/score/L02-tension.ogg",
+    "bytes": 73663,
+    "sha256": "aee5eb390d98e26c4796a28b9f22d232757a3277ac73ed8781dbf078b75583df"
+  },
+  {
+    "path": "game/assets/score/L03-foundation.ogg",
+    "bytes": 188732,
+    "sha256": "47005402e3d097837d631d61dd19d3b98c734819291405786ea34be06aa85a9f"
+  },
+  {
+    "path": "game/assets/score/L03-motion.ogg",
+    "bytes": 99481,
+    "sha256": "cc3632346122f35ad0ece58fd62b063b4881fb9684158ddf8385520448f8c06c"
+  },
+  {
+    "path": "game/assets/score/L03-tension.ogg",
+    "bytes": 73168,
+    "sha256": "8be49d09099d5f9bed929b8de49bed533971f9d617a80b7b61c5a23b99d89e8f"
+  },
+  {
+    "path": "game/assets/score/L04-foundation.ogg",
+    "bytes": 203800,
+    "sha256": "a59d4c8ba66821f8da1f13153e4bf4c7a1e0819b325cbc36dceeaf8a2d1223b8"
+  },
+  {
+    "path": "game/assets/score/L04-motion.ogg",
+    "bytes": 101110,
+    "sha256": "cde64ae5c843919dd076553c39cc21304204712ddadfd9a2861fd3c0694c7372"
+  },
+  {
+    "path": "game/assets/score/L04-tension.ogg",
+    "bytes": 76967,
+    "sha256": "d359a715c71fde3a1266e22ad1cb6a6420756aa97c3b6784f60aa8e3e092aa9a"
+  },
+  {
+    "path": "game/assets/score/L05-foundation.ogg",
+    "bytes": 194157,
+    "sha256": "dae3e1ac80687bb3ba555eaf5b873fe4f00c9e0d3377b82e9148d51d95c48944"
+  },
+  {
+    "path": "game/assets/score/L05-motion.ogg",
+    "bytes": 99384,
+    "sha256": "f181fd67b605fd6d5acb564ec725a9c3c2b977571419d34ae8858ee15c9d1436"
+  },
+  {
+    "path": "game/assets/score/L05-tension.ogg",
+    "bytes": 71794,
+    "sha256": "34c902a68d31273c0c3b8a9a56dcbca062adc559e18f355a219c7a153469d14e"
+  },
+  {
+    "path": "game/assets/score/L06-foundation.ogg",
+    "bytes": 189326,
+    "sha256": "5482f52266894386355fe7ebda1dddbf70e25e4c45df191590e2b1614408321b"
+  },
+  {
+    "path": "game/assets/score/L06-kitsune.ogg",
+    "bytes": 98446,
+    "sha256": "40884cf6cfb2311d083b9bdf396b34ea64b0e7a80f6086e9128162e80c320571"
+  },
+  {
+    "path": "game/assets/score/L06-motion.ogg",
+    "bytes": 98242,
+    "sha256": "7ea3bce5c7c86adc144327bb45347c058b5171db20bd2932af265b5a3ae74c0f"
+  },
+  {
+    "path": "game/assets/score/L06-tension.ogg",
+    "bytes": 70204,
+    "sha256": "1070527055f66cc5cac347a822a9cee22c6a67a0c50d4e0fbc49400be9bbc2c1"
+  },
+  {
+    "path": "game/assets/score/L07-foundation.ogg",
+    "bytes": 188964,
+    "sha256": "706e45c7b201fe4fa9416a9a4bea3595e6cf2050d81cc83dfdec76e94e7ffcea"
+  },
+  {
+    "path": "game/assets/score/L07-kitsune.ogg",
+    "bytes": 96977,
+    "sha256": "a3722f34a2cfb244b0de5b13ea15646da3c5cb469f9e1c14340ce22ef339127a"
+  },
+  {
+    "path": "game/assets/score/L07-motion.ogg",
+    "bytes": 97620,
+    "sha256": "4425c4ffff41720b72e3a345c75b1ec5513960bd39ca0102c5115c565ef81c6b"
+  },
+  {
+    "path": "game/assets/score/L07-tension.ogg",
+    "bytes": 68226,
+    "sha256": "c251acf78c4c78e3b3b2dbc20a555a5eb34e357ab8a211caf3d2a0d230e6d165"
+  },
+  {
+    "path": "game/assets/score/L08-foundation.ogg",
+    "bytes": 192393,
+    "sha256": "70a0436ec63bef7205a7a25d1828dbda9538c265acb0573e9f31bc1fd38de4c9"
+  },
+  {
+    "path": "game/assets/score/L08-kitsune.ogg",
+    "bytes": 101071,
+    "sha256": "b0b66f5d785c2f796cb3b0ccbc3aa6ac9428710273a4865639e53ae79bcd8b4b"
+  },
+  {
+    "path": "game/assets/score/L08-motion.ogg",
+    "bytes": 98547,
+    "sha256": "1d71e91e4d277628d50fa5c07667a3e9160ea36d29ac2e664dcb44454d621d95"
+  },
+  {
+    "path": "game/assets/score/L08-tension.ogg",
+    "bytes": 72834,
+    "sha256": "cd117d196fc6249b06bedd1897abbaaa4109232016e086b1994fec7088924e75"
+  },
+  {
+    "path": "game/assets/score/L09-foundation.ogg",
+    "bytes": 208534,
+    "sha256": "b97652686fc00a8fc1a7c4535250119a47cf80bd792926b9028d83e086186457"
+  },
+  {
+    "path": "game/assets/score/L09-kitsune.ogg",
+    "bytes": 122048,
+    "sha256": "918140803d9b94ed60e01c8986e6af3954beaacf6384fa012e6a712eba901b05"
+  },
+  {
+    "path": "game/assets/score/L09-motion.ogg",
+    "bytes": 100354,
+    "sha256": "3e43ba368cc4cdcf129b89ce3232adf7f1364d0923ee106f85741ad288175ef7"
+  },
+  {
+    "path": "game/assets/score/L09-tension.ogg",
+    "bytes": 80064,
+    "sha256": "58aaa2e6debef1b5381a6bbd13bb8d346d158b23c4ece801260ccf59b9798b3f"
+  },
+  {
+    "path": "game/assets/score/L10-foundation.ogg",
+    "bytes": 201052,
+    "sha256": "a3554c49a9ebe2a43b51a64546989d9f7655a0c32c32fabbd41acc7908ce38fe"
+  },
+  {
+    "path": "game/assets/score/L10-kitsune.ogg",
+    "bytes": 117984,
+    "sha256": "9a2dc79d0a49d8caa86a0d376e77ff84825747c524a5f9a2c4a4094ffe900e8a"
+  },
+  {
+    "path": "game/assets/score/L10-motion.ogg",
+    "bytes": 101663,
+    "sha256": "0e95bcc9272c1501ad8b7da5b53f14ecca1194ddaaebc7dfbedcfde6464e3469"
+  },
+  {
+    "path": "game/assets/score/L10-tension.ogg",
+    "bytes": 78182,
+    "sha256": "33660c764ea5a782941f8dc2c305442014e8a065e357e8b293490b8d2ee5d047"
+  },
+  {
+    "path": "game/assets/score/L11-foundation.ogg",
+    "bytes": 201185,
+    "sha256": "aa054e89649cf6b58ea7549bc38c34fdd2c46701605afc140c8f4cef71385af2"
+  },
+  {
+    "path": "game/assets/score/L11-kitsune.ogg",
+    "bytes": 112722,
+    "sha256": "6da45c942e73364777ffcde4ebf9cfcf3c1212452dcafae43cec3fc3c8b01952"
+  },
+  {
+    "path": "game/assets/score/L11-motion.ogg",
+    "bytes": 101231,
+    "sha256": "7cab908000153aacd49e018eeece1e75ae9deda88248292f8ee55e49354a5bc5"
+  },
+  {
+    "path": "game/assets/score/L11-tension.ogg",
+    "bytes": 76525,
+    "sha256": "a107523d61f783291bfefa21fe3ba27547e204428d63fd3224c9a8d35770f60c"
+  },
+  {
+    "path": "game/assets/score/L12-foundation.ogg",
+    "bytes": 213172,
+    "sha256": "2ff634a251adfe33f5d564655b6984201c63a813b6e0af365552c111912660a9"
+  },
+  {
+    "path": "game/assets/score/L12-kitsune.ogg",
+    "bytes": 125600,
+    "sha256": "6595abb30ea6c21f17f1bf9cac39457dc242a568a98831ef1aa01977fe286622"
+  },
+  {
+    "path": "game/assets/score/L12-motion.ogg",
+    "bytes": 103431,
+    "sha256": "ae424097722d8960701da3377e1ec9d95abfed6f4ab53136d802b7d60c33d70f"
+  },
+  {
+    "path": "game/assets/score/L12-tension.ogg",
+    "bytes": 81719,
+    "sha256": "bc0b55cd711b43167b723b945aedf9b283f6c47958fff39cf5147fcc122ee39a"
+  },
+  {
+    "path": "game/assets/score/L13-foundation.ogg",
+    "bytes": 272859,
+    "sha256": "f29ffa9b0b587e77d35f0c6965416bb05dc2de3cb82bbcb5127f6ef56c4ee0bc"
+  },
+  {
+    "path": "game/assets/score/L13-kitsune.ogg",
+    "bytes": 141699,
+    "sha256": "5947d664fdf8d21130cbb0fc8ee9870312d453c8fb2002538a1785a02729717b"
+  },
+  {
+    "path": "game/assets/score/L13-motion.ogg",
+    "bytes": 106668,
+    "sha256": "225d5d9fcafcf567e080fe346df6a27e9d7a53f0596fa1cb92d0e75f29a2b848"
+  },
+  {
+    "path": "game/assets/score/L13-tension.ogg",
+    "bytes": 95936,
+    "sha256": "361e5b1ec88741176cebb67b29e7a6e52c95490bf05bfe9b663dd3ad07fee8f3"
+  },
+  {
+    "path": "game/assets/score/L14-foundation.ogg",
+    "bytes": 265548,
+    "sha256": "34cab6f0de299931210612fedab2d0febacd0533cde07626d454b46b1e785d73"
+  },
+  {
+    "path": "game/assets/score/L14-kitsune.ogg",
+    "bytes": 136619,
+    "sha256": "b86f4237dd6f7cac5ce7bcb55834dac5f0bbc16587f34581e956ac145e6c8707"
+  },
+  {
+    "path": "game/assets/score/L14-motion.ogg",
+    "bytes": 105502,
+    "sha256": "1baa1703074a456c07b770250921623549ef68355617f43bae5027a42a8bfd49"
+  },
+  {
+    "path": "game/assets/score/L14-tension.ogg",
+    "bytes": 94249,
+    "sha256": "04607113df2256692a2820ba326f9345f5cdc3e8ebec71066cbde8f438b662db"
+  },
+  {
+    "path": "game/assets/score/L15-foundation.ogg",
+    "bytes": 258452,
+    "sha256": "20e5c038d8c0d62d81a49af66244065f20981f7c32e4d662af718aae57fffb0c"
+  },
+  {
+    "path": "game/assets/score/L15-kitsune.ogg",
+    "bytes": 129924,
+    "sha256": "f42e3497cbd4b45dcbf191adf27b5b3df3f4a6f878e8e1e5d2cebffc840753e9"
+  },
+  {
+    "path": "game/assets/score/L15-motion.ogg",
+    "bytes": 105046,
+    "sha256": "894ac30e3b3b8a976a4c68cf8cadd5d685bfeb2143e56ba2189058038d34c2a2"
+  },
+  {
+    "path": "game/assets/score/L15-tension.ogg",
+    "bytes": 90906,
+    "sha256": "4bb17a68e23568f8b6391ec012e8683cb1e384b5d59cbf1562037a266a9b728d"
+  },
+  {
+    "path": "game/assets/score/L16-foundation.ogg",
+    "bytes": 286796,
+    "sha256": "aced74c456425a20488e039c4f1d27c91b7e42f65c891a53ecc9f7273eb0a3c2"
+  },
+  {
+    "path": "game/assets/score/L16-kitsune.ogg",
+    "bytes": 149271,
+    "sha256": "3eef84a6bf82eb47c47ed9e6702dd041697d9ede47355165b3b998169746cf0d"
+  },
+  {
+    "path": "game/assets/score/L16-motion.ogg",
+    "bytes": 107165,
+    "sha256": "c88a4044110a1ac3d490c6fb85fa0c56fbd8b185f642f7a848c8c29d5efae39a"
+  },
+  {
+    "path": "game/assets/score/L16-tension.ogg",
+    "bytes": 99820,
+    "sha256": "bdab143773b25ec48703968dbb958af73ec48b4d5e44839828d5a15303d75b28"
+  },
+  {
+    "path": "game/assets/score/L17-foundation.ogg",
+    "bytes": 192682,
+    "sha256": "eaf4a8b891941988052ba0583d250bb1f1b2285a3c1eebcd7e3f99f760f61849"
+  },
+  {
+    "path": "game/assets/score/L17-kitsune.ogg",
+    "bytes": 105579,
+    "sha256": "88adf4f7dbea73fb52d3195571325c6db498ea5e36615ace0278458d5ff6e7f5"
+  },
+  {
+    "path": "game/assets/score/L17-motion.ogg",
+    "bytes": 100096,
+    "sha256": "bf5c75fd8eed711040f4399e6904e9990646a7c31aec315d5f085afdb6ff00b3"
+  },
+  {
+    "path": "game/assets/score/L17-tension.ogg",
+    "bytes": 72865,
+    "sha256": "100f46f05c8d24603ffab897f4c360a3f802ec6a317b5f7b7af376fba5a0de56"
+  },
+  {
+    "path": "game/assets/score/L18-foundation.ogg",
+    "bytes": 191801,
+    "sha256": "93a03ae3172030a775e1313b4f3d5e0cb33f8a9cf94c30d8f8f543c58f74751b"
+  },
+  {
+    "path": "game/assets/score/L18-kitsune.ogg",
+    "bytes": 101700,
+    "sha256": "c812daa5dcffeb33230c3dea693ce8ec872ebf9ffa6c7fd936cedff8aef45a73"
+  },
+  {
+    "path": "game/assets/score/L18-motion.ogg",
+    "bytes": 99641,
+    "sha256": "5eb19ee394828c52d8ad1c1f14a5c290a1b612344a181a87cf66d1c147a128e0"
+  },
+  {
+    "path": "game/assets/score/L18-tension.ogg",
+    "bytes": 71461,
+    "sha256": "27992a03e093cab5757200e171ca8f9eac61dca07423f153a713232f8a38ae3f"
+  },
+  {
+    "path": "game/assets/score/L19-foundation.ogg",
+    "bytes": 186879,
+    "sha256": "2945b4f2fae3d4162aad3773139a021569a55fa0673c4bc6e3d7d34bfae33201"
+  },
+  {
+    "path": "game/assets/score/L19-kitsune.ogg",
+    "bytes": 99989,
+    "sha256": "822c3027f64395576932493ea670c2e6e0a2e99dd9601d98a23ef8f0728137ff"
+  },
+  {
+    "path": "game/assets/score/L19-motion.ogg",
+    "bytes": 99373,
+    "sha256": "05add489b337c8e85d159c00fd2732ae2bc752e5f3292b3cb2a82b3e950f509d"
+  },
+  {
+    "path": "game/assets/score/L19-tension.ogg",
+    "bytes": 70579,
+    "sha256": "3651013724ed5467a337b205da2f4213c220148cf965e25c328db077e96586c5"
+  },
+  {
+    "path": "game/assets/score/L20-foundation.ogg",
+    "bytes": 189192,
+    "sha256": "3dba91ef8526b5702de42818df45aa6d626d3913fa01cc047dbfc889fae10f62"
+  },
+  {
+    "path": "game/assets/score/L20-kitsune.ogg",
+    "bytes": 105142,
+    "sha256": "0d76b0da5ffbc3f80efa1f6a6db404417e6040f0a52f4605108502ad562eb41a"
+  },
+  {
+    "path": "game/assets/score/L20-motion.ogg",
+    "bytes": 99513,
+    "sha256": "5f15f0cc71332256eed354a9fb369b053f82d76ea3ce4c2349b038c52dcdfe27"
+  },
+  {
+    "path": "game/assets/score/L20-tension.ogg",
+    "bytes": 72517,
+    "sha256": "585e4545ca6fd056221df2db221eb8a70b4b33c5857baffe408d7f17c884070f"
+  },
+  {
+    "path": "game/assets/score/L21-foundation.ogg",
+    "bytes": 226984,
+    "sha256": "75d9d83f655a3bd6e6cff28e6c7ba913395fb829e28861c969c19f2815d001a4"
+  },
+  {
+    "path": "game/assets/score/L21-kitsune.ogg",
+    "bytes": 120404,
+    "sha256": "f2db9d531bc5827417a680b0caff818250ecc17f83a21daa25edc2a81803137f"
+  },
+  {
+    "path": "game/assets/score/L21-motion.ogg",
+    "bytes": 103299,
+    "sha256": "33a5727d33c012ea68dcada0619a8294e7eece48836e747d34e03b78ecc7a3db"
+  },
+  {
+    "path": "game/assets/score/L21-tension.ogg",
+    "bytes": 82677,
+    "sha256": "38bbda7fd871d80032b9e1c3b3212a35030d06964621130324abba8a4454f376"
+  },
+  {
+    "path": "game/assets/score/L22-foundation.ogg",
+    "bytes": 220831,
+    "sha256": "b85499446d2e6f226a9a78cbce8e46e4dcb4ecf8f72e7c404fe13af93cd0949b"
+  },
+  {
+    "path": "game/assets/score/L22-kitsune.ogg",
+    "bytes": 116773,
+    "sha256": "86e6892b7f0f7955fd9753414d64c108ef9ae530a3114c36159c509ccc4d5b79"
+  },
+  {
+    "path": "game/assets/score/L22-motion.ogg",
+    "bytes": 101702,
+    "sha256": "aa4a19ee7414070e00688b72ac47225c692bd9271708a87e98477162811faee6"
+  },
+  {
+    "path": "game/assets/score/L22-tension.ogg",
+    "bytes": 80573,
+    "sha256": "34cab9a86e18dc7f5be035d830c61a8968dddd07a7cd51cac912383e80477e17"
+  },
+  {
+    "path": "game/assets/score/L23-foundation.ogg",
+    "bytes": 217941,
+    "sha256": "c1fb0cdc369a9face5a42dd0acdb6272a6ff39a7bb1c143807861d60cb338aed"
+  },
+  {
+    "path": "game/assets/score/L23-kitsune.ogg",
+    "bytes": 113532,
+    "sha256": "c9c3671c54818ca9a65b0620945d31e78b50a163fe5c3b850593f09f931d98b6"
+  },
+  {
+    "path": "game/assets/score/L23-motion.ogg",
+    "bytes": 100884,
+    "sha256": "c1cea18daf662d2c1455cdd6cbf0d6a242262caca83dcb19e0fe961b6ab0c6c9"
+  },
+  {
+    "path": "game/assets/score/L23-tension.ogg",
+    "bytes": 79128,
+    "sha256": "724e1ab1beb9d2a1c4827068d9a59ae5318da6714da0042069393a880edf9034"
+  },
+  {
+    "path": "game/assets/score/L24-foundation.ogg",
+    "bytes": 232931,
+    "sha256": "33458fc9549713465441627b748818c4d409e7ece60fc2047e844d3481a67d73"
+  },
+  {
+    "path": "game/assets/score/L24-kitsune.ogg",
+    "bytes": 124581,
+    "sha256": "d7a4dcf3d7d709caa25c750a2256468bc20653e74b88f3e368f266b082593415"
+  },
+  {
+    "path": "game/assets/score/L24-motion.ogg",
+    "bytes": 103272,
+    "sha256": "179baa88699cefbb1085a2e8a6f50b94197e88f773fff279219fc495aedf2a66"
+  },
+  {
+    "path": "game/assets/score/L24-tension.ogg",
+    "bytes": 84736,
+    "sha256": "8eae376c7389ec169addbf78ec777e931463e517d99af031ac5fe838c887d8d0"
+  },
+  {
+    "path": "game/assets/score/P01-foundation.ogg",
+    "bytes": 165322,
+    "sha256": "e4e5cdab07648c8977dcb9f12201892270564e262035b6a2085d0cee13d1f255"
+  },
+  {
+    "path": "game/assets/score/P01-motion.ogg",
+    "bytes": 97054,
+    "sha256": "bfee55771158e9d2b1189d573c481eb5928565c65904180ad9658b589ce169a0"
+  },
+  {
+    "path": "game/assets/score/P01-tension.ogg",
+    "bytes": 63361,
+    "sha256": "ca2eed7814b025006b3c56636d98495edef57e7d88d763189a154edc70938104"
+  },
+  {
+    "path": "game/assets/score/P02-foundation.ogg",
+    "bytes": 162548,
+    "sha256": "402d462476304dae4dfda51c3c708ab22c5aa223af08af5fe3051702697d67d4"
+  },
+  {
+    "path": "game/assets/score/P02-motion.ogg",
+    "bytes": 96775,
+    "sha256": "df1a84068f4173571de81a9b6d946e430a94baae51975304b2698dfe0469f940"
+  },
+  {
+    "path": "game/assets/score/P02-tension.ogg",
+    "bytes": 63033,
+    "sha256": "504de4603694949a1afcc982abb8bd7d50e80e17dab0bd94df87a44ad76a2399"
+  },
+  {
+    "path": "game/assets/score/P03-foundation.ogg",
+    "bytes": 157839,
+    "sha256": "c473117c748cc4741abfa336fa0b72d9cbb599cb929a2b81d620cbeeadaa5e89"
+  },
+  {
+    "path": "game/assets/score/P03-motion.ogg",
+    "bytes": 96984,
+    "sha256": "31a95d8de954831457056a369bb3dab43dd8629492a8cbb6059111d365722aaa"
+  },
+  {
+    "path": "game/assets/score/P03-tension.ogg",
+    "bytes": 62281,
+    "sha256": "545c32a8c6fae379fb3c4ab62bced02bb1e6db321619551d3b5ca9fe7963a29e"
+  },
+  {
+    "path": "game/assets/score/P04-foundation.ogg",
+    "bytes": 160557,
+    "sha256": "0c966fad2eaf3832ee9d21024e111c44d6481d37eaa36480dfd702158c1d797d"
+  },
+  {
+    "path": "game/assets/score/P04-motion.ogg",
+    "bytes": 96546,
+    "sha256": "c7d2e2cefcc171d9e888dad01899fc4c4a5ec0164fd8c0ef76223378e99f56c0"
+  },
+  {
+    "path": "game/assets/score/P04-tension.ogg",
+    "bytes": 61187,
+    "sha256": "08c90fabf3dcb4c5f129079c9c9f33b18832a4f0c7eed939638cdbe7fe748a88"
+  },
+  {
+    "path": "game/assets/score/P05-foundation.ogg",
+    "bytes": 166231,
+    "sha256": "df12951fd304071866f53abbae875bdae0e172461e960a09d349a5f1f2783a1b"
+  },
+  {
+    "path": "game/assets/score/P05-motion.ogg",
+    "bytes": 97256,
+    "sha256": "be64c4062e2fca65ee4aaba205e300e1dd63848abf4e5c264219744b719bc1c0"
+  },
+  {
+    "path": "game/assets/score/P05-tension.ogg",
+    "bytes": 63876,
+    "sha256": "7d9391cd52dcc4e3708f49c42ace5d345ab1e8a634c707897d12de6012506e97"
+  },
+  {
+    "path": "game/assets/shots/C00-01.webp",
+    "bytes": 10070,
+    "sha256": "5920041a0a28a3e246cf2d4491f555eb2641f2c2b3438b11c9b24285b2a1ee68"
+  },
+  {
+    "path": "game/assets/shots/C00-06.webp",
+    "bytes": 10712,
+    "sha256": "dd2bdd82db387dc195e495e8234145c4c6bfc1b26a7f2744a63ee1cf1f6248a5"
+  },
+  {
+    "path": "game/assets/shots/C00-08.webp",
+    "bytes": 5266,
+    "sha256": "84d57209fa78126ec703e25a1379da7a847f5c36cff11ed4af1691b82aa505b9"
+  },
+  {
+    "path": "game/assets/shots/C00-09.webp",
+    "bytes": 5866,
+    "sha256": "6de4608f6f0bbd09f8bea3bfe2e2450560b92967376257d79f4c578b43ffbb57"
+  },
+  {
+    "path": "game/assets/shots/C00-10.webp",
+    "bytes": 5326,
+    "sha256": "15eab301d0b80327efdfd53c62bb2c8ca3918aeb47de8efb3ca9f22afa950e0e"
+  },
+  {
+    "path": "game/assets/shots/C00-11.webp",
+    "bytes": 5222,
+    "sha256": "fecc7e2fb31ef8e2e511a58e8962d2aee8214a0831f8eb369673d297a05ac076"
+  },
+  {
+    "path": "game/assets/shots/C01-04.webp",
+    "bytes": 12472,
+    "sha256": "04c6352dd6ecb34a6c32ac36092ecff04d09a8338f34c1d34088f0501225c922"
+  },
+  {
+    "path": "game/assets/shots/C01-06.webp",
+    "bytes": 12536,
+    "sha256": "de478efe405f9aa074b556bcdd829ae7d6541f834abeb079078377e5b3618538"
+  },
+  {
+    "path": "game/assets/shots/C01-09.webp",
+    "bytes": 12596,
+    "sha256": "e6f2f92f61eb0b461b663def4400a593b3a4779b7f451fedc03de4b90ade9a8c"
+  },
+  {
+    "path": "game/assets/shots/C01-10.webp",
+    "bytes": 12304,
+    "sha256": "3b6c7d161bb08bcbdd5c2102be65692e2abf2b6599a10c3aa3b76765e6343f8c"
+  },
+  {
+    "path": "game/assets/shots/C02-01.webp",
+    "bytes": 10364,
+    "sha256": "320efce7071d9f8a660707050d8246de0cf8e8aa95f761ad50ff917587d25fe1"
+  },
+  {
+    "path": "game/assets/shots/C02-02.webp",
+    "bytes": 10474,
+    "sha256": "043e0d0e1b56ee9e2687306291c3b80c91165ef7f951c34c7a90a09d5186c84c"
+  },
+  {
+    "path": "game/assets/shots/C02-03.webp",
+    "bytes": 10244,
+    "sha256": "fe1c903c21504a6ae0a52d4b6d6b5871f77cd745883ecdd0725d7bf9852f7679"
+  },
+  {
+    "path": "game/assets/shots/C02-04.webp",
+    "bytes": 10200,
+    "sha256": "aa1ccd3704774659e948f1d6ac07dcd6cf7294d36344556025364df45c76d207"
+  },
+  {
+    "path": "game/assets/shots/C02-05.webp",
+    "bytes": 10250,
+    "sha256": "8efa65ea780aa3a8f51b635143e33fca119e1f07f1c220d27207be402384461d"
+  },
+  {
+    "path": "game/assets/shots/C02-06.webp",
+    "bytes": 12448,
+    "sha256": "430a2484f9d782b0ab90ffb1573c44e412451b5a644e50cca6990cd5417214c9"
+  },
+  {
+    "path": "game/assets/shots/C02-07.webp",
+    "bytes": 10156,
+    "sha256": "ababc4cf98c9fed1d9c473bb0fa87bd42a3fcc60fef411a008c4eb5d2bb68711"
+  },
+  {
+    "path": "game/assets/shots/C02-08.webp",
+    "bytes": 12362,
+    "sha256": "69606e208c0fb947e5782546d9756570ad1e470ac597e8739de349225dd3751e"
+  },
+  {
+    "path": "game/assets/shots/C02-09.webp",
+    "bytes": 10120,
+    "sha256": "103ac2a28ab1bafbac904efe4cec30c4db5ded2377b49746f59dcff30c18171d"
+  },
+  {
+    "path": "game/assets/shots/C02-10.webp",
+    "bytes": 10472,
+    "sha256": "739d86aa0477405a5ddcf6bdb11b01015976da02cd47935f4d163334588e1986"
+  },
+  {
+    "path": "game/assets/shots/C02-11.webp",
+    "bytes": 10082,
+    "sha256": "ea0b7bd0d379c28c6a649e05668915120d0dbe5f3523cf2793edfeacef79f9a2"
+  },
+  {
+    "path": "game/assets/shots/C02-12.webp",
+    "bytes": 10324,
+    "sha256": "d6cf5d7a476c3f97929085320b05ae535b57914679f77b0bc071b12dc04f7dda"
+  },
+  {
+    "path": "game/assets/shots/C03-01.webp",
+    "bytes": 10252,
+    "sha256": "44091a467fdc4f79b25e14dbd694470cb9332ffc48cad161480dee1f186639a5"
+  },
+  {
+    "path": "game/assets/shots/C03-02.webp",
+    "bytes": 11148,
+    "sha256": "fe0b7a54aef8f306c864bfcd4bcedf52397f441eb0908289272b99362424331b"
+  },
+  {
+    "path": "game/assets/shots/C03-03.webp",
+    "bytes": 10852,
+    "sha256": "c11fef8ada857e84105761daa881891db0598d4edf86791e71e9037e20be5e7a"
+  },
+  {
+    "path": "game/assets/shots/C03-04.webp",
+    "bytes": 11440,
+    "sha256": "577cf33c8df2e2ed5e0aefb2b013e16c3aa24eea2198cbf6621a2fd05e9554db"
+  },
+  {
+    "path": "game/assets/shots/C04-01.webp",
+    "bytes": 10962,
+    "sha256": "91e7f14182cf4ae791994adc829d703a9b9e52f9f02dca95adad919307113fb8"
+  },
+  {
+    "path": "game/assets/shots/C04-02.webp",
+    "bytes": 11460,
+    "sha256": "f752bbab2a07cbb4b760922483769efa4815f592087deddfc6da86a56f3eb032"
+  },
+  {
+    "path": "game/assets/shots/C04-03.webp",
+    "bytes": 11178,
+    "sha256": "52a61865b09bd58ca2c133ed2368db31b659f035e8a9d5361819b6245501d9cd"
+  },
+  {
+    "path": "game/assets/shots/C04-04.webp",
+    "bytes": 10978,
+    "sha256": "6fbfba54e826914d67da1ea9c6d4a13d0ccc55eb0a8986ba1b82d83187abc7db"
+  },
+  {
+    "path": "game/assets/shots/C05-01.webp",
+    "bytes": 15818,
+    "sha256": "93940cddf7a602ead4eaab87af0081a4e095ac1fa4ff7aa20ca13a643ed308ad"
+  },
+  {
+    "path": "game/assets/shots/C05-02.webp",
+    "bytes": 15642,
+    "sha256": "f736c6e8290124d19ea12add103b6599b1298aca30414121975658e86416079d"
+  },
+  {
+    "path": "game/assets/shots/C05-03.webp",
+    "bytes": 15532,
+    "sha256": "50e43c1af67ee6ae71fe7d35f41ead418ea72acf2575ae540536350d49c9e479"
+  },
+  {
+    "path": "game/assets/shots/C05-04.webp",
+    "bytes": 16022,
+    "sha256": "d3a63317405d2310ca2c301628b838e393b4e5dbbbaee8c928216dfc3c446e9a"
+  },
+  {
+    "path": "game/assets/shots/C05-05.webp",
+    "bytes": 15962,
+    "sha256": "b39b53c57cf9d76b6cf5b99f23f34f89408659151daf4b90f5066bb504664ae3"
+  },
+  {
+    "path": "game/assets/shots/C06-01.webp",
+    "bytes": 15544,
+    "sha256": "5290d64a4e0c0cdf94084dd8eec468c37ce02ca06dfc49e1b08fd97317185713"
+  },
+  {
+    "path": "game/assets/shots/C06-02.webp",
+    "bytes": 9580,
+    "sha256": "29dfe17bf8ec261018cd18b2fb1b01ebc800b314b0eff011506248da42c3f1e0"
+  },
+  {
+    "path": "game/assets/shots/C06-03.webp",
+    "bytes": 8188,
+    "sha256": "44de515e6b246904ffcebc76a953f7d7962704f8b93e9b31ce281e8b58a047a6"
+  },
+  {
+    "path": "game/assets/shots/C06-04.webp",
+    "bytes": 15676,
+    "sha256": "ee15f1ab7a8eb5bc6bb92275c22bb9bcc6138ee6cb963b6eb4907cc80285fa79"
+  },
+  {
+    "path": "game/assets/shots/C06-05.webp",
+    "bytes": 15524,
+    "sha256": "897539b612714f0a71e1d80dcaa6b5381f0f929a2da9308c3548d6345d2e1da5"
+  },
+  {
+    "path": "game/assets/shots/C06-06.webp",
+    "bytes": 15908,
+    "sha256": "b42a98656cd608dea687a85b4071505ef3617bae6023c2666ece30add5b430ce"
+  },
+  {
+    "path": "game/assets/shots/C07-01.webp",
+    "bytes": 11160,
+    "sha256": "c4116d444bbcbb8f6cf0679978fcc359b57d7aade0f9366a68f4885a6b9807bc"
+  },
+  {
+    "path": "game/assets/shots/C07-02.webp",
+    "bytes": 11082,
+    "sha256": "2edc5138058c3b16206226f88bf6f46a915eae057663e9e8435641b10b1a24a8"
+  },
+  {
+    "path": "game/assets/shots/C07-03.webp",
+    "bytes": 11110,
+    "sha256": "91f826fe062dbe34dd0c34c929b8f5e5b1e805bc61b355242ed026baaf1d41b8"
+  },
+  {
+    "path": "game/assets/shots/C07-04.webp",
+    "bytes": 11132,
+    "sha256": "f069e300939b4e0655d149df226b6a8414459dc3c38d8a0ddfa13f2872b410a0"
+  },
+  {
+    "path": "game/assets/shots/C07-05.webp",
+    "bytes": 11188,
+    "sha256": "625a54a5571135314af7be2a3008ee154d2d7fd1b7f2ada0d2afca1a6ac2ecfb"
+  },
+  {
+    "path": "game/assets/shots/C08-01.webp",
+    "bytes": 13788,
+    "sha256": "a6fbf3409d337d5af5f3c6e58896bd00ab52e97e1db1064d6bd96d0e1cb13d9f"
+  },
+  {
+    "path": "game/assets/shots/C08-02.webp",
+    "bytes": 15750,
+    "sha256": "a40e77af23d7e3e53bdf8e83ca5f1b56f458a8e67298582a4c920d161f7797e6"
+  },
+  {
+    "path": "game/assets/shots/C08-03.webp",
+    "bytes": 15862,
+    "sha256": "f4eb2cc14bc064fdd689ca45fd589a1a7bdedc6292d075a072c053ce2eb18fa2"
+  },
+  {
+    "path": "game/assets/shots/C08-04.webp",
+    "bytes": 15538,
+    "sha256": "650bb0abae5ff61dfaf3f1624dd6aaf954c3b9fa80e024b3be94c519f48e86f6"
+  },
+  {
+    "path": "game/assets/shots/C08-05.webp",
+    "bytes": 15598,
+    "sha256": "5557b9d9194fb6ff109917eab2f4769318dbe76b4156bc3e902c597d1f6fe338"
+  },
+  {
+    "path": "game/assets/shots/C09-01.webp",
+    "bytes": 11254,
+    "sha256": "7373bee99a021b126efa1d85bcc8dcea3d2e56609ff75ad149f459a26fcc0d1b"
+  },
+  {
+    "path": "game/assets/shots/C09-02.webp",
+    "bytes": 13888,
+    "sha256": "0acce5a61508bb3d38ae086e0f2e5968ac2ed8376cf9f859150057164c629561"
+  },
+  {
+    "path": "game/assets/shots/C09-03.webp",
+    "bytes": 11234,
+    "sha256": "9bd70e9107b6685419858e2868e904f90337b8c5f1cd6a29a48a2828367acc92"
+  },
+  {
+    "path": "game/assets/shots/C09-04.webp",
+    "bytes": 13818,
+    "sha256": "611ae6b54f4f6216b76ea515dd4da9510c6ec3fe03fe8d4f64cf96e20051a200"
+  },
+  {
+    "path": "game/assets/shots/C09-05.webp",
+    "bytes": 11164,
+    "sha256": "f0fa9ae0b7cca305892ebe597d4e098db49ad0855b6560d2babe722465b38ca5"
+  },
+  {
+    "path": "game/assets/shots/C10-01.webp",
+    "bytes": 11306,
+    "sha256": "82fe960be11e94d2a3b5285243d5410a4e724bd7940e4801ed78c0ee06a95cac"
+  },
+  {
+    "path": "game/assets/shots/C10-02.webp",
+    "bytes": 13774,
+    "sha256": "8854025b15bef52f855069f50ad4c0a2e298b8a7d7b0adbbe46420382f4841e6"
+  },
+  {
+    "path": "game/assets/shots/C10-03.webp",
+    "bytes": 11000,
+    "sha256": "418cc30038a63df66978b8ccdd26024db8f54123891482a6cea48adfc9f73f0c"
+  },
+  {
+    "path": "game/assets/shots/C10-04.webp",
+    "bytes": 11250,
+    "sha256": "4734040cd6cbf3ffa635c3a62c39a6bc9240a2b702bfb4f89b8597b71097109d"
+  },
+  {
+    "path": "game/assets/shots/C10-05.webp",
+    "bytes": 11106,
+    "sha256": "6fc7f4221d3f5e707e44f672cd26cb1dbd5596566ca82d043f75ec110df93af9"
+  },
+  {
+    "path": "game/assets/shots/C11-01.webp",
+    "bytes": 9072,
+    "sha256": "2aa8ad989caeeda9a14fd55091beaa5d2f67bf808d392bf6877a7a6b0eab66ee"
+  },
+  {
+    "path": "game/assets/shots/C11-02.webp",
+    "bytes": 9142,
+    "sha256": "948e5e035e741b1e2d140592e568d7f16c2f3314503a74b677b1d794fb696970"
+  },
+  {
+    "path": "game/assets/shots/C11-03.webp",
+    "bytes": 12552,
+    "sha256": "ec1e8d6b5e431fef1665ab9291fa38c81a02f114edad2c17a38c624ba0c80728"
+  },
+  {
+    "path": "game/assets/shots/C11-04.webp",
+    "bytes": 9038,
+    "sha256": "851eb18b42d60e1bd16f27866099a90fb231338ba8cdcb60ba164c97ef080bf9"
+  },
+  {
+    "path": "game/assets/shots/C11-05.webp",
+    "bytes": 8570,
+    "sha256": "86753683c596c2567f3441078065aaeeec76869e290a2cb25cc3c4cc6ac7d668"
+  },
+  {
+    "path": "game/assets/shots/C12-01.webp",
+    "bytes": 15690,
+    "sha256": "3030d08de950245293b226a9db364e5696cecb2c9245e441c16182a5deaf50e3"
+  },
+  {
+    "path": "game/assets/shots/C12-02.webp",
+    "bytes": 13346,
+    "sha256": "8c251eb681e78e4d854a977b190e922683127cc19d2409ef971287de3e2f1d19"
+  },
+  {
+    "path": "game/assets/shots/C12-03.webp",
+    "bytes": 15798,
+    "sha256": "85b3d56b5d1bc0d1a202831203600dd36885a05c6e8945a41ac7f9817c585f42"
+  },
+  {
+    "path": "game/assets/shots/C12-04.webp",
+    "bytes": 15734,
+    "sha256": "10c1221cb5914e37a071ec1e18ee7ac253954fe5d8702ddf84e4909c8c5cf681"
+  },
+  {
+    "path": "game/assets/shots/C12-05.webp",
+    "bytes": 15596,
+    "sha256": "9766759f7169910772e3a2ce1e42b6e056ede1437701442f9ee63056924bfd7e"
+  },
+  {
+    "path": "game/assets/shots/C13-01.webp",
+    "bytes": 17022,
+    "sha256": "9775d6b758d8343889ea8848edc7cd31e7c8cf34976f7fdf98d534421972d92e"
+  },
+  {
+    "path": "game/assets/shots/C13-02.webp",
+    "bytes": 16856,
+    "sha256": "7439282d06cd7b29fab511f6482395a4c248043a751ad77f7aa55d4f5a4bde1a"
+  },
+  {
+    "path": "game/assets/shots/C13-03.webp",
+    "bytes": 16988,
+    "sha256": "042737f6cdd3b05629c08c38a5d385b11b817db6b866bacf7298dd0646f28d9b"
+  },
+  {
+    "path": "game/assets/shots/C13-04.webp",
+    "bytes": 16982,
+    "sha256": "fbea3d4e3333c7f366a32c4578438d1dde57a45b204d8f4d2c110f13d1a5c4cf"
+  },
+  {
+    "path": "game/assets/shots/C13-05.webp",
+    "bytes": 16904,
+    "sha256": "87424b90080f65a531bc6c15f960eab4f5fb4f154fbdecc8ca3375d0ca325732"
+  },
+  {
+    "path": "game/assets/shots/C14-01.webp",
+    "bytes": 12440,
+    "sha256": "3b3b3253730cf4859f493121062944e78b8845f7c9e19d18f3f312f6c5e4504b"
+  },
+  {
+    "path": "game/assets/shots/C14-02.webp",
+    "bytes": 12382,
+    "sha256": "375127ab5d949060c102a22461bdf48a76ac45e6c498553e5e01f005057aecdc"
+  },
+  {
+    "path": "game/assets/shots/C14-03.webp",
+    "bytes": 9192,
+    "sha256": "59ef7be77cf535e1e914393df79be112657fa32bbb15f6ed5d444237080c60ec"
+  },
+  {
+    "path": "game/assets/shots/C14-04.webp",
+    "bytes": 8966,
+    "sha256": "a6279983627e19b82424d9a970253f12b351e1f69b171b90dfcfa5ea3e1fafae"
+  },
+  {
+    "path": "game/assets/shots/C15-01.webp",
+    "bytes": 11972,
+    "sha256": "5d30f8dfbc41e655833de16269ff835c4fe8c74e5d7ae5203635dec53376a17b"
+  },
+  {
+    "path": "game/assets/shots/C15-02.webp",
+    "bytes": 11996,
+    "sha256": "b1ec04aab38768ca4aeb2d2f441a4553cf49c6c7890e0c79ed16f81600f13d6c"
+  },
+  {
+    "path": "game/assets/shots/C15-03.webp",
+    "bytes": 12042,
+    "sha256": "7b12f272fb8a8e1ba5d5416fcfb9d6900d91f48540ce8b3b0345504a8d4ce753"
+  },
+  {
+    "path": "game/assets/shots/C15-04.webp",
+    "bytes": 13468,
+    "sha256": "cb1d47a1783d5a5c848519ffcee3afa94b03adc5e6d753868607fe080fbbb625"
+  },
+  {
+    "path": "game/assets/shots/C16-01.webp",
+    "bytes": 12130,
+    "sha256": "e1b83c4b44518ee69b181e3c1ed2b65e809e318e1db4996e0a820e5125ac8f8a"
+  },
+  {
+    "path": "game/assets/shots/C16-02.webp",
+    "bytes": 12178,
+    "sha256": "cb881efa1edf1101277a4f3554348f4e3d0f1f87a27b866e54a758c8f4bf96bb"
+  },
+  {
+    "path": "game/assets/shots/C16-03.webp",
+    "bytes": 12106,
+    "sha256": "89d7d6360308522119650705203ace0ba4769db33ec6af70268f93dd6c3980a5"
+  },
+  {
+    "path": "game/assets/shots/C16-04.webp",
+    "bytes": 12104,
+    "sha256": "3d72e241a2a943266eb15a5de3d63b1a6f7a517eac8dd5f709be60ce89a3dc4c"
+  },
+  {
+    "path": "game/assets/shots/C16-05.webp",
+    "bytes": 11766,
+    "sha256": "272276b7caca29be390e44dbd4e434e8f69980014487627118934222ab17d929"
+  },
+  {
+    "path": "game/assets/shots/C17-01.webp",
+    "bytes": 16852,
+    "sha256": "d804ab643d3cc44c4d67b4e990e452412ff50fafdc6d228f619c260751cfdeac"
+  },
+  {
+    "path": "game/assets/shots/C17-02.webp",
+    "bytes": 16682,
+    "sha256": "d2d7b0c350e609e5b55c10f291354dcf9ce810b0fc83bc525b4b1b60f5ad0d17"
+  },
+  {
+    "path": "game/assets/shots/C17-03.webp",
+    "bytes": 16898,
+    "sha256": "3c72038ce92701b7fa77686228de239ed93001134300cb5be77661aa8b81d151"
+  },
+  {
+    "path": "game/assets/shots/C17-04.webp",
+    "bytes": 16886,
+    "sha256": "8f5f8db03f2a473dbac7250e2ea2e53941a5cc2a128a610c27314a5d3ac2324c"
+  },
+  {
+    "path": "game/assets/shots/C17-05.webp",
+    "bytes": 16924,
+    "sha256": "705c044b414cfe9944ea1072fbd0464cb754ad92c008940dbdcd304c1f798719"
+  },
+  {
+    "path": "game/assets/shots/C18-01.webp",
+    "bytes": 12252,
+    "sha256": "da58fad891edf977665bc3e8b7fc7eead74385bcbe5731a990c93111f2dac118"
+  },
+  {
+    "path": "game/assets/shots/C18-02.webp",
+    "bytes": 12106,
+    "sha256": "dcee6eaa64edbdf7e1885f14b262f6f6011be59b86a51a9e6600e67972362036"
+  },
+  {
+    "path": "game/assets/shots/C18-03.webp",
+    "bytes": 11840,
+    "sha256": "e0aac38a67cdde3053edfe153be41b4bb848c7b98209d7f3a5d902853258802a"
+  },
+  {
+    "path": "game/assets/shots/C18-04.webp",
+    "bytes": 11872,
+    "sha256": "50b24796aa1a684020eaa75aafc79ddd56a3d646570546239d306e7654001fd2"
+  },
+  {
+    "path": "game/assets/shots/C19-01.webp",
+    "bytes": 7780,
+    "sha256": "1721cf320a3dc0e1c4476ee128c6fb05270cae03766c07e448a6e5da4c394fb6"
+  },
+  {
+    "path": "game/assets/shots/C19-02.webp",
+    "bytes": 7984,
+    "sha256": "d24a992e72ad52d205f4a3082ffd6c70da8f552e2e3ff37706290772c45320d9"
+  },
+  {
+    "path": "game/assets/shots/C19-03.webp",
+    "bytes": 7992,
+    "sha256": "6f2cac1b9165027b8f7562a82facb029cd79fd2e271c80b0de7be208a92f6a76"
+  },
+  {
+    "path": "game/assets/shots/C19-04.webp",
+    "bytes": 8106,
+    "sha256": "d8857b8b493e66e6573afd0f50fad8704e407d47f115599d8a4faa2a6b40c8b5"
+  },
+  {
+    "path": "game/assets/shots/C20-01.webp",
+    "bytes": 7960,
+    "sha256": "f8464136bce1d6a3dfac4b328d1732873078ee606071fd0aa9b653bb0c3e1c17"
+  },
+  {
+    "path": "game/assets/shots/C20-02.webp",
+    "bytes": 7880,
+    "sha256": "d0aaf8c17d9b6aaab0adbb97bea72d1af273dffc8d911fe4494f87150b8604c5"
+  },
+  {
+    "path": "game/assets/shots/C20-03.webp",
+    "bytes": 11846,
+    "sha256": "e15fd3685941512443b6fc1d96919df2eceed081169741d39cb304d2bffc0d10"
+  },
+  {
+    "path": "game/assets/shots/C20-04.webp",
+    "bytes": 11638,
+    "sha256": "806c1b5cbd9664e0f8188a933e39b08296fb6f6c611ef15e743f34331c4c4da7"
+  },
+  {
+    "path": "game/assets/shots/C20-05.webp",
+    "bytes": 7834,
+    "sha256": "a2b4ebba0f19e39f9e6ef053c2615c3291950c1455f1dad910ccc96d38af5267"
+  },
+  {
+    "path": "game/assets/shots/C21-01.webp",
+    "bytes": 7786,
+    "sha256": "e599ebaa50622de28c4be2916ea6638634f0b3946dcb541f476d9966797e6830"
+  },
+  {
+    "path": "game/assets/shots/C21-02.webp",
+    "bytes": 8096,
+    "sha256": "327ba8ad6b0af4cf12ce1b840218c4b48c49b9ffccdfe97fe2cf9db3850e1874"
+  },
+  {
+    "path": "game/assets/shots/C21-03.webp",
+    "bytes": 8006,
+    "sha256": "539c310933e73a63dcd4d86575d937a3448cd9a9607e2cbe91ff070dc4302ce1"
+  },
+  {
+    "path": "game/assets/shots/C21-04.webp",
+    "bytes": 7874,
+    "sha256": "e9b7a0f4b4faabcd479660a178dd258b6c783ba8971776b851049a4cad9c6e1a"
+  },
+  {
+    "path": "game/assets/shots/C21-05.webp",
+    "bytes": 7858,
+    "sha256": "e77fb1b29786852c988c6bd61335292a86725e2bab458793f0ffd6666767e3e8"
+  },
+  {
+    "path": "game/assets/shots/C22-01.webp",
+    "bytes": 11378,
+    "sha256": "a4e48fb39cc62bc39937655a0a190358c3db9ba737fe5782f2d7c548bfea463e"
+  },
+  {
+    "path": "game/assets/shots/C22-02.webp",
+    "bytes": 11972,
+    "sha256": "1ccd5499447cd0606c1dd2cccb3dadcb278bae7881a20e5e1e7d5ef45dc6f8eb"
+  },
+  {
+    "path": "game/assets/shots/C22-03.webp",
+    "bytes": 7986,
+    "sha256": "cc96912efb5694e06fd1c991debca41ef91a275301993e123e6e57522331f259"
+  },
+  {
+    "path": "game/assets/shots/C22-04.webp",
+    "bytes": 7884,
+    "sha256": "bfb0c3790fa12f7dd8c0e78b8d2fce5e11f1081acd2a8d016e2ad8f0e47a3482"
+  },
+  {
+    "path": "game/assets/shots/C23-01.webp",
+    "bytes": 10042,
+    "sha256": "fba075fb2be285956709e42cfabae0818e107a0aa0f5f6ff82d028b98bf516e3"
+  },
+  {
+    "path": "game/assets/shots/C23-02.webp",
+    "bytes": 9884,
+    "sha256": "c270539d3e7b4c4c060985937f19ad0705e284f66231b5e836d898fbc438f6cf"
+  },
+  {
+    "path": "game/assets/shots/C23-03.webp",
+    "bytes": 13278,
+    "sha256": "7bfe51a7152ace18699736b20df898186fdc9ef719b0f234a52d3a5a0b7b5f84"
+  },
+  {
+    "path": "game/assets/shots/C23-04.webp",
+    "bytes": 9856,
+    "sha256": "b7b2ef0e3307ac2960023f75cf73aebb7e6679487843af02625a2e8942de6c79"
+  },
+  {
+    "path": "game/assets/shots/C23-05.webp",
+    "bytes": 10224,
+    "sha256": "61dfad0de2d13736e3130ce632d6562b5817154422601a3890d826f768057e84"
+  },
+  {
+    "path": "game/assets/shots/C24-01.webp",
+    "bytes": 14032,
+    "sha256": "2a5c3b9332e58100a33dd4bd887910797878499711a17e90759ec191220a51ee"
+  },
+  {
+    "path": "game/assets/shots/C24-02.webp",
+    "bytes": 13124,
+    "sha256": "de8b7c5ed58b870fae0304eb97df2438168b03b4f27ee3796a63910a9ff8e396"
+  },
+  {
+    "path": "game/assets/shots/C24-03.webp",
+    "bytes": 13470,
+    "sha256": "eaa37daf39e2be7150eef37e6d4e41b1719fddd77f0d419e12ab4f4157f281a4"
+  },
+  {
+    "path": "game/assets/shots/C24-04.webp",
+    "bytes": 13582,
+    "sha256": "4e84f3c15ba37796f679ccec12fc7f8d0d550b0047355e312ff4b87ec0e5035b"
+  },
+  {
+    "path": "game/assets/shots/C25-01.webp",
+    "bytes": 13744,
+    "sha256": "51c174f1a4e0f0777b3c3575c9c623ab8a92439a1ce244df82ba1b3ecdc02354"
+  },
+  {
+    "path": "game/assets/shots/C25-02.webp",
+    "bytes": 13580,
+    "sha256": "1cc62c680a4ffef62297c794a564f2c72f051dde69bb68bc3bab8345b24402e5"
+  },
+  {
+    "path": "game/assets/shots/C25-03.webp",
+    "bytes": 13178,
+    "sha256": "695058b9b9fbd5ea0126bf6314f17c8a26cf93e174c52b5a489290dbbd978b43"
+  },
+  {
+    "path": "game/assets/shots/C25-04.webp",
+    "bytes": 13096,
+    "sha256": "4d41d919007483e587fa1def848d995c5723a57d08686826a60af3b12f1ca258"
+  },
+  {
+    "path": "game/assets/shots/C25-05.webp",
+    "bytes": 13208,
+    "sha256": "5678cc179241f5826496e63dbaa0c010694916435ecb528fbe97c2e5d7304476"
+  },
+  {
+    "path": "game/assets/shots/C26-01.webp",
+    "bytes": 13280,
+    "sha256": "e9120216c6d1e581bef816b8b39c2be9acc5c7ea7d1b23f4d4ed4589b11f4ecc"
+  },
+  {
+    "path": "game/assets/shots/C26-02.webp",
+    "bytes": 13218,
+    "sha256": "3d8fd3458ba73c6eff3efd7e5f40eac9db9bc585c90cecc49a95649c387b0a04"
+  },
+  {
+    "path": "game/assets/shots/C26-03.webp",
+    "bytes": 13366,
+    "sha256": "254522ad4bc05b11ea3d98d68b394b0a9a37ff747a8a233d667c684f319ca4b3"
+  },
+  {
+    "path": "game/assets/shots/C26-04.webp",
+    "bytes": 13312,
+    "sha256": "32bab905b382be382c7d2bf5ebebfd76d56b44fa93695180b12a6b9503d40a63"
+  },
+  {
+    "path": "game/assets/shots/C26-05.webp",
+    "bytes": 13296,
+    "sha256": "f9299920b265d58913c907d4b281e1e98b601ca68eddd3f54c5a30800712e6f4"
+  },
+  {
+    "path": "game/index.html",
+    "bytes": 1336,
+    "sha256": "79313f7f817f0c669c160e389eac6d8b34af9b3cdbcfdf7a39fb4e4ade3aabfb"
+  },
+  {
+    "path": "game/src/app.mjs",
+    "bytes": 19223,
+    "sha256": "797fcff64fab4c9e0457725732b36cbc301c5f1a57db54edfd1535885b2168c3"
+  },
+  {
+    "path": "game/src/audio.mjs",
+    "bytes": 4162,
+    "sha256": "09706ad95bdd58f6cd0d72da35d558d340729b976410ad0f3245a884abbc353d"
+  },
+  {
+    "path": "game/src/campaign.json",
+    "bytes": 147028,
+    "sha256": "988b82774a53d5d0e493bf8eb9cbecfad5f29c13671b0b5829b5085ff7607426"
+  },
+  {
+    "path": "game/src/engine.mjs",
+    "bytes": 7657,
+    "sha256": "dbcc756be6e7b198285e238e544b9d1166ef47ab7cf83030d4ab3c6e7ea2b3b0"
+  },
+  {
+    "path": "game/src/evolution.mjs",
+    "bytes": 1069,
+    "sha256": "7857b5217b4f349f917b18992b357eeb18a5cec3a934acd74644b525a1a35acf"
+  },
+  {
+    "path": "game/src/recorded-score.mjs",
+    "bytes": 1730,
+    "sha256": "36fc77aa7020ad722a01059a84661b0692e99a9cf67627ecd14ac2cbf7584f20"
+  },
+  {
+    "path": "game/src/render.mjs",
+    "bytes": 8138,
+    "sha256": "ddc778865cf88dc11b9ae903a3288340877fbd97cd4f12ce91129fce9b8aa567"
+  },
+  {
+    "path": "game/src/scenes.json",
+    "bytes": 318048,
+    "sha256": "0615514735cc0f629b7ea9fb8c71e6dfb8118867566d8b7778fd9ee83abb38cc"
+  },
+  {
+    "path": "game/src/score.json",
+    "bytes": 11473,
+    "sha256": "29860f957712a84fcd3c81e9b81ef45852d6ccd2489d1426ac51f81bf14fb538"
+  },
+  {
+    "path": "game/style.css",
+    "bytes": 9897,
+    "sha256": "e71f6f12ee30f987885d5533ff6e8db9515b9e4d366c4a65d72dba01670f27ba"
+  },
+  {
+    "path": "media/FILM_MANIFEST.json",
+    "bytes": 12324,
+    "sha256": "33b7b7571722ba21d7aa5a3af73968e410e45eac1fedc165d09d2f7231429b57"
+  },
+  {
+    "path": "media/captions/C00.vtt",
+    "bytes": 537,
+    "sha256": "6c6d7d2dde5834a6a6e6491447613776b0b4da479397017aa081da4d1fc64779"
+  },
+  {
+    "path": "media/captions/C01.vtt",
+    "bytes": 850,
+    "sha256": "b60b23e3d3ca699bd6beae0e89689fa86a56ef3001d00fbeb4aa46d0c3097e19"
+  },
+  {
+    "path": "media/captions/C02.vtt",
+    "bytes": 935,
+    "sha256": "604438742002baf397ce0f1178ec9eaafa87885647bcbd04fcbea6b8c3a688f2"
+  },
+  {
+    "path": "media/captions/C03.vtt",
+    "bytes": 392,
+    "sha256": "08b05c1e9e6a8aa796e90a656f5a727d7558b29d141b8c44238881e8fe9c7b44"
+  },
+  {
+    "path": "media/captions/C04.vtt",
+    "bytes": 295,
+    "sha256": "1c5e5ddf329d8ce1fb0364d54360d85525e066c53de286234bae4b4a4d1b1948"
+  },
+  {
+    "path": "media/captions/C05.vtt",
+    "bytes": 336,
+    "sha256": "d8ef4276c29191177005f8d4e04b64d5b7f3c24a1b8d6a387d16901258e481b8"
+  },
+  {
+    "path": "media/captions/C06.vtt",
+    "bytes": 296,
+    "sha256": "f90226b9297af70af7b453a9153c9fb7173afe4f8375e10cd16f8485637aee3a"
+  },
+  {
+    "path": "media/captions/C07.vtt",
+    "bytes": 551,
+    "sha256": "9b5c60510980101672d8f53020c50e038aa73be7b379b93bb5cd2c9189e8dcf2"
+  },
+  {
+    "path": "media/captions/C08.vtt",
+    "bytes": 334,
+    "sha256": "1e7ea3e026770d25664b8e9c1d57e8910bfb601e659ab3cd0cd1547ce355a4a8"
+  },
+  {
+    "path": "media/captions/C09.vtt",
+    "bytes": 465,
+    "sha256": "e5da461058a040dda523e2b1c7536fbe33f7b6890e1104b96c6849594a5e0bd8"
+  },
+  {
+    "path": "media/captions/C10.vtt",
+    "bytes": 430,
+    "sha256": "cd649d46c006a46bb97a94aab81fb077be0ce73a9e5111b081464df4e865b8cb"
+  },
+  {
+    "path": "media/captions/C11.vtt",
+    "bytes": 440,
+    "sha256": "c664bd81f0fcfbffbfc9a5f5a702202d14cd46eb078297ed5b24861ff6e0cbc0"
+  },
+  {
+    "path": "media/captions/C12.vtt",
+    "bytes": 364,
+    "sha256": "a85824a93186998f2c6d518c0cc7546030821e49c31eef011679b6f801bbd9c1"
+  },
+  {
+    "path": "media/captions/C13.vtt",
+    "bytes": 390,
+    "sha256": "bbb8a33fd70267f23ef9c89cbdbbdfd0d0ffc550b5e4a8ffd729f69a26f13ac9"
+  },
+  {
+    "path": "media/captions/C14.vtt",
+    "bytes": 352,
+    "sha256": "ba3d6cd3e93bdd52dc95016f2f702ff1922e71eaf75705f4d5c51b5f58b1cd4b"
+  },
+  {
+    "path": "media/captions/C15.vtt",
+    "bytes": 277,
+    "sha256": "b3c5f54dae94f7dfa2f437712b228ca983357c160956c0da9afb34fdd289c4fa"
+  },
+  {
+    "path": "media/captions/C16.vtt",
+    "bytes": 395,
+    "sha256": "bf56f7aac4715e3ede569cbb333f43415ab3e6554a06b400af56c595d35fecc7"
+  },
+  {
+    "path": "media/captions/C17.vtt",
+    "bytes": 381,
+    "sha256": "03a947c78a56d04c09132d6044691b1ddfeb26287af11301fc422f8c53e662be"
+  },
+  {
+    "path": "media/captions/C18.vtt",
+    "bytes": 330,
+    "sha256": "7a16d5fe517ba6aa084d0ada8867d4e73aecf11ef77caa26e1bc32ac91c9ba27"
+  },
+  {
+    "path": "media/captions/C19.vtt",
+    "bytes": 348,
+    "sha256": "7e26e6eb60ea89f0526c94802af2f30da581648a50f1baefd16dcca2b9d55889"
+  },
+  {
+    "path": "media/captions/C20.vtt",
+    "bytes": 420,
+    "sha256": "6e854c993eb558cf8e394ea14cdec94da9f772bf6f82002858a6fc509d2f2702"
+  },
+  {
+    "path": "media/captions/C21.vtt",
+    "bytes": 468,
+    "sha256": "914f7fbeee5a28bed628467491f7b04fcce3f341808a2beacd4be7ce0e7bd3ee"
+  },
+  {
+    "path": "media/captions/C22.vtt",
+    "bytes": 345,
+    "sha256": "831f0b2ea7b5987c9bd5b5e9aaa8d2eaff3c703065f9ac3a5d4d39c255279afd"
+  },
+  {
+    "path": "media/captions/C23.vtt",
+    "bytes": 385,
+    "sha256": "b768ac11ec8dd156bd732751849a5a9329f33e93934ce5d5ed60eb914d1c7816"
+  },
+  {
+    "path": "media/captions/C24.vtt",
+    "bytes": 335,
+    "sha256": "19062fd8d03e377757c367f0096378176e262e68f33adcd01367531a223e24dc"
+  },
+  {
+    "path": "media/captions/C25.vtt",
+    "bytes": 323,
+    "sha256": "14b4ecef0308e4f1b52f6ffe703b19f95928cdf4daf9c8e23aaf3fa556f1a98d"
+  },
+  {
+    "path": "media/captions/C26.vtt",
+    "bytes": 411,
+    "sha256": "56dc9f7d539f164bf2dfe6403a15d2a69f84fa863e6a894ce8e03043c9e6b1d6"
+  },
+  {
+    "path": "reference/CINEMATIC_STORY_BIBLE.md",
+    "bytes": 119772,
+    "sha256": "ca4340433ebe4162e5f95e39ab7f29d7d8e6f1b977686d7e30a83c8aef43ea12"
+  },
+  {
+    "path": "reference/GENESIS_SCENES.json",
+    "bytes": 284483,
+    "sha256": "6413beeb2f61322edcfb00a8dcf19c4d60060fed1c5fa52928bc9ef156dc7da1"
+  },
+  {
+    "path": "reference/LEVEL_BIBLE.md",
+    "bytes": 40858,
+    "sha256": "7f523389f68828c56069f2910bb3f572a6c98746e7448b34b1465b9037fbcbcf"
+  },
+  {
+    "path": "reference/RECOVERED_CANON.md",
+    "bytes": 9641,
+    "sha256": "8807607e5e987dc323470f720103aa61ea9c71ef315c95567b5984a52d43b020"
+  },
+  {
+    "path": "reference/SCREENPLAY_AND_SHOT_BIBLE.md",
+    "bytes": 230844,
+    "sha256": "d1fad514ef1478bb52f98100c82e0986b0974308e487485537b4b2c65e0a1315"
+  },
+  {
+    "path": "tests/browser_smoke.py",
+    "bytes": 4233,
+    "sha256": "994bc4e566436e419db7b5efebcccce5e5840401863ab68c22cf58891161f097"
+  },
+  {
+    "path": "tests/campaign.test.mjs",
+    "bytes": 6186,
+    "sha256": "5f16a9ac505af30c6368901a2d409532762c99edcfcee7490b64b3fa4ae0e879"
+  },
+  {
+    "path": "tests/evolution_browser_smoke.py",
+    "bytes": 4156,
+    "sha256": "d4ff5c3587d27eb5d2595e2ea62f78a7c7c3406c7c86687bac1061c1f981555f"
+  },
+  {
+    "path": "tests/standalone_smoke.py",
+    "bytes": 3428,
+    "sha256": "4e36f03f2ac0fcf654de4c0e817442ac92e4139017f63a7e0ae2deae243e6b64"
+  },
+  {
+    "path": "tools/build_art.py",
+    "bytes": 10308,
+    "sha256": "d7e4208bce14182b0f0c2ace344227226e0e684a33b51b59ef1b8a0519a0751e"
+  },
+  {
+    "path": "tools/build_campaign.py",
+    "bytes": 24348,
+    "sha256": "7671a4d5e42db4d0e90e22850b09dc5719950ccdb505328bed70bb4de5deff6b"
+  },
+  {
+    "path": "tools/build_films.py",
+    "bytes": 7551,
+    "sha256": "9b983678d88cc2ab254d47c8e35a030379bda77c199215297791ce02a583f9b0"
+  },
+  {
+    "path": "tools/build_score.py",
+    "bytes": 5158,
+    "sha256": "327131e3576e0d3619140b789e7ec5b3335dae5bb195b197a8fd94e9bb63180e"
+  },
+  {
+    "path": "tools/build_standalone.py",
+    "bytes": 2276,
+    "sha256": "3e13fe541c1b27e06a1e43b4695e871205cf98895f0053da63c8a8e3ead2b294"
+  },
+  {
+    "path": "tools/expand_room_story.py",
+    "bytes": 29208,
+    "sha256": "ebe79e8c0e2fe54c5a66a637e9fa7f9dba86e45e37d7dde5ce0f319c81f0b46e"
+  },
+  {
+    "path": "tools/export_animatics.py",
+    "bytes": 2379,
+    "sha256": "6de5c102481e263b53674fbc5ae341b5ea5529f1ef05e6859bf8f4ca81751820"
+  }
+]

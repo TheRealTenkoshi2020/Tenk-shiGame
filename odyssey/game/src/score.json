@@ -1,0 +1,369 @@
+[
+  {
+    "id": "P01",
+    "title": "Concrete Sky",
+    "bpm": 104,
+    "duration": 36.92308333333333,
+    "stems": {
+      "foundation": "assets/score/P01-foundation.ogg",
+      "motion": "assets/score/P01-motion.ogg",
+      "tension": "assets/score/P01-tension.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "P02",
+    "title": "One Signal",
+    "bpm": 107,
+    "duration": 35.88783333333333,
+    "stems": {
+      "foundation": "assets/score/P02-foundation.ogg",
+      "motion": "assets/score/P02-motion.ogg",
+      "tension": "assets/score/P02-tension.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "P03",
+    "title": "One Step",
+    "bpm": 110,
+    "duration": 34.909083333333335,
+    "stems": {
+      "foundation": "assets/score/P03-foundation.ogg",
+      "motion": "assets/score/P03-motion.ogg",
+      "tension": "assets/score/P03-tension.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "P04",
+    "title": "A Mind Rebuilt",
+    "bpm": 113,
+    "duration": 33.98229166666667,
+    "stems": {
+      "foundation": "assets/score/P04-foundation.ogg",
+      "motion": "assets/score/P04-motion.ogg",
+      "tension": "assets/score/P04-tension.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "P05",
+    "title": "Before the Bond",
+    "bpm": 104,
+    "duration": 36.92308333333333,
+    "stems": {
+      "foundation": "assets/score/P05-foundation.ogg",
+      "motion": "assets/score/P05-motion.ogg",
+      "tension": "assets/score/P05-tension.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L01",
+    "title": "Neon Solitude",
+    "bpm": 83,
+    "duration": 46.26504166666667,
+    "stems": {
+      "foundation": "assets/score/L01-foundation.ogg",
+      "motion": "assets/score/L01-motion.ogg",
+      "tension": "assets/score/L01-tension.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L02",
+    "title": "Rust and Resonance",
+    "bpm": 86,
+    "duration": 44.65116666666667,
+    "stems": {
+      "foundation": "assets/score/L02-foundation.ogg",
+      "motion": "assets/score/L02-motion.ogg",
+      "tension": "assets/score/L02-tension.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L03",
+    "title": "Above the Noise",
+    "bpm": 89,
+    "duration": 43.14608333333333,
+    "stems": {
+      "foundation": "assets/score/L03-foundation.ogg",
+      "motion": "assets/score/L03-motion.ogg",
+      "tension": "assets/score/L03-tension.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L04",
+    "title": "System Interference",
+    "bpm": 80,
+    "duration": 48.0,
+    "stems": {
+      "foundation": "assets/score/L04-foundation.ogg",
+      "motion": "assets/score/L04-motion.ogg",
+      "tension": "assets/score/L04-tension.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L05",
+    "title": "Synthetic Heaven",
+    "bpm": 95,
+    "duration": 40.42104166666667,
+    "stems": {
+      "foundation": "assets/score/L05-foundation.ogg",
+      "motion": "assets/score/L05-motion.ogg",
+      "tension": "assets/score/L05-tension.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L06",
+    "title": "Manufactured Order",
+    "bpm": 98,
+    "duration": 39.18366666666667,
+    "stems": {
+      "foundation": "assets/score/L06-foundation.ogg",
+      "motion": "assets/score/L06-motion.ogg",
+      "tension": "assets/score/L06-tension.ogg",
+      "kitsune": "assets/score/L06-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L07",
+    "title": "Between Two Worlds",
+    "bpm": 101,
+    "duration": 38.01979166666667,
+    "stems": {
+      "foundation": "assets/score/L07-foundation.ogg",
+      "motion": "assets/score/L07-motion.ogg",
+      "tension": "assets/score/L07-tension.ogg",
+      "kitsune": "assets/score/L07-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L08",
+    "title": "Iron Consciousness",
+    "bpm": 92,
+    "duration": 41.739125,
+    "stems": {
+      "foundation": "assets/score/L08-foundation.ogg",
+      "motion": "assets/score/L08-motion.ogg",
+      "tension": "assets/score/L08-tension.ogg",
+      "kitsune": "assets/score/L08-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L09",
+    "title": "Beneath Everything",
+    "bpm": 75,
+    "duration": 51.2,
+    "stems": {
+      "foundation": "assets/score/L09-foundation.ogg",
+      "motion": "assets/score/L09-motion.ogg",
+      "tension": "assets/score/L09-tension.ogg",
+      "kitsune": "assets/score/L09-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L10",
+    "title": "Mechanical Heartbeat",
+    "bpm": 78,
+    "duration": 49.23075,
+    "stems": {
+      "foundation": "assets/score/L10-foundation.ogg",
+      "motion": "assets/score/L10-motion.ogg",
+      "tension": "assets/score/L10-tension.ogg",
+      "kitsune": "assets/score/L10-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L11",
+    "title": "Fragments of Innocence",
+    "bpm": 81,
+    "duration": 47.40741666666667,
+    "stems": {
+      "foundation": "assets/score/L11-foundation.ogg",
+      "motion": "assets/score/L11-motion.ogg",
+      "tension": "assets/score/L11-tension.ogg",
+      "kitsune": "assets/score/L11-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L12",
+    "title": "Forgotten Frequencies",
+    "bpm": 72,
+    "duration": 53.333333333333336,
+    "stems": {
+      "foundation": "assets/score/L12-foundation.ogg",
+      "motion": "assets/score/L12-motion.ogg",
+      "tension": "assets/score/L12-tension.ogg",
+      "kitsune": "assets/score/L12-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L13",
+    "title": "Where Silence Begins",
+    "bpm": 67,
+    "duration": 57.31341666666667,
+    "stems": {
+      "foundation": "assets/score/L13-foundation.ogg",
+      "motion": "assets/score/L13-motion.ogg",
+      "tension": "assets/score/L13-tension.ogg",
+      "kitsune": "assets/score/L13-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L14",
+    "title": "Samira’s Embrace",
+    "bpm": 70,
+    "duration": 54.857125,
+    "stems": {
+      "foundation": "assets/score/L14-foundation.ogg",
+      "motion": "assets/score/L14-motion.ogg",
+      "tension": "assets/score/L14-tension.ogg",
+      "kitsune": "assets/score/L14-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L15",
+    "title": "Everything Worth Saving",
+    "bpm": 73,
+    "duration": 52.60275,
+    "stems": {
+      "foundation": "assets/score/L15-foundation.ogg",
+      "motion": "assets/score/L15-motion.ogg",
+      "tension": "assets/score/L15-tension.ogg",
+      "kitsune": "assets/score/L15-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L16",
+    "title": "Ninefold Resonance",
+    "bpm": 64,
+    "duration": 60.0,
+    "stems": {
+      "foundation": "assets/score/L16-foundation.ogg",
+      "motion": "assets/score/L16-motion.ogg",
+      "tension": "assets/score/L16-tension.ogg",
+      "kitsune": "assets/score/L16-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L17",
+    "title": "False Frequency",
+    "bpm": 89,
+    "duration": 43.14608333333333,
+    "stems": {
+      "foundation": "assets/score/L17-foundation.ogg",
+      "motion": "assets/score/L17-motion.ogg",
+      "tension": "assets/score/L17-tension.ogg",
+      "kitsune": "assets/score/L17-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L18",
+    "title": "Manufactured Reflections",
+    "bpm": 92,
+    "duration": 41.739125,
+    "stems": {
+      "foundation": "assets/score/L18-foundation.ogg",
+      "motion": "assets/score/L18-motion.ogg",
+      "tension": "assets/score/L18-tension.ogg",
+      "kitsune": "assets/score/L18-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L19",
+    "title": "Unbroken Truth",
+    "bpm": 95,
+    "duration": 40.42104166666667,
+    "stems": {
+      "foundation": "assets/score/L19-foundation.ogg",
+      "motion": "assets/score/L19-motion.ogg",
+      "tension": "assets/score/L19-tension.ogg",
+      "kitsune": "assets/score/L19-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L20",
+    "title": "Symbiotic Fracture",
+    "bpm": 86,
+    "duration": 44.65116666666667,
+    "stems": {
+      "foundation": "assets/score/L20-foundation.ogg",
+      "motion": "assets/score/L20-motion.ogg",
+      "tension": "assets/score/L20-tension.ogg",
+      "kitsune": "assets/score/L20-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L21",
+    "title": "Before Consciousness",
+    "bpm": 79,
+    "duration": 48.60758333333333,
+    "stems": {
+      "foundation": "assets/score/L21-foundation.ogg",
+      "motion": "assets/score/L21-motion.ogg",
+      "tension": "assets/score/L21-tension.ogg",
+      "kitsune": "assets/score/L21-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L22",
+    "title": "The Seventh Resonance",
+    "bpm": 82,
+    "duration": 46.82925,
+    "stems": {
+      "foundation": "assets/score/L22-foundation.ogg",
+      "motion": "assets/score/L22-motion.ogg",
+      "tension": "assets/score/L22-tension.ogg",
+      "kitsune": "assets/score/L22-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L23",
+    "title": "Incomplete Eternity",
+    "bpm": 85,
+    "duration": 45.176458333333336,
+    "stems": {
+      "foundation": "assets/score/L23-foundation.ogg",
+      "motion": "assets/score/L23-motion.ogg",
+      "tension": "assets/score/L23-tension.ogg",
+      "kitsune": "assets/score/L23-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  },
+  {
+    "id": "L24",
+    "title": "Thirteenth Dawn",
+    "bpm": 76,
+    "duration": 50.52633333333333,
+    "stems": {
+      "foundation": "assets/score/L24-foundation.ogg",
+      "motion": "assets/score/L24-motion.ogg",
+      "tension": "assets/score/L24-tension.ogg",
+      "kitsune": "assets/score/L24-kitsune.ogg"
+    },
+    "status": "PRODUCED original synthesized arrangement; listening review pending"
+  }
+]

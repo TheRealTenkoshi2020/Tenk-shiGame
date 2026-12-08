@@ -3,6 +3,10 @@ import { mountAtlas } from "@/game/atlas/mount";
 
 export function TenkoshiApp() {
   useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has("atlas")) {
+      window.location.replace("/odyssey/index.html");
+      return;
+    }
     try {
       return mountAtlas();
     } catch (error) {

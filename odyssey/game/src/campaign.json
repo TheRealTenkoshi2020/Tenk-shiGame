@@ -1,0 +1,5007 @@
+[
+  {
+    "id": "P01",
+    "title": "Seventeen",
+    "era": "teen",
+    "intro": "Before the city knew him, the world was concrete, scraped knuckles and the sound of wheels.",
+    "rooms": [
+      {
+        "id": "P01-1",
+        "name": "The curb",
+        "kind": "skate",
+        "objective": "Land three ollies at the painted practice marks",
+        "dialogue": [
+          "Tenkōshi: One more try. I know I can get this.",
+          "Tenkōshi: I keep landing too far forward. One more try. No one is keeping score but me."
+        ],
+        "art": "assets/rooms/P01-1.webp",
+        "width": 1757,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 640,
+            "y": 380,
+            "w": 180
+          },
+          {
+            "x": 1110,
+            "y": 365,
+            "w": 200
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 430,
+            "label": "Ollie mark 1",
+            "kind": "ollie"
+          },
+          {
+            "x": 720,
+            "y": 430,
+            "label": "Ollie mark 2",
+            "kind": "ollie"
+          },
+          {
+            "x": 1110,
+            "y": 430,
+            "label": "Ollie mark 3",
+            "kind": "ollie"
+          }
+        ],
+        "exit": 1682,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "The curb — Scuffed concrete, layers of wax on the curb, and an old crack mark out the route he has attempted a dozen times."
+        }
+      },
+      {
+        "id": "P01-2",
+        "name": "The bowl",
+        "kind": "skate",
+        "objective": "Ride through the three lines and land cleanly",
+        "dialogue": [
+          "Tenkōshi: The board does not care what anyone thinks of me.",
+          "Tenkōshi: There is a point where thinking about the trick gets in the way. You just feel where the board is."
+        ],
+        "art": "assets/rooms/P01-2.webp",
+        "width": 1800,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 640,
+            "y": 380,
+            "w": 180
+          },
+          {
+            "x": 1110,
+            "y": 365,
+            "w": 200
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 430,
+            "label": "Ollie mark 1",
+            "kind": "ollie"
+          },
+          {
+            "x": 720,
+            "y": 430,
+            "label": "Ollie mark 2",
+            "kind": "ollie"
+          },
+          {
+            "x": 1110,
+            "y": 430,
+            "label": "Ollie mark 3",
+            "kind": "ollie"
+          }
+        ],
+        "exit": 1725,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "The bowl — The bowl is empty except for wheel marks and the faint sound of someone tuning a radio beyond the fence."
+        }
+      },
+      {
+        "id": "P01-3",
+        "name": "The fence",
+        "kind": "talk",
+        "objective": "Speak with Rin beside the rail",
+        "dialogue": [
+          "Rin: You finally landed it?",
+          "Tenkōshi: Eventually. That counts.",
+          "Rin: You always say one more time.",
+          "Tenkōshi: And eventually one more time works."
+        ],
+        "art": "assets/rooms/P01-3.webp",
+        "width": 1043,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 604.9399999999999,
+            "y": 430,
+            "label": "Speak with Rin beside the rail",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 968,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "The fence — Rin waits near the fence, watching him return with his board under one arm."
+        }
+      },
+      {
+        "id": "P01-4",
+        "name": "The parking lot",
+        "kind": "talk",
+        "objective": "Meet Kaito at the Explorer",
+        "dialogue": [
+          "Kaito: Come on, man. We are leaving.",
+          "Narration: Five people, one ordinary journey.",
+          "Kaito: Come on. We can talk on the way.",
+          "Tenkōshi: Alright. Let me grab the board."
+        ],
+        "art": "assets/rooms/P01-4.webp",
+        "width": 1086,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 629.88,
+            "y": 430,
+            "label": "Meet Kaito at the Explorer",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1011,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "The parking lot — The early-2000s Explorer waits in the lot. Kaito, Aya, Rin and the unnamed coworker are the other occupants of the coming journey."
+        }
+      }
+    ],
+    "chapter": 0,
+    "after": [
+      "C00"
+    ]
+  },
+  {
+    "id": "P02",
+    "title": "The Architecture of Survival",
+    "era": "medical",
+    "intro": "The accident has happened. In the quiet between consciousness and sleep, the player observes the work that keeps Tenkōshi alive.",
+    "rooms": [
+      {
+        "id": "P02-1",
+        "name": "Intensive care",
+        "kind": "talk",
+        "objective": "Listen to the medical team",
+        "dialogue": [
+          "Ayame: He is still here. We need to find a way back to him.",
+          "Ayame: You do not have to answer. I am here.",
+          "Clinician: We are monitoring the response. There is no reliable prediction yet."
+        ],
+        "art": "assets/rooms/P02-1.webp",
+        "width": 994,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 576.52,
+            "y": 430,
+            "label": "Listen to the medical team",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 919,
+        "optional": {
+          "x": 218.68,
+          "label": "Personal observation",
+          "text": "Intensive care — There is no familiar horizon in the ICU. Only ventilation, intermittent voices and the soft rhythm of a monitor."
+        }
+      },
+      {
+        "id": "P02-2",
+        "name": "Research desk",
+        "kind": "match",
+        "objective": "Match the three neural response channels",
+        "dialogue": [
+          "Ayame: We are building a bridge, not replacing the person.",
+          "Ayame: A clean result is not proof that the person is recovering. We need to understand the signal and the person."
+        ],
+        "art": "assets/rooms/P02-2.webp",
+        "width": 1377,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 757.35,
+            "y": 430,
+            "label": "Compare signals",
+            "kind": "match"
+          }
+        ],
+        "exit": 1302,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Research desk — Ayame has separated her research notes into observed responses, unanswered questions and ideas that have not been tested."
+        }
+      },
+      {
+        "id": "P02-3",
+        "name": "Mesh chamber",
+        "kind": "sequence",
+        "objective": "Review the isolated diagnostic channels",
+        "dialogue": [
+          "Unknown process: Preserve host. Directive incomplete.",
+          "Ayame: The response is stable, but the origin of that command is not clear.",
+          "Ayame: That command was not part of my program. Preserve the log. Do not erase the original."
+        ],
+        "art": "assets/rooms/P02-3.webp",
+        "width": 1580,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 280.0,
+            "y": 430,
+            "label": "Channel A",
+            "kind": "sequence"
+          },
+          {
+            "x": 815.0,
+            "y": 430,
+            "label": "Channel B",
+            "kind": "sequence"
+          },
+          {
+            "x": 1350.0,
+            "y": 430,
+            "label": "Channel C",
+            "kind": "sequence"
+          }
+        ],
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "exit": 1505,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Mesh chamber — The red trace repeats a command that does not occur in the authored procedure. The experimental mesh was intended to bridge injured pathways."
+        }
+      },
+      {
+        "id": "P02-4",
+        "name": "Bedside",
+        "kind": "talk",
+        "objective": "Read Ayame’s note",
+        "dialogue": [
+          "Ayame: One signal. We can work with one signal.",
+          "Ayame: Even if all you can manage is one signal, that is somewhere we can begin."
+        ],
+        "art": "assets/rooms/P02-4.webp",
+        "width": 1123,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 651.3399999999999,
+            "y": 430,
+            "label": "Read Ayame’s note",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1048,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Bedside — A notebook is open beside the bed. Its last page is ordinary handwriting rather than technical notation."
+        }
+      }
+    ],
+    "chapter": 0,
+    "after": [
+      "C01"
+    ]
+  },
+  {
+    "id": "P03",
+    "title": "The First Step",
+    "era": "rehab",
+    "intro": "The familiar world must be learned again. This sequence is about effort, not passing a physical test.",
+    "rooms": [
+      {
+        "id": "P03-1",
+        "name": "Window light",
+        "kind": "match",
+        "objective": "Choose the matching visual target",
+        "dialogue": [
+          "Therapist: Take your time. You can repeat this as often as you need.",
+          "Tenkōshi: I know where it should be. Knowing and seeing are not the same right now.",
+          "Therapist: We can change the exercise. You tell me what you need."
+        ],
+        "art": "assets/rooms/P03-1.webp",
+        "width": 1371,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 754.0500000000001,
+            "y": 430,
+            "label": "Compare signals",
+            "kind": "match"
+          }
+        ],
+        "exit": 1296,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Window light — The window seems to divide into shapes that do not line up. The therapist gives him time to locate the matching object."
+        }
+      },
+      {
+        "id": "P03-2",
+        "name": "Parallel rails",
+        "kind": "rehab",
+        "objective": "Reach each rail marker at your own pace",
+        "dialogue": [
+          "Tenkōshi: I know what I want my feet to do. They do not yet know how.",
+          "Tenkōshi: My legs feel like someone else is operating them.",
+          "Therapist: A small movement is still a movement. Rest when you need to."
+        ],
+        "art": "assets/rooms/P03-2.webp",
+        "width": 1254,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 250,
+            "y": 430,
+            "label": "Rail marker 1",
+            "kind": "rehab"
+          },
+          {
+            "x": 490,
+            "y": 430,
+            "label": "Rail marker 2",
+            "kind": "rehab"
+          },
+          {
+            "x": 730,
+            "y": 430,
+            "label": "Rail marker 3",
+            "kind": "rehab"
+          }
+        ],
+        "exit": 1179,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Parallel rails — The polished rails have worn patches where countless hands have gripped them. There is no finish-line clock."
+        }
+      },
+      {
+        "id": "P03-3",
+        "name": "Practice table",
+        "kind": "sequence",
+        "objective": "Arrange the three communication cards",
+        "dialogue": [
+          "Ayame: One word. Then another. Nothing has to happen all at once.",
+          "Tenkōshi: I can hear the word in my head.",
+          "Ayame: Take as much time as you need. I am listening."
+        ],
+        "art": "assets/rooms/P03-3.webp",
+        "width": 1617,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 280.0,
+            "y": 430,
+            "label": "Channel A",
+            "kind": "sequence"
+          },
+          {
+            "x": 833.5,
+            "y": 430,
+            "label": "Channel B",
+            "kind": "sequence"
+          },
+          {
+            "x": 1387.0,
+            "y": 430,
+            "label": "Channel C",
+            "kind": "sequence"
+          }
+        ],
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "exit": 1542,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Practice table — Objects and simple words lie on the practice table. The purpose is communication, not speed."
+        }
+      },
+      {
+        "id": "P03-4",
+        "name": "The board",
+        "kind": "talk",
+        "objective": "Examine the old skateboard",
+        "dialogue": [
+          "Tenkōshi: Once this was the easiest thing in the world.",
+          "Ayame: And today that step was yours.",
+          "Tenkōshi: I never had to think about how to stand on it.",
+          "Ayame: You are learning a different relationship with movement. That does not erase the old one."
+        ],
+        "art": "assets/rooms/P03-4.webp",
+        "width": 950,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 551.0,
+            "y": 430,
+            "label": "Examine the old skateboard",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 875,
+        "optional": {
+          "x": 209.0,
+          "label": "Personal observation",
+          "text": "The board — His old board rests against the wall, scratched and unchanged while the person who rode it has been rebuilding himself."
+        }
+      }
+    ],
+    "chapter": 0,
+    "after": [
+      "C02"
+    ]
+  },
+  {
+    "id": "P04",
+    "title": "Becoming",
+    "era": "unbonded",
+    "intro": "Years pass. Recovery is not a straight line. Tenkōshi studies the system that has become part of his body.",
+    "rooms": [
+      {
+        "id": "P04-1",
+        "name": "Workbench",
+        "kind": "match",
+        "objective": "Compare a baseline with a changed setting",
+        "dialogue": [
+          "Tenkōshi: One change at a time. Otherwise I cannot tell what helped.",
+          "Tenkōshi: If I change everything at once, I learn nothing. I need to know what this body is actually doing."
+        ],
+        "art": "assets/rooms/P04-1.webp",
+        "width": 1408,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 774.4000000000001,
+            "y": 430,
+            "label": "Compare signals",
+            "kind": "match"
+          }
+        ],
+        "exit": 1333,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Workbench — The workbench carries handwritten dates beside each experiment. Improvements and failures are recorded with equal care."
+        }
+      },
+      {
+        "id": "P04-2",
+        "name": "Training room",
+        "kind": "practice",
+        "objective": "Practice a jump, a guard and a controlled pulse",
+        "dialogue": [
+          "Tenkōshi: If I cannot stop the movement, it is not control.",
+          "Tenkōshi: A stronger signal means nothing if I cannot stop it. Begin slowly. Repeat the part that failed."
+        ],
+        "art": "assets/rooms/P04-2.webp",
+        "width": 1641,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1431,
+            "y": 430,
+            "label": "Finish practice",
+            "kind": "practice"
+          }
+        ],
+        "exit": 1566,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Training room — The training mat is scuffed from repeated attempts. The practice targets measure control rather than strength."
+        }
+      },
+      {
+        "id": "P04-3",
+        "name": "Night laboratory",
+        "kind": "sequence",
+        "objective": "Restore three diagnostic records in order",
+        "dialogue": [
+          "Tenkōshi: The red process is not mine. I need to keep its records separate.",
+          "Tenkōshi: It can report a signal. It does not get to define what I am."
+        ],
+        "art": "assets/rooms/P04-3.webp",
+        "width": 1444,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 280.0,
+            "y": 430,
+            "label": "Channel A",
+            "kind": "sequence"
+          },
+          {
+            "x": 747.0,
+            "y": 430,
+            "label": "Channel B",
+            "kind": "sequence"
+          },
+          {
+            "x": 1214.0,
+            "y": 430,
+            "label": "Channel C",
+            "kind": "sequence"
+          }
+        ],
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "exit": 1369,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Night laboratory — A hostile red diagnostic trace persists behind otherwise normal readings. Its instruction is not a personal thought."
+        }
+      },
+      {
+        "id": "P04-4",
+        "name": "A distant voice",
+        "kind": "talk",
+        "objective": "Read the first messages from Himebiari",
+        "dialogue": [
+          "Himebiari: You do not have to make it sound easier than it is.",
+          "Tenkōshi: I can start with the truth.",
+          "Himebiari: What were you doing before I interrupted?",
+          "Tenkōshi: Trying to make sense of an old result. Talking to you is a useful change of subject."
+        ],
+        "art": "assets/rooms/P04-4.webp",
+        "width": 987,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 572.4599999999999,
+            "y": 430,
+            "label": "Read the first messages from Himebiari",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 912,
+        "optional": {
+          "x": 217.14000000000001,
+          "label": "Personal observation",
+          "text": "A distant voice — A late-night text conversation remains open. Several years have passed since the crash; the relationship is beginning online."
+        }
+      }
+    ],
+    "chapter": 0,
+    "after": []
+  },
+  {
+    "id": "P05",
+    "title": "The City Before the Bond",
+    "era": "unbonded",
+    "intro": "He has rebuilt much of his life, but the experimental mesh still contains unanswered questions. Himebiari knows him online; they have not met in person.",
+    "rooms": [
+      {
+        "id": "P05-1",
+        "name": "Apartment",
+        "kind": "talk",
+        "objective": "Review a message and a work note",
+        "dialogue": [
+          "Himebiari: Tell me when you are back.",
+          "Tenkōshi: I will.",
+          "Tenkōshi: I should stop treating every quiet hour as another experiment.",
+          "Himebiari: Then take one. You can tell me about the rest later."
+        ],
+        "art": "assets/rooms/P05-1.webp",
+        "width": 1105,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 640.9,
+            "y": 430,
+            "label": "Review a message and a work note",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1030,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Apartment — The apartment contains ordinary traces of a life not defined solely by the mesh: a cup, a jacket, a notebook and an unread message."
+        }
+      },
+      {
+        "id": "P05-2",
+        "name": "Service stairs",
+        "kind": "climb",
+        "objective": "Reach the elevated maintenance access",
+        "dialogue": [
+          "Tenkōshi: A city built to keep people moving rarely asks where they want to go.",
+          "Tenkōshi: They built the stairs for the people who keep the lifts moving. Nobody put a window here."
+        ],
+        "art": "assets/rooms/P05-2.webp",
+        "width": 2118,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 318,
+            "y": 360,
+            "w": 200
+          },
+          {
+            "x": 598,
+            "y": 300,
+            "w": 226
+          },
+          {
+            "x": 878,
+            "y": 260,
+            "w": 200
+          },
+          {
+            "x": 1158,
+            "y": 205,
+            "w": 226
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1263,
+            "y": 205,
+            "label": "Elevated relay",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 2043,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Service stairs — Public routes climb above service routes, turning the same city into two very different experiences."
+        }
+      },
+      {
+        "id": "P05-3",
+        "name": "Training alley",
+        "kind": "combat",
+        "objective": "Disable the malfunctioning maintenance drone",
+        "dialogue": [
+          "Tenkōshi: This is a machine, not a person. Shut it down without destroying everything around it.",
+          "Tenkōshi: It has a faulty instruction. Shut down the machine and leave the rest of the street alone."
+        ],
+        "art": "assets/rooms/P05-3.webp",
+        "width": 1781,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 400,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 1341,
+            "y": 325,
+            "w": 170
+          }
+        ],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 801.45,
+            "type": "sentinel"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 1591,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1706,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Training alley — The malfunctioning drone repeatedly follows a damaged route. The nearby maintenance panel identifies it as equipment, not a human target."
+        }
+      },
+      {
+        "id": "P05-4",
+        "name": "Street threshold",
+        "kind": "talk",
+        "objective": "Check the anomalous public display",
+        "dialogue": [
+          "Mesh diagnostic: External signature match. Source unidentified.",
+          "Tenkōshi: That is not my transmission.",
+          "Tenkōshi: I did not send that. If something answered, I need to know what it thought it was answering."
+        ],
+        "art": "assets/rooms/P05-4.webp",
+        "width": 1024,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 593.92,
+            "y": 430,
+            "label": "Check the anomalous public display",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 949,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Street threshold — A public display holds a face for an instant longer than its normal refresh interval. The local diagnostic has no matching request."
+        }
+      }
+    ],
+    "chapter": 0,
+    "after": []
+  },
+  {
+    "id": "L01",
+    "title": "The City That Watches",
+    "era": "unbonded",
+    "intro": "A public display answers a signal Tenkōshi never sent. The lower city denies anything happened. Find evidence beyond the corporate network.",
+    "rooms": [
+      {
+        "id": "L01-1",
+        "name": "Residential alley",
+        "kind": "talk",
+        "objective": "Read the damaged street terminal",
+        "dialogue": [
+          "Tenkōshi: The timestamp is ahead of the broadcast. Someone prepared my face before I arrived.",
+          "Tenkōshi: The timestamp is already there. Someone prepared that image before I walked underneath it."
+        ],
+        "art": "assets/rooms/L01-1.webp",
+        "width": 957,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 555.06,
+            "y": 430,
+            "label": "Read the damaged street terminal",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 882,
+        "optional": {
+          "x": 210.54,
+          "label": "Personal observation",
+          "text": "Residential alley — A corroded drain reflects a corporate display. For one instant the recorded image and its reflection disagree."
+        }
+      },
+      {
+        "id": "L01-2",
+        "name": "Maintenance market",
+        "kind": "rescue",
+        "objective": "Restore shelter access, then speak to the worker",
+        "dialogue": [
+          "Worker: They closed the shelter after our cards stopped working. I saw the display change too.",
+          "Tenkōshi: Take the service passage.",
+          "Worker: Yesterday my access card worked. Today the terminal says I was never assigned one.",
+          "Tenkōshi: Keep the card. I will see whether the local relay can open the door."
+        ],
+        "art": "assets/rooms/L01-2.webp",
+        "width": 1780,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 1155,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 430,
+            "label": "Release control",
+            "kind": "inspect"
+          },
+          {
+            "x": 1220,
+            "y": 340,
+            "label": "Shelter access",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1705,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Maintenance market — A worker has improvised a shelter from discarded panels. A registry error has locked the official shelter door."
+        }
+      },
+      {
+        "id": "L01-3",
+        "name": "Drainage crossing",
+        "kind": "climb",
+        "objective": "Reach the independent relay above the waterline",
+        "dialogue": [
+          "Tenkōshi: A local copy. Something the network cannot rewrite.",
+          "Tenkōshi: Two clocks, two records. If one changes, the difference itself tells us something."
+        ],
+        "art": "assets/rooms/L01-3.webp",
+        "width": 2223,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 290,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 570,
+            "y": 290,
+            "w": 226
+          },
+          {
+            "x": 850,
+            "y": 235,
+            "w": 200
+          },
+          {
+            "x": 1130,
+            "y": 295,
+            "w": 226
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1235,
+            "y": 295,
+            "label": "Elevated relay",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 2148,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Drainage crossing — The independent relay stands above the flood line. Its physical clock has not synchronized to the corporate network."
+        }
+      },
+      {
+        "id": "L01-4",
+        "name": "Transit plaza",
+        "kind": "combat",
+        "objective": "Recover the dispatch record from the security patrol",
+        "dialogue": [
+          "Tenkōshi: The freight line. That is a direction, not an explanation.",
+          "Tenkōshi: I have a route, not a suspect. Follow the evidence before deciding what it means."
+        ],
+        "art": "assets/rooms/L01-4.webp",
+        "width": 1886,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 400,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 1446,
+            "y": 325,
+            "w": 170
+          }
+        ],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 848.7,
+            "type": "drone"
+          },
+          {
+            "x": 1169.3200000000002,
+            "type": "enforcer"
+          },
+          {
+            "x": 1489.94,
+            "type": "turret"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 1696,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1811,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Transit plaza — An old dispatch printer preserves the route even after the display is erased. The freight line is the next independently verifiable lead."
+        }
+      }
+    ],
+    "chapter": 1,
+    "after": [
+      "C03"
+    ]
+  },
+  {
+    "id": "L02",
+    "title": "Rustline Crossing",
+    "era": "unbonded",
+    "intro": "The anomaly's timestamp matches a freight manifest. A worker has been erased from the registry while still on shift.",
+    "rooms": [
+      {
+        "id": "L02-1",
+        "name": "Freight yard",
+        "kind": "search",
+        "objective": "Find the discarded shift record and the locker tag",
+        "dialogue": [
+          "Worker log: The registry says I never worked here. My boots are still in the locker.",
+          "Tenkōshi: A change in a database cannot turn someone into a machine part. Copy both records."
+        ],
+        "art": "assets/rooms/L02-1.webp",
+        "width": 1814,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 265,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 340,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1237,
+            "y": 430,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1739,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Freight yard — The shift record names a worker whose locker still contains ordinary belongings, despite the registry no longer recognizing that person."
+        }
+      },
+      {
+        "id": "L02-2",
+        "name": "Moving carriage",
+        "kind": "moving",
+        "objective": "Cross the service carriage and recover its telemetry",
+        "dialogue": [
+          "Tenkōshi: The carriage did not forget where it went.",
+          "Tenkōshi: The old machine does not know which history it was supposed to forget."
+        ],
+        "art": "assets/rooms/L02-2.webp",
+        "width": 2157,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 425,
+            "y": 365,
+            "w": 180,
+            "moving": true,
+            "phase": 0.0,
+            "range": 80
+          },
+          {
+            "x": 845,
+            "y": 330,
+            "w": 180,
+            "moving": true,
+            "phase": 1.9,
+            "range": 80
+          },
+          {
+            "x": 1265,
+            "y": 365,
+            "w": 180,
+            "moving": true,
+            "phase": 3.8,
+            "range": 80
+          }
+        ],
+        "gaps": [
+          [
+            440,
+            590
+          ],
+          [
+            860,
+            1010
+          ],
+          [
+            1280,
+            1430
+          ]
+        ],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1907,
+            "y": 430,
+            "label": "Service access",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 2082,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Moving carriage — The carriage shudders across the freight track. Local telemetry is stamped by an isolated controller."
+        }
+      },
+      {
+        "id": "L02-3",
+        "name": "Control gantry",
+        "kind": "sequence",
+        "objective": "Route the independent dispatch channels",
+        "dialogue": [
+          "Mesh diagnostic: Dispatch history restored.",
+          "Tenkōshi: I need the original sequence, not the neatest-looking one."
+        ],
+        "art": "assets/rooms/L02-3.webp",
+        "width": 1580,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 280.0,
+            "y": 430,
+            "label": "Channel A",
+            "kind": "sequence"
+          },
+          {
+            "x": 815.0,
+            "y": 430,
+            "label": "Channel B",
+            "kind": "sequence"
+          },
+          {
+            "x": 1350.0,
+            "y": 430,
+            "label": "Channel C",
+            "kind": "sequence"
+          }
+        ],
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "exit": 1505,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Control gantry — Three dispatch circuits can be routed independently. Their order matters because the local copies must survive the central purge."
+        }
+      },
+      {
+        "id": "L02-4",
+        "name": "Relay tower",
+        "kind": "combat",
+        "objective": "Secure the transmission before the purge",
+        "dialogue": [
+          "Tenkōshi: The next relay is above the public cameras.",
+          "Tenkōshi: The next signal is above us. We can get there without asking permission from the same network that erased the worker."
+        ],
+        "art": "assets/rooms/L02-4.webp",
+        "width": 1923,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 400,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 1483,
+            "y": 325,
+            "w": 170
+          }
+        ],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 865.35,
+            "type": "enforcer"
+          },
+          {
+            "x": 1192.26,
+            "type": "turret"
+          },
+          {
+            "x": 1519.17,
+            "type": "sentinel"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 1733,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1848,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Relay tower — The recovered transmission points toward the rooftops, where municipal surveillance loses sight of private receivers."
+        }
+      }
+    ],
+    "chapter": 1,
+    "after": [
+      "C04"
+    ]
+  },
+  {
+    "id": "L03",
+    "title": "Above the Blind Spots",
+    "era": "unbonded",
+    "intro": "The route climbs through the roofs of the lower city. From here its polished upper districts become visible.",
+    "rooms": [
+      {
+        "id": "L03-1",
+        "name": "Fire escapes",
+        "kind": "climb",
+        "objective": "Reach the rooftop receiver",
+        "dialogue": [
+          "Tenkōshi: The city looks clean from a distance.",
+          "Tenkōshi: From up here the city almost looks peaceful. Only if you are too far away to hear the machinery."
+        ],
+        "art": "assets/rooms/L03-1.webp",
+        "width": 2211,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 290,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 570,
+            "y": 290,
+            "w": 226
+          },
+          {
+            "x": 850,
+            "y": 235,
+            "w": 200
+          },
+          {
+            "x": 1130,
+            "y": 295,
+            "w": 226
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1235,
+            "y": 295,
+            "label": "Elevated relay",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 2136,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Fire escapes — A fire escape rattles in the wind. Across the street, corporate towers rise above a maintenance district built from older structures."
+        }
+      },
+      {
+        "id": "L03-2",
+        "name": "Roof gardens",
+        "kind": "talk",
+        "objective": "Inspect the garden and listen to its caretaker",
+        "dialogue": [
+          "Caretaker: They condemned the building, but the plants do not know that.",
+          "Tenkōshi: Not everything obeys a directive.",
+          "Caretaker: They can close the stairwell. They cannot make a seed read a demolition order.",
+          "Tenkōshi: Keep growing them."
+        ],
+        "art": "assets/rooms/L03-2.webp",
+        "width": 1074,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 622.92,
+            "y": 430,
+            "label": "Inspect the garden and listen to its caretaker",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 999,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Roof gardens — A caretaker waters a garden on a roof marked for demolition. The plants have survived several abandoned redevelopment notices."
+        }
+      },
+      {
+        "id": "L03-3",
+        "name": "Billboard scaffold",
+        "kind": "moving",
+        "objective": "Cross the maintenance lifts to the blind spot",
+        "dialogue": [
+          "Mesh diagnostic: Independent receiver available.",
+          "Tenkōshi: The illusion has a service entrance. There is always something holding it up."
+        ],
+        "art": "assets/rooms/L03-3.webp",
+        "width": 2237,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 425,
+            "y": 365,
+            "w": 180,
+            "moving": true,
+            "phase": 0.0,
+            "range": 80
+          },
+          {
+            "x": 845,
+            "y": 330,
+            "w": 180,
+            "moving": true,
+            "phase": 1.9,
+            "range": 80
+          },
+          {
+            "x": 1265,
+            "y": 365,
+            "w": 180,
+            "moving": true,
+            "phase": 3.8,
+            "range": 80
+          }
+        ],
+        "gaps": [
+          [
+            440,
+            590
+          ],
+          [
+            860,
+            1010
+          ],
+          [
+            1280,
+            1430
+          ]
+        ],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1987,
+            "y": 430,
+            "label": "Service access",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 2162,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Billboard scaffold — The billboard scaffold is an unadvertised route around surveillance. It exposes the machinery behind the city’s flawless public images."
+        }
+      },
+      {
+        "id": "L03-4",
+        "name": "Observation tower",
+        "kind": "search",
+        "objective": "Retrieve two matching signature records",
+        "dialogue": [
+          "Tenkōshi: I remember waiting for a call on a night like this.",
+          "Narration: The memory that follows is the day Ayame died.",
+          "Tenkōshi: I remember standing still while the whole world continued. I need to go back to her research."
+        ],
+        "art": "assets/rooms/L03-4.webp",
+        "width": 1770,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 1150,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 430,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1215,
+            "y": 340,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1695,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Observation tower — The two receiver logs carry the same unfamiliar signature. The distant ring of a telephone recalls Ayame’s sudden death."
+        }
+      }
+    ],
+    "chapter": 1,
+    "after": [
+      "C05"
+    ]
+  },
+  {
+    "id": "L04",
+    "title": "Checkpoint Nine",
+    "era": "unbonded",
+    "intro": "After the news of Ayame's death, Tenkōshi follows the mesh signature through corporate security and returns to her study.",
+    "rooms": [
+      {
+        "id": "L04-1",
+        "name": "Inspection concourse",
+        "kind": "search",
+        "objective": "Collect the scanner record and an access code",
+        "dialogue": [
+          "Registry: Unauthorized neural interfaces must be surrendered.",
+          "Tenkōshi: I need to understand what they are seeing.",
+          "Tenkōshi: That signature predates this checkpoint. My mother’s notes might be the only honest record left."
+        ],
+        "art": "assets/rooms/L04-1.webp",
+        "width": 1888,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 265,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 340,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1274,
+            "y": 430,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1813,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Inspection concourse — The scanner tags experimental interfaces as unregistered equipment. Its record contains a signature older than the current corporate database."
+        }
+      },
+      {
+        "id": "L04-2",
+        "name": "Service bypass",
+        "kind": "sequence",
+        "objective": "Restore the service door controls",
+        "dialogue": [
+          "Tenkōshi: Mom's records might explain this.",
+          "Tenkōshi: Use the service route. I do not need to destroy the whole checkpoint to get through it."
+        ],
+        "art": "assets/rooms/L04-2.webp",
+        "width": 1611,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 280.0,
+            "y": 430,
+            "label": "Channel A",
+            "kind": "sequence"
+          },
+          {
+            "x": 830.5,
+            "y": 430,
+            "label": "Channel B",
+            "kind": "sequence"
+          },
+          {
+            "x": 1381.0,
+            "y": 430,
+            "label": "Channel C",
+            "kind": "sequence"
+          }
+        ],
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "exit": 1536,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Service bypass — A service bypass is designed for emergency egress rather than citizen surveillance. Its local circuit has a separate authentication path."
+        }
+      },
+      {
+        "id": "L04-3",
+        "name": "Warden arena",
+        "kind": "boss",
+        "objective": "Disable the checkpoint Warden in three phases",
+        "dialogue": [
+          "Tenkōshi: I am not handing over my identity to a scanner.",
+          "Tenkōshi: Watch its posture. Wait for the opening. Do not fight the part of the machine that is already moving away."
+        ],
+        "art": "assets/rooms/L04-3.webp",
+        "width": 1144,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 514.8000000000001,
+            "type": "warden"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 954,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1069,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Warden arena — The Warden protects the last barrier. Its distinct attack phases are evidence of escalating security, not a change in the story’s ultimate antagonist."
+        }
+      },
+      {
+        "id": "L04-4",
+        "name": "Ayame’s study",
+        "kind": "download",
+        "objective": "Examine her notebook, chair and workstation, then download the code",
+        "dialogue": [
+          "Tenkōshi: Her chair is still here. Her work is still here.",
+          "Computer: Local archive located. Transfer to neural interface requested.",
+          "Tenkōshi: Download it.",
+          "Tenkōshi: I keep expecting her to come back into this room.",
+          "Tenkōshi: The work is still here. I need to see what she left unfinished. The choice to transfer it is mine."
+        ],
+        "art": "assets/rooms/L04-4.webp",
+        "width": 1147,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 260,
+            "y": 430,
+            "label": "Research notebook",
+            "kind": "inspect"
+          },
+          {
+            "x": 520,
+            "y": 430,
+            "label": "Empty chair",
+            "kind": "inspect"
+          },
+          {
+            "x": 957,
+            "y": 430,
+            "label": "Ayame’s computer",
+            "kind": "download"
+          }
+        ],
+        "exit": 1072,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Ayame’s study — The study has not changed in the way a person expects a room to change after loss. Her chair, notes and workstation are still here."
+        }
+      }
+    ],
+    "chapter": 1,
+    "after": [
+      "C06"
+    ]
+  },
+  {
+    "id": "L05",
+    "title": "Glass Above the Rust",
+    "era": "unbonded",
+    "intro": "After the download, an unfamiliar process is present in the mesh. Its purpose is not yet understood.",
+    "rooms": [
+      {
+        "id": "L05-1",
+        "name": "Skybridge",
+        "kind": "climb",
+        "objective": "Cross the elevated maintenance route",
+        "dialogue": [
+          "Tenkōshi: I copied the code. Then the terminal went dark.",
+          "Tenkōshi: The code is in the mesh. That does not mean I understand what happened in her study."
+        ],
+        "art": "assets/rooms/L05-1.webp",
+        "width": 2285,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 290,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 570,
+            "y": 290,
+            "w": 226
+          },
+          {
+            "x": 850,
+            "y": 235,
+            "w": 200
+          },
+          {
+            "x": 1130,
+            "y": 295,
+            "w": 226
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1235,
+            "y": 295,
+            "label": "Elevated relay",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 2210,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Skybridge — The elevated bridge crosses a city designed to separate those who see the skyline from those who maintain it."
+        }
+      },
+      {
+        "id": "L05-2",
+        "name": "Public plaza",
+        "kind": "talk",
+        "objective": "Read the upper district access notice",
+        "dialogue": [
+          "Notice: Verified citizens only. Maintenance staff use the service entrance.",
+          "Tenkōshi: Every immaculate surface is somebody’s work. They have built a city that refuses to acknowledge the hands that keep it alive."
+        ],
+        "art": "assets/rooms/L05-2.webp",
+        "width": 938,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 544.04,
+            "y": 430,
+            "label": "Read the upper district access notice",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 863,
+        "optional": {
+          "x": 206.36,
+          "label": "Personal observation",
+          "text": "Public plaza — A polished directory divides visitors into categories. The maintenance entrance is listed in small print."
+        }
+      },
+      {
+        "id": "L05-3",
+        "name": "Service galleries",
+        "kind": "search",
+        "objective": "Compare the two registry copies",
+        "dialogue": [
+          "Tenkōshi: The people who maintain the view never get to enjoy it.",
+          "Mesh diagnostic: Imported code is present. Communication has not been authorized.",
+          "Tenkōshi: Then it remains an observation until I decide otherwise."
+        ],
+        "art": "assets/rooms/L05-3.webp",
+        "width": 1801,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 265,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 340,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1230,
+            "y": 430,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1726,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Service galleries — Two copies of the same registry disagree about an imported process. Neither is sufficient to identify it."
+        }
+      },
+      {
+        "id": "L05-4",
+        "name": "Private atrium",
+        "kind": "talk",
+        "objective": "Allow the imported process to request communication",
+        "dialogue": [
+          "Mesh diagnostic: Imported process requests communication.",
+          "Tenkōshi: All right. Let's find out what you are.",
+          "Tenkōshi: I will listen. I am not giving you permission to decide for me."
+        ],
+        "art": "assets/rooms/L05-4.webp",
+        "width": 1024,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 593.92,
+            "y": 430,
+            "label": "Allow the imported process to request communication",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 949,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Private atrium — The atrium offers a quiet physical space. An unfamiliar process requests an opportunity to communicate; it has not yet been accepted."
+        }
+      }
+    ],
+    "chapter": 2,
+    "after": [
+      "C07"
+    ]
+  },
+  {
+    "id": "L06",
+    "title": "The Weight of Compliance",
+    "era": "bonded",
+    "intro": "The bond has been accepted. For the first time a second consciousness can help him navigate, but his choices remain his own.",
+    "rooms": [
+      {
+        "id": "L06-1",
+        "name": "Registry entrance",
+        "kind": "resonance",
+        "objective": "Toggle Source aura (Q or Aura), then interact with the resonance gate. Turn it off again whenever you wish.",
+        "dialogue": [
+          "Samira: I can show you the pattern. You decide what to do with it.",
+          "Samira: I have existed beyond the oldest record in your world. I come from the Source, where everything began.",
+          "Samira: But that tiny thing you just did — could you show me again? I have never experienced it quite like you do.",
+          "Tenkōshi: You can be here without using your power. I will choose when we manifest.",
+          "Samira: Then choose. I am still here when the light is quiet.",
+          "Samira: I can be here without being visible. The aura is an action, not the whole of who I am.",
+          "Tenkōshi: Then I can call on it and set it aside."
+        ],
+        "art": "assets/rooms/L06-1.webp",
+        "width": 1312,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 760.9599999999999,
+            "y": 430,
+            "label": "Harmonic gate",
+            "kind": "resonance"
+          }
+        ],
+        "exit": 1237,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Registry entrance — The registry gate responds to a combined signature, a capability that did not exist in Tenkōshi before the bond."
+        }
+      },
+      {
+        "id": "L06-2",
+        "name": "Records stacks",
+        "kind": "search",
+        "objective": "Locate two independent identity entries",
+        "dialogue": [
+          "Archivist: Paper does not change when the registry updates.",
+          "Archivist: It is not much, but it means the person still has a name somewhere.",
+          "Samira: Two independent records are more useful than a thousand copies of the same lie."
+        ],
+        "art": "assets/rooms/L06-2.webp",
+        "width": 1795,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 1162,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 430,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1227,
+            "y": 340,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1720,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Records stacks — A paper identity record sits beside a digital duplicate. The archivist has preserved both because the corporate database can be rewritten."
+        }
+      },
+      {
+        "id": "L06-3",
+        "name": "Scanning corridor",
+        "kind": "stealth",
+        "objective": "Cross during scanner cooldowns",
+        "dialogue": [
+          "Tenkōshi: We need evidence, not obedience.",
+          "Samira: The scanner rests between pulses.",
+          "Tenkōshi: Good. Let us spend less energy than it expects."
+        ],
+        "art": "assets/rooms/L06-3.webp",
+        "width": 1948,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1728,
+            "y": 430,
+            "label": "Verified passage",
+            "kind": "inspect"
+          }
+        ],
+        "scanners": [
+          {
+            "x": 410,
+            "phase": 0.0
+          },
+          {
+            "x": 800,
+            "phase": 1.4
+          },
+          {
+            "x": 1190,
+            "phase": 2.8
+          }
+        ],
+        "exit": 1873,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Scanning corridor — The scanning corridor cycles through visible pulses and short recovery intervals. It is possible to pass without treating every obstacle as an enemy."
+        }
+      },
+      {
+        "id": "L06-4",
+        "name": "Extraction hall",
+        "kind": "combat",
+        "objective": "Protect the copy until the route opens",
+        "dialogue": [
+          "Samira: The archive references a buried survey.",
+          "Tenkōshi: First I need to tell Himebiari.",
+          "Samira: I can show you the route the record suggests.",
+          "Tenkōshi: Before we follow it, I need to tell Himebiari why I am doing this."
+        ],
+        "art": "assets/rooms/L06-4.webp",
+        "width": 1861,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 400,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 1421,
+            "y": 325,
+            "w": 170
+          }
+        ],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 837.45,
+            "type": "enforcer"
+          },
+          {
+            "x": 1153.8200000000002,
+            "type": "turret"
+          },
+          {
+            "x": 1470.19,
+            "type": "sentinel"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 1671,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1786,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Extraction hall — The extracted survey describes infrastructure older than the city. It does not explain its origin."
+        }
+      }
+    ],
+    "chapter": 2,
+    "after": [
+      "C08"
+    ]
+  },
+  {
+    "id": "L07",
+    "title": "A Place Between Floors",
+    "era": "bonded",
+    "intro": "The pursuit pauses. Tenkōshi speaks with Himebiari rather than pretending he can promise safety.",
+    "rooms": [
+      {
+        "id": "L07-1",
+        "name": "Garden paths",
+        "kind": "talk",
+        "objective": "Sit beside the observation pool",
+        "dialogue": [
+          "Himebiari: You sound like you are measuring every word.",
+          "Tenkōshi: I can stand here without checking every reflection. That feels unfamiliar.",
+          "Samira: We do not have to make the quiet useful."
+        ],
+        "art": "assets/rooms/L07-1.webp",
+        "width": 969,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 562.02,
+            "y": 430,
+            "label": "Sit beside the observation pool",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 894,
+        "optional": {
+          "x": 213.18,
+          "label": "Personal observation",
+          "text": "Garden paths — The pool reflects moving clouds and a distant service gantry. There is no immediate threat in this room."
+        }
+      },
+      {
+        "id": "L07-2",
+        "name": "Observation gallery",
+        "kind": "search",
+        "objective": "Examine the skyline and the maintenance routes",
+        "dialogue": [
+          "Tenkōshi: I found something I cannot explain.",
+          "Tenkōshi: Same view, different lives. The architecture tells the truth even when the directory does not."
+        ],
+        "art": "assets/rooms/L07-2.webp",
+        "width": 1832,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 1181,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 430,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1246,
+            "y": 340,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1757,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Observation gallery — The observation gallery overlooks gardens reserved for verified citizens and the corridors underneath that sustain them."
+        }
+      },
+      {
+        "id": "L07-3",
+        "name": "Private terrace",
+        "kind": "talk",
+        "objective": "Tell Himebiari what is known and what is not",
+        "dialogue": [
+          "Himebiari: You do not have to promise nothing will go wrong.",
+          "Tenkōshi: I can promise I will tell you the truth.",
+          "Himebiari: Start with what you know. Then tell me what you are afraid might be true.",
+          "Tenkōshi: I will not turn those into the same thing."
+        ],
+        "art": "assets/rooms/L07-3.webp",
+        "width": 1055,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 611.9,
+            "y": 430,
+            "label": "Tell Himebiari what is known and what is not",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 980,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Private terrace — A private communication channel lets Tenkōshi speak without the district’s public surveillance interface."
+        }
+      },
+      {
+        "id": "L07-4",
+        "name": "Quiet departure",
+        "kind": "talk",
+        "objective": "Agree on the next action",
+        "dialogue": [
+          "Himebiari: Bring back an answer, not another silence.",
+          "Himebiari: I am not asking you to pretend this is safe. I am asking you not to shut me out.",
+          "Tenkōshi: I will keep you informed."
+        ],
+        "art": "assets/rooms/L07-4.webp",
+        "width": 1098,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 636.8399999999999,
+            "y": 430,
+            "label": "Agree on the next action",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1023,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Quiet departure — The next route is not a secret departure. Both people have had the opportunity to speak and ask questions."
+        }
+      }
+    ],
+    "chapter": 2,
+    "after": [
+      "C09"
+    ]
+  },
+  {
+    "id": "L08",
+    "title": "The Iron Audience",
+    "era": "bonded",
+    "intro": "The independent records identify a protected survey. The archive contains measurements the public city plan cannot explain.",
+    "rooms": [
+      {
+        "id": "L08-1",
+        "name": "Archive vault",
+        "kind": "search",
+        "objective": "Collect independent survey fragments",
+        "dialogue": [
+          "Samira: Two versions of the same foundation. Only one has actual measurements.",
+          "Samira: The measurements are older than the building surrounding us.",
+          "Tenkōshi: We need an independent copy."
+        ],
+        "art": "assets/rooms/L08-1.webp",
+        "width": 1826,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 265,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 340,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1243,
+            "y": 430,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1751,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Archive vault — The vault preserves an old foundation plan underneath a revised corporate survey. The discrepancies are structural rather than decorative."
+        }
+      },
+      {
+        "id": "L08-2",
+        "name": "Authentication chamber",
+        "kind": "match",
+        "objective": "Match the three verified survey signals",
+        "dialogue": [
+          "Tenkōshi: We are looking for consistency.",
+          "Tenkōshi: Check the values that actually agree. Do not fill the gaps just because the system expects a complete answer."
+        ],
+        "art": "assets/rooms/L08-2.webp",
+        "width": 1389,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 763.95,
+            "y": 430,
+            "label": "Compare signals",
+            "kind": "match"
+          }
+        ],
+        "exit": 1314,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Authentication chamber — The authentication chamber provides independent dates, geometric measurements and incomplete route markers."
+        }
+      },
+      {
+        "id": "L08-3",
+        "name": "Security lockdown",
+        "kind": "combat",
+        "objective": "Disable the patrol without losing the records",
+        "dialogue": [
+          "Samira: The old maintenance descent is below the eastern vault.",
+          "Samira: We can leave with what we have.",
+          "Tenkōshi: Then protect the record, not the corporation’s definition of ownership."
+        ],
+        "art": "assets/rooms/L08-3.webp",
+        "width": 1892,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 400,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 1452,
+            "y": 325,
+            "w": 170
+          }
+        ],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 851.4,
+            "type": "turret"
+          },
+          {
+            "x": 1173.04,
+            "type": "sentinel"
+          },
+          {
+            "x": 1494.68,
+            "type": "drone"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 1702,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1817,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Security lockdown — The lockdown prevents ordinary retrieval, but the copies are already stored locally. Destroying the archive would erase evidence."
+        }
+      },
+      {
+        "id": "L08-4",
+        "name": "Guardian hall",
+        "kind": "boss",
+        "objective": "Defeat the archive guardian",
+        "dialogue": [
+          "Tenkōshi: Leave the archive intact. We need to see the structure ourselves.",
+          "Tenkōshi: It is a door with a machine in front of it. Whatever waits underneath is a separate question."
+        ],
+        "art": "assets/rooms/L08-4.webp",
+        "width": 1125,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 506.25,
+            "type": "warden"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 935,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1050,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Guardian hall — The archive guardian protects the maintenance descent. Its defeat opens a physical route rather than revealing the source of the ancient signal."
+        }
+      }
+    ],
+    "chapter": 2,
+    "after": [
+      "C10"
+    ]
+  },
+  {
+    "id": "L09",
+    "title": "What the City Buried",
+    "era": "bonded",
+    "intro": "Below the city, municipal networks give way to corroded equipment and unfamiliar markings.",
+    "rooms": [
+      {
+        "id": "L09-1",
+        "name": "Storm drains",
+        "kind": "moving",
+        "objective": "Cross the rising maintenance platforms",
+        "dialogue": [
+          "Tenkōshi: The city sounds different down here.",
+          "Samira: The municipal network does not account for this branch.",
+          "Tenkōshi: Then the map is incomplete."
+        ],
+        "art": "assets/rooms/L09-1.webp",
+        "width": 2163,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 425,
+            "y": 365,
+            "w": 180,
+            "moving": true,
+            "phase": 0.0,
+            "range": 80
+          },
+          {
+            "x": 845,
+            "y": 330,
+            "w": 180,
+            "moving": true,
+            "phase": 1.9,
+            "range": 80
+          },
+          {
+            "x": 1265,
+            "y": 365,
+            "w": 180,
+            "moving": true,
+            "phase": 3.8,
+            "range": 80
+          }
+        ],
+        "gaps": [
+          [
+            440,
+            590
+          ],
+          [
+            860,
+            1010
+          ],
+          [
+            1280,
+            1430
+          ]
+        ],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1913,
+            "y": 430,
+            "label": "Service access",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 2088,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Storm drains — The storm drains carry the city’s water below its oldest documented construction. The platform machinery still responds to local controls."
+        }
+      },
+      {
+        "id": "L09-2",
+        "name": "Flooded passage",
+        "kind": "sequence",
+        "objective": "Open the drainage bypass",
+        "dialogue": [
+          "Samira: The mark appears on equipment older than the city.",
+          "Tenkōshi: Open it in the order the mechanism needs. We are guests in whatever this is."
+        ],
+        "art": "assets/rooms/L09-2.webp",
+        "width": 1586,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 280.0,
+            "y": 430,
+            "label": "Channel A",
+            "kind": "sequence"
+          },
+          {
+            "x": 818.0,
+            "y": 430,
+            "label": "Channel B",
+            "kind": "sequence"
+          },
+          {
+            "x": 1356.0,
+            "y": 430,
+            "label": "Channel C",
+            "kind": "sequence"
+          }
+        ],
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "exit": 1511,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Flooded passage — The bypass preserves pressure instead of simply draining the passage. It was built to maintain a living system, not an arbitrary platform puzzle."
+        }
+      },
+      {
+        "id": "L09-3",
+        "name": "Abandoned workers’ room",
+        "kind": "search",
+        "objective": "Recover two original maintenance plates",
+        "dialogue": [
+          "Tenkōshi: Record it. We do not know what it means yet.",
+          "Samira: The pattern repeats. I do not yet know what it means.",
+          "Tenkōshi: Record the pattern. Leave the interpretation open."
+        ],
+        "art": "assets/rooms/L09-3.webp",
+        "width": 1949,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 265,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 340,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1304,
+            "y": 430,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1874,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Abandoned workers’ room — Two old maintenance plates share an unfamiliar geometric mark. The older one predates the city’s public foundation history."
+        }
+      },
+      {
+        "id": "L09-4",
+        "name": "Sealed shaft",
+        "kind": "climb",
+        "objective": "Follow the strengthening signal",
+        "dialogue": [
+          "Samira: It is not following municipal wiring.",
+          "Samira: The response is stronger here.",
+          "Tenkōshi: Stronger is not the same as hostile. Let us find out what is responding."
+        ],
+        "art": "assets/rooms/L09-4.webp",
+        "width": 2142,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 318,
+            "y": 360,
+            "w": 200
+          },
+          {
+            "x": 598,
+            "y": 300,
+            "w": 226
+          },
+          {
+            "x": 878,
+            "y": 260,
+            "w": 200
+          },
+          {
+            "x": 1158,
+            "y": 205,
+            "w": 226
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1263,
+            "y": 205,
+            "label": "Elevated relay",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 2067,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Sealed shaft — The sealed shaft amplifies a response that is independent of municipal transmission. It leads deeper into the machine district."
+        }
+      }
+    ],
+    "chapter": 3,
+    "after": [
+      "C11"
+    ]
+  },
+  {
+    "id": "L10",
+    "title": "The Heart of the Machine",
+    "era": "bonded",
+    "intro": "A dormant industrial machine continues to answer a signal after its creators have vanished.",
+    "rooms": [
+      {
+        "id": "L10-1",
+        "name": "Turbine hall",
+        "kind": "moving",
+        "objective": "Cross the timed service lifts",
+        "dialogue": [
+          "Samira: Its response depends on the pattern, not the corporation.",
+          "Tenkōshi: Something keeps choosing the next cycle. It reminds me of my own reconstruction."
+        ],
+        "art": "assets/rooms/L10-1.webp",
+        "width": 2200,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 425,
+            "y": 365,
+            "w": 180,
+            "moving": true,
+            "phase": 0.0,
+            "range": 80
+          },
+          {
+            "x": 845,
+            "y": 330,
+            "w": 180,
+            "moving": true,
+            "phase": 1.9,
+            "range": 80
+          },
+          {
+            "x": 1265,
+            "y": 365,
+            "w": 180,
+            "moving": true,
+            "phase": 3.8,
+            "range": 80
+          }
+        ],
+        "gaps": [
+          [
+            440,
+            590
+          ],
+          [
+            860,
+            1010
+          ],
+          [
+            1280,
+            1430
+          ]
+        ],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1950,
+            "y": 430,
+            "label": "Service access",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 2125,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Turbine hall — The turbines continue turning at intervals although the official operating records have long since stopped."
+        }
+      },
+      {
+        "id": "L10-2",
+        "name": "Cooling gallery",
+        "kind": "sequence",
+        "objective": "Restore the cooling bypass in order",
+        "dialogue": [
+          "Tenkōshi: It is keeping a path open. I know that feeling.",
+          "Samira: The machine is sustaining a pathway, not restoring the whole installation.",
+          "Tenkōshi: Sometimes continuity is enough."
+        ],
+        "art": "assets/rooms/L10-2.webp",
+        "width": 1623,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 280.0,
+            "y": 430,
+            "label": "Channel A",
+            "kind": "sequence"
+          },
+          {
+            "x": 836.5,
+            "y": 430,
+            "label": "Channel B",
+            "kind": "sequence"
+          },
+          {
+            "x": 1393.0,
+            "y": 430,
+            "label": "Channel C",
+            "kind": "sequence"
+          }
+        ],
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "exit": 1548,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Cooling gallery — The cooling circuit has an independent bypass. Proper sequencing avoids overloading an already fragile system."
+        }
+      },
+      {
+        "id": "L10-3",
+        "name": "Maintenance schematic",
+        "kind": "match",
+        "objective": "Compare the old and unfamiliar notations",
+        "dialogue": [
+          "Samira: Continuity is not the same as perfection.",
+          "Tenkōshi: Do not replace the unknown notation with our own labels. We may need the exact original later."
+        ],
+        "art": "assets/rooms/L10-3.webp",
+        "width": 1296,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 712.8000000000001,
+            "y": 430,
+            "label": "Compare signals",
+            "kind": "match"
+          }
+        ],
+        "exit": 1221,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Maintenance schematic — Two notations occupy the same schematic. One is recognizable engineering, the other a pattern with no agreed translation."
+        }
+      },
+      {
+        "id": "L10-4",
+        "name": "Power chamber",
+        "kind": "combat",
+        "objective": "Secure the route without overloading the machine",
+        "dialogue": [
+          "Tenkōshi: Someone lives farther in. Let's ask them.",
+          "Samira: There is activity ahead that is not machine telemetry.",
+          "Tenkōshi: Then we should ask the people who live there."
+        ],
+        "art": "assets/rooms/L10-4.webp",
+        "width": 1799,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 400,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 1359,
+            "y": 325,
+            "w": 170
+          }
+        ],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 809.5500000000001,
+            "type": "enforcer"
+          },
+          {
+            "x": 1115.38,
+            "type": "turret"
+          },
+          {
+            "x": 1421.21,
+            "type": "sentinel"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 1609,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1724,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Power chamber — The power chamber feeds a route toward inhabited service spaces. Its records lead to people rather than another sealed archive."
+        }
+      }
+    ],
+    "chapter": 3,
+    "after": [
+      "C12"
+    ]
+  },
+  {
+    "id": "L11",
+    "title": "Ink in the Dark",
+    "era": "bonded",
+    "intro": "An underground community has made a home from the infrastructure the city abandoned.",
+    "rooms": [
+      {
+        "id": "L11-1",
+        "name": "Inhabited alcove",
+        "kind": "talk",
+        "objective": "Speak to a resident",
+        "dialogue": [
+          "Resident: The pipes rattle all night. The children make up stories about them.",
+          "Resident: The city left this place behind. We did not.",
+          "Tenkōshi: I can see that."
+        ],
+        "art": "assets/rooms/L11-1.webp",
+        "width": 1117,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 647.8599999999999,
+            "y": 430,
+            "label": "Speak to a resident",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1042,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Inhabited alcove — A resident has made a small home in an old maintenance bay. Handmade furniture interrupts the uniform industrial architecture."
+        }
+      },
+      {
+        "id": "L11-2",
+        "name": "Art passage",
+        "kind": "search",
+        "objective": "Examine two drawings and the old wall",
+        "dialogue": [
+          "Tenkōshi: That reminds me of home.",
+          "Tenkōshi: The walls look different when someone decides they can belong to more than a company."
+        ],
+        "art": "assets/rooms/L11-2.webp",
+        "width": 1770,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 1150,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 430,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1215,
+            "y": 340,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1695,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Art passage — The paintings mix old industrial markings with the imagination of the children who grew up here."
+        }
+      },
+      {
+        "id": "L11-3",
+        "name": "Community table",
+        "kind": "talk",
+        "objective": "Listen to the story of the painted wall",
+        "dialogue": [
+          "Samira: They have made something here that the city did not provide.",
+          "Resident: We painted the things we wanted to see. It started with one wall.",
+          "Samira: A small decision can change the meaning of a large place."
+        ],
+        "art": "assets/rooms/L11-3.webp",
+        "width": 993,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 575.9399999999999,
+            "y": 430,
+            "label": "Listen to the story of the painted wall",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 918,
+        "optional": {
+          "x": 218.46,
+          "label": "Personal observation",
+          "text": "Community table — A community table holds scraps of paint, food and improvised repairs. It is a gathering place, not a checkpoint."
+        }
+      },
+      {
+        "id": "L11-4",
+        "name": "Rest room",
+        "kind": "talk",
+        "objective": "Recall the sparring memory",
+        "dialogue": [
+          "Tenkōshi: A little girl who never let me win. Or so she thought.",
+          "Tenkōshi: I remember her face when she thought she had finally beaten me. It was worth losing.",
+          "Samira: That was a different kind of victory."
+        ],
+        "art": "assets/rooms/L11-4.webp",
+        "width": 1036,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 600.88,
+            "y": 430,
+            "label": "Recall the sparring memory",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 961,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Rest room — The quiet room recalls a memory of Tsuyumi at eight years old, determined to win a sparring match."
+        }
+      }
+    ],
+    "chapter": 3,
+    "after": [
+      "C13"
+    ]
+  },
+  {
+    "id": "L12",
+    "title": "Echoes Below the Map",
+    "era": "bonded",
+    "intro": "The repeated marking becomes a coherent route beneath the documented foundations.",
+    "rooms": [
+      {
+        "id": "L12-1",
+        "name": "Cavern bridges",
+        "kind": "climb",
+        "objective": "Reach the first harmonic marking",
+        "dialogue": [
+          "Samira: This resembles a response, not a random echo.",
+          "Samira: The signal is coherent across separate surfaces.",
+          "Tenkōshi: Then we can compare them."
+        ],
+        "art": "assets/rooms/L12-1.webp",
+        "width": 2124,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 290,
+            "y": 360,
+            "w": 200
+          },
+          {
+            "x": 570,
+            "y": 300,
+            "w": 226
+          },
+          {
+            "x": 850,
+            "y": 260,
+            "w": 200
+          },
+          {
+            "x": 1130,
+            "y": 205,
+            "w": 226
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1235,
+            "y": 205,
+            "label": "Elevated relay",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 2049,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Cavern bridges — The cavern bridges connect structures whose materials have no obvious relationship to the city above."
+        }
+      },
+      {
+        "id": "L12-2",
+        "name": "Harmonic threshold",
+        "kind": "match",
+        "objective": "Match the three independent patterns",
+        "dialogue": [
+          "Tenkōshi: Same pattern, independent sources.",
+          "Tenkōshi: A match tells us something is related. It does not tell us everything about the relationship."
+        ],
+        "art": "assets/rooms/L12-2.webp",
+        "width": 1327,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 729.85,
+            "y": 430,
+            "label": "Compare signals",
+            "kind": "match"
+          }
+        ],
+        "exit": 1252,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Harmonic threshold — The threshold responds to independent harmonic patterns. No explanation appears simply because the patterns align."
+        }
+      },
+      {
+        "id": "L12-3",
+        "name": "Buried chamber",
+        "kind": "resonance",
+        "objective": "Open the resonant passage",
+        "dialogue": [
+          "Samira: The signal does not originate in the municipal transmitters.",
+          "Samira: This is familiar in a way I cannot yet explain.",
+          "Tenkōshi: We can return when we have more than a feeling."
+        ],
+        "art": "assets/rooms/L12-3.webp",
+        "width": 1410,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 817.8,
+            "y": 430,
+            "label": "Harmonic gate",
+            "kind": "resonance"
+          }
+        ],
+        "exit": 1335,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Buried chamber — The chamber’s access pattern responds to the shared signature when Source aura is active. It remains physically distinct from corporate technology."
+        }
+      },
+      {
+        "id": "L12-4",
+        "name": "Quiet retreat",
+        "kind": "talk",
+        "objective": "Choose to take the findings to the Sanctum",
+        "dialogue": [
+          "Tenkōshi: We need somewhere we can think.",
+          "Tenkōshi: The Sanctum. I need somewhere the city cannot keep interrupting our thoughts.",
+          "Samira: Yes. Let us take the record with us."
+        ],
+        "art": "assets/rooms/L12-4.webp",
+        "width": 1073,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 622.3399999999999,
+            "y": 430,
+            "label": "Choose to take the findings to the Sanctum",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 998,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Quiet retreat — The route back toward the sanctuary is open. The discovery does not require immediate escalation."
+        }
+      }
+    ],
+    "chapter": 3,
+    "after": [
+      "C14"
+    ]
+  },
+  {
+    "id": "L13",
+    "title": "The Threshold of Quiet",
+    "era": "bonded",
+    "intro": "The city's mechanical roar falls away as the pair approach the sanctuary.",
+    "rooms": [
+      {
+        "id": "L13-1",
+        "name": "Boundary tunnel",
+        "kind": "climb",
+        "objective": "Follow the sheltered path",
+        "dialogue": [
+          "Tenkōshi: I can finally hear something besides engines.",
+          "Tenkōshi: I had forgotten how much noise I was filtering out.",
+          "Samira: You can let the filters rest here."
+        ],
+        "art": "assets/rooms/L13-1.webp",
+        "width": 2161,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 290,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 570,
+            "y": 290,
+            "w": 226
+          },
+          {
+            "x": 850,
+            "y": 235,
+            "w": 200
+          },
+          {
+            "x": 1130,
+            "y": 295,
+            "w": 226
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1235,
+            "y": 295,
+            "label": "Elevated relay",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 2086,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Boundary tunnel — The tunnel absorbs the metallic noise of the city. Water and distant air movement become audible."
+        }
+      },
+      {
+        "id": "L13-2",
+        "name": "Water passage",
+        "kind": "search",
+        "objective": "Find two reflections without network interference",
+        "dialogue": [
+          "Samira: The noise is falling away.",
+          "Tenkōshi: That reflection belongs to the water. Not to a machine deciding what I should see."
+        ],
+        "art": "assets/rooms/L13-2.webp",
+        "width": 1844,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 1187,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 430,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1252,
+            "y": 340,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1769,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Water passage — The water reflects the surroundings without advertising or automated correction. Its motion does not respond to the network."
+        }
+      },
+      {
+        "id": "L13-3",
+        "name": "Shrine approach",
+        "kind": "talk",
+        "objective": "Pause beneath the quiet arch",
+        "dialogue": [
+          "Tenkōshi: For a moment, I would like not to need anything at all.",
+          "Samira: We do not have to perform here.",
+          "Tenkōshi: I want to remember what that feels like."
+        ],
+        "art": "assets/rooms/L13-3.webp",
+        "width": 1067,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 618.86,
+            "y": 430,
+            "label": "Pause beneath the quiet arch",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 992,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Shrine approach — The arch marks a boundary between urban infrastructure and a space that invites reflection."
+        }
+      },
+      {
+        "id": "L13-4",
+        "name": "Sanctum threshold",
+        "kind": "talk",
+        "objective": "Enter the sanctuary",
+        "dialogue": [
+          "Samira: Here we can speak carefully.",
+          "Tenkōshi: We came here to understand, not to win.",
+          "Samira: Then we can begin by listening."
+        ],
+        "art": "assets/rooms/L13-4.webp",
+        "width": 1110,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 643.8,
+            "y": 430,
+            "label": "Enter the sanctuary",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1035,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Sanctum threshold — The threshold opens into the Sanctum. Nothing demands combat, a password or proof of worth."
+        }
+      }
+    ],
+    "chapter": 4,
+    "after": [
+      "C15"
+    ]
+  },
+  {
+    "id": "L14",
+    "title": "The Sanctum",
+    "era": "bonded",
+    "intro": "Two consciousnesses share a system without surrendering their identities.",
+    "rooms": [
+      {
+        "id": "L14-1",
+        "name": "Entrance court",
+        "kind": "talk",
+        "objective": "Examine the threshold",
+        "dialogue": [
+          "Tenkōshi: Sometimes the circuits respond before I have words.",
+          "Tenkōshi: There are parts of this place that make the city look young.",
+          "Samira: Young things can still matter."
+        ],
+        "art": "assets/rooms/L14-1.webp",
+        "width": 1018,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 590.4399999999999,
+            "y": 430,
+            "label": "Examine the threshold",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 943,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Entrance court — The court holds old stone and unfamiliar light. Its detailed final design remains a creative production task."
+        }
+      },
+      {
+        "id": "L14-2",
+        "name": "Reflective waters",
+        "kind": "resonance",
+        "objective": "Align the two complementary signals",
+        "dialogue": [
+          "Samira: A connection does not erase the people connected by it.",
+          "Tenkōshi: When I feel you respond, I still need to know which choice is mine.",
+          "Samira: And I need my choices to remain mine."
+        ],
+        "art": "assets/rooms/L14-2.webp",
+        "width": 1441,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 835.78,
+            "y": 430,
+            "label": "Harmonic gate",
+            "kind": "resonance"
+          }
+        ],
+        "exit": 1366,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Reflective waters — Two complementary reflections retain separate outlines even when their harmonics overlap."
+        }
+      },
+      {
+        "id": "L14-3",
+        "name": "Central shrine",
+        "kind": "talk",
+        "objective": "Discuss the bond",
+        "dialogue": [
+          "Tenkōshi: I need my choices to remain mine.",
+          "Samira: And mine remain mine.",
+          "Samira: I am not smaller when you do not manifest the aura.",
+          "Tenkōshi: Nor am I less human when I choose to use it."
+        ],
+        "art": "assets/rooms/L14-3.webp",
+        "width": 1104,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 640.3199999999999,
+            "y": 430,
+            "label": "Discuss the bond",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1029,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Central shrine — The central shrine is a place to examine the bond rather than a mechanism that forces a merger."
+        }
+      },
+      {
+        "id": "L14-4",
+        "name": "Private alcove",
+        "kind": "talk",
+        "objective": "Rest before continuing",
+        "dialogue": [
+          "Tenkōshi: Two. Neither diminished.",
+          "Samira: I have watched so much begin. Yet I am still learning what a quiet moment means to you.",
+          "Tenkōshi: Then stay. We do not have to explain it."
+        ],
+        "art": "assets/rooms/L14-4.webp",
+        "width": 937,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 543.4599999999999,
+            "y": 430,
+            "label": "Rest before continuing",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 862,
+        "optional": {
+          "x": 206.14000000000001,
+          "label": "Personal observation",
+          "text": "Private alcove — The private alcove offers rest. The next action can wait until both are ready."
+        }
+      }
+    ],
+    "chapter": 4,
+    "after": [
+      "C16"
+    ]
+  },
+  {
+    "id": "L15",
+    "title": "A World Drawn by Hand",
+    "era": "bonded",
+    "intro": "A family memory asks Tenkōshi to express the pride he has always felt.",
+    "rooms": [
+      {
+        "id": "L15-1",
+        "name": "Memory gallery",
+        "kind": "search",
+        "objective": "Find two details in the unfinished picture",
+        "dialogue": [
+          "Mitensai: I changed the light. It did not feel right.",
+          "Tenkōshi: I used to look at what she made and think immediately of how to improve it. I should first see what she wanted to make."
+        ],
+        "art": "assets/rooms/L15-1.webp",
+        "width": 1875,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 265,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 340,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1267,
+            "y": 430,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1800,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Memory gallery — The unfinished artwork contains deliberate changes that differ from the first sketch. They are decisions, not mistakes."
+        }
+      },
+      {
+        "id": "L15-2",
+        "name": "Artwork room",
+        "kind": "match",
+        "objective": "Arrange the colors in the order she chose",
+        "dialogue": [
+          "Tenkōshi: Tell me why you changed it.",
+          "Mitensai: I changed that part because the other color felt wrong to me.",
+          "Tenkōshi: Show me how you decided."
+        ],
+        "art": "assets/rooms/L15-2.webp",
+        "width": 1438,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 790.9000000000001,
+            "y": 430,
+            "label": "Compare signals",
+            "kind": "match"
+          }
+        ],
+        "exit": 1363,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Artwork room — A set of colors records Mitensai’s chosen order. The player follows her decision instead of imposing a more symmetrical arrangement."
+        }
+      },
+      {
+        "id": "L15-3",
+        "name": "Family table",
+        "kind": "talk",
+        "objective": "Listen without correcting the artist",
+        "dialogue": [
+          "Mitensai: This one feels like mine.",
+          "Mitensai: I wanted it to look like something nobody had seen yet.",
+          "Tenkōshi: Then tell me about the world you saw while making it."
+        ],
+        "art": "assets/rooms/L15-3.webp",
+        "width": 931,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 539.98,
+            "y": 430,
+            "label": "Listen without correcting the artist",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 856,
+        "optional": {
+          "x": 204.82,
+          "label": "Personal observation",
+          "text": "Family table — At the family table, the artist’s explanation matters as much as the finished picture."
+        }
+      },
+      {
+        "id": "L15-4",
+        "name": "Gallery reflection",
+        "kind": "talk",
+        "objective": "Tell her what the work means",
+        "dialogue": [
+          "Tenkōshi: I am proud of you. You made something I could not have imagined.",
+          "Tenkōshi: I am proud of you, not because you made what I expected, but because you made something I never would have imagined."
+        ],
+        "art": "assets/rooms/L15-4.webp",
+        "width": 974,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 564.92,
+            "y": 430,
+            "label": "Tell her what the work means",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 899,
+        "optional": {
+          "x": 214.28,
+          "label": "Personal observation",
+          "text": "Gallery reflection — The painting is not a quest reward. It is a part of a person he loves and an opportunity to express pride."
+        }
+      }
+    ],
+    "chapter": 4,
+    "after": [
+      "C17"
+    ]
+  },
+  {
+    "id": "L16",
+    "title": "Nine Paths of Light",
+    "era": "bonded",
+    "intro": "Strength means being able to choose not to use it. Practice with Samira before a new interruption emerges.",
+    "rooms": [
+      {
+        "id": "L16-1",
+        "name": "Training court",
+        "kind": "practice",
+        "objective": "Practice jump, guard and pulse",
+        "dialogue": [
+          "Samira: Restraint before force.",
+          "Samira: Try the movement before the force.",
+          "Tenkōshi: If I can stop it when I choose, it is becoming useful."
+        ],
+        "art": "assets/rooms/L16-1.webp",
+        "width": 1622,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1412,
+            "y": 430,
+            "label": "Finish practice",
+            "kind": "practice"
+          }
+        ],
+        "exit": 1547,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Training court — The training court offers controlled practice without making danger the measure of progress."
+        }
+      },
+      {
+        "id": "L16-2",
+        "name": "Defense pathway",
+        "kind": "combat",
+        "objective": "Read the training construct's tells",
+        "dialogue": [
+          "Tenkōshi: I can wait for the opening.",
+          "Samira: You do not owe an attack to every movement.",
+          "Tenkōshi: Wait. See what it is actually doing."
+        ],
+        "art": "assets/rooms/L16-2.webp",
+        "width": 1725,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 400,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 1285,
+            "y": 325,
+            "w": 170
+          }
+        ],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 776.25,
+            "type": "enforcer"
+          },
+          {
+            "x": 1069.5,
+            "type": "turret"
+          },
+          {
+            "x": 1362.75,
+            "type": "sentinel"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 1535,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1650,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Defense pathway — The construct telegraphs an action before committing. Defense is a choice between movement and protection, not a requirement to absorb every strike."
+        }
+      },
+      {
+        "id": "L16-3",
+        "name": "Resonance chamber",
+        "kind": "resonance",
+        "objective": "Complete the harmonic gate",
+        "dialogue": [
+          "Samira: A stable rhythm leaves more options.",
+          "Samira: Call the light when you want it. I am still here when you do not.",
+          "Tenkōshi: That is the difference between a companion and a command."
+        ],
+        "art": "assets/rooms/L16-3.webp",
+        "width": 1348,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 781.8399999999999,
+            "y": 430,
+            "label": "Harmonic gate",
+            "kind": "resonance"
+          }
+        ],
+        "exit": 1273,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Resonance chamber — The harmonic gate requires a voluntary Source manifestation. Withdrawing the aura afterward does not sever the bond."
+        }
+      },
+      {
+        "id": "L16-4",
+        "name": "Interrupted trial",
+        "kind": "talk",
+        "objective": "Inspect the foreign signal",
+        "dialogue": [
+          "Samira: That did not originate here.",
+          "Tenkōshi: End the trial.",
+          "Tenkōshi: Stop the trial. I do not want to answer an unknown signal with more power.",
+          "Samira: Agreed. We will examine the interruption."
+        ],
+        "art": "assets/rooms/L16-4.webp",
+        "width": 1011,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 586.38,
+            "y": 430,
+            "label": "Inspect the foreign signal",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 936,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Interrupted trial — A foreign signal interrupts the controlled training pattern. Its origin is unverified."
+        }
+      }
+    ],
+    "chapter": 4,
+    "after": [
+      "C18"
+    ]
+  },
+  {
+    "id": "L17",
+    "title": "The Signal Beneath the Signal",
+    "era": "bonded",
+    "intro": "An explanation arrives too conveniently. Its source must be checked outside the compromised channel.",
+    "rooms": [
+      {
+        "id": "L17-1",
+        "name": "Relay neighborhood",
+        "kind": "search",
+        "objective": "Find the conflicting transmission and local log",
+        "dialogue": [
+          "Unknown signal: Your companion concealed the original directive.",
+          "Samira: It says the earlier signal was mine.",
+          "Tenkōshi: What does the isolated record say?"
+        ],
+        "art": "assets/rooms/L17-1.webp",
+        "width": 1949,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 265,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 340,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1304,
+            "y": 430,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1874,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Relay neighborhood — A transmission claims a familiar signature without a valid independent source. The local log contradicts it."
+        }
+      },
+      {
+        "id": "L17-2",
+        "name": "Verification hall",
+        "kind": "match",
+        "objective": "Match only the independent timestamps",
+        "dialogue": [
+          "Tenkōshi: Claims are not evidence.",
+          "Tenkōshi: If something wants my trust, it does not get it merely by sounding familiar.",
+          "Samira: That includes me."
+        ],
+        "art": "assets/rooms/L17-2.webp",
+        "width": 1302,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 716.1,
+            "y": 430,
+            "label": "Compare signals",
+            "kind": "match"
+          }
+        ],
+        "exit": 1227,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Verification hall — The verification hall preserves timestamps outside both the corporate system and Samira’s own channel."
+        }
+      },
+      {
+        "id": "L17-3",
+        "name": "Service grid",
+        "kind": "stealth",
+        "objective": "Avoid the compromised scanners",
+        "dialogue": [
+          "Samira: I can show you the disagreement, not demand trust.",
+          "Tenkōshi: Check what can be observed. Do not let the warning choose the whole route."
+        ],
+        "art": "assets/rooms/L17-3.webp",
+        "width": 1935,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1715,
+            "y": 430,
+            "label": "Verified passage",
+            "kind": "inspect"
+          }
+        ],
+        "scanners": [
+          {
+            "x": 410,
+            "phase": 0.0
+          },
+          {
+            "x": 800,
+            "phase": 1.4
+          },
+          {
+            "x": 1190,
+            "phase": 2.8
+          }
+        ],
+        "exit": 1860,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Service grid — Compromised scanners respond to a false signal. Their visible pulses remain a physical obstacle even when their messages are misleading."
+        }
+      },
+      {
+        "id": "L17-4",
+        "name": "Signal tower",
+        "kind": "combat",
+        "objective": "Recover the external route",
+        "dialogue": [
+          "Tenkōshi: We examine it. We do not obey it.",
+          "Samira: The transmission is trying to isolate us.",
+          "Tenkōshi: We will not reward it with certainty we do not have."
+        ],
+        "art": "assets/rooms/L17-4.webp",
+        "width": 1848,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 400,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 1408,
+            "y": 325,
+            "w": 170
+          }
+        ],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 831.6,
+            "type": "drone"
+          },
+          {
+            "x": 1145.76,
+            "type": "enforcer"
+          },
+          {
+            "x": 1459.92,
+            "type": "turret"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 1658,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1773,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Signal tower — The tower’s external route leads toward the reflection district. The message is designed to exploit fear, not simply to block access."
+        }
+      }
+    ],
+    "chapter": 5,
+    "after": [
+      "C19"
+    ]
+  },
+  {
+    "id": "L18",
+    "title": "The Mirror That Lies",
+    "era": "bonded",
+    "intro": "The hostile signal alters perception. Physical evidence becomes the only reliable route.",
+    "rooms": [
+      {
+        "id": "L18-1",
+        "name": "Reflection hall",
+        "kind": "match",
+        "objective": "Identify the physical return signal",
+        "dialogue": [
+          "Tenkōshi: One doorway has no shadow.",
+          "Tenkōshi: I see both of them.",
+          "Samira: The sensors disagree. Let us verify what remains when the projection is interrupted."
+        ],
+        "art": "assets/rooms/L18-1.webp",
+        "width": 1296,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 712.8000000000001,
+            "y": 430,
+            "label": "Compare signals",
+            "kind": "match"
+          }
+        ],
+        "exit": 1221,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Reflection hall — Two apparent paths occupy the same visual space. Only one has a corresponding physical return."
+        }
+      },
+      {
+        "id": "L18-2",
+        "name": "False-route gallery",
+        "kind": "sequence",
+        "objective": "Follow the verified relay order",
+        "dialogue": [
+          "Unknown signal: You already know she is lying.",
+          "Unknown signal: You already know what she is hiding.",
+          "Tenkōshi: You do not get to tell me what I know."
+        ],
+        "art": "assets/rooms/L18-2.webp",
+        "width": 1499,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 280.0,
+            "y": 430,
+            "label": "Channel A",
+            "kind": "sequence"
+          },
+          {
+            "x": 774.5,
+            "y": 430,
+            "label": "Channel B",
+            "kind": "sequence"
+          },
+          {
+            "x": 1269.0,
+            "y": 430,
+            "label": "Channel C",
+            "kind": "sequence"
+          }
+        ],
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "exit": 1424,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "False-route gallery — The gallery repeats a familiar scene with subtle changes. The independent relay order is the reliable guide."
+        }
+      },
+      {
+        "id": "L18-3",
+        "name": "Interference corridor",
+        "kind": "stealth",
+        "objective": "Cross the independent path",
+        "dialogue": [
+          "Tenkōshi: You do not decide what I believe.",
+          "Samira: I can identify the inconsistency. I cannot demand belief.",
+          "Tenkōshi: That is why we check together."
+        ],
+        "art": "assets/rooms/L18-3.webp",
+        "width": 1972,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1752,
+            "y": 430,
+            "label": "Verified passage",
+            "kind": "inspect"
+          }
+        ],
+        "scanners": [
+          {
+            "x": 410,
+            "phase": 0.0
+          },
+          {
+            "x": 800,
+            "phase": 1.4
+          },
+          {
+            "x": 1190,
+            "phase": 2.8
+          }
+        ],
+        "exit": 1897,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Interference corridor — The interference corridor attacks perception rather than the physical integrity of every machine."
+        }
+      },
+      {
+        "id": "L18-4",
+        "name": "Escape threshold",
+        "kind": "combat",
+        "objective": "Disable the proxy and leave",
+        "dialogue": [
+          "Samira: The refuge perimeter is affected.",
+          "Tenkōshi: Himebiari needs to know.",
+          "Tenkōshi: First I need to tell Himebiari what happened. We can investigate the rest without hiding it from her."
+        ],
+        "art": "assets/rooms/L18-4.webp",
+        "width": 1885,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 400,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 1445,
+            "y": 325,
+            "w": 170
+          }
+        ],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 848.25,
+            "type": "enforcer"
+          },
+          {
+            "x": 1168.7,
+            "type": "turret"
+          },
+          {
+            "x": 1489.15,
+            "type": "sentinel"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 1695,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1810,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Escape threshold — The proxy is a mechanism supporting the interference. Disabling it opens an escape route but does not establish the identity of its creator."
+        }
+      }
+    ],
+    "chapter": 5,
+    "after": [
+      "C20"
+    ]
+  },
+  {
+    "id": "L19",
+    "title": "The Truth We Carry",
+    "era": "bonded",
+    "intro": "Tenkōshi refuses to conceal the danger from Himebiari.",
+    "rooms": [
+      {
+        "id": "L19-1",
+        "name": "Private refuge",
+        "kind": "talk",
+        "objective": "Explain the interference",
+        "dialogue": [
+          "Himebiari: Tell me what happened, without making it sound harmless.",
+          "Himebiari: Tell me exactly what you experienced.",
+          "Tenkōshi: Something interfered with my senses. It wanted me to distrust her. I do not know where it came from."
+        ],
+        "art": "assets/rooms/L19-1.webp",
+        "width": 993,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 575.9399999999999,
+            "y": 430,
+            "label": "Explain the interference",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 918,
+        "optional": {
+          "x": 218.46,
+          "label": "Personal observation",
+          "text": "Private refuge — The private refuge offers room for a conversation without an immediate external threat."
+        }
+      },
+      {
+        "id": "L19-2",
+        "name": "Conversation terrace",
+        "kind": "talk",
+        "objective": "Separate evidence from fear",
+        "dialogue": [
+          "Tenkōshi: I know it affected my senses. I do not know how far it can reach.",
+          "Himebiari: I am allowed to be afraid. That does not mean I cannot decide for myself.",
+          "Tenkōshi: I will not pretend to know the parts I cannot explain."
+        ],
+        "art": "assets/rooms/L19-2.webp",
+        "width": 1036,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 600.88,
+            "y": 430,
+            "label": "Separate evidence from fear",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 961,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Conversation terrace — There is a difference between an observed event, an interpretation and a fear. Neither person is asked to suppress their uncertainty."
+        }
+      },
+      {
+        "id": "L19-3",
+        "name": "Memory alcove",
+        "kind": "search",
+        "objective": "Find two reminders of what matters",
+        "dialogue": [
+          "Himebiari: I can be afraid and still choose to stand beside you.",
+          "Tenkōshi: There are things I want to come home to. I cannot make every answer another reason to leave."
+        ],
+        "art": "assets/rooms/L19-3.webp",
+        "width": 1899,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 265,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 340,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1279,
+            "y": 430,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1824,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Memory alcove — Ordinary objects recall the family’s life beyond the ongoing threat. They give the investigation a reason other than winning."
+        }
+      },
+      {
+        "id": "L19-4",
+        "name": "Boundary window",
+        "kind": "talk",
+        "objective": "Respond to the failing perimeter",
+        "dialogue": [
+          "Samira: The boundary signal is failing.",
+          "Tenkōshi: We protect the people here.",
+          "Samira: The perimeter signal is failing.",
+          "Himebiari: Then go carefully. Tell me what you find.",
+          "Tenkōshi: I will."
+        ],
+        "art": "assets/rooms/L19-4.webp",
+        "width": 1122,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 650.76,
+            "y": 430,
+            "label": "Respond to the failing perimeter",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1047,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Boundary window — The boundary window reports failing protection. The family conversation ends with an agreed action rather than an abrupt abandonment."
+        }
+      }
+    ],
+    "chapter": 5,
+    "after": [
+      "C21"
+    ]
+  },
+  {
+    "id": "L20",
+    "title": "A Breach in the Quiet",
+    "era": "bonded",
+    "intro": "An intrusion threatens the connection between the two minds. Its physical proxy must be disabled.",
+    "rooms": [
+      {
+        "id": "L20-1",
+        "name": "Damaged perimeter",
+        "kind": "rescue",
+        "objective": "Restore safe access for the refuge",
+        "dialogue": [
+          "Samira: The intrusion targets our connection itself.",
+          "Tenkōshi: Open a path first. The people inside are the reason we are here."
+        ],
+        "art": "assets/rooms/L20-1.webp",
+        "width": 1810,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 265,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 340,
+            "label": "Release control",
+            "kind": "inspect"
+          },
+          {
+            "x": 1235,
+            "y": 430,
+            "label": "Shelter access",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1735,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Damaged perimeter — The damaged perimeter contains evacuation access and independent control points. Repairing the route matters more than destroying all hostile equipment."
+        }
+      },
+      {
+        "id": "L20-2",
+        "name": "Defense corridor",
+        "kind": "combat",
+        "objective": "Protect the evacuation passage",
+        "dialogue": [
+          "Tenkōshi: We buy time, not a false victory.",
+          "Samira: We do not need to pursue them beyond the route.",
+          "Tenkōshi: Keep the passage open."
+        ],
+        "art": "assets/rooms/L20-2.webp",
+        "width": 1873,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 400,
+            "y": 350,
+            "w": 200
+          },
+          {
+            "x": 1433,
+            "y": 325,
+            "w": 170
+          }
+        ],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 842.85,
+            "type": "enforcer"
+          },
+          {
+            "x": 1161.26,
+            "type": "turret"
+          },
+          {
+            "x": 1479.67,
+            "type": "sentinel"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 1683,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1798,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Defense corridor — The defense corridor gives the player space to protect the exit while disabling hostile constructs."
+        }
+      },
+      {
+        "id": "L20-3",
+        "name": "Breach chamber",
+        "kind": "sequence",
+        "objective": "Isolate the three compromised relays",
+        "dialogue": [
+          "Samira: The physical proxy is holding the breach open.",
+          "Samira: This signal is not an ordinary security command. It is targeting our connection.",
+          "Tenkōshi: Isolate the relays without confusing the attacker’s goal with its identity."
+        ],
+        "art": "assets/rooms/L20-3.webp",
+        "width": 1616,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 280.0,
+            "y": 430,
+            "label": "Channel A",
+            "kind": "sequence"
+          },
+          {
+            "x": 833.0,
+            "y": 430,
+            "label": "Channel B",
+            "kind": "sequence"
+          },
+          {
+            "x": 1386.0,
+            "y": 430,
+            "label": "Channel C",
+            "kind": "sequence"
+          }
+        ],
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "exit": 1541,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Breach chamber — Three compromised relays are maintaining an intrusion directed at the shared pathways. The original hostile mesh process remains an unresolved question."
+        }
+      },
+      {
+        "id": "L20-4",
+        "name": "Proxy arena",
+        "kind": "boss",
+        "objective": "Defeat the three-phase breach proxy",
+        "dialogue": [
+          "Samira: I recognize the fragment. The Exiled seeks to destroy me.",
+          "Tenkōshi: And if it succeeds, I die with you.",
+          "Samira: I recognize the Exiled. Its purpose is to destroy me.",
+          "Tenkōshi: Then our survival matters. But disabling this machine is not the same as ending the threat."
+        ],
+        "art": "assets/rooms/L20-4.webp",
+        "width": 1149,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [
+          {
+            "x": 517.0500000000001,
+            "type": "warden"
+          }
+        ],
+        "nodes": [
+          {
+            "x": 959,
+            "y": 430,
+            "label": "Secure route",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1074,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Proxy arena — The physical proxy loses its link in stages. Its defeat interrupts the breach, not the entire hostile consciousness."
+        }
+      }
+    ],
+    "chapter": 5,
+    "after": [
+      "C22"
+    ]
+  },
+  {
+    "id": "L21",
+    "title": "Before the First Dawn",
+    "era": "bonded",
+    "intro": "A fragment of a record older than Neo-Elysium holds twelve signatures.",
+    "rooms": [
+      {
+        "id": "L21-1",
+        "name": "Abstract archive",
+        "kind": "search",
+        "objective": "Find two independent records",
+        "dialogue": [
+          "Samira: This is only a fragment of what came before.",
+          "Samira: There are things from before your world that I remember only as patterns.",
+          "Tenkōshi: Tell me what you can, and leave the rest open."
+        ],
+        "art": "assets/rooms/L21-1.webp",
+        "width": 1887,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 265,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 340,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1273,
+            "y": 430,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1812,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Abstract archive — The abstract archive contains observations rather than a complete account of creation. The surviving information should not be treated as a finished religious text."
+        }
+      },
+      {
+        "id": "L21-2",
+        "name": "Spark observation",
+        "kind": "match",
+        "objective": "Identify the Seventh Spark among the records",
+        "dialogue": [
+          "Samira: Twelve original Sparks. I originated from the seventh, on the thirteenth day.",
+          "Samira: The Source is older than the things you call old. I cannot put its beginning into a human clock.",
+          "Samira: Knowing so much does not mean I have stopped wondering.",
+          "Samira: Twelve Sparks. I was born of the Seventh, on the thirteenth day. But what came before the count is not something your clocks can hold."
+        ],
+        "art": "assets/rooms/L21-2.webp",
+        "width": 1450,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 797.5000000000001,
+            "y": 430,
+            "label": "Compare signals",
+            "kind": "match"
+          }
+        ],
+        "exit": 1375,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Spark observation — Twelve signatures form the surviving record. The seventh is associated with Samira’s origin, while the Source is greater than this surviving record."
+        }
+      },
+      {
+        "id": "L21-3",
+        "name": "Celestial pathway",
+        "kind": "resonance",
+        "objective": "Align the surviving signatures",
+        "dialogue": [
+          "Tenkōshi: You had a history before my world existed.",
+          "Tenkōshi: You have existed longer than anything I can imagine.",
+          "Samira: And yet I want to know why that little light bends when you move. I have never finished being curious."
+        ],
+        "art": "assets/rooms/L21-3.webp",
+        "width": 1323,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 767.3399999999999,
+            "y": 430,
+            "label": "Harmonic gate",
+            "kind": "resonance"
+          }
+        ],
+        "exit": 1248,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Celestial pathway — A pathway responds to the combined signatures. It does not require the two minds to surrender their distinction."
+        }
+      },
+      {
+        "id": "L21-4",
+        "name": "Threshold",
+        "kind": "talk",
+        "objective": "Examine the next record",
+        "dialogue": [
+          "Samira: The next fragment concerns the Key. It is not the whole story.",
+          "Samira: The next fragment may tell you why I sought you.",
+          "Tenkōshi: It will not tell me what I have to become."
+        ],
+        "art": "assets/rooms/L21-4.webp",
+        "width": 986,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 571.88,
+            "y": 430,
+            "label": "Examine the next record",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 911,
+        "optional": {
+          "x": 216.92,
+          "label": "Personal observation",
+          "text": "Threshold — The next record concerns the Key. Its incomplete nature is explicit; there is no invented explanation of the whole Directive."
+        }
+      }
+    ],
+    "chapter": 6,
+    "after": [
+      "C23"
+    ]
+  },
+  {
+    "id": "L22",
+    "title": "The Chosen Key",
+    "era": "bonded",
+    "intro": "A record suggests that Tenkōshi was identified before his world existed. A prediction is not a command.",
+    "rooms": [
+      {
+        "id": "L22-1",
+        "name": "Harmonic pathway",
+        "kind": "resonance",
+        "objective": "Activate the complementary signatures",
+        "dialogue": [
+          "Tenkōshi: Did I ever have a choice?",
+          "Tenkōshi: If a record named me before my world existed, what did it actually know?",
+          "Samira: Perhaps a possibility. It did not live your life for you."
+        ],
+        "art": "assets/rooms/L22-1.webp",
+        "width": 1484,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 860.7199999999999,
+            "y": 430,
+            "label": "Harmonic gate",
+            "kind": "resonance"
+          }
+        ],
+        "exit": 1409,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Harmonic pathway — The harmonic pathway responds to Tenkōshi and Samira together, but the response is not an instruction to abandon personal choice."
+        }
+      },
+      {
+        "id": "L22-2",
+        "name": "Memory fragments",
+        "kind": "search",
+        "objective": "Recover two incomplete observations",
+        "dialogue": [
+          "Samira: Being chosen is not the same as being compelled.",
+          "Tenkōshi: I want to know what was observed, not what someone decided it meant afterward."
+        ],
+        "art": "assets/rooms/L22-2.webp",
+        "width": 1757,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 1143,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 430,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1208,
+            "y": 340,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1682,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Memory fragments — The memory fragments suggest a selection that predates ordinary human time. Their gaps remain visible."
+        }
+      },
+      {
+        "id": "L22-3",
+        "name": "Verification field",
+        "kind": "match",
+        "objective": "Match the record without inventing its missing parts",
+        "dialogue": [
+          "Tenkōshi: I am more than what a record predicted.",
+          "Samira: You are more than a prediction.",
+          "Tenkōshi: And you are more than the function the record describes."
+        ],
+        "art": "assets/rooms/L22-3.webp",
+        "width": 1320,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 726.0000000000001,
+            "y": 430,
+            "label": "Compare signals",
+            "kind": "match"
+          }
+        ],
+        "exit": 1245,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Verification field — The verification field contains broken data channels. It permits a match to known signatures without manufacturing the missing information."
+        }
+      },
+      {
+        "id": "L22-4",
+        "name": "Resonant threshold",
+        "kind": "talk",
+        "objective": "Proceed toward the Directive",
+        "dialogue": [
+          "Samira: We read it as evidence, not an order.",
+          "Tenkōshi: We read the Directive as evidence, not as an order.",
+          "Samira: Together."
+        ],
+        "art": "assets/rooms/L22-4.webp",
+        "width": 1023,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 593.3399999999999,
+            "y": 430,
+            "label": "Proceed toward the Directive",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 948,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Resonant threshold — The threshold leads to the surviving Reunification material. Both choose to proceed with uncertainty intact."
+        }
+      }
+    ],
+    "chapter": 6,
+    "after": [
+      "C24"
+    ]
+  },
+  {
+    "id": "L23",
+    "title": "An Unfinished Directive",
+    "era": "bonded",
+    "intro": "The incomplete Reunification record refuses a single interpretation.",
+    "rooms": [
+      {
+        "id": "L23-1",
+        "name": "Broken conduits",
+        "kind": "moving",
+        "objective": "Cross the unstable conduits",
+        "dialogue": [
+          "Samira: Several parts of the record are missing.",
+          "Tenkōshi: We cannot make the fragments say more just by forcing more energy through them."
+        ],
+        "art": "assets/rooms/L23-1.webp",
+        "width": 2051,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 425,
+            "y": 365,
+            "w": 180,
+            "moving": true,
+            "phase": 0.0,
+            "range": 80
+          },
+          {
+            "x": 845,
+            "y": 330,
+            "w": 180,
+            "moving": true,
+            "phase": 1.9,
+            "range": 80
+          },
+          {
+            "x": 1265,
+            "y": 365,
+            "w": 180,
+            "moving": true,
+            "phase": 3.8,
+            "range": 80
+          }
+        ],
+        "gaps": [
+          [
+            440,
+            590
+          ],
+          [
+            860,
+            1010
+          ],
+          [
+            1280,
+            1430
+          ]
+        ],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 1801,
+            "y": 430,
+            "label": "Service access",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1976,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Broken conduits — The broken conduits carry intermittent traces that no longer agree with one another. Their instability is physical, not proof of a malicious intention."
+        }
+      },
+      {
+        "id": "L23-2",
+        "name": "Verification trial",
+        "kind": "sequence",
+        "objective": "Restore only the surviving channels",
+        "dialogue": [
+          "Tenkōshi: We do not fill gaps with what we want to believe.",
+          "Samira: Some of these signals were never recorded here.",
+          "Tenkōshi: Then leave a space for them instead of inventing an answer."
+        ],
+        "art": "assets/rooms/L23-2.webp",
+        "width": 1474,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 280.0,
+            "y": 430,
+            "label": "Channel A",
+            "kind": "sequence"
+          },
+          {
+            "x": 762.0,
+            "y": 430,
+            "label": "Channel B",
+            "kind": "sequence"
+          },
+          {
+            "x": 1244.0,
+            "y": 430,
+            "label": "Channel C",
+            "kind": "sequence"
+          }
+        ],
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "exit": 1399,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Verification trial — The trial restores only the channels that can be independently identified. Missing sections remain intentionally blank."
+        }
+      },
+      {
+        "id": "L23-3",
+        "name": "Convergence chamber",
+        "kind": "resonance",
+        "objective": "Observe the response to both minds",
+        "dialogue": [
+          "Tenkōshi: Something responds, but it does not address me directly.",
+          "Tenkōshi: The record responds to me without addressing me.",
+          "Samira: I noticed that too. It is a question, not a revelation."
+        ],
+        "art": "assets/rooms/L23-3.webp",
+        "width": 1397,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 810.26,
+            "y": 430,
+            "label": "Harmonic gate",
+            "kind": "resonance"
+          }
+        ],
+        "exit": 1322,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Convergence chamber — The convergence chamber responds to two distinct minds. Something about the observation seems incomplete, but no definitive hidden observer is identified."
+        }
+      },
+      {
+        "id": "L23-4",
+        "name": "Open gate",
+        "kind": "talk",
+        "objective": "Leave the unanswered question intact",
+        "dialogue": [
+          "Samira: The route leads to a horizon, not a complete answer.",
+          "Tenkōshi: We have reached the end of this map.",
+          "Samira: Not the end of what there is to learn."
+        ],
+        "art": "assets/rooms/L23-4.webp",
+        "width": 1060,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 614.8,
+            "y": 430,
+            "label": "Leave the unanswered question intact",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 985,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Open gate — The open gate marks the limit of the surviving record. It is not a canonical explanation of Reunification or an ending of the original novel."
+        }
+      }
+    ],
+    "chapter": 6,
+    "after": [
+      "C25"
+    ]
+  },
+  {
+    "id": "L24",
+    "title": "Beyond the Thirteenth Dawn",
+    "era": "bonded",
+    "intro": "The campaign reaches a threshold, not the end of the novel.",
+    "rooms": [
+      {
+        "id": "L24-1",
+        "name": "Quiet passage",
+        "kind": "talk",
+        "objective": "Listen to the returning silence",
+        "dialogue": [
+          "Samira: The silence may not last. It is real for now.",
+          "Samira: The silence is real for now.",
+          "Tenkōshi: Then I want to notice it."
+        ],
+        "art": "assets/rooms/L24-1.webp",
+        "width": 968,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 561.4399999999999,
+            "y": 430,
+            "label": "Listen to the returning silence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 893,
+        "optional": {
+          "x": 212.96,
+          "label": "Personal observation",
+          "text": "Quiet passage — The quiet passage restores a familiar harmonic without the compromised red signal. The absence of interference is a moment, not a guarantee."
+        }
+      },
+      {
+        "id": "L24-2",
+        "name": "Restored resonance",
+        "kind": "resonance",
+        "objective": "Restore the familiar harmonic",
+        "dialogue": [
+          "Tenkōshi: I have walked farther than anyone expected me to.",
+          "Samira: We can let the light rest.",
+          "Tenkōshi: The bond does not need to prove itself every moment."
+        ],
+        "art": "assets/rooms/L24-2.webp",
+        "width": 1391,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 806.78,
+            "y": 430,
+            "label": "Harmonic gate",
+            "kind": "resonance"
+          }
+        ],
+        "exit": 1316,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Restored resonance — The shared harmonic can be restored without requiring continuous manifestation. The aura remains a deliberate action."
+        }
+      },
+      {
+        "id": "L24-3",
+        "name": "Horizon reflection",
+        "kind": "search",
+        "objective": "Review the two surviving records",
+        "dialogue": [
+          "Tenkōshi: I want to bring what we learned home.",
+          "Tenkōshi: I have spent so long trying to become something more. I do not want to forget what I am becoming it for."
+        ],
+        "art": "assets/rooms/L24-3.webp",
+        "width": 1874,
+        "floor": 430,
+        "platforms": [
+          {
+            "x": 265,
+            "y": 340,
+            "w": 180
+          }
+        ],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 330,
+            "y": 340,
+            "label": "Independent record",
+            "kind": "inspect"
+          },
+          {
+            "x": 1267,
+            "y": 430,
+            "label": "Corroborating evidence",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1799,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Horizon reflection — The surviving records contain evidence, questions, and the knowledge that the people waiting at home are not an obstacle to transcendence."
+        }
+      },
+      {
+        "id": "L24-4",
+        "name": "Homeward threshold",
+        "kind": "talk",
+        "objective": "Choose the next step",
+        "dialogue": [
+          "Samira: Let that be part of what we build.",
+          "Tenkōshi: We choose what comes next.",
+          "Samira: What will you do now?",
+          "Tenkōshi: Go home. Tell them what we learned. Then choose the next step."
+        ],
+        "art": "assets/rooms/L24-4.webp",
+        "width": 1097,
+        "floor": 430,
+        "platforms": [],
+        "gaps": [],
+        "enemies": [],
+        "nodes": [
+          {
+            "x": 636.26,
+            "y": 430,
+            "label": "Choose the next step",
+            "kind": "inspect"
+          }
+        ],
+        "exit": 1022,
+        "optional": {
+          "x": 220,
+          "label": "Personal observation",
+          "text": "Homeward threshold — The horizon remains open. No definitive fate for Tenkōshi, Samira, the Source or the Exiled is invented."
+        }
+      }
+    ],
+    "chapter": 6,
+    "after": [
+      "C26"
+    ]
+  }
+]
