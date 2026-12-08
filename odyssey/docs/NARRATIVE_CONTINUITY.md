@@ -1,0 +1,23 @@
+# Odyssey narrative continuity — production story revision
+## Scope
+Owner playtest: a player unfamiliar with Myke's life cannot follow the game. Revision replaces actual player-facing campaign intros (all 29 stages) and dialogue (50 rooms, primarily P01–L06). Mechanics, objectives, stage IDs, film triggers, saves, art, and existing films are unchanged. No substitute media created. Text is intended as substantive narrative, not a replacement for requested animated films. Some connective dialogue is newly authored for fiction, not a claim about the real accident. Myke reviews canon before merge.
+
+## Causal spine
+P01 ordinary teenage life → C00 crash → P02 medical observation, mother identified, mesh purpose → C01 reconstruction → P03 regained consciousness and rehabilitation → C02 recovery years → P04 young adulthood, research, early online relationship → P05 Neo-Elysium and anomalous broadcast → L01–L03 investigation and evidence → C05 explicit earlier memory of Ayame's death → L04 present-day return to her study and download → C06 blackout → L05 recovery and deliberate first communication → C07 contact → explicit player consent → L06 chosen bond → C08 explicit earlier online memory → L07 present-day in-person relationship. Later intros clarify family memories, Sanctum, Exiled and Source mythology.
+
+## Remaining film/story contradictions — production correction required
+- C00 needs genuinely animated performances with clear geography and readable cause/effect; five occupants, only protagonist seriously injured; no invented cause of crash.
+- C01 should identify Ayame as his mother and explain the experimental mesh in ordinary language. P02 represents the team's work while he is unconscious; current avatar depiction may contradict this. Grok Build must align gameplay with the observation perspective rather than pretend unconscious Tenkōshi is walking around.
+- C02 presently ends on adult city imagery, but P04/P05 follow before L01. Re-edit actual footage so the adult shot is explicitly a forward glimpse or remove the premature city handoff; keep elapsed years clear.
+- C05 is a flashback: return to rooftop present before L04. No implication that Ayame dies twice or just died in present. Himebiari never met Ayame.
+- C07 final shot currently depicts accepted bond and awakened circuitry before the separate player consent screen. Move completed manifestation to AFTER player consent when producing the genuine replacement. Do not change save gate to match incorrect footage.
+- C08 is a memory of the early online relationship, not the first in-person meeting. C09/L07 show them together after the bond; exact first-meeting scene/date remains unestablished in the current runtime. Do not silently invent it as a canonical historical detail; add an owner-reviewed bridging scene as part of production, not a substitute video.
+- C13 and C17 require family relationship labels and unmistakable memory framing; no invented dates or unapproved daughter designs.
+- Original recorded film dialogue is unchanged and may overlap rewritten gameplay. During actual film production, reconcile repetition, chronology and timing with the updated script, obtain approval for changed film lines, then regenerate actual performances/captions. Do not use the rejected synthesized voices again.
+- Intro screens should be readable on mobile; ensure long intros scroll, scene time labels are clear, and do not rely on optional journal entries for required facts.
+
+## Blind comprehension acceptance test
+Kagami tests on the actual build, without project history or explanatory briefing. If Kagami cannot recruit a truly unfamiliar human, label its audit a simulated novice review, not a human study. Ask after P01–P03: Who is he? Who is Ayame? Why did he receive the mesh? What was lost? After L01–L04: Where is he now? Who controls the city? What triggered the investigation? Why visit his mother's study? After L06/L07: Who is Samira? How is she different from the red process? Why did consent matter? Who is Himebiari and when did they meet? After L20–L24: Who/what is the Exiled, what is known vs unknown, what are the personal stakes? Require correct explanations in the player's own words without external hints. Record evidence and any confusion; don't substitute a recap quiz for story delivery.
+
+## Verification
+Executed structural checks on the authored data: all 29 stage IDs and 116 room objects preserved except intro/dialogue fields; all 27 film triggers retain original ordering; no Samira-speaker line in prebond rooms. Browser playthrough, reading pacing and novice comprehension pending. Grok Build integrates and tests; Kagami independently audits. No merge/deploy.
