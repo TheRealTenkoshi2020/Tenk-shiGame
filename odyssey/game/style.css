@@ -38,7 +38,7 @@ html[data-evolution="symbiotic"][data-aura="true"] #viewport{border-color:#b6ff5
 html[data-evolution="symbiotic"][data-aura="true"] #hud{border-top-color:#b6ff52}
 html[data-evolution="symbiotic"][data-aura="true"] [data-key="aura"]{color:#e4ffcc;border-color:#b6ff52;box-shadow:0 0 9px #b6ff5245}
 html[data-reduced="true"] #viewport:after{display:none}
-.frame video{width:100%;height:100%;object-fit:contain;display:block;background:#05090d}.frame video[hidden],.frame img[hidden]{display:none}
+.frame video{width:100%;height:100%;object-fit:contain;object-position:center center;display:block;background:#05090d}.frame video[hidden],.frame img[hidden]{display:none}.film-status{position:absolute;left:12px;right:12px;bottom:12px;margin:0;padding:8px 10px;background:#0b141ce6;color:#e7eef3;font-size:13px;text-align:center}
 html[data-evolution="human"] .scene button,html[data-evolution="human"] .scene select{color:#262d2c}
 html[data-evolution="human"] .scene .actions button:first-child{color:#fff}
 .label a{color:inherit}
