@@ -263,7 +263,7 @@ Grok Build owns implementation: reproduce on actual preview, isolate/fix cause, 
 
 
 ## 26. Grok Build — cinematic playback repair — 2026-12-08
-- Branch `feature/odyssey-the-source`. No merge, no deploy, no force-push.
+- Branch `feature/odyssey-the-source`. Playback fix `c986c3d`. No merge, no deploy, no force-push.
 - Cause, reproduced in the preview: `startFilm` waited for `loadeddata` while the video was `preload="metadata"`, then after 7 seconds hid the video and played stills with no error. Reduced motion did the same immediately. A later `play()` that the browser blocked was also easy to miss. The first film could still get a frame through; the rest fell through to pictures.
 - Fix in `odyssey/game/src/app.mjs`: preload auto, start playback in the same click, seek from metadata, keep the video on screen, say what failed, and use the same button as **Play film** to retry. Reduced motion no longer turns films off. Stills only if Settings → “Illustrated films instead of video” is checked. Chronicle can open every scene; watching ahead does not change the story. One finish advances once. Blur pauses and labels the button Play film.
 - Browser matrix on the preview, headless Chrome, inside the game player (not a file-exists check): C00–C26 all decoded 768×432, `currentTime` advanced, `paused` false, no media error, and each reported decoded audio bytes. A real click started C01 without an extra prompt (t ≈ 1.46s). With reduced motion on, C00 played and its end started C01 as video (t ≈ 1s, not hidden). Tests: campaign 10/10 plus `tests/film-player.test.mjs`.
