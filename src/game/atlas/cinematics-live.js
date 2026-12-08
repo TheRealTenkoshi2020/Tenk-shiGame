@@ -1,7 +1,6 @@
 // @ts-nocheck
 import { cinematics as base } from "./cinematics.js";
-import { mergeGenesis } from "./genesis-adapter.js";
 import { genesisScript } from "./genesis-script.js";
-import { genesisReady } from "./genesis-ready.js";
-
-export const cinematics = mergeGenesis(base, genesisScript, genesisReady);
+import { directGenesis } from "./genesis-director.js";
+// The existing MP4 files and original manifests remain on disk for archival/replacement purposes.
+export const cinematics=directGenesis(base,genesisScript);

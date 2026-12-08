@@ -4,6 +4,8 @@ import { createWorld, step, canExit, readSave, writeSave, clamp, near } from "./
 import { cinematics } from "./cinematics-live.js";
 import { ChroniclePlayer, sceneForLevel, pendingOpening, loadJournal, saveJournal, markScene, escapeMarkup } from "./chronicle.js";
 import { Foxwave } from "./foxwave.js";
+import { sceneHasBond,normalizePace } from "./genesis-director.js";
+import { shotAt } from "./chronicle.js";
 import { canLoadLevel,bondedForLevel,downloadCode,acceptBond,resetBond,resumeLevel } from "./samira-progression.js";
 import { heroFrame, enemyFrame } from "./ascendant-animation.js";
 import { drawDistrict, drawSurface } from "./ascendant-render.js";
@@ -152,7 +154,7 @@ function unlockAudio() {
 
 function show(html, mode) {
   if (mode !== "cinematic" && chronicle?.active) chronicle.dispose();
-  panel.classList.remove("chronicle-panel");
+  panel.classList.remove("chronicle-panel","continuity-panel");
   screen = mode;
   clearInputs();
   panel.innerHTML = html;
@@ -216,10 +218,12 @@ function start(i, cp = false) {
 
 function settings() {
   show(
-    `<h2>Settings</h2><p><label><input id="motion" type="checkbox" ${save.reduced ? "checked" : ""}> Reduced motion — illustrated scenes, still backgrounds</label></p><p><label><input id="assist" type="checkbox" ${save.assist ? "checked" : ""}> Assist — half damage, longer warnings</label></p><p><label><input id="sound" type="checkbox" ${save.sound ? "checked" : ""}> Sound effects</label></p><p><label><input id="music" type="checkbox" ${journal.music ? "checked" : ""}> Music</label></p><p><label>Music volume <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="${journal.volume}"></label></p>${button("Save and return", "back")}`,
+    `<h2>Settings</h2><p><label><input id="motion" type="checkbox" ${save.reduced ? "checked" : ""}> Reduced motion — illustrated scenes, still backgrounds</label></p><p><label><input id="assist" type="checkbox" ${save.assist ? "checked" : ""}> Assist — half damage, longer warnings</label></p><p><label><input id="sound" type="checkbox" ${save.sound ? "checked" : ""}> Sound effects</label></p><p><label><input id="music" type="checkbox" ${journal.music ? "checked" : ""}> Music</label></p><p><label>Music volume <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="${journal.volume}"></label></p><p><label>Cinematic pace <select id="cinematicPace"><option value="standard">Story</option><option value="quick">Quick</option><option value="relaxed">Relaxed</option><option value="manual">Manual</option></select></label></p>${button("Save and return", "back")}`,
     "settings",
   );
+  document.querySelector("#cinematicPace").value=normalizePace(journal.pace);
   bind("back", () => {
+    journal.pace=normalizePace(document.querySelector("#cinematicPace").value);
     save.reduced = document.querySelector("#motion").checked;
     save.assist = document.querySelector("#assist").checked;
     save.sound = document.querySelector("#sound").checked;
@@ -238,7 +242,7 @@ function title() {
   updateAuraControl(false);
   heading.textContent = "TENKŌSHI";
   show(
-    `<img src="/game/portrait.jpg" alt="Tenkōshi, canonical likeness"><h2>Project Ascendant</h2><p>Six chapters. Twenty-four levels. The story opens on the crash, then the mesh, then the first step back into the rain. You can skip any scene.</p><div class="menu">${button("Begin / continue", "continue")}${button("New campaign", "new")}${button("Settings", "settings")}${button("Cinematic gallery", "gallery")}</div><div class="menu"><select id="levelSelect" aria-label="Select level">${levels
+    `<img src="/game/portrait.jpg" alt="Tenkōshi, canonical likeness"><h2>Project Ascendant · Continuity Edition</h2><p>Six chapters. Twenty-four levels. The story opens on the crash, then the mesh, then the first step back into the rain. You can skip any scene.</p><div class="menu">${button("Begin / continue", "continue")}${button("New campaign", "new")}${button("Settings", "settings")}${button("Cinematic gallery", "gallery")}</div><div class="menu"><select id="levelSelect" aria-label="Select level">${levels
       .map(
         (l, i) =>
           `<option value="${i}" ${!canLoadLevel(i,journal)?"disabled":""} ${i === resumeLevel(save.level,journal) ? "selected" : ""}>${save.done.includes(i) ? "✓ " : ""}${l.id} — ${l.title}${!canLoadLevel(i,journal)?' · locked':''}</option>`,
@@ -326,6 +330,8 @@ function launchChronicle(scenes, after, record = true) {
     stillOnly: false,
     volume: journal.volume,
     music: journal.music,
+    pace:journal.pace,
+    onPace:pace=>{journal.pace=pace;persistJournal()},
     onSeen: (id) => {
       if (!record) return;
       if(id==='C07')acceptBond(journal);
@@ -615,7 +621,7 @@ function loop(now) {
     }
   } else acc = 0;
   render();
-  foxwave.update(w, index, screen === "play");
+  if(screen==="cinematic"&&chronicle?.active){const scene=chronicle.scene,shot=shotAt(scene,chronicle.t);foxwave.updateCinematic(scene,sceneHasBond(scene,shot),!chronicle.paused&&!chronicle.loading&&chronicle.music)}else foxwave.update(w,index,screen==="play");
   raf = requestAnimationFrame(loop);
 }
 

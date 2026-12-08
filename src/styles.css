@@ -315,3 +315,25 @@
   }
 }
 
+
+/* Continuity edition: full-frame editorial cuts with separate readable captions. */
+.atlas #panel.continuity-panel{grid-template-rows:auto minmax(0,1fr) auto auto 3px;gap:3px}
+.atlas .continuity-panel .chronicle-top{align-items:center;color:#b7c5ca;background:#0a1118;padding:6px 12px;font-size:12px}
+.atlas .continuity-panel .chronicle-top strong{color:#e8edea}
+.atlas .continuity-panel .chronicle-media{overflow:hidden;isolation:isolate;background:#06090c}
+.atlas .continuity-panel .chronicle-media .continuity-image{transition:opacity .12s linear;will-change:opacity;object-fit:cover}
+.atlas .continuity-panel .chronicle-media[data-tone="neutral"] .continuity-image{filter:saturate(.45)}
+.atlas .continuity-panel .chronicle-media[data-tone="clinical"] .continuity-image{filter:saturate(.85)}
+.atlas .continuity-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.26) 100%)}
+.atlas .continuity-loading{position:absolute;bottom:10px;right:14px;color:#a9bcc6;font-size:12px;background:#0b1118;padding:4px 8px;border-radius:4px}
+.atlas .continuity-panel .chronicle-caption{min-height:65px;font-size:clamp(14px,2.2vw,20px);background:#0b141b;padding:7px 16px;line-height:1.3}
+.atlas .continuity-panel .chronicle-caption b{color:#c3d2d4;font-size:12px}
+.atlas .continuity-panel .chronicle-controls{justify-content:center;gap:6px;padding:3px 8px}
+.atlas .continuity-panel .chronicle-controls button,.atlas .continuity-panel .chronicle-controls select{min-height:42px;padding:6px 10px;font-size:13px}
+.atlas .continuity-panel .chronicle-controls [data-c="skip"]{flex:0 1 auto}
+.atlas .continuity-panel .pace-label{display:flex;gap:5px;align-items:center;font-size:12px}
+.atlas .continuity-panel .chronicle-controls [data-c="progress"]{color:#9aafb6;font-size:12px;white-space:nowrap}
+.atlas .continuity-progress{background:#1c303a;height:3px}
+.atlas .continuity-progress i{display:block;height:100%;background:#a7cf99}
+@media(max-height:500px){.atlas .continuity-panel .chronicle-caption{min-height:45px;font-size:14px;padding:3px 10px}.atlas .continuity-panel .chronicle-controls button,.atlas .continuity-panel .chronicle-controls select{min-height:36px;padding:3px 7px}.atlas .continuity-panel .chronicle-top{padding:2px 8px}}
+@media(prefers-reduced-motion:reduce){.atlas .continuity-panel .chronicle-media .continuity-image{transition:none}}
