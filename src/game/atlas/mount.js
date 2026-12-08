@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { levels } from "./levels.js";
 import { createWorld, step, canExit, readSave, writeSave, clamp, near } from "./core.js";
-import { cinematics } from "./cinematics.js";
+import { cinematics } from "./cinematics-live.js";
 import { ChroniclePlayer, sceneForLevel, pendingOpening, loadJournal, saveJournal, markScene, escapeMarkup } from "./chronicle.js";
 import { Foxwave } from "./foxwave.js";
 import { canLoadLevel,bondedForLevel,downloadCode,acceptBond,resetBond,resumeLevel } from "./samira-progression.js";

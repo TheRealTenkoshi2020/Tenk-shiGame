@@ -167,3 +167,24 @@ Owner explicitly requires that Tenkōshi does not have Samira until he downloads
 
 ## 15. Genesis cinematic production — owner-approved identities
 See [CINEMATIC_GENESIS.md](CINEMATIC_GENESIS.md). Teen: approved center-rear-seat skater and full-body portrait. Adult: unchanged canonical symbiotic design. Ayame: bleach-blonde. The separately delivered Genesis archive has 27 expanded scripts / 147 shot specifications and 60s reference-art reel; full final films and individual shot art remain pending. Adapter staged at src/game/atlas/genesis-adapter.js; not wired to active runtime until replacement assets are present. Grok must retrieve the archive from owner, follow media readiness checks, preserve section 14 progression and keep preview functional. No merge/deployment.
+
+
+## 16. Grok Genesis production — 2026-12-07
+- Agent: Grok. Base: `686a0f587f78cbdda6f48fcb5e414f7a7aa4e3cb`. No merge, no deploy. Section 14 bond gates were not rewritten. `node --test scripts/ascendant.test.mjs` after integration: 7/7 pass. `tsc --noEmit`: pass.
+- `src/game/atlas/cinematics-live.js` runs `mergeGenesis`. A scene is replaced only when `genesis-ready.js` marks it approved and the still count, video, captions, and duration match. Every other scene stays on the previous film.
+
+### In the preview now
+| Scene | Shots | Script | Measured | Notes |
+|---|---|---|---|---|
+| C00 The Boy Before the Machine | 11 | 144s | 144.02s, 1280x720 | New stills with a slow camera move. C00-04 is the approved five-person Explorer frame. Browser loaded it, readyState 4, error 0. |
+| C05 The Call That Changed Everything | 5 | 58s | 58.02s | New stills. Ayame appears as a small bleach-blonde photograph, not a finished likeness. |
+| C06 Directive Does Not Match | 6 | 68s | 68.02s | Download, blank screen, red wash with no baked-in words, green wipe with no fox, then he is down beside the desk. No gore. |
+| C07 Permission | 6 | 72s | 72.02s | Foxlight stays back until he offers his hand. Last frame is the approved adult artwork. |
+
+No voice track. These are timed pictures, not finished character animation.
+
+### Not made
+C01, C02, C03, C04, and C08–C26. 121 of 147 shots remain. The opening trilogy is not complete: after C00 the old C01 and C02 still play. Next block is C01 and C02.
+
+### Owner check
+Begin / continue. The first film should open on the skateboard, then the Explorer. Skip remains. Samira still does not speak or grant powers before the L04 download and C07. If a frame is wrong, it can be removed from `genesis-ready.js` without touching the rest of the game.

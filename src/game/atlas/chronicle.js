@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { cinematics } from "./cinematics.js";
+import { cinematics } from "./cinematics-live.js";
 import { sceneNotes } from "./ascendant-cinematic-notes.js";
 import { normalizeBond } from "./samira-progression.js";
 export const sceneForLevel=id=>cinematics.find(s=>s.trigger===id);
