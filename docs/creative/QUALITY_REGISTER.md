@@ -74,15 +74,15 @@ Severity: **CRITICAL** (canon break, progression blocker, or the defining story 
 
 | ID | Sev | Area | Finding (evidence) | Status |
 |---|---|---|---|---|
-| D-01 | CRITICAL | Canon | C08 memory (Himebiari, chronology unconfirmed) shows Samira-associated lime circuitry/energy; the build's own rule marks C08 unbonded. E06 | OPEN → mitigated in Phase 2 (memory tone), NEEDS-MYKE for date |
-| D-02 | CRITICAL | Narrative | The download — "a defining moment" — is a lime marker pole on a rainy street labelled "Download code from Ayame's computer" (E02). No study, no computer, no initiation interaction. | OPEN |
-| D-03 | CRITICAL | Continuity | L04: download station at x=7320, then the Warden boss at 7850 on the street, then exit → C06 shows him at Ayame's desk receiving "Transfer complete". Download happens twice in two places. | Phase 2 fix (causal order) |
+| D-01 | CRITICAL | Canon | C08 memory (Himebiari, chronology unconfirmed) shows Samira-associated lime circuitry/energy; the build's own rule marks C08 unbonded. E06 | MITIGATED-b5c83f1 (C08 memory grade) · NEEDS-MYKE for date |
+| D-02 | CRITICAL | Narrative | The download — "a defining moment" — is a lime marker pole on a rainy street labelled "Download code from Ayame's computer" (E02). No study, no computer, no initiation interaction. | PARTIAL-b5c83f1 (provisional procedural study; final art MISSING) |
+| D-03 | CRITICAL | Continuity | L04: download station at x=7320, then the Warden boss at 7850 on the street, then exit → C06 shows him at Ayame's desk receiving "Transfer complete". Download happens twice in two places. | FIXED-b5c83f1 |
 | D-04 | CRITICAL | Cinematics | Every Genesis still rendered as an 11rem sliver floated right (`.atlas #panel img` outranked the cinematic rule) on desktop and phone (E01). | FIXED-eab28a3 (Grok, concurrent); re-verified |
-| D-05 | MAJOR | Cinematics/a11y | Manual pace: *Next* cannot pass C00-09, C04-03, C07-03, C08-02, C17-03 (float sum `start+duration` > next `start`). Player must Skip the rest of the scene. | Phase 2 fix |
+| D-05 | MAJOR | Cinematics/a11y | Manual pace: *Next* cannot pass C00-09, C04-03, C07-03, C08-02, C17-03 (float sum `start+duration` > next `start`). Player must Skip the rest of the scene. | FIXED-7fb9d4b |
 | D-06 | MAJOR | Character | Teen identity drifts from the approved Explorer face (C00-05, C00-07, C01-01 reads adult, C02-03 reads ~12). Punk styling largely absent outside C00-04. E08 | NEEDS-MYKE (references) |
-| D-07 | MAJOR | Canon presentation | L01 intro text names Samira before the download. | Phase 2 fix |
-| D-08 | MAJOR | Canon risk | Pre-bond neutrality depends on `ctx.filter` (unsupported/unknown on some Safari builds) → lime pulse/slash FX could show pre-bond. | Phase 2 fix |
-| D-09 | MAJOR | Canon presentation | Lime UI colour language from L01 (markers, notices, "Aura locked"). | Phase 2 fix |
+| D-07 | MAJOR | Canon presentation | L01 intro text names Samira before the download. | FIXED-b5c83f1 |
+| D-08 | MAJOR | Canon risk | Pre-bond neutrality depends on `ctx.filter` (unsupported/unknown on some Safari builds) → lime pulse/slash FX could show pre-bond. | FIXED-b5c83f1 |
+| D-09 | MAJOR | Canon presentation | Lime UI colour language from L01 (markers, notices, "Aura locked"). | FIXED-b5c83f1 (in-game UI; cinematic control accents still lime) |
 | D-10 | MAJOR | Canon presentation | Title screen shows the bonded Kitsune art before any story (E10). | NEEDS-MYKE (key art choice) |
 | D-11 | MAJOR | Character | Ayame has ≥4 different faces (C01-02/03/07, C02-01/04/05). Docs call them provisional, but they read as definitive close-ups. | NEEDS-MYKE |
 | D-12 | MAJOR | Character | Adult pre-bond Tenkōshi: hair length/beard change across C03–C06, C12 (E09). | OPEN (model sheet) |
@@ -91,7 +91,7 @@ Severity: **CRITICAL** (canon break, progression blocker, or the defining story 
 | D-15 | MAJOR | Level design | Measured bot traversal 20–39 s, 0 deaths (table §5). | OPEN |
 | D-16 | MAJOR | Environment | 6 backdrops for 24 levels; L19 home/refuge on Signal backdrop (E03, E12). | OPEN |
 | D-17 | MAJOR | Storytelling | No NPC or character sprite exists in gameplay; worker, Himebiari, daughters, Samira conversations are text panels next to a pole. | OPEN |
-| D-18 | MAJOR | Mobile | Phone landscape playfield ≈217×122 CSS px; header, status, help line and a 2-row button bank consume the screen (E04). Cinematics in landscape 159 px tall. | Phase 2 fix (layout) |
+| D-18 | MAJOR | Mobile | Phone landscape playfield ≈217×122 CSS px; header, status, help line and a 2-row button bank consume the screen (E04). Cinematics in landscape 159 px tall. | FIXED-06e65f9 (layout; real device unverified) |
 | D-19 | MINOR | Level design | L12: bot respawned repeatedly at checkpoint 1550 and died (enemy behind, pit 2065–2186 and arc hazard 1350 nearby). Human play unverified. | OPEN |
 | D-20 | MAJOR | Audio | Environmental audio entirely missing. | OPEN |
 | D-21 | MAJOR | Music | Music is procedural oscillator sketches; L01–L04 share one palette (variants only). Listening unverified. | OPEN |
@@ -181,4 +181,5 @@ Captures: `/workspace/tenkoshi-shots/cinematics/<shot>.png` (fixed layout), base
 - Not tested: real device, Safari/iOS, frame rate, thermal.
 
 ## 9. Change log of this register
-- 2026-12-07 Kagami — initial audit (this document).
+- 2026-12-07 Kagami — initial audit (this document), `b929770`.
+- 2026-12-07 Kagami — Phase 2 P0 fixes `7fb9d4b`, `b5c83f1`, `06e65f9`. Re-tested on the dev server with headless Chrome: 15/15 atlas tests (`ascendant`, `genesis-continuity`, `kagami-canon`), `tsc` pass, `npm test` 204 pass / 8 fail (the 8 are pre-existing og/meta-injector tests that fail identically on `b929770`: 199/8). Bot regression L01–L06, L08, L20 all complete, 0 deaths; L04 now ends in C06 from the study. Opening chain, skip, captions, checkpoint reload/resume re-checked. C00 Manual reaches 11/11. Phone landscape playfield 531×380 element (E15). Scores are unchanged: these fixes remove defects, they do not add the missing art, audio or level substance.

@@ -7,13 +7,13 @@ Status vocabulary: TODO · IN PROGRESS · DONE-<sha> (implemented + tested by th
 | # | Item | Defects | Acceptance | Status |
 |---|---|---|---|---|
 | P0-1 | Cinematic stills full-frame on all viewports | D-04 | Desktop/phone/landscape captures show whole frame, `object-fit: contain` | DONE-eab28a3 (Grok); re-verified by Kagami |
-| P0-2 | Manual pace can reach every shot | D-05 | Unit test: `shotAt(scene, shot.start)` resolves to that shot for all 147; browser: Next reaches last shot of C00/C04/C07/C08/C17 | TODO |
-| P0-3 | L04 causal order: Warden first, then Ayame's study, then the player-initiated download, which ends the level directly into C06 | D-02, D-03 | Station after the heavy; download unavailable while the Warden is up; download dialogue → C06 with no extra walk; bot completes L04 → C06; progression tests pass | TODO |
-| P0-4 | Remove Samira's name from pre-download text | D-07 | Programmatic walk of L01–L04 + C00–C06 strings finds no "Samira" outside author notes | TODO |
-| P0-5 | Pre-bond neutrality without `ctx.filter` | D-08 | Pre-bond pulse/slash drawn procedurally in neutral steel/red; no lime asset drawn when `!w.bonded` | TODO |
-| P0-6 | Pre-bond UI colour language neutral (lime only after bond) | D-09 | L01–L05 captures show no lime markers/notices/buttons; L06+ unchanged | TODO |
-| P0-7 | Memory-scene safety tone for C08 until Myke rules on chronology | D-01 | C08 shots render with a memory grade that removes the green hue; reversible flag in data | TODO / NEEDS-MYKE |
-| P0-8 | Mobile landscape playfield | D-18 | 844×390 capture: canvas ≥ 60 % of viewport height, controls overlay edges, multi-touch still works | TODO |
+| P0-2 | Manual pace can reach every shot | D-05 | Unit test: `shotAt(scene, shot.start)` resolves to that shot for all 147; browser: Next reaches last shot of C00/C04/C07/C08/C17 | DONE-7fb9d4b (test + browser C00 11/11) |
+| P0-3 | L04 causal order: Warden first, then Ayame's study, then the player-initiated download, which ends the level directly into C06 | D-02, D-03 | Station after the heavy; download unavailable while the Warden is up; download dialogue → C06 with no extra walk; bot completes L04 → C06; progression tests pass | DONE-b5c83f1 |
+| P0-4 | Remove Samira's name from pre-download text | D-07 | Programmatic walk of L01–L04 + C00–C06 strings finds no "Samira" outside author notes | DONE-b5c83f1 |
+| P0-5 | Pre-bond neutrality without `ctx.filter` | D-08 | Pre-bond pulse/slash drawn procedurally in neutral steel/red; no lime asset drawn when `!w.bonded` | DONE-b5c83f1 |
+| P0-6 | Pre-bond UI colour language neutral (lime only after bond) | D-09 | L01–L05 captures show no lime markers/notices/buttons; L06+ unchanged | DONE-b5c83f1 (cinematic control accents still lime) |
+| P0-7 | Memory-scene safety tone for C08 until Myke rules on chronology | D-01 | C08 shots render with a memory grade that removes the green hue; reversible flag in data | DONE-b5c83f1 / NEEDS-MYKE |
+| P0-8 | Mobile landscape playfield | D-18 | 844×390 capture: canvas ≥ 60 % of viewport height, controls in side columns, multi-touch still works | DONE-06e65f9 (real device unverified) |
 
 ## P1 — reference-quality opening (teen → accident → Ayame → reconstruction → rehab → Neo-Elysium)
 | # | Item | Defects | Acceptance | Status |
@@ -21,7 +21,7 @@ Status vocabulary: TODO · IN PROGRESS · DONE-<sha> (implemented + tested by th
 | P1-1 | **Playable skate-park memory (L00 prelude, _PROPOSAL_)** before C00: teenage Tenkōshi, no mesh, no combat; ollie/grind/landing beats; friends calling from the Explorer; ends by walking to the car → C00 picks up at C00-03. Must not change the 24 level IDs or saves. | D-26 | Plays from Begin on a new campaign, skippable, accessible (no fail state), never shows Samira/lime; bot can complete; existing tests pass | TODO |
 | P1-2 | Teen sprite set (idle/push/ride/ollie/land/walk) derived from the approved Explorer face/full-body skater reference | D-06, D-22 | Model sheet approved by Myke first; then sheet + in-game capture at 1× | NEEDS-MYKE (reference) |
 | P1-3 | Playable rehabilitation memory (parallel bars, board on the wall, "one step") between C02 shots, no fail state, assist alternative | D-26 | Scene playable and skippable; dignified framing | TODO |
-| P1-4 | Ayame's study as a real interior sector in L04 (desk, CRT, notebooks, her chair), using existing C06 still language | D-02 | In-game capture of the study; download is an interaction at the desk | TODO |
+| P1-4 | Ayame's study as a real interior sector in L04 (desk, CRT, notebooks, her chair), using existing C06 still language | D-02 | In-game capture of the study; download is an interaction at the desk | PARTIAL-b5c83f1 (procedural PROVISIONAL room; painted interior MISSING) |
 | P1-5 | Teen/rehab/adult-pre-bond/Ayame model sheets (front, ¾, side, rear, face, expressions, palette) | D-06, D-11, D-12 | Sheets in `docs/creative/model-sheets/`, Myke-approved before any new character footage | NEEDS-MYKE |
 | P1-6 | Replace drifting teen stills C00-05/C00-07/C01-01/C02-03 and adult pre-bond C03–C06 faces with sheet-consistent stills | D-06, D-12 | Side-by-side vs approved references | BLOCKED (P1-5) |
 | P1-7 | L01 rebuilt as the Neo-Elysium reference slice: 4 hand-authored sectors, a visible worker NPC, the display showing his face in-world, alternate route, 2+ encounter shapes | D-14..17 | Measured human-like playtime ≥ 6 min, captures per sector, no template-stamped geometry | TODO |

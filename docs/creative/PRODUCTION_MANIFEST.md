@@ -35,7 +35,7 @@ Every required asset and its honest status. Statuses (never mixed): **MISSING ·
 | Per-level far/mid/fore SVG ×72 | `public/campaign/assets/backgrounds/*.svg` | far: INTEGRATED (fallback only) · mid: INTEGRATED at 22 % alpha · fore: PRODUCED (preloaded, never drawn) · all PROVISIONAL | |
 | Procedural district props / surfaces | `src/game/atlas/ascendant-render.js` | INTEGRATED · PROVISIONAL | Gradient bars. |
 | Per-sector painted art (≥72 sectors) | — | MISSING | |
-| Ayame's study interior (gameplay) | — | MISSING | P1-4. |
+| Ayame's study interior (gameplay) | `drawInterior` in `src/game/atlas/ascendant-render.js` (L04 end, x 7970–8840) | INTEGRATED · PROVISIONAL (procedural) | Painted interior MISSING. No green before download. |
 | Skate park (gameplay) | — | MISSING | P1-1. |
 
 ## Cinematics
