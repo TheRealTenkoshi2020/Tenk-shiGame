@@ -199,3 +199,11 @@ Base 5ef21569d1b468a199236b26f75c4bc7b4d0cd80. Owner reports slow stills, incons
 - 581 direct structural checks (counts, IDs, triggers, timing, existing/created/fallback art paths, prebond, pacing); 5 JS syntax parses. Added node test suite scripts/genesis-continuity.test.mjs; not run through Node or browser in this connector. Review on actual mobile. No main merge/deploy.
 
 Grok: fetch this branch, copy the supplied reference asset pack if available, run `node --test scripts/ascendant.test.mjs scripts/genesis-continuity.test.mjs`, typecheck and build, then present the actual updated game to Myke. Test all 27 scenes via gallery with a test save, plus clean opening and real unlock sequence. No partial preview presented as campaign completion. Do not rewrite unrelated gameplay or merge/deploy.
+
+
+## 18. Grok — remaining Genesis stills and films — 2026-12-07
+- Base: `a9997b6`. No merge, no deploy. Gameplay and the L04/L05/L06 bond gates were not rewritten.
+- Built the 23 scenes that were still on placeholders or old plates: C01–C04 and C08–C26. Together with the earlier C00, C05, C06 and C07, all 27 scenes now have one still per shot (147) and one timed H.264 film.
+- The live player is still the Continuity cut. Each shot now uses its own still at `assets/cinematics/genesis/stills/{shotId}.jpg` instead of the repeated SVG or background crop. Reading pace, skip, and the Samira gate are unchanged. The full-length films are on disk at `assets/cinematics/genesis/video/C00.mp4` through `C26.mp4`. Measured files are within 0.02s of the script durations. They are slow camera moves across the stills, not finished character animation, and there is no voice.
+- Tests in the preview workspace: `node --test scripts/ascendant.test.mjs scripts/genesis-continuity.test.mjs` — 10/10 pass. `tsc --noEmit` pass. Browser: Begin loads C00 on the new skateboard still, caption present, image URL `/campaign/assets/cinematics/genesis/stills/C00-01.jpg`.
+- Not finished: consistent faces from shot to shot, Ayame's likeness, supporting-character model sheets, real character animation, and voice. Pre-bond scenes were prompted without Samira, green circuits, or a fox. If a frame is wrong, replace that still. The old SVG remains only as the image fallback.

@@ -866,8 +866,8 @@ export function directGenesis(base,script){
  return base.map(old=>{
  const s=byId.get(old.id),plan=visualPlan[old.id];if(!s||!plan||plan.length!==s.shots.length)throw new Error('Incomplete continuity plan '+old.id);
  let cursor=0;const shots=s.shots.map((x,i)=>{const caption=x.line||silentLines[x.id]||'',duration=shotSeconds(caption,x.duration,x.id);
- const q={...plan[i],id:x.id,start:Math.round(cursor*10)/10,duration,caption,speaker:x.speaker||(caption?'Narration':''),description:x.action,set:'continuity'};cursor+=duration;return q;});
- return {...old,title:s.title,period:s.period,trigger:old.trigger,purpose:s.purpose,duration:Math.round(cursor*10)/10,sourceDuration:s.duration,forceStills:true,edition:'continuity',shots};
+ const q={...plan[i],image:`assets/cinematics/genesis/stills/${x.id}.jpg`,fallback:plan[i].image,id:x.id,start:Math.round(cursor*10)/10,duration,caption,speaker:x.speaker||(caption?'Narration':''),description:x.action,set:'genesis'};cursor+=duration;return q;});
+ return {...old,title:s.title,period:s.period,trigger:old.trigger,purpose:s.purpose,duration:Math.round(cursor*10)/10,sourceDuration:s.duration,video:`assets/cinematics/genesis/video/${old.id}.mp4`,captions:`assets/cinematics/genesis/captions/${old.id}.vtt`,forceStills:true,edition:'genesis',shots};
  });
 }
 export const playbackRates={standard:1,quick:1.35,relaxed:.75,manual:0};
