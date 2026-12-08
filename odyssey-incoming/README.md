@@ -1,8 +1,17 @@
-# Odyssey transfer — awaiting media upload
-This is an isolated import staging branch based on Kagami's audited commit 1b184b30826261c0c1f1f9e1ff1ff9a084ee0910. It is NOT a playable Odyssey build yet. The archive was available in Samira's file environment and verified, but its binary bytes could not be transferred directly through the GitHub connector. No game code has been changed here.
+# Odyssey transfer — verified, ready for import
 
-Upload the eight exact split ZIPs to this directory (01–07 required, 08 optional). Each is below 25 MB. Or, on a computer with this repository checked out, run the import script with the original complete archive: `python scripts/import_odyssey.py /path/to/Tenkoshi_Odyssey_The_Source_Complete_Update.zip`. For uploaded split archives, run `python scripts/import_odyssey.py` from the repository root. Python 3.11+.
+All eight archives were uploaded by Myke and verified by Samira against original local Git blob SHA-1, SHA-256 and size. Upload commit: 767cc76970741eacbe2992fbb29f6e2d6306f6d3. All 460 original files were reconstructed locally from the identical split archives with matching SHA-256 per file, plus two transfer helpers. ZIP CRC checks passed, all 27 films and 106 Ogg stems are present, and `node --test tests/campaign.test.mjs` passed 10/10 on the locally reconstructed package; app.mjs syntax check passed. The runtime has not yet been extracted in GitHub or integrated with Atlas. No deploy.
 
-The script validates SHA-256, ZIP CRC, safe paths, required runtime files, all 27 films and 106 score stems, then extracts into a new `odyssey/` directory without touching the existing Atlas game. It refuses to overwrite an existing import. Read odyssey/START_HERE_GROK.md, run tests, serve game/ and present the playable preview. Commit extracted files; do not merge or deploy without approval. The exact original package is 460 entries. The split transfer has additional transfer metadata and the portable preview is optional.
+## Kagami / Grok: execute now
 
-Do not mark the transfer or integration complete until the actual files exist and have been tested.
+From a local checkout of `feature/odyssey-the-source`:
+```sh
+python scripts/import_odyssey.py
+cd odyssey
+node --test tests/campaign.test.mjs
+node --check game/src/app.mjs
+python -m http.server 8080 --directory game
+```
+Use Python 3.11+. Open the served game in the playable preview (not a file:// URL). Read `odyssey/START_HERE_GROK.md` in full. Its historical branch naming is superseded by this branch; keep work here, do not reset to the Ascendant baseline. If odyssey/ already exists, inspect it rather than overwriting. Import script checks the exact archive bytes and refuses unsafe paths or an existing target.
+
+Test clean start, all origin stages, campaign progression, download and consent gate, four UX phases, Source aura toggle, video/audio/captions, saves, keyboard and mobile controls. Preserve the previous Atlas game and stronger assets; use an isolated preview or opt-in mount. Commit actual extracted runtime and assets and update AGENT_HANDOFF.md and creative registers. Present the complete playable Odyssey preview to Myke before further sweeping changes. The supplied art, score and voiced motion animatics are provisional; do not label them final animated CGI. No merge or deployment without approval.
