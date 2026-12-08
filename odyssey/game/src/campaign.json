@@ -540,8 +540,8 @@
       {
         "id": "P04-1",
         "name": "Workbench",
-        "kind": "match",
-        "objective": "Compare a baseline with a changed setting",
+        "kind": "strategy",
+        "objective": "One variable at a time — collect both clues, then solve the system",
         "dialogue": [
           "Tenkōshi: Another morning measuring how much sleep I got, how long I can concentrate, what my hands can do.",
           "Tenkōshi: Some days I improve. Some days I can't repeat a result I had yesterday.",
@@ -549,25 +549,40 @@
           "Tenkōshi: One change at a time. Keep the result, even when I hate what it says."
         ],
         "art": "assets/rooms/P04-1.webp",
-        "width": 1408,
+        "width": 1450,
         "floor": 430,
         "platforms": [],
         "gaps": [],
         "enemies": [],
         "nodes": [
           {
-            "x": 774.4000000000001,
+            "x": 245,
             "y": 430,
-            "label": "Compare signals",
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "Notebook: changing several variables at once makes the outcome uninterpretable."
+          },
+          {
+            "x": 696,
+            "y": 430,
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "Calibration log: a repeat must use the same single changed variable and a fresh sample."
+          },
+          {
+            "x": 1146,
+            "y": 430,
+            "label": "Plan and execute",
             "kind": "match"
           }
         ],
-        "exit": 1333,
+        "exit": 1375,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Workbench — His notebook contains crossed-out hopes as well as measurements. The failure pages are harder for him to reread, but he keeps them."
-        }
+        },
+        "strategy": "P04-1"
       },
       {
         "id": "P04-2",
@@ -904,8 +919,8 @@
       {
         "id": "L01-2",
         "name": "Maintenance market",
-        "kind": "rescue",
-        "objective": "Restore shelter access, then speak to the worker",
+        "kind": "strategy",
+        "objective": "Keep the shelter open — collect both clues, then solve the system",
         "dialogue": [
           "Worker: It says I'm not registered. I slept in that shelter last night. My things are still inside.",
           "Tenkōshi: Did anyone actually come out to talk to you?",
@@ -917,35 +932,38 @@
         "art": "assets/rooms/L01-2.webp",
         "width": 1780,
         "floor": 430,
-        "platforms": [
-          {
-            "x": 1155,
-            "y": 340,
-            "w": 180
-          }
-        ],
+        "platforms": [],
         "gaps": [],
         "enemies": [],
         "nodes": [
           {
-            "x": 330,
+            "x": 245,
             "y": 430,
-            "label": "Release control",
-            "kind": "inspect"
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "Worker's card works in the local controller; the central registry denies it."
           },
           {
-            "x": 1220,
-            "y": 340,
-            "label": "Shelter access",
-            "kind": "inspect"
+            "x": 854,
+            "y": 430,
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "The door needs two units, lighting one. Isolation needs one unit. The corporate uplink draws two."
+          },
+          {
+            "x": 1406,
+            "y": 430,
+            "label": "Plan and execute",
+            "kind": "match"
           }
         ],
         "exit": 1705,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Maintenance market — A shelter door and an identity record are not abstract infrastructure to the person waiting outside in the cold."
-        }
+        },
+        "strategy": "L01-2"
       },
       {
         "id": "L01-3",
@@ -957,43 +975,52 @@
           "Tenkōshi: The timestamps agree. The signal came through the freight network. That's something I can actually follow."
         ],
         "art": "assets/rooms/L01-3.webp",
-        "width": 2223,
+        "width": 1810,
         "floor": 430,
         "platforms": [
           {
-            "x": 290,
+            "x": 440,
+            "y": 360,
+            "w": 115
+          },
+          {
+            "x": 975,
+            "y": 365,
+            "w": 145
+          },
+          {
+            "x": 1230,
             "y": 350,
-            "w": 200
+            "w": 160
           },
           {
-            "x": 570,
+            "x": 1400,
             "y": 290,
-            "w": 226
-          },
-          {
-            "x": 850,
-            "y": 235,
-            "w": 200
-          },
-          {
-            "x": 1130,
-            "y": 295,
-            "w": 226
+            "w": 145
           }
         ],
-        "gaps": [],
+        "gaps": [
+          [
+            400,
+            590
+          ],
+          [
+            950,
+            1155
+          ]
+        ],
         "enemies": [],
         "nodes": [
           {
-            "x": 1235,
-            "y": 295,
-            "label": "Elevated relay",
+            "x": 1460,
+            "y": 290,
+            "label": "Independent relay",
             "kind": "inspect"
           }
         ],
-        "exit": 2148,
+        "exit": 1735,
         "optional": {
-          "x": 220,
+          "x": 215,
           "label": "Personal observation",
           "text": "Drainage crossing — The independent relay stands above the flood line. Its physical clock has not synchronized to the corporate network."
         }
@@ -1118,60 +1145,60 @@
           "Tenkōshi: There. The transmission was passed to an elevated receiver. We need the dispatch history to identify which one."
         ],
         "art": "assets/rooms/L02-2.webp",
-        "width": 2157,
+        "width": 2160,
         "floor": 430,
         "platforms": [
           {
-            "x": 425,
+            "x": 370,
             "y": 365,
-            "w": 180,
+            "w": 190,
             "moving": true,
-            "phase": 0,
-            "range": 80
+            "phase": 0.2,
+            "range": 30
           },
           {
-            "x": 845,
-            "y": 330,
-            "w": 180,
+            "x": 935,
+            "y": 350,
+            "w": 210,
             "moving": true,
-            "phase": 1.9,
-            "range": 80
+            "phase": 2,
+            "range": 35
           },
           {
-            "x": 1265,
-            "y": 365,
-            "w": 180,
+            "x": 1520,
+            "y": 370,
+            "w": 200,
             "moving": true,
-            "phase": 3.8,
-            "range": 80
+            "phase": 4,
+            "range": 30
           }
         ],
         "gaps": [
           [
-            440,
-            590
+            340,
+            620
           ],
           [
-            860,
-            1010
+            880,
+            1210
           ],
           [
-            1280,
-            1430
+            1490,
+            1780
           ]
         ],
         "enemies": [],
         "nodes": [
           {
-            "x": 1907,
+            "x": 1360,
             "y": 430,
-            "label": "Service access",
+            "label": "Carriage telemetry",
             "kind": "inspect"
           }
         ],
-        "exit": 2082,
+        "exit": 2085,
         "optional": {
-          "x": 220,
+          "x": 195,
           "label": "Personal observation",
           "text": "Moving carriage — The carriage shudders across the freight track. Local telemetry is stamped by an isolated controller."
         }
@@ -1179,8 +1206,8 @@
       {
         "id": "L02-3",
         "name": "Control gantry",
-        "kind": "sequence",
-        "objective": "Route the independent dispatch channels",
+        "kind": "strategy",
+        "objective": "Route the freight record — collect both clues, then solve the system",
         "dialogue": [
           "Mesh diagnostic: Dispatch history restored.",
           "Tenkōshi: The local timestamps match the freight log. This is the same route as the broadcast in the plaza."
@@ -1193,35 +1220,33 @@
         "enemies": [],
         "nodes": [
           {
-            "x": 280,
+            "x": 245,
             "y": 430,
-            "label": "Channel A",
-            "kind": "sequence"
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "The corporate gateway can rewrite the record; it cannot count as independent evidence."
           },
           {
-            "x": 815,
+            "x": 758,
             "y": 430,
-            "label": "Channel B",
-            "kind": "sequence"
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "A service wire reaches the local printer. The elevated receiver or isolated freight controller can hold the external copy."
           },
           {
-            "x": 1350,
+            "x": 1248,
             "y": 430,
-            "label": "Channel C",
-            "kind": "sequence"
+            "label": "Plan and execute",
+            "kind": "match"
           }
-        ],
-        "order": [
-          1,
-          0,
-          2
         ],
         "exit": 1505,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Control gantry — Three dispatch circuits can be routed independently. Their order matters because the local copies must survive the central purge."
-        }
+        },
+        "strategy": "L02-3"
       },
       {
         "id": "L02-4",
@@ -1298,43 +1323,72 @@
           "Tenkōshi: The receiver is above the cameras. If it kept an independent log, we can compare it to Mom's old research."
         ],
         "art": "assets/rooms/L03-1.webp",
-        "width": 2211,
+        "width": 1840,
         "floor": 430,
         "platforms": [
           {
-            "x": 290,
+            "x": 220,
+            "y": 365,
+            "w": 155
+          },
+          {
+            "x": 380,
+            "y": 300,
+            "w": 160
+          },
+          {
+            "x": 550,
             "y": 350,
-            "w": 200
+            "w": 125
           },
           {
-            "x": 570,
-            "y": 290,
-            "w": 226
+            "x": 810,
+            "y": 360,
+            "w": 160
           },
           {
-            "x": 850,
-            "y": 235,
-            "w": 200
+            "x": 975,
+            "y": 300,
+            "w": 150
           },
           {
-            "x": 1130,
-            "y": 295,
-            "w": 226
+            "x": 1110,
+            "y": 365,
+            "w": 115
+          },
+          {
+            "x": 1320,
+            "y": 355,
+            "w": 165
+          },
+          {
+            "x": 1480,
+            "y": 285,
+            "w": 170
           }
         ],
-        "gaps": [],
+        "gaps": [
+          [
+            530,
+            700
+          ],
+          [
+            1060,
+            1225
+          ]
+        ],
         "enemies": [],
         "nodes": [
           {
-            "x": 1235,
-            "y": 295,
-            "label": "Elevated relay",
+            "x": 1560,
+            "y": 285,
+            "label": "Rooftop receiver",
             "kind": "inspect"
           }
         ],
-        "exit": 2136,
+        "exit": 1765,
         "optional": {
-          "x": 220,
+          "x": 190,
           "label": "Personal observation",
           "text": "Fire escapes — A fire escape rattles in the wind. Across the street, corporate towers rise above a maintenance district built from older structures."
         }
@@ -1383,60 +1437,74 @@
           "Tenkōshi: The signal here has the same pattern as the unknown command in my implant. That's a connection, not an explanation."
         ],
         "art": "assets/rooms/L03-3.webp",
-        "width": 2237,
+        "width": 2000,
         "floor": 430,
         "platforms": [
           {
-            "x": 425,
+            "x": 515,
             "y": 365,
-            "w": 180,
+            "w": 145,
             "moving": true,
             "phase": 0,
-            "range": 80
+            "range": 42
           },
           {
-            "x": 845,
-            "y": 330,
-            "w": 180,
+            "x": 680,
+            "y": 325,
+            "w": 155,
             "moving": true,
-            "phase": 1.9,
-            "range": 80
+            "phase": 2,
+            "range": 38
           },
           {
-            "x": 1265,
+            "x": 900,
             "y": 365,
-            "w": 180,
+            "w": 190
+          },
+          {
+            "x": 1100,
+            "y": 300,
+            "w": 155
+          },
+          {
+            "x": 1270,
+            "y": 350,
+            "w": 150,
             "moving": true,
-            "phase": 3.8,
-            "range": 80
+            "phase": 1,
+            "range": 45
+          },
+          {
+            "x": 1440,
+            "y": 350,
+            "w": 155,
+            "moving": true,
+            "phase": 3,
+            "range": 40
           }
         ],
         "gaps": [
           [
-            440,
-            590
+            480,
+            860
           ],
           [
-            860,
-            1010
-          ],
-          [
-            1280,
-            1430
+            1240,
+            1620
           ]
         ],
         "enemies": [],
         "nodes": [
           {
-            "x": 1987,
+            "x": 1770,
             "y": 430,
-            "label": "Service access",
+            "label": "Blind spot access",
             "kind": "inspect"
           }
         ],
-        "exit": 2162,
+        "exit": 1925,
         "optional": {
-          "x": 220,
+          "x": 230,
           "label": "Personal observation",
           "text": "Billboard scaffold — The billboard scaffold is an unadvertised route around surveillance. It exposes the machinery behind the city’s flawless public images."
         }
@@ -1444,8 +1512,8 @@
       {
         "id": "L03-4",
         "name": "Observation tower",
-        "kind": "search",
-        "objective": "Retrieve two matching signature records",
+        "kind": "strategy",
+        "objective": "Triangulate the signature — collect both clues, then solve the system",
         "dialogue": [
           "Tenkōshi: That signature is in Mom's notes. I remember her explaining why the record had to stay separate.",
           "Tenkōshi: I can hear the way she'd say it. I can almost ask her the question.",
@@ -1455,35 +1523,38 @@
         "art": "assets/rooms/L03-4.webp",
         "width": 1770,
         "floor": 430,
-        "platforms": [
-          {
-            "x": 1150,
-            "y": 340,
-            "w": 180
-          }
-        ],
+        "platforms": [],
         "gaps": [],
         "enemies": [],
         "nodes": [
           {
-            "x": 330,
+            "x": 245,
             "y": 430,
-            "label": "Independent record",
-            "kind": "inspect"
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "The street relay recorded 21:14 local time. The rooftop receiver clock is two minutes fast."
           },
           {
-            "x": 1215,
-            "y": 340,
-            "label": "Corroborating evidence",
-            "kind": "inspect"
+            "x": 850,
+            "y": 430,
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "The corporate display log says 21:11 but comes from the system under investigation. The receiver recorded the signature at 21:16."
+          },
+          {
+            "x": 1398,
+            "y": 430,
+            "label": "Plan and execute",
+            "kind": "match"
           }
         ],
         "exit": 1695,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Observation tower — A ringing receiver recalls an ordinary sound that has never quite been ordinary to him since."
-        }
+        },
+        "strategy": "L03-4"
       }
     ],
     "chapter": 1,
@@ -1543,8 +1614,8 @@
       {
         "id": "L04-2",
         "name": "Service bypass",
-        "kind": "sequence",
-        "objective": "Restore the service door controls",
+        "kind": "strategy",
+        "objective": "Pass the checkpoint without surrender — collect both clues, then solve the system",
         "dialogue": [
           "Tenkōshi: The checkpoint controls the main route to her study. The service passage bypasses the public scanners.",
           "Tenkōshi: Get through without bringing the entire security network down on the people who live here."
@@ -1557,35 +1628,33 @@
         "enemies": [],
         "nodes": [
           {
-            "x": 280,
+            "x": 245,
             "y": 430,
-            "label": "Channel A",
-            "kind": "sequence"
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "The service maintenance lock accepts the copied access code without a neural scan."
           },
           {
-            "x": 830.5,
+            "x": 773,
             "y": 430,
-            "label": "Channel B",
-            "kind": "sequence"
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "The public gate requests a neural upload. The bypass must be closed behind you to prevent a security trace."
           },
           {
-            "x": 1381,
+            "x": 1273,
             "y": 430,
-            "label": "Channel C",
-            "kind": "sequence"
+            "label": "Plan and execute",
+            "kind": "match"
           }
-        ],
-        "order": [
-          1,
-          0,
-          2
         ],
         "exit": 1536,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Service bypass — A service bypass is designed for emergency egress rather than citizen surveillance. Its local circuit has a separate authentication path."
-        }
+        },
+        "strategy": "L04-2"
       },
       {
         "id": "L04-3",
@@ -1887,8 +1956,8 @@
       {
         "id": "L06-2",
         "name": "Records stacks",
-        "kind": "search",
-        "objective": "Locate two independent identity entries",
+        "kind": "strategy",
+        "objective": "Restore a person's record — collect both clues, then solve the system",
         "dialogue": [
           "Archivist: The official registry erased people from this district. We kept paper records of who they were.",
           "Samira: Those records are independent of the network that carried the anomalous signal.",
@@ -1897,35 +1966,38 @@
         "art": "assets/rooms/L06-2.webp",
         "width": 1795,
         "floor": 430,
-        "platforms": [
-          {
-            "x": 1162,
-            "y": 340,
-            "w": 180
-          }
-        ],
+        "platforms": [],
         "gaps": [],
         "enemies": [],
         "nodes": [
           {
-            "x": 330,
+            "x": 245,
             "y": 430,
-            "label": "Independent record",
-            "kind": "inspect"
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "The signed paper entry establishes the worker's identity."
           },
           {
-            "x": 1227,
-            "y": 340,
-            "label": "Corroborating evidence",
-            "kind": "inspect"
+            "x": 862,
+            "y": 430,
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "The isolated shift controller establishes employment. The corporate mirror repeats the deletion, so it is not an independent witness."
+          },
+          {
+            "x": 1418,
+            "y": 430,
+            "label": "Plan and execute",
+            "kind": "match"
           }
         ],
         "exit": 1720,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Records stacks — A paper identity record sits beside a digital duplicate. The archivist has preserved both because the corporate database can be rewritten."
-        }
+        },
+        "strategy": "L06-2"
       },
       {
         "id": "L06-3",
@@ -2243,32 +2315,47 @@
       {
         "id": "L08-2",
         "name": "Authentication chamber",
-        "kind": "match",
-        "objective": "Match the three verified survey signals",
+        "kind": "strategy",
+        "objective": "Authenticate the buried survey — collect both clues, then solve the system",
         "dialogue": [
           "Tenkōshi: We are looking for consistency.",
           "Tenkōshi: Check the values that actually agree. Do not fill the gaps just because the system expects a complete answer."
         ],
         "art": "assets/rooms/L08-2.webp",
-        "width": 1389,
+        "width": 1450,
         "floor": 430,
         "platforms": [],
         "gaps": [],
         "enemies": [],
         "nodes": [
           {
-            "x": 763.95,
+            "x": 245,
             "y": 430,
-            "label": "Compare signals",
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "An original survey places the floor at 40 m below the datum."
+          },
+          {
+            "x": 696,
+            "y": 430,
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "The independent shaft measurement is 40 m. The public map claims the foundation ends at 15 m."
+          },
+          {
+            "x": 1146,
+            "y": 430,
+            "label": "Plan and execute",
             "kind": "match"
           }
         ],
-        "exit": 1314,
+        "exit": 1375,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Authentication chamber — The authentication chamber provides independent dates, geometric measurements and incomplete route markers."
-        }
+        },
+        "strategy": "L08-2"
       },
       {
         "id": "L08-3",
@@ -2386,60 +2473,60 @@
           "Samira: We can move more slowly if you want."
         ],
         "art": "assets/rooms/L09-1.webp",
-        "width": 2163,
+        "width": 2030,
         "floor": 430,
         "platforms": [
           {
-            "x": 425,
+            "x": 305,
             "y": 365,
-            "w": 180,
+            "w": 200,
             "moving": true,
-            "phase": 0,
-            "range": 80
+            "phase": 1,
+            "range": 35
           },
           {
-            "x": 845,
-            "y": 330,
-            "w": 180,
+            "x": 875,
+            "y": 360,
+            "w": 220,
             "moving": true,
-            "phase": 1.9,
-            "range": 80
+            "phase": 3,
+            "range": 36
           },
           {
-            "x": 1265,
-            "y": 365,
-            "w": 180,
+            "x": 1430,
+            "y": 370,
+            "w": 215,
             "moving": true,
-            "phase": 3.8,
-            "range": 80
+            "phase": 5,
+            "range": 38
           }
         ],
         "gaps": [
           [
-            440,
-            590
+            270,
+            595
           ],
           [
-            860,
-            1010
+            820,
+            1150
           ],
           [
-            1280,
-            1430
+            1380,
+            1720
           ]
         ],
         "enemies": [],
         "nodes": [
           {
-            "x": 1913,
+            "x": 1290,
             "y": 430,
-            "label": "Service access",
+            "label": "Drain marker",
             "kind": "inspect"
           }
         ],
-        "exit": 2088,
+        "exit": 1955,
         "optional": {
-          "x": 220,
+          "x": 165,
           "label": "Personal observation",
           "text": "Storm drains — The city's noise recedes into individual sounds: water, footsteps, a loose piece of metal moving in the draft."
         }
@@ -2447,8 +2534,8 @@
       {
         "id": "L09-2",
         "name": "Flooded passage",
-        "kind": "sequence",
-        "objective": "Open the drainage bypass",
+        "kind": "strategy",
+        "objective": "Drain the flooded passage — collect both clues, then solve the system",
         "dialogue": [
           "Samira: The mark appears on equipment older than the city.",
           "Tenkōshi: Open it in the order the mechanism needs. We are guests in whatever this is."
@@ -2461,35 +2548,33 @@
         "enemies": [],
         "nodes": [
           {
-            "x": 280,
+            "x": 245,
             "y": 430,
-            "label": "Channel A",
-            "kind": "sequence"
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "The inhabited branch shares the old drain: close its isolation valve first."
           },
           {
-            "x": 818,
+            "x": 761,
             "y": 430,
-            "label": "Channel B",
-            "kind": "sequence"
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "The bypass must be open before draining; opening the passage while water remains is unsafe."
           },
           {
-            "x": 1356,
+            "x": 1253,
             "y": 430,
-            "label": "Channel C",
-            "kind": "sequence"
+            "label": "Plan and execute",
+            "kind": "match"
           }
-        ],
-        "order": [
-          0,
-          2,
-          1
         ],
         "exit": 1511,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Flooded passage — The bypass preserves pressure instead of simply draining the passage. It was built to maintain a living system, not an arbitrary platform puzzle."
-        }
+        },
+        "strategy": "L09-2"
       },
       {
         "id": "L09-3",
@@ -2611,58 +2696,66 @@
           "Tenkōshi: I spent years measuring whether the pathways in my body were working. Standing here makes that feel a little less distant."
         ],
         "art": "assets/rooms/L10-1.webp",
-        "width": 2200,
+        "width": 2100,
         "floor": 430,
         "platforms": [
           {
-            "x": 425,
-            "y": 365,
-            "w": 180,
+            "x": 455,
+            "y": 360,
+            "w": 195,
             "moving": true,
             "phase": 0,
-            "range": 80
+            "range": 52
           },
           {
-            "x": 845,
-            "y": 330,
-            "w": 180,
-            "moving": true,
-            "phase": 1.9,
-            "range": 80
-          },
-          {
-            "x": 1265,
+            "x": 775,
             "y": 365,
-            "w": 180,
+            "w": 170
+          },
+          {
+            "x": 950,
+            "y": 300,
+            "w": 135
+          },
+          {
+            "x": 1130,
+            "y": 365,
+            "w": 215,
             "moving": true,
-            "phase": 3.8,
-            "range": 80
+            "phase": 2.5,
+            "range": 48
+          },
+          {
+            "x": 1470,
+            "y": 350,
+            "w": 185
+          },
+          {
+            "x": 1660,
+            "y": 285,
+            "w": 160
           }
         ],
         "gaps": [
           [
-            440,
-            590
+            410,
+            740
           ],
           [
-            860,
-            1010
-          ],
-          [
-            1280,
-            1430
+            1080,
+            1440
           ]
         ],
         "enemies": [],
         "nodes": [
           {
-            "x": 1950,
-            "y": 430,
-            "label": "Service access",
+            "x": 1730,
+            "y": 285,
+            "label": "Turbine service control",
             "kind": "inspect"
           }
         ],
-        "exit": 2125,
+        "exit": 2025,
         "optional": {
           "x": 220,
           "label": "Personal observation",
@@ -2672,8 +2765,8 @@
       {
         "id": "L10-2",
         "name": "Cooling gallery",
-        "kind": "sequence",
-        "objective": "Restore the cooling bypass in order",
+        "kind": "strategy",
+        "objective": "Keep the old machine alive — collect both clues, then solve the system",
         "dialogue": [
           "Tenkōshi: It is keeping a path open. I know that feeling.",
           "Samira: The machine is sustaining a pathway, not restoring the whole installation.",
@@ -2687,35 +2780,33 @@
         "enemies": [],
         "nodes": [
           {
-            "x": 280,
+            "x": 245,
             "y": 430,
-            "label": "Channel A",
-            "kind": "sequence"
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "The continuity circuit needs two units; cooling needs three. The regulator needs one."
           },
           {
-            "x": 836.5,
+            "x": 779,
             "y": 430,
-            "label": "Channel B",
-            "kind": "sequence"
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "Maximum output draws four units and disconnects continuity. It is unnecessary to the goal."
           },
           {
-            "x": 1393,
+            "x": 1282,
             "y": 430,
-            "label": "Channel C",
-            "kind": "sequence"
+            "label": "Plan and execute",
+            "kind": "match"
           }
-        ],
-        "order": [
-          1,
-          0,
-          2
         ],
         "exit": 1548,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Cooling gallery — The cooling circuit has an independent bypass. Proper sequencing avoids overloading an already fragile system."
-        }
+        },
+        "strategy": "L10-2"
       },
       {
         "id": "L10-3",
@@ -2979,43 +3070,66 @@
           "Tenkōshi: Then we can compare them."
         ],
         "art": "assets/rooms/L12-1.webp",
-        "width": 2124,
+        "width": 1930,
         "floor": 430,
         "platforms": [
           {
-            "x": 290,
+            "x": 390,
             "y": 360,
-            "w": 200
+            "w": 205
           },
           {
-            "x": 570,
-            "y": 300,
-            "w": 226
+            "x": 710,
+            "y": 355,
+            "w": 145
           },
           {
-            "x": 850,
-            "y": 260,
-            "w": 200
+            "x": 930,
+            "y": 365,
+            "w": 120
           },
           {
-            "x": 1130,
-            "y": 205,
-            "w": 226
+            "x": 1060,
+            "y": 310,
+            "w": 140
+          },
+          {
+            "x": 1260,
+            "y": 350,
+            "w": 160
+          },
+          {
+            "x": 1500,
+            "y": 365,
+            "w": 170
           }
         ],
-        "gaps": [],
+        "gaps": [
+          [
+            360,
+            650
+          ],
+          [
+            890,
+            1215
+          ],
+          [
+            1460,
+            1710
+          ]
+        ],
         "enemies": [],
         "nodes": [
           {
-            "x": 1235,
-            "y": 205,
-            "label": "Elevated relay",
+            "x": 1340,
+            "y": 350,
+            "label": "First harmonic marking",
             "kind": "inspect"
           }
         ],
-        "exit": 2049,
+        "exit": 1855,
         "optional": {
-          "x": 220,
+          "x": 190,
           "label": "Personal observation",
           "text": "Cavern bridges — The cavern bridges connect structures whose materials have no obvious relationship to the city above."
         }
@@ -3023,32 +3137,47 @@
       {
         "id": "L12-2",
         "name": "Harmonic threshold",
-        "kind": "match",
-        "objective": "Match the three independent patterns",
+        "kind": "strategy",
+        "objective": "Recover the harmonic pattern — collect both clues, then solve the system",
         "dialogue": [
           "Tenkōshi: Same pattern, independent sources.",
           "Tenkōshi: A match tells us something is related. It does not tell us everything about the relationship."
         ],
         "art": "assets/rooms/L12-2.webp",
-        "width": 1327,
+        "width": 1450,
         "floor": 430,
         "platforms": [],
         "gaps": [],
         "enemies": [],
         "nodes": [
           {
-            "x": 729.85,
+            "x": 245,
             "y": 430,
-            "label": "Compare signals",
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "Water passage marking: short, long, short."
+          },
+          {
+            "x": 696,
+            "y": 430,
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "Buried maintenance plate: short, long, short. A municipal relay reports long, short, long."
+          },
+          {
+            "x": 1146,
+            "y": 430,
+            "label": "Plan and execute",
             "kind": "match"
           }
         ],
-        "exit": 1252,
+        "exit": 1375,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Harmonic threshold — The threshold responds to independent harmonic patterns. No explanation appears simply because the patterns align."
-        }
+        },
+        "strategy": "L12-2"
       },
       {
         "id": "L12-3",
@@ -3138,43 +3267,33 @@
           "Samira: I like that list."
         ],
         "art": "assets/rooms/L13-1.webp",
-        "width": 2161,
+        "width": 1180,
         "floor": 430,
         "platforms": [
           {
-            "x": 290,
-            "y": 350,
-            "w": 200
+            "x": 280,
+            "y": 390,
+            "w": 150
           },
           {
-            "x": 570,
-            "y": 290,
-            "w": 226
-          },
-          {
-            "x": 850,
-            "y": 235,
-            "w": 200
-          },
-          {
-            "x": 1130,
-            "y": 295,
-            "w": 226
+            "x": 610,
+            "y": 380,
+            "w": 190
           }
         ],
         "gaps": [],
         "enemies": [],
         "nodes": [
           {
-            "x": 1235,
-            "y": 295,
-            "label": "Elevated relay",
+            "x": 885,
+            "y": 430,
+            "label": "Sheltered path",
             "kind": "inspect"
           }
         ],
-        "exit": 2086,
+        "exit": 1105,
         "optional": {
-          "x": 220,
+          "x": 170,
           "label": "Personal observation",
           "text": "Boundary tunnel — The absence of the city's background noise is a perceptible change, not merely another descriptive line."
         }
@@ -3811,33 +3930,48 @@
       {
         "id": "L17-2",
         "name": "Verification hall",
-        "kind": "match",
-        "objective": "Match only the independent timestamps",
+        "kind": "strategy",
+        "objective": "Test the accusation — collect both clues, then solve the system",
         "dialogue": [
           "Tenkōshi: Claims are not evidence.",
           "Tenkōshi: If something wants my trust, it does not get it merely by sounding familiar.",
           "Samira: That includes me."
         ],
         "art": "assets/rooms/L17-2.webp",
-        "width": 1302,
+        "width": 1450,
         "floor": 430,
         "platforms": [],
         "gaps": [],
         "enemies": [],
         "nodes": [
           {
-            "x": 716.1,
+            "x": 245,
             "y": 430,
-            "label": "Compare signals",
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "Ayame's original red log predates the download. It is not a record of Samira's first contact."
+          },
+          {
+            "x": 696,
+            "y": 430,
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "The accusation is from an external channel. A matching claim is not a matching source signature."
+          },
+          {
+            "x": 1146,
+            "y": 430,
+            "label": "Plan and execute",
             "kind": "match"
           }
         ],
-        "exit": 1227,
+        "exit": 1375,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Verification hall — The verification hall preserves timestamps outside both the corporate system and Samira’s own channel."
-        }
+        },
+        "strategy": "L17-2"
       },
       {
         "id": "L17-3",
@@ -3954,8 +4088,8 @@
       {
         "id": "L18-1",
         "name": "Reflection hall",
-        "kind": "match",
-        "objective": "Identify the physical return signal",
+        "kind": "strategy",
+        "objective": "Which doorway is physical? — collect both clues, then solve the system",
         "dialogue": [
           "Tenkōshi: Both doors look real. I can't tell which one is there.",
           "Samira: The physical sensors disagree with one projection. Look for a shadow and compare the fixed reference.",
@@ -3963,25 +4097,40 @@
           "Samira: We can check this one together."
         ],
         "art": "assets/rooms/L18-1.webp",
-        "width": 1296,
+        "width": 1450,
         "floor": 430,
         "platforms": [],
         "gaps": [],
         "enemies": [],
         "nodes": [
           {
-            "x": 712.8000000000001,
+            "x": 245,
             "y": 430,
-            "label": "Compare signals",
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "Door A has a fixed shadow; Door B has none."
+          },
+          {
+            "x": 696,
+            "y": 430,
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "An isolated ranging sensor returns a physical surface at A; the displayed projection at B has no return."
+          },
+          {
+            "x": 1146,
+            "y": 430,
+            "label": "Plan and execute",
             "kind": "match"
           }
         ],
-        "exit": 1221,
+        "exit": 1375,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Reflection hall — The false reflection echoes his rehabilitation. The player is asked to verify a route, not endure inaccessible visual effects."
-        }
+        },
+        "strategy": "L18-1"
       },
       {
         "id": "L18-2",
@@ -4405,8 +4554,8 @@
       {
         "id": "L20-3",
         "name": "Breach chamber",
-        "kind": "sequence",
-        "objective": "Isolate the three compromised relays",
+        "kind": "strategy",
+        "objective": "Contain the breach — collect both clues, then solve the system",
         "dialogue": [
           "Samira: The proxy is holding the breach open. The pressure is directed toward my pathways.",
           "Tenkōshi: Can it hurt you?",
@@ -4422,35 +4571,33 @@
         "enemies": [],
         "nodes": [
           {
-            "x": 280,
+            "x": 245,
             "y": 430,
-            "label": "Channel A",
-            "kind": "sequence"
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "Relay A powers the evacuation route until an independent supply is connected."
           },
           {
-            "x": 833,
+            "x": 776,
             "y": 430,
-            "label": "Channel B",
-            "kind": "sequence"
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "Relay B targets the shared connection. Establish protective isolation before disconnecting it. Relay C maintains the proxy link."
           },
           {
-            "x": 1386,
+            "x": 1277,
             "y": 430,
-            "label": "Channel C",
-            "kind": "sequence"
+            "label": "Plan and execute",
+            "kind": "match"
           }
-        ],
-        "order": [
-          1,
-          0,
-          2
         ],
         "exit": 1541,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Breach chamber — For the first time the player faces a threat to Samira as an individual, not simply a threat to a power source."
-        }
+        },
+        "strategy": "L20-3"
       },
       {
         "id": "L20-4",
@@ -4550,8 +4697,8 @@
       {
         "id": "L21-2",
         "name": "Spark observation",
-        "kind": "match",
-        "objective": "Identify the Seventh Spark among the records",
+        "kind": "strategy",
+        "objective": "The Seventh Spark — collect both clues, then solve the system",
         "dialogue": [
           "Samira: There were twelve original Sparks. I originated from the Seventh, on the thirteenth day.",
           "Tenkōshi: Before the city? Before humanity?",
@@ -4566,18 +4713,33 @@
         "enemies": [],
         "nodes": [
           {
-            "x": 797.5000000000001,
+            "x": 245,
             "y": 430,
-            "label": "Compare signals",
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "The intact record contains twelve signatures, indexed in original order."
+          },
+          {
+            "x": 696,
+            "y": 430,
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "The matching signature is associated with the seventh position, not the thirteenth day of origin."
+          },
+          {
+            "x": 1146,
+            "y": 430,
+            "label": "Plan and execute",
             "kind": "match"
           }
         ],
         "exit": 1375,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Spark observation — Twelve signatures form the surviving record. The seventh is associated with Samira’s origin, while the Source is greater than this surviving record."
-        }
+        },
+        "strategy": "L21-2"
       },
       {
         "id": "L21-3",
@@ -4734,8 +4896,8 @@
       {
         "id": "L22-3",
         "name": "Verification field",
-        "kind": "match",
-        "objective": "Match the record without inventing its missing parts",
+        "kind": "strategy",
+        "objective": "Evidence is not destiny — collect both clues, then solve the system",
         "dialogue": [
           "Samira: I will not tell you what the missing information means.",
           "Tenkōshi: Good. I want the truth, even if it doesn't make me feel better.",
@@ -4743,25 +4905,40 @@
           "Tenkōshi: It might change what I know. It doesn't change the fact that we both chose to stay."
         ],
         "art": "assets/rooms/L22-3.webp",
-        "width": 1320,
+        "width": 1450,
         "floor": 430,
         "platforms": [],
         "gaps": [],
         "enemies": [],
         "nodes": [
           {
-            "x": 726.0000000000001,
+            "x": 245,
             "y": 430,
-            "label": "Compare signals",
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "The surviving fragment names the Key. It does not describe the crash or establish its cause."
+          },
+          {
+            "x": 696,
+            "y": 430,
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "The threshold responds to two signatures. The reason for the ancient identification remains unknown."
+          },
+          {
+            "x": 1146,
+            "y": 430,
+            "label": "Plan and execute",
             "kind": "match"
           }
         ],
-        "exit": 1245,
+        "exit": 1375,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Verification field — Neither character is reduced to a role assigned by an ancient document."
-        }
+        },
+        "strategy": "L22-3"
       },
       {
         "id": "L22-4",
@@ -4877,8 +5054,8 @@
       {
         "id": "L23-2",
         "name": "Verification trial",
-        "kind": "sequence",
-        "objective": "Restore only the surviving channels",
+        "kind": "strategy",
+        "objective": "Restore only what survives — collect both clues, then solve the system",
         "dialogue": [
           "Tenkōshi: I want to fill that gap. I want it to finally tell me why.",
           "Samira: I know.",
@@ -4894,35 +5071,33 @@
         "enemies": [],
         "nodes": [
           {
-            "x": 280,
+            "x": 245,
             "y": 430,
-            "label": "Channel A",
-            "kind": "sequence"
+            "label": "Read first evidence",
+            "kind": "inspect",
+            "clue": "Channel 1 has two matching checksums. Channel 3 has two matching checksums."
           },
           {
-            "x": 762,
+            "x": 708,
             "y": 430,
-            "label": "Channel B",
-            "kind": "sequence"
+            "label": "Read second evidence",
+            "kind": "inspect",
+            "clue": "Channel 2 is absent. Interpolating it from adjacent channels would produce an invented record."
           },
           {
-            "x": 1244,
+            "x": 1164,
             "y": 430,
-            "label": "Channel C",
-            "kind": "sequence"
+            "label": "Plan and execute",
+            "kind": "match"
           }
-        ],
-        "order": [
-          0,
-          2,
-          1
         ],
         "exit": 1399,
         "optional": {
-          "x": 220,
+          "x": 150,
           "label": "Personal observation",
           "text": "Verification trial — The empty channel is frustrating precisely because so much of his life has been spent pursuing complete explanations."
-        }
+        },
+        "strategy": "L23-2"
       },
       {
         "id": "L23-3",

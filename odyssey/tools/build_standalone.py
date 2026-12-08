@@ -3,7 +3,7 @@ import base64,json,re,mimetypes
 R=Path(__file__).resolve().parents[1];G=R/'game'
 assets={str(p.relative_to(G)):f'data:{mimetypes.guess_type(str(p))[0] or "application/octet-stream"};base64,'+base64.b64encode(p.read_bytes()).decode() for p in (G/'assets').rglob('*') if p.is_file() and p.parent.name!="films"}
 code=[]
-for name in ['engine','evolution','render','audio','recorded-score','app']:
+for name in ['engine','evolution','render','audio','recorded-score','strategy','app']:
  s=(G/'src'/f'{name}.mjs').read_text();s=re.sub(r'import\s*\{[^}]+\}\s*from\s*[\'\"][^\'\"]+[\'\"];','',s);s=re.sub(r'\bexport\s+(?=(const|function|class)\b)','',s);s=s.replace('im.src=url','im.src=asset(url)').replace('fetch(path)','fetch(asset(path))').replace("v.src=scene.video||''","v.src=asset(scene.video||'')").replace('src="${src}"','src="${asset(src)}"').replace("D('still').src=url||'assets/rooms/P04-1.webp'","D('still').src=asset(url||'assets/rooms/P04-1.webp')")
  if name=='app':
   s=re.sub(r'const \[levels,scenes,score\]=await Promise\.all\(.*?\);','const [levels,scenes,score]=OD_DATA;',s,count=1) if False else s
