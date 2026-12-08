@@ -236,9 +236,10 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center center;
   display: block;
   float: none;
-  margin: 0;
+  margin: 0 auto;
   border-radius: 0;
   max-height: none;
 }

@@ -207,3 +207,9 @@ Grok: fetch this branch, copy the supplied reference asset pack if available, ru
 - The live player is still the Continuity cut. Each shot now uses its own still at `assets/cinematics/genesis/stills/{shotId}.jpg` instead of the repeated SVG or background crop. Reading pace, skip, and the Samira gate are unchanged. The full-length films are on disk at `assets/cinematics/genesis/video/C00.mp4` through `C26.mp4`. Measured files are within 0.02s of the script durations. They are slow camera moves across the stills, not finished character animation, and there is no voice.
 - Tests in the preview workspace: `node --test scripts/ascendant.test.mjs scripts/genesis-continuity.test.mjs` — 10/10 pass. `tsc --noEmit` pass. Browser: Begin loads C00 on the new skateboard still, caption present, image URL `/campaign/assets/cinematics/genesis/stills/C00-01.jpg`.
 - Not finished: consistent faces from shot to shot, Ayame's likeness, supporting-character model sheets, real character animation, and voice. Pre-bond scenes were prompted without Samira, green circuits, or a fox. If a frame is wrong, replace that still. The old SVG remains only as the image fallback.
+
+
+## 17. Grok framing correction — 2026-12-07
+- The first Genesis films were cropped from the left edge, so the person slid off center. All 27 films were rebuilt at 1280x720 from a centered frame. The approved Explorer shot and the approved adult portrait are fitted whole and centered, not sliced.
+- Eight cornered shots were recomposed so the person sits in the middle: the car window, the jolt, Ayame's red process close-up, the rainy glass, the phone call, both study shots, and the consent question. Wide shots such as the road and the distant aftermath stay wide on purpose.
+- Video and still paths now end in `?v=2` so a phone does not keep the old cropped file. Reload the preview. No merge, no deploy. These are still timed pictures, not finished character animation.
