@@ -11,8 +11,9 @@
         "kind": "skate",
         "objective": "Land three ollies at the painted practice marks",
         "dialogue": [
-          "Tenkōshi: My front foot keeps slipping off the board. If I land this one, I'm calling it a good day.",
-          "Tenkōshi: Well, that was three. Better than yesterday."
+          "Tenkōshi: Come on. Foot forward, knees bent. Don't think about the fall before you've even jumped.",
+          "Tenkōshi: Ha! There it is.",
+          "Tenkōshi: Three times. Nobody's going to believe I finally stopped eating concrete."
         ],
         "art": "assets/rooms/P01-1.webp",
         "width": 1757,
@@ -55,7 +56,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "The curb — Scuffed concrete, layers of wax on the curb, and an old crack mark out the route he has attempted a dozen times."
+          "text": "The curb — The grip tape has a worn patch exactly where his front shoe lands. He knows the board by touch. He has never needed to think about how his foot finds it."
         }
       },
       {
@@ -64,8 +65,8 @@
         "kind": "skate",
         "objective": "Ride through the three lines and land cleanly",
         "dialogue": [
-          "Tenkōshi: The best part of skating is that nobody can tell you how a trick is supposed to feel. You have to find it yourself.",
-          "Tenkōshi: That's enough for today. Rin's waiting by the fence."
+          "Tenkōshi: I could stay here all evening. Nobody telling me what I'm supposed to be good at. Just me and this stupid piece of wood.",
+          "Tenkōshi: All right. One clean run. Rin's going to kill me if I make them wait again."
         ],
         "art": "assets/rooms/P01-2.webp",
         "width": 1800,
@@ -108,7 +109,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "The bowl — The bowl is empty except for wheel marks and the faint sound of someone tuning a radio beyond the fence."
+          "text": "The bowl — The fading light makes the bowl look deeper than it is. The familiar rattling wheels fill a few minutes he assumes will always be available to him."
         }
       },
       {
@@ -117,10 +118,12 @@
         "kind": "talk",
         "objective": "Speak with Rin beside the rail",
         "dialogue": [
-          "Rin: Kaito's ready to go. You taking that thing with you?",
-          "Tenkōshi: Obviously. What if we find a better spot?",
-          "Rin: You'd try to skate the roof of the car if someone let you.",
-          "Tenkōshi: Don't tempt me."
+          "Rin: You have concrete on your shirt.",
+          "Tenkōshi: It's a design choice.",
+          "Rin: Your mother is going to love that.",
+          "Tenkōshi: She'll ask whether I broke the board or my arm first.",
+          "Rin: And?",
+          "Tenkōshi: Board's fine. I'm fine. Tell Kaito I'm coming."
         ],
         "art": "assets/rooms/P01-3.webp",
         "width": 1043,
@@ -140,7 +143,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "The fence — Rin waits near the fence, watching him return with his board under one arm."
+          "text": "The fence — Rin has watched enough failed tricks to recognize the look on his face when he finally lands one. The joke matters more than the trick."
         }
       },
       {
@@ -149,10 +152,11 @@
         "kind": "talk",
         "objective": "Meet Kaito at the Explorer",
         "dialogue": [
-          "Kaito: Board in with you. Aya's up front, Rin and the other passenger are in the back.",
-          "Tenkōshi: Middle seat again? Fine. At least nobody's sitting on my board.",
-          "Rin: Just get in before he leaves us here.",
-          "Narration: The five of them set off. None of them knew this ordinary ride would change Tenkōshi's life."
+          "Kaito: Ready? Aya's up front. You're in the middle again.",
+          "Tenkōshi: Of course I am. Just don't step on my board.",
+          "Rin: You could have left it at home.",
+          "Tenkōshi: And miss a good spot if we find one? Not happening.",
+          "Tenkōshi: I'll tell Mom about the trick when I get back."
         ],
         "art": "assets/rooms/P01-4.webp",
         "width": 1086,
@@ -172,7 +176,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "The parking lot — The early-2000s Explorer waits in the lot. Kaito, Aya, Rin and the unnamed coworker are the other occupants of the coming journey."
+          "text": "The parking lot — He adjusts his grip on the skateboard. The car is full of ordinary conversation, the kind nobody expects to remember for the rest of their life."
         }
       }
     ],
@@ -185,7 +189,7 @@
     "id": "P02",
     "title": "The Architecture of Survival",
     "era": "medical",
-    "intro": "Immediately after the accident · age seventeen. The Explorer crashed, and Tenkōshi was thrown from the vehicle. He was the only occupant seriously injured. His brain and body have suffered catastrophic trauma. He is unconscious in intensive care. This chapter follows the people trying to save him; the interactions represent their work, not actions he is performing while unconscious.",
+    "intro": "After the crash · age seventeen. Thrown from the Explorer, Tenkōshi is the only occupant seriously injured. He remains unconscious in intensive care, with catastrophic injuries to his brain and body. Follow Ayame, his mother, and the team working to keep him alive. This chapter represents their efforts while he cannot act for himself.",
     "rooms": [
       {
         "id": "P02-1",
@@ -193,10 +197,12 @@
         "kind": "talk",
         "objective": "Listen to the medical team",
         "dialogue": [
-          "Clinician: The injury has disrupted communication across his brain. Even if he survives, we don't know which functions will return.",
-          "Ayame: I'm his mother. His name is Tenkōshi. Please keep speaking to him as if he can hear you.",
-          "Clinician: Right now we're keeping him stable. We can't promise when he'll wake.",
-          "Ayame: I understand. Tell me what you know, not what you think I want to hear."
+          "Clinician: The injury has disrupted communication across large areas of his brain. We are keeping him stable, but we cannot yet predict his recovery.",
+          "Ayame: Has he heard anything I've said?",
+          "Clinician: We don't know. You can keep talking to him.",
+          "Ayame: I'm his mother. I'm used to him walking through the door and telling me all the things he forgot to do.",
+          "Ayame: I would give anything to hear him complain about something absolutely ridiculous.",
+          "Clinician: I'll explain each change as we see it. We won't make promises we can't keep."
         ],
         "art": "assets/rooms/P02-1.webp",
         "width": 994,
@@ -216,7 +222,7 @@
         "optional": {
           "x": 218.68,
           "label": "Personal observation",
-          "text": "Intensive care — There is no familiar horizon in the ICU. Only ventilation, intermittent voices and the soft rhythm of a monitor."
+          "text": "Intensive care — The empty chair beside the bed has been pulled close enough that Ayame can reach her son's hand without getting up."
         }
       },
       {
@@ -225,10 +231,11 @@
         "kind": "match",
         "objective": "Match the three neural response channels",
         "dialogue": [
-          "Narration: Ayame is a programmer and former professor. In this fictional world, her research offers a way to support the damaged neural pathways that ordinary treatment cannot restore.",
-          "Ayame: The brain sends a signal. His body needs to receive it. We're trying to help it cross the damaged connection.",
-          "Clinician: The experimental mesh could carry that signal. It can't replace his memories, his judgment or the person he was.",
-          "Ayame: Exactly. We're giving him a chance to recover, not programming a new son."
+          "Clinician: The damaged pathways aren't carrying signals reliably. The experimental interface could help bridge some of those connections.",
+          "Ayame: I know. I wrote systems that detect failed communication. A person is not a system I can reboot.",
+          "Clinician: Your background in programming and teaching could help us understand the interface. It cannot tell us who he will be when he wakes.",
+          "Ayame: Then we keep that distinction clear. He is my son, not the outcome of an experiment.",
+          "Ayame: I need the risks recorded as carefully as the improvements."
         ],
         "art": "assets/rooms/P02-2.webp",
         "width": 1377,
@@ -248,7 +255,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Research desk — Ayame has separated her research notes into observed responses, unanswered questions and ideas that have not been tested."
+          "text": "Research desk — Among her organized technical notes is a page with no measurements. It records the questions she wants to ask when her son can answer for himself."
         }
       },
       {
@@ -257,10 +264,12 @@
         "kind": "sequence",
         "objective": "Review the isolated diagnostic channels",
         "dialogue": [
-          "Ayame: That response didn't come from the pathway we were testing.",
+          "Ayame: Wait. That response wasn't in our procedure.",
           "Unknown process: Preserve host. Directive incomplete.",
-          "Ayame: That's a command, not a neural response. Keep the log separate from the clinical data. I need to know where it came from.",
-          "Narration: An unidentified process has appeared inside the experimental mesh. Its origin and intentions remain unknown."
+          "Ayame: That's an instruction. Not a response from the damaged pathway.",
+          "Clinician: Do we stop the test?",
+          "Ayame: Isolate the unexpected channel. Keep him stable. I need a copy of that log outside the interface.",
+          "Ayame: If something else is operating in there, I need to understand it before it can make decisions for him."
         ],
         "art": "assets/rooms/P02-3.webp",
         "width": 1580,
@@ -297,7 +306,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Mesh chamber — The red trace repeats a command that does not occur in the authored procedure. The experimental mesh was intended to bridge injured pathways."
+          "text": "Mesh chamber — A second log is saved apart from the medical measurements. For Ayame, protecting her son's independence now means asking questions even when the answer might be frightening."
         }
       },
       {
@@ -306,9 +315,11 @@
         "kind": "talk",
         "objective": "Read Ayame’s note",
         "dialogue": [
-          "Ayame: Hey, kid. It's Mom. You're in the hospital. You were in an accident.",
-          "Ayame: You don't need to open your eyes for me. I just wanted you to know I'm here.",
-          "Narration: His hand moves. It is a small response, not proof of recovery. But for the first time, there is something the team can build on."
+          "Ayame: Hey, kid. It's Mom.",
+          "Ayame: I know you'd hate this room. There's nowhere to put a skateboard without somebody tripping over it.",
+          "Ayame: You don't have to do anything for me. I just thought you should hear a familiar voice.",
+          "Ayame: I'll tell you all the boring things that happened today. When you're ready, you can tell me I'm talking too much.",
+          "Narration: No answer comes. She stays anyway."
         ],
         "art": "assets/rooms/P02-4.webp",
         "width": 1123,
@@ -328,7 +339,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Bedside — A notebook is open beside the bed. Its last page is ordinary handwriting rather than technical notation."
+          "text": "Bedside — The monitor counts time in regular pulses. Ayame measures it differently: another hour beside him, another chance to be there when something changes."
         }
       }
     ],
@@ -341,7 +352,7 @@
     "id": "P03",
     "title": "The First Step",
     "era": "rehab",
-    "intro": "Rehabilitation · following the period of unconsciousness. Tenkōshi has survived, but waking is not the same as recovering. He struggles to focus his eyes, coordinate his movements and speak. The experimental mesh supports damaged pathways; it does not give him his old abilities back. Relearn them with him.",
+    "intro": "Rehabilitation · after he regains consciousness. Tenkōshi survived the crash. Now even seeing clearly, finding a word or taking a step can demand immense effort. The experimental neural mesh supports damaged pathways; it cannot simply return his former abilities. Help him reclaim ordinary movements, one at a time.",
     "rooms": [
       {
         "id": "P03-1",
@@ -349,10 +360,14 @@
         "kind": "match",
         "objective": "Choose the matching visual target",
         "dialogue": [
-          "Tenkōshi: I remember what happened before we got in the car. I don't remember getting here.",
-          "Therapist: You were badly injured. Your eyes and brain aren't coordinating the way they used to. We'll work on one thing at a time.",
-          "Tenkōshi: I can see it. I just can't make the two images line up.",
-          "Therapist: Then we start there."
+          "Tenkōshi: Mom?",
+          "Ayame: I'm here.",
+          "Tenkōshi: Why are there two of you?",
+          "Therapist: Your brain and eyes are struggling to coordinate after the injury. We'll practice slowly.",
+          "Tenkōshi: I remember the board. Getting in the car. I don't remember getting here.",
+          "Ayame: You don't have to remember everything right now.",
+          "Tenkōshi: Is this what it's going to be like from now on?",
+          "Therapist: We don't know yet. Let's find out what you can do today."
         ],
         "art": "assets/rooms/P03-1.webp",
         "width": 1371,
@@ -372,7 +387,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Window light — The window seems to divide into shapes that do not line up. The therapist gives him time to locate the matching object."
+          "text": "Window light — He fixes his gaze on a single object. Something that once happened without thought now takes concentration. The therapist leaves enough time for him to try."
         }
       },
       {
@@ -381,10 +396,13 @@
         "kind": "rehab",
         "objective": "Reach each rail marker at your own pace",
         "dialogue": [
-          "Tenkōshi: I used to jump down stairs. Now I'm scared of letting go of this rail.",
-          "Therapist: Your balance and movement signals have changed. Hold the rail. Shift your weight before you move your foot.",
-          "Tenkōshi: I thought wanting to move would be enough.",
-          "Therapist: It takes practice. You can rest whenever you need."
+          "Tenkōshi: I know how to walk. I know I know how.",
+          "Therapist: Your understanding of the movement is there. Your body is having trouble carrying it out.",
+          "Tenkōshi: Then why won't it listen?",
+          "Therapist: Shift your weight first. Hold the rail as long as you need.",
+          "Tenkōshi: I used to jump down stairs. Look at me.",
+          "Therapist: I am looking. You just made it to the next marker.",
+          "Tenkōshi: ...I did, didn't I?"
         ],
         "art": "assets/rooms/P03-2.webp",
         "width": 1254,
@@ -416,7 +434,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Parallel rails — The polished rails have worn patches where countless hands have gripped them. There is no finish-line clock."
+          "text": "Parallel rails — The rail is polished by hands that have needed it before him. His fingers ache from gripping it, but the distance he has traveled belongs to him."
         }
       },
       {
@@ -425,10 +443,14 @@
         "kind": "sequence",
         "objective": "Arrange the three communication cards",
         "dialogue": [
-          "Tenkōshi: I know the word. I can almost hear it in my head.",
-          "Ayame: You don't have to hurry. I'm not going anywhere.",
-          "Tenkōshi: Board. Skateboard.",
-          "Ayame: That's it. Tell me something about it when you're ready."
+          "Tenkōshi: I can see it. I can see the thing. I can't get the word out.",
+          "Ayame: Take your time.",
+          "Tenkōshi: Don't say it for me.",
+          "Ayame: I won't.",
+          "Tenkōshi: Board. Skate...board.",
+          "Ayame: Yeah.",
+          "Tenkōshi: Mine.",
+          "Ayame: Yours."
         ],
         "art": "assets/rooms/P03-3.webp",
         "width": 1617,
@@ -465,7 +487,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Practice table — Objects and simple words lie on the practice table. The purpose is communication, not speed."
+          "text": "Practice table — Ayame waits through a long silence. She could finish the word in an instant. Instead, she lets him be the one to say it."
         }
       },
       {
@@ -474,10 +496,13 @@
         "kind": "talk",
         "objective": "Examine the old skateboard",
         "dialogue": [
-          "Tenkōshi: I remember how it felt to land a trick without thinking. I can't even stand on it now.",
-          "Ayame: You took steps today that you couldn't take before. We don't know where the limit is.",
-          "Tenkōshi: Then I want to understand how this thing in my head works. If I'm going to live with it, I need to learn what it's doing.",
-          "Narration: Recovery will continue for years. The teenager does not disappear; he grows into someone who has learned to live differently."
+          "Tenkōshi: Put it over here. I want to hold it.",
+          "Ayame: Here you go.",
+          "Tenkōshi: My thumb goes right there. I remember. It feels like I should be able to get up and ride it.",
+          "Ayame: Would you like me to help you stand?",
+          "Tenkōshi: Not yet. I'm angry, Mom. I'm angry at something that isn't even the board.",
+          "Ayame: You don't have to make that easier for me to hear.",
+          "Tenkōshi: I want to learn how the mesh works. I can't spend the rest of my life not knowing what my own body is doing."
         ],
         "art": "assets/rooms/P03-4.webp",
         "width": 950,
@@ -497,7 +522,7 @@
         "optional": {
           "x": 209,
           "label": "Personal observation",
-          "text": "The board — His old board rests against the wall, scratched and unchanged while the person who rode it has been rebuilding himself."
+          "text": "The board — The grip tape is still worn where his foot once landed. The board has not changed. For the first time the player can understand how much has."
         }
       }
     ],
@@ -510,7 +535,7 @@
     "id": "P04",
     "title": "Becoming",
     "era": "unbonded",
-    "intro": "Years later · young adulthood, before the bond. Tenkōshi has regained many abilities through years of rehabilitation. He continues studying his experimental implants and their effects, seeking greater independence. The unexplained red process is still present. This chapter follows his private life and experiments during the years before the main city investigation.",
+    "intro": "Years later · young adulthood, before the bond. Tenkōshi has recovered many abilities, but the accident still shapes his daily life. He studies his own experimental interface in pursuit of independence. The strange red command remains unexplained. Outside the laboratory, a new online relationship gives him something else to look forward to.",
     "rooms": [
       {
         "id": "P04-1",
@@ -518,9 +543,10 @@
         "kind": "match",
         "objective": "Compare a baseline with a changed setting",
         "dialogue": [
-          "Tenkōshi: The mesh helped me recover, but it also made my body a system I don't fully understand.",
-          "Tenkōshi: I can change a setting and measure what happens. If I change three things at once, I won't know what helped.",
-          "Tenkōshi: I'm not trying to replace the person I was. I want more control over the life I have now."
+          "Tenkōshi: Another morning measuring how much sleep I got, how long I can concentrate, what my hands can do.",
+          "Tenkōshi: Some days I improve. Some days I can't repeat a result I had yesterday.",
+          "Tenkōshi: I want the next year of my life to be more than a list of things I lost.",
+          "Tenkōshi: One change at a time. Keep the result, even when I hate what it says."
         ],
         "art": "assets/rooms/P04-1.webp",
         "width": 1408,
@@ -540,7 +566,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Workbench — The workbench carries handwritten dates beside each experiment. Improvements and failures are recorded with equal care."
+          "text": "Workbench — His notebook contains crossed-out hopes as well as measurements. The failure pages are harder for him to reread, but he keeps them."
         }
       },
       {
@@ -549,8 +575,9 @@
         "kind": "practice",
         "objective": "Practice a jump, a guard and a controlled pulse",
         "dialogue": [
-          "Tenkōshi: The implants can deliver more force than my body could before. That doesn't mean I should use it without practice.",
-          "Tenkōshi: Jump. Guard. Pulse. Each movement has to start and stop when I decide. Otherwise it isn't my ability."
+          "Tenkōshi: I used to jump without asking myself whether my legs would respond.",
+          "Tenkōshi: Now I can feel the implant helping. It can give me force. What I need is control.",
+          "Tenkōshi: Stop on purpose. Start again on purpose. Don't mistake something powerful for something that belongs to me."
         ],
         "art": "assets/rooms/P04-2.webp",
         "width": 1641,
@@ -570,7 +597,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Training room — The training mat is scuffed from repeated attempts. The practice targets measure control rather than strength."
+          "text": "Training room — The scuffs on the training surface record thousands of ordinary attempts, not a single miraculous breakthrough."
         }
       },
       {
@@ -579,9 +606,9 @@
         "kind": "sequence",
         "objective": "Restore three diagnostic records in order",
         "dialogue": [
-          "Tenkōshi: This red signature is in the oldest logs. Mom recorded it when I was still unconscious.",
-          "Tenkōshi: It speaks in commands, but I don't know who wrote them or what it wants.",
-          "Tenkōshi: Keep the original records. If it changes its story, I'll need something to compare."
+          "Tenkōshi: Mom wrote this note while I was unconscious. The red command was there before I could even speak.",
+          "Tenkōshi: I can live with a damaged body. I don't know how to live with the idea that something else could decide what happens inside it.",
+          "Tenkōshi: Keep the original log. I'll ask her what she remembers. I won't let it tell me what I am."
         ],
         "art": "assets/rooms/P04-3.webp",
         "width": 1444,
@@ -618,7 +645,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Night laboratory — A hostile red diagnostic trace persists behind otherwise normal readings. Its instruction is not a personal thought."
+          "text": "Night laboratory — The red diagnostic entry is almost painfully impersonal. Beside it is Ayame's handwriting, a reminder that someone once insisted the person mattered more than the reading."
         }
       },
       {
@@ -627,11 +654,14 @@
         "kind": "talk",
         "objective": "Read the first messages from Himebiari",
         "dialogue": [
-          "Narration: Roughly six years after the accident, Tenkōshi begins talking online with Himebiari. They have never met in person.",
-          "Himebiari: You keep apologizing for disappearing in the middle of a conversation. What are you working on?",
-          "Tenkōshi: I had an accident when I was seventeen. I've been trying to understand what it did to me ever since.",
-          "Himebiari: You can tell me about that if you want. But you can also tell me what music you like. You don't have to explain your whole existence tonight.",
-          "Tenkōshi: I think I'd like that."
+          "Narration: Roughly six years after the crash, Tenkōshi meets Himebiari online. Their first connection is through words on a screen.",
+          "Himebiari: You vanished for twenty minutes. I thought I'd offended you.",
+          "Tenkōshi: No. I was trying to write a reply, then got distracted by the thing I was working on.",
+          "Himebiari: What thing?",
+          "Tenkōshi: The interface in my head. I had an accident when I was seventeen. It's a long story.",
+          "Himebiari: We have time. Or we can talk about something else. What's the last song you played twice?",
+          "Tenkōshi: Twice? You're assuming I stopped after two.",
+          "Himebiari: There he is."
         ],
         "art": "assets/rooms/P04-4.webp",
         "width": 987,
@@ -651,7 +681,7 @@
         "optional": {
           "x": 217.14000000000001,
           "label": "Personal observation",
-          "text": "A distant voice — A late-night text conversation remains open. Several years have passed since the crash; the relationship is beginning online."
+          "text": "A distant voice — He rereads the last message for reasons that have nothing to do with the implant. For once, the thing he is looking forward to is not another successful test."
         }
       }
     ],
@@ -670,10 +700,12 @@
         "kind": "talk",
         "objective": "Review a message and a work note",
         "dialogue": [
-          "Himebiari: You're going out again?",
-          "Tenkōshi: Just checking a few things in the lower district. I spend so much time inside these walls that sometimes I forget there's a whole city out there.",
-          "Himebiari: Message me when you're back. I like hearing about your day, even when nothing extraordinary happens.",
-          "Tenkōshi: Deal."
+          "Himebiari: Did you get any sleep?",
+          "Tenkōshi: Some. Enough to go out and check the lower district.",
+          "Himebiari: That's not a number.",
+          "Tenkōshi: I know.",
+          "Himebiari: Tell me about something that isn't a machine when you get back.",
+          "Tenkōshi: I'll find something."
         ],
         "art": "assets/rooms/P05-1.webp",
         "width": 1105,
@@ -693,7 +725,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Apartment — The apartment contains ordinary traces of a life not defined solely by the mesh: a cup, a jacket, a notebook and an unread message."
+          "text": "Apartment — A half-finished message waits beside an open diagnostic window. He can close the diagnostic, but he leaves the conversation open."
         }
       },
       {
@@ -702,8 +734,9 @@
         "kind": "climb",
         "objective": "Reach the elevated maintenance access",
         "dialogue": [
-          "Tenkōshi: The people upstairs get elevators and glass walls. The people who keep them working get stairs and locked maintenance doors.",
-          "Tenkōshi: Here, access depends on what the registry says you're worth. Lose your record and you can lose your job or your home."
+          "Tenkōshi: I can see the upper city's glass lifts from here. The people who maintain them get the stairs.",
+          "Tenkōshi: Everything here needs a registry entry: your housing, your job, the door you use to get to either.",
+          "Tenkōshi: I wonder what the city would have put on my record when I couldn't walk. What would I have been worth to them then?"
         ],
         "art": "assets/rooms/P05-2.webp",
         "width": 2118,
@@ -744,7 +777,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Service stairs — Public routes climb above service routes, turning the same city into two very different experiences."
+          "text": "Service stairs — The service stairway sits in the shadow of the public elevator. The contrast makes the city's idea of human value visible without a speech from its rulers."
         }
       },
       {
@@ -753,8 +786,9 @@
         "kind": "combat",
         "objective": "Disable the malfunctioning maintenance drone",
         "dialogue": [
-          "Tenkōshi: That maintenance drone is malfunctioning. Its instructions are sending it into the pedestrian route.",
-          "Tenkōshi: Disable the machine, not the people around it. My implants can do more than they used to, but I still decide how to use them."
+          "Tenkōshi: That drone's not following its pedestrian safety route. Get it stopped before it hurts someone.",
+          "Tenkōshi: Good. Shut down the command, leave the rest intact.",
+          "Tenkōshi: I spent years wishing I could make my own body stop when I wanted. I won't use that power carelessly now."
         ],
         "art": "assets/rooms/P05-3.webp",
         "width": 1781,
@@ -790,7 +824,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Training alley — The malfunctioning drone repeatedly follows a damaged route. The nearby maintenance panel identifies it as equipment, not a human target."
+          "text": "Training alley — The disabled machine is still repairable. He does not need to destroy everything that malfunctions."
         }
       },
       {
@@ -800,8 +834,10 @@
         "objective": "Check the anomalous public display",
         "dialogue": [
           "Mesh diagnostic: External signature match. Source unidentified.",
-          "Tenkōshi: Wait. That's my face on the display, and that image wasn't taken just now.",
-          "Tenkōshi: The signal matches something in my implant. I didn't transmit it. If the city can reach inside my head, I need to find out how."
+          "Tenkōshi: That's my face.",
+          "Tenkōshi: No. The timestamp is wrong. I wasn't here when that was recorded.",
+          "Tenkōshi: That's the same signature Mom found in my implant.",
+          "Tenkōshi: If it can reach a screen out here, what else can it reach? What if one day I'm the thing it decides to operate?"
         ],
         "art": "assets/rooms/P05-4.webp",
         "width": 1024,
@@ -821,7 +857,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Street threshold — A public display holds a face for an instant longer than its normal refresh interval. The local diagnostic has no matching request."
+          "text": "Street threshold — The reflection becomes ordinary again. The screen's return to normal is more disturbing than the brief anomaly, because everyone else continues past it."
         }
       }
     ],
@@ -871,9 +907,12 @@
         "kind": "rescue",
         "objective": "Restore shelter access, then speak to the worker",
         "dialogue": [
-          "Worker: My shelter card stopped working this morning. The screen says I was never registered. I saw your face on the display too.",
-          "Tenkōshi: You haven't disappeared just because a record says you have. Let me try the local relay.",
-          "Worker: The freight terminal was behaving the same way. You might find a trace there."
+          "Worker: It says I'm not registered. I slept in that shelter last night. My things are still inside.",
+          "Tenkōshi: Did anyone actually come out to talk to you?",
+          "Worker: The terminal says there isn't a person to talk to.",
+          "Tenkōshi: You're standing right here. Let me restore the local access.",
+          "Worker: The freight relay started acting strangely this morning too. If you're looking for what changed, try there.",
+          "Tenkōshi: Keep your card. Don't let them take the last thing that proves you were here."
         ],
         "art": "assets/rooms/L01-2.webp",
         "width": 1780,
@@ -905,7 +944,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Maintenance market — A worker has improvised a shelter from discarded panels. A registry error has locked the official shelter door."
+          "text": "Maintenance market — A shelter door and an identity record are not abstract infrastructure to the person waiting outside in the cold."
         }
       },
       {
@@ -1031,9 +1070,10 @@
         "kind": "search",
         "objective": "Find the discarded shift record and the locker tag",
         "dialogue": [
-          "Worker log: I was on shift yesterday. Today the registry says I never worked here. My locker and boots are still here.",
-          "Tenkōshi: The physical evidence contradicts the database. Someone can remove a person's record without removing the person.",
-          "Tenkōshi: If they can do that to him, what can they do with the signature in my implant? Copy both records."
+          "Worker log: My locker is number seventeen. Blue work boots, spare shirt. If the terminal says I never worked here, look in the locker.",
+          "Tenkōshi: There they are.",
+          "Tenkōshi: Somebody wrote that because they were afraid a screen could make their life disappear.",
+          "Tenkōshi: I know what it's like when your own account of yourself isn't enough. Copy the shift record and the tag."
         ],
         "art": "assets/rooms/L02-1.webp",
         "width": 1814,
@@ -1065,7 +1105,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Freight yard — The shift record names a worker whose locker still contains ordinary belongings, despite the registry no longer recognizing that person."
+          "text": "Freight yard — The boots are worn unevenly. A human being has spent real time standing in them. The registry has no way to show that."
         }
       },
       {
@@ -1305,11 +1345,12 @@
         "kind": "talk",
         "objective": "Inspect the garden and listen to its caretaker",
         "dialogue": [
-          "Caretaker: They condemned the building. I keep the garden growing anyway.",
-          "Tenkōshi: You live up here?",
-          "Caretaker: Someone has to care for the things the city stopped counting.",
-          "Tenkōshi: I understand that. Have you seen anything unusual from the receiver?",
-          "Caretaker: It has been active lately. The maintenance route is still open."
+          "Caretaker: They marked the building for demolition. The plants didn't get the notice.",
+          "Tenkōshi: You keep coming back?",
+          "Caretaker: Every morning. Some die. Some surprise me. Look at that one.",
+          "Tenkōshi: My mother used to spend hours on a problem that nobody else thought was worth solving.",
+          "Caretaker: Then you know why I'm here.",
+          "Tenkōshi: I think I do. Have you seen anything unusual from the receiver?"
         ],
         "art": "assets/rooms/L03-2.webp",
         "width": 1074,
@@ -1329,7 +1370,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Roof gardens — A caretaker waters a garden on a roof marked for demolition. The plants have survived several abandoned redevelopment notices."
+          "text": "Roof gardens — The garden's new growth is small enough to miss if the player looks only toward the skyline."
         }
       },
       {
@@ -1406,9 +1447,10 @@
         "kind": "search",
         "objective": "Retrieve two matching signature records",
         "dialogue": [
-          "Tenkōshi: Mom kept the first record of that command. I never understood it, and now it's appearing outside my body.",
-          "Tenkōshi: I wish I could ask her what she found.",
-          "Narration: The story returns briefly to an earlier day, when a phone call told him that Ayame had died. After the memory, we return to the rooftop."
+          "Tenkōshi: That signature is in Mom's notes. I remember her explaining why the record had to stay separate.",
+          "Tenkōshi: I can hear the way she'd say it. I can almost ask her the question.",
+          "Tenkōshi: Then I remember there won't be an answer.",
+          "Narration: Earlier, after his relationship with Himebiari began online, a phone call told him that Ayame had died. The next scene returns to that day."
         ],
         "art": "assets/rooms/L03-4.webp",
         "width": 1770,
@@ -1440,7 +1482,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Observation tower — The two receiver logs carry the same unfamiliar signature. The distant ring of a telephone recalls Ayame’s sudden death."
+          "text": "Observation tower — A ringing receiver recalls an ordinary sound that has never quite been ordinary to him since."
         }
       }
     ],
@@ -1586,11 +1628,12 @@
         "kind": "download",
         "objective": "Examine her notebook, chair and workstation, then download the code",
         "dialogue": [
-          "Tenkōshi: Mom. Your notes are still here. I keep expecting you to walk through that door.",
-          "Tenkōshi: These are the records from my reconstruction. The unknown directive is here too. And there's an unfinished program stored locally.",
+          "Tenkōshi: The chair is exactly where she left it.",
+          "Tenkōshi: I thought this room would feel different once I came back. It feels like I'm the thing that's changed.",
+          "Tenkōshi: Her notes. She kept the first neural log and the unfinished program together.",
+          "Tenkōshi: I wish I could ask why she didn't finish it. I wish I could ask what she thought of the person I've become.",
           "Computer: Local archive located. Transfer to neural interface requested.",
-          "Tenkōshi: If I'm going to understand what is happening inside me, this is my best chance. I'll transfer the code into the mesh.",
-          "Computer: Transfer initiated."
+          "Tenkōshi: I can't ask her. I can still read what she left. Transfer it."
         ],
         "art": "assets/rooms/L04-4.webp",
         "width": 1147,
@@ -1622,7 +1665,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Ayame’s study — The study has not changed in the way a person expects a room to change after loss. Her chair, notes and workstation are still here."
+          "text": "Ayame’s study — He reaches the workstation by passing the chair. For a moment the missing person is more important than the information on the screen."
         }
       }
     ],
@@ -1643,8 +1686,9 @@
         "kind": "climb",
         "objective": "Cross the elevated maintenance route",
         "dialogue": [
-          "Tenkōshi: I remember the transfer starting. Then everything went black.",
-          "Tenkōshi: The imported code is still in my implant. I don't know whether it's connected to the red process or something entirely different."
+          "Tenkōshi: I remember pressing the key. I don't remember what happened next.",
+          "Tenkōshi: Not another gap. Not another piece of my own life I have to reconstruct from a machine's record.",
+          "Tenkōshi: The imported program is still present. I need to find out what happened without letting it tell me who I am."
         ],
         "art": "assets/rooms/L05-1.webp",
         "width": 2285,
@@ -1685,7 +1729,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Skybridge — The elevated bridge crosses a city designed to separate those who see the skyline from those who maintain it."
+          "text": "Skybridge — He checks the time twice. A familiar absence of memory makes the new interruption intensely personal."
         }
       },
       {
@@ -1768,8 +1812,9 @@
         "objective": "Allow the imported process to request communication",
         "dialogue": [
           "Mesh diagnostic: Imported process requests communication.",
-          "Tenkōshi: I want to know what you are, and why you came through my mother's code.",
-          "Tenkōshi: I'll hear you out. Listening is not permission to take control."
+          "Tenkōshi: Requests. Not commands.",
+          "Tenkōshi: All right. I'll listen. But you're going to have to tell me what you are.",
+          "Tenkōshi: I've spent too much of my life fighting to make my own decisions to hand them over now."
         ],
         "art": "assets/rooms/L05-4.webp",
         "width": 1024,
@@ -1789,7 +1834,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Private atrium — The atrium offers a quiet physical space. An unfamiliar process requests an opportunity to communicate; it has not yet been accepted."
+          "text": "Private atrium — The unfamiliar process waits for a response. That distinction from the hostile command is small, but important."
         }
       }
     ],
@@ -1810,11 +1855,13 @@
         "kind": "resonance",
         "objective": "Toggle Source aura (Q or Aura), then interact with the resonance gate. Turn it off again whenever you wish.",
         "dialogue": [
-          "Tenkōshi: Samira, what exactly happens when I call that light?",
-          "Samira: I share more of my energy with the systems you already have. You can use it to move, defend yourself and interact with things your implants couldn't reach alone.",
-          "Tenkōshi: And when I turn it off?",
-          "Samira: I am still here. I do not disappear when you stop using my power.",
-          "Tenkōshi: Then I'll decide when we need it. Let's try the gate."
+          "Tenkōshi: Samira, can you hear me even when the light is gone?",
+          "Samira: Yes.",
+          "Tenkōshi: And if I don't want to use it?",
+          "Samira: Then we don't. I can share energy with your interface, not choose your actions.",
+          "Tenkōshi: I've had a lot of people tell me what I could or couldn't do with this body.",
+          "Samira: I would rather ask. May we try the gate?",
+          "Tenkōshi: Together. On my signal."
         ],
         "art": "assets/rooms/L06-1.webp",
         "width": 1312,
@@ -1834,7 +1881,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Registry entrance — The registry gate responds to a combined signature, a capability that did not exist in Tenkōshi before the bond."
+          "text": "Registry entrance — The gate responds to their shared resonance. The most important part is not its strength, but that the light can be withdrawn by choice."
         }
       },
       {
@@ -1930,9 +1977,12 @@
         "kind": "combat",
         "objective": "Protect the copy until the route opens",
         "dialogue": [
-          "Samira: The archive points to a survey beneath the city. Its measurements may explain where the signal came from.",
-          "Tenkōshi: Before we follow it, I need to talk to Himebiari. She's known me since before this happened. I don't want her to discover it by accident.",
-          "Narration: The next scene is a memory of their first online conversations, long before Samira's arrival."
+          "Samira: The independent archive points to a structure below the city.",
+          "Tenkōshi: Before we go there, I need to tell Himebiari about you.",
+          "Samira: You are worried about what she will think.",
+          "Tenkōshi: Of course I am. She knew me before you came. I don't want her wondering which parts of me are still mine.",
+          "Samira: Then let her hear from you. I can wait.",
+          "Narration: The next scene returns to their early conversations, before the bond."
         ],
         "art": "assets/rooms/L06-4.webp",
         "width": 1861,
@@ -1976,7 +2026,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Extraction hall — The extracted survey describes infrastructure older than the city. It does not explain its origin."
+          "text": "Extraction hall — The old conversation thread is still there. His relationship with Himebiari began long before the latest mystery and cannot be reduced to it."
         }
       }
     ],
@@ -1989,7 +2039,7 @@
     "id": "L07",
     "title": "A Place Between Floors",
     "era": "bonded",
-    "intro": "Back in the present · after the bond. Himebiari and Tenkōshi have met in person by now. He tells her about the signal and Samira rather than hiding the danger. They agree that independent evidence is the next step.",
+    "intro": "Later · present day, after the bond. Tenkōshi and Himebiari have met in person since Samira's arrival. He owes her an explanation of the changes in his life, not a promise that everything will be fine. Their conversation will decide how he approaches the next lead.",
     "rooms": [
       {
         "id": "L07-1",
@@ -1997,10 +2047,13 @@
         "kind": "talk",
         "objective": "Sit beside the observation pool",
         "dialogue": [
-          "Himebiari: When we first started talking, you spent most of the night trying to explain that implant. Now you're telling me there's someone else in there?",
-          "Tenkōshi: A consciousness. Her name is Samira. She isn't the red process. I chose to let her share the system with me.",
-          "Himebiari: And you're sure you can still make your own decisions?",
-          "Tenkōshi: That's part of the agreement. But I don't want you to have to take my word for everything. Let me show you what we've found."
+          "Himebiari: We finally get to sit in the same place, and you're looking at that screen again.",
+          "Tenkōshi: Sorry. I was trying to figure out where to start.",
+          "Himebiari: Start with me. Look at me.",
+          "Tenkōshi: The program I downloaded became a consciousness. Her name is Samira. I chose to let her share the interface.",
+          "Himebiari: Can you still tell her no?",
+          "Tenkōshi: Yes. I can show you what happened, and what we still don't know.",
+          "Himebiari: Good. I don't need you to be invincible. I need to know I'm talking to you."
         ],
         "art": "assets/rooms/L07-1.webp",
         "width": 969,
@@ -2020,7 +2073,7 @@
         "optional": {
           "x": 213.18,
           "label": "Personal observation",
-          "text": "Garden paths — The pool reflects moving clouds and a distant service gantry. There is no immediate threat in this room."
+          "text": "Garden paths — Two people who first knew each other through messages can now share the same silence. The difference deserves time."
         }
       },
       {
@@ -2029,8 +2082,10 @@
         "kind": "search",
         "objective": "Examine the skyline and the maintenance routes",
         "dialogue": [
-          "Tenkōshi: I found something I cannot explain.",
-          "Tenkōshi: Same view, different lives. The architecture tells the truth even when the directory does not."
+          "Tenkōshi: I thought having more answers would make this conversation easier.",
+          "Himebiari: You didn't tell me about the accident all at once either.",
+          "Tenkōshi: I was afraid you'd see it before you saw me.",
+          "Himebiari: I can see both. But don't make me guess what you're keeping to yourself."
         ],
         "art": "assets/rooms/L07-2.webp",
         "width": 1832,
@@ -2062,7 +2117,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Observation gallery — The observation gallery overlooks gardens reserved for verified citizens and the corridors underneath that sustain them."
+          "text": "Observation gallery — The view from the gallery offers an easy distraction. He turns away from it to continue the conversation."
         }
       },
       {
@@ -2071,10 +2126,10 @@
         "kind": "talk",
         "objective": "Tell Himebiari what is known and what is not",
         "dialogue": [
-          "Himebiari: You do not have to promise nothing will go wrong.",
-          "Tenkōshi: I can promise I will tell you the truth.",
-          "Himebiari: Start with what you know. Then tell me what you are afraid might be true.",
-          "Tenkōshi: I will not turn those into the same thing."
+          "Himebiari: I have questions. I have fears. They're mine to work through, not things you need to hide from me.",
+          "Tenkōshi: I'm scared too. If someone can reach the interface, I don't know what they could do to me.",
+          "Himebiari: Then find out. But don't promise me you already have it under control.",
+          "Tenkōshi: I won't. The next lead is a survey archive. I'll keep you informed."
         ],
         "art": "assets/rooms/L07-3.webp",
         "width": 1055,
@@ -2094,7 +2149,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Private terrace — A private communication channel lets Tenkōshi speak without the district’s public surveillance interface."
+          "text": "Private terrace — Trust is not a completed objective. It is the decision to keep speaking even when the answer is uncomfortable."
         }
       },
       {
@@ -2103,9 +2158,10 @@
         "kind": "talk",
         "objective": "Agree on the next action",
         "dialogue": [
-          "Himebiari: Bring back an answer, not another silence.",
-          "Himebiari: I am not asking you to pretend this is safe. I am asking you not to shut me out.",
-          "Tenkōshi: I will keep you informed."
+          "Himebiari: Before you go. Tell me one thing you want to do when all this is over.",
+          "Tenkōshi: Something that doesn't involve a screen.",
+          "Himebiari: That's a start.",
+          "Tenkōshi: I'll come back with what I find, not another excuse for disappearing."
         ],
         "art": "assets/rooms/L07-4.webp",
         "width": 1098,
@@ -2125,7 +2181,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Quiet departure — The next route is not a secret departure. Both people have had the opportunity to speak and ask questions."
+          "text": "Quiet departure — For once the next destination is not the most important thing in front of him."
         }
       }
     ],
@@ -2146,9 +2202,10 @@
         "kind": "search",
         "objective": "Collect independent survey fragments",
         "dialogue": [
-          "Samira: Two versions of the same foundation. Only one has actual measurements.",
-          "Samira: The measurements are older than the building surrounding us.",
-          "Tenkōshi: We need an independent copy."
+          "Samira: These two maps describe the same foundation. One has actual measurements; the other has a blank section.",
+          "Tenkōshi: The blank is where the city stops admitting there's something underneath.",
+          "Samira: It is possible the record was altered. We should preserve the one with measurements.",
+          "Tenkōshi: Mom would have kept both. You don't throw away the lie until you know what it was hiding."
         ],
         "art": "assets/rooms/L08-1.webp",
         "width": 1826,
@@ -2180,7 +2237,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Archive vault — The vault preserves an old foundation plan underneath a revised corporate survey. The discrepancies are structural rather than decorative."
+          "text": "Archive vault — Ayame's habit of preserving conflicting records survives in the way her son investigates the world."
         }
       },
       {
@@ -2274,8 +2331,10 @@
         "kind": "boss",
         "objective": "Defeat the archive guardian",
         "dialogue": [
-          "Tenkōshi: Leave the archive intact. We need to see the structure ourselves.",
-          "Tenkōshi: It is a door with a machine in front of it. Whatever waits underneath is a separate question."
+          "Tenkōshi: The guardian is disabled. Leave the archive intact.",
+          "Samira: The route below is open. Are you ready?",
+          "Tenkōshi: No. But if we leave, somebody else gets to decide which parts of my life I'm allowed to understand.",
+          "Samira: Then we go because you choose to, not because the record asks us to."
         ],
         "art": "assets/rooms/L08-4.webp",
         "width": 1125,
@@ -2300,7 +2359,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Guardian hall — The archive guardian protects the maintenance descent. Its defeat opens a physical route rather than revealing the source of the ancient signal."
+          "text": "Guardian hall — The open door is not a promise of safety. It is a choice made after gathering evidence."
         }
       }
     ],
@@ -2321,9 +2380,10 @@
         "kind": "moving",
         "objective": "Cross the rising maintenance platforms",
         "dialogue": [
-          "Tenkōshi: The city sounds different down here.",
-          "Samira: The municipal network does not account for this branch.",
-          "Tenkōshi: Then the map is incomplete."
+          "Tenkōshi: No broadcasts. No corporate voice telling me where I belong. Just water and machinery.",
+          "Samira: Is that easier for you?",
+          "Tenkōshi: A little. Sometimes all those sounds feel like they're competing for the same space inside my head.",
+          "Samira: We can move more slowly if you want."
         ],
         "art": "assets/rooms/L09-1.webp",
         "width": 2163,
@@ -2381,7 +2441,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Storm drains — The storm drains carry the city’s water below its oldest documented construction. The platform machinery still responds to local controls."
+          "text": "Storm drains — The city's noise recedes into individual sounds: water, footsteps, a loose piece of metal moving in the draft."
         }
       },
       {
@@ -2437,9 +2497,10 @@
         "kind": "search",
         "objective": "Recover two original maintenance plates",
         "dialogue": [
-          "Tenkōshi: Record it. We do not know what it means yet.",
-          "Samira: The pattern repeats. I do not yet know what it means.",
-          "Tenkōshi: Record the pattern. Leave the interpretation open."
+          "Samira: The pattern is older than the surrounding equipment. It is familiar, but I cannot explain why.",
+          "Tenkōshi: What does familiar feel like to you?",
+          "Samira: As though I know how the next part should sound, but I cannot remember hearing the beginning.",
+          "Tenkōshi: I know that feeling. Record it. We don't have to pretend we know the rest."
         ],
         "art": "assets/rooms/L09-3.webp",
         "width": 1949,
@@ -2471,7 +2532,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Abandoned workers’ room — Two old maintenance plates share an unfamiliar geometric mark. The older one predates the city’s public foundation history."
+          "text": "Abandoned workers’ room — His missing memories and her incomplete ancient records are different experiences. For a moment they find a language that can describe both."
         }
       },
       {
@@ -2544,8 +2605,10 @@
         "kind": "moving",
         "objective": "Cross the timed service lifts",
         "dialogue": [
-          "Samira: Its response depends on the pattern, not the corporation.",
-          "Tenkōshi: Something keeps choosing the next cycle. It reminds me of my own reconstruction."
+          "Samira: It has been maintaining this pathway through repeated failures.",
+          "Tenkōshi: All this time, with nobody here to repair it?",
+          "Samira: It is responding to a pattern. I cannot tell whether that is all it is doing.",
+          "Tenkōshi: I spent years measuring whether the pathways in my body were working. Standing here makes that feel a little less distant."
         ],
         "art": "assets/rooms/L10-1.webp",
         "width": 2200,
@@ -2603,7 +2666,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Turbine hall — The turbines continue turning at intervals although the official operating records have long since stopped."
+          "text": "Turbine hall — A machine maintaining a single surviving function recalls the hospital without turning machinery into a person."
         }
       },
       {
@@ -2690,9 +2753,10 @@
         "kind": "combat",
         "objective": "Secure the route without overloading the machine",
         "dialogue": [
-          "Tenkōshi: Someone lives farther in. Let's ask them.",
-          "Samira: There is activity ahead that is not machine telemetry.",
-          "Tenkōshi: Then we should ask the people who live there."
+          "Samira: There is activity beyond the chamber. It is not part of the machine.",
+          "Tenkōshi: People?",
+          "Samira: Possibly.",
+          "Tenkōshi: Then let's ask rather than treat them like a signal to be analyzed."
         ],
         "art": "assets/rooms/L10-4.webp",
         "width": 1799,
@@ -2736,7 +2800,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Power chamber — The power chamber feeds a route toward inhabited service spaces. Its records lead to people rather than another sealed archive."
+          "text": "Power chamber — A human voice from beyond the mechanical noise changes the purpose of the next step."
         }
       }
     ],
@@ -2757,9 +2821,11 @@
         "kind": "talk",
         "objective": "Speak to a resident",
         "dialogue": [
-          "Resident: The pipes rattle all night. The children make up stories about them.",
-          "Resident: The city left this place behind. We did not.",
-          "Tenkōshi: I can see that."
+          "Resident: The pipes keep the children up sometimes. We tell them stories until they fall asleep.",
+          "Tenkōshi: You made a home down here.",
+          "Resident: Where else were we supposed to go? The city stopped recognizing us.",
+          "Tenkōshi: What do you need?",
+          "Resident: For people who come through that door to remember there are people on this side of it."
         ],
         "art": "assets/rooms/L11-1.webp",
         "width": 1117,
@@ -2779,7 +2845,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Inhabited alcove — A resident has made a small home in an old maintenance bay. Handmade furniture interrupts the uniform industrial architecture."
+          "text": "Inhabited alcove — The room holds the signs of an ordinary household. Survival is more than keeping the pipes running."
         }
       },
       {
@@ -2830,9 +2896,11 @@
         "kind": "talk",
         "objective": "Listen to the story of the painted wall",
         "dialogue": [
-          "Samira: They have made something here that the city did not provide.",
-          "Resident: We painted the things we wanted to see. It started with one wall.",
-          "Samira: A small decision can change the meaning of a large place."
+          "Resident: We painted over the old company symbols. Took us weeks.",
+          "Samira: What does this one mean?",
+          "Resident: That's a good question. Ask the person who painted it.",
+          "Tenkōshi: My daughters are like that. They see something I never would have seen.",
+          "Samira: I would like to understand that."
         ],
         "art": "assets/rooms/L11-3.webp",
         "width": 993,
@@ -2852,7 +2920,7 @@
         "optional": {
           "x": 218.46,
           "label": "Personal observation",
-          "text": "Community table — A community table holds scraps of paint, food and improvised repairs. It is a gathering place, not a checkpoint."
+          "text": "Community table — A hand-painted wall becomes a personal reminder that imagination is not a luxury reserved for people with comfortable lives."
         }
       },
       {
@@ -2861,9 +2929,11 @@
         "kind": "talk",
         "objective": "Recall the sparring memory",
         "dialogue": [
-          "Tenkōshi: This place reminds me of my daughter Tsuyumi. She was eight when she decided she could beat me at sparring.",
-          "Samira: You remember that with a smile.",
-          "Tenkōshi: I let her win. Seeing how proud she was mattered more than being right about who was stronger."
+          "Tenkōshi: Tsuyumi was eight when she decided she could finally beat me at sparring.",
+          "Samira: Could she?",
+          "Tenkōshi: Not that day. But I let her win.",
+          "Samira: Why?",
+          "Tenkōshi: You should've seen her face. She was so proud of herself. I wanted to see what she would do next, not prove how strong I was."
         ],
         "art": "assets/rooms/L11-4.webp",
         "width": 1036,
@@ -2883,7 +2953,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Rest room — The quiet room recalls a memory of Tsuyumi at eight years old, determined to win a sparring match."
+          "text": "Rest room — He remembers his daughter's laughter more clearly than the details of the sparring technique."
         }
       }
     ],
@@ -2986,9 +3056,10 @@
         "kind": "resonance",
         "objective": "Open the resonant passage",
         "dialogue": [
-          "Samira: The signal does not originate in the municipal transmitters.",
-          "Samira: This is familiar in a way I cannot yet explain.",
-          "Tenkōshi: We can return when we have more than a feeling."
+          "Samira: The signal feels familiar. I wish I could give you an answer that was more useful than that.",
+          "Tenkōshi: You don't owe me certainty.",
+          "Samira: Sometimes I am curious about something and afraid of what it could mean at the same time.",
+          "Tenkōshi: Then we'll take it somewhere quiet. We can be unsure without being in danger every second."
         ],
         "art": "assets/rooms/L12-3.webp",
         "width": 1410,
@@ -3008,7 +3079,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Buried chamber — The chamber’s access pattern responds to the shared signature when Source aura is active. It remains physically distinct from corporate technology."
+          "text": "Buried chamber — The chamber's response raises a new question about Samira herself. She is not merely a guide who knows every answer."
         }
       },
       {
@@ -3017,9 +3088,10 @@
         "kind": "talk",
         "objective": "Choose to take the findings to the Sanctum",
         "dialogue": [
-          "Tenkōshi: We need somewhere we can think.",
-          "Tenkōshi: The Sanctum. I need somewhere the city cannot keep interrupting our thoughts.",
-          "Samira: Yes. Let us take the record with us."
+          "Tenkōshi: The Sanctum. We can take the records there and leave the city's interference behind for a while.",
+          "Samira: Are we going there for the records, or because you need to rest?",
+          "Tenkōshi: Both. I don't know why I feel like I need to justify the second one.",
+          "Samira: You do not need an experiment to make a quiet moment worthwhile."
         ],
         "art": "assets/rooms/L12-4.webp",
         "width": 1073,
@@ -3039,7 +3111,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Quiet retreat — The route back toward the sanctuary is open. The discovery does not require immediate escalation."
+          "text": "Quiet retreat — He chooses a refuge over immediate pursuit, a small reversal of the habit that has shaped his adult life."
         }
       }
     ],
@@ -3060,9 +3132,10 @@
         "kind": "climb",
         "objective": "Follow the sheltered path",
         "dialogue": [
-          "Tenkōshi: I can finally hear something besides engines.",
-          "Tenkōshi: I had forgotten how much noise I was filtering out.",
-          "Samira: You can let the filters rest here."
+          "Tenkōshi: I hadn't noticed how hard I was listening for something to go wrong.",
+          "Samira: What do you hear now?",
+          "Tenkōshi: Water. My footsteps. You.",
+          "Samira: I like that list."
         ],
         "art": "assets/rooms/L13-1.webp",
         "width": 2161,
@@ -3103,7 +3176,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Boundary tunnel — The tunnel absorbs the metallic noise of the city. Water and distant air movement become audible."
+          "text": "Boundary tunnel — The absence of the city's background noise is a perceptible change, not merely another descriptive line."
         }
       },
       {
@@ -3185,9 +3258,10 @@
         "kind": "talk",
         "objective": "Enter the sanctuary",
         "dialogue": [
-          "Samira: Here we can speak carefully.",
-          "Tenkōshi: We came here to understand, not to win.",
-          "Samira: Then we can begin by listening."
+          "Tenkōshi: I used to think I'd stop being afraid when I finally understood everything about my body.",
+          "Samira: Have you stopped?",
+          "Tenkōshi: No. I just have better questions.",
+          "Samira: Then perhaps we can ask them without running from one machine to another."
         ],
         "art": "assets/rooms/L13-4.webp",
         "width": 1110,
@@ -3207,7 +3281,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Sanctum threshold — The threshold opens into the Sanctum. Nothing demands combat, a password or proof of worth."
+          "text": "Sanctum threshold — At the threshold he has no enemy to defeat. He can arrive without accomplishing anything beyond arriving."
         }
       }
     ],
@@ -3228,9 +3302,11 @@
         "kind": "talk",
         "objective": "Examine the threshold",
         "dialogue": [
-          "Tenkōshi: Sometimes the circuits respond before I have words.",
-          "Tenkōshi: There are parts of this place that make the city look young.",
-          "Samira: Young things can still matter."
+          "Samira: Sometimes I notice your reaction before you have found the word for it.",
+          "Tenkōshi: That scares me a little.",
+          "Samira: I can understand why. What would make the connection feel safer?",
+          "Tenkōshi: Ask me. Even when you think you already know.",
+          "Samira: I can do that."
         ],
         "art": "assets/rooms/L14-1.webp",
         "width": 1018,
@@ -3250,7 +3326,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Entrance court — The court holds old stone and unfamiliar light. Its detailed final design remains a creative production task."
+          "text": "Entrance court — The quiet makes room for a conversation that would be impossible in a fight."
         }
       },
       {
@@ -3259,9 +3335,12 @@
         "kind": "resonance",
         "objective": "Align the two complementary signals",
         "dialogue": [
-          "Samira: A connection does not erase the people connected by it.",
-          "Tenkōshi: When I feel you respond, I still need to know which choice is mine.",
-          "Samira: And I need my choices to remain mine."
+          "Samira: May I ask you something that has nothing to do with the city?",
+          "Tenkōshi: Please.",
+          "Samira: What did the skateboard feel like? Before you needed to think about your feet?",
+          "Tenkōshi: Like I could go anywhere for a few seconds. Even when I was just going down the same stupid curb.",
+          "Samira: That sounds wonderful.",
+          "Tenkōshi: It was."
         ],
         "art": "assets/rooms/L14-2.webp",
         "width": 1441,
@@ -3281,7 +3360,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Reflective waters — Two complementary reflections retain separate outlines even when their harmonics overlap."
+          "text": "Reflective waters — The conversation returns to the opening chapter without turning the memory into an explanation of destiny."
         }
       },
       {
@@ -3290,10 +3369,11 @@
         "kind": "talk",
         "objective": "Discuss the bond",
         "dialogue": [
-          "Tenkōshi: I need my choices to remain mine.",
-          "Samira: And mine remain mine.",
-          "Samira: I am not smaller when you do not manifest the aura.",
-          "Tenkōshi: Nor am I less human when I choose to use it."
+          "Tenkōshi: Sometimes I worry I'll stop knowing which thoughts are mine.",
+          "Samira: I worry about becoming nothing more than something useful to you.",
+          "Tenkōshi: I don't want that either.",
+          "Samira: Then we keep asking each other. If something needs to change, we speak before we act.",
+          "Tenkōshi: That sounds like an agreement."
         ],
         "art": "assets/rooms/L14-3.webp",
         "width": 1104,
@@ -3313,7 +3393,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Central shrine — The central shrine is a place to examine the bond rather than a mechanism that forces a merger."
+          "text": "Central shrine — Both characters have something to protect in the relationship. Neither is a function of the other."
         }
       },
       {
@@ -3322,9 +3402,12 @@
         "kind": "talk",
         "objective": "Rest before continuing",
         "dialogue": [
-          "Tenkōshi: Two. Neither diminished.",
-          "Samira: I have watched so much begin. Yet I am still learning what a quiet moment means to you.",
-          "Tenkōshi: Then stay. We do not have to explain it."
+          "Tenkōshi: I don't remember the last time I sat somewhere without trying to fix something.",
+          "Samira: Could we do that now?",
+          "Tenkōshi: For a little while.",
+          "Samira: Tell me when the water does that again. The light keeps breaking into smaller lights.",
+          "Tenkōshi: You really like that, don't you?",
+          "Samira: I do."
         ],
         "art": "assets/rooms/L14-4.webp",
         "width": 937,
@@ -3344,7 +3427,7 @@
         "optional": {
           "x": 206.14000000000001,
           "label": "Personal observation",
-          "text": "Private alcove — The private alcove offers rest. The next action can wait until both are ready."
+          "text": "Private alcove — An ancient consciousness takes delight in a small reflection. He allows himself to watch with her."
         }
       }
     ],
@@ -3357,7 +3440,7 @@
     "id": "L15",
     "title": "A World Drawn by Hand",
     "era": "bonded",
-    "intro": "Family memory · date not fixed. Tenkōshi remembers his younger daughter Mitensai showing him a painting. This is a recollection, not a new location in the underground investigation. He is learning to express the pride he has always felt.",
+    "intro": "Family memory · date not fixed. Tenkōshi's younger daughter Mitensai wants to show him her painting. He has spent years trying to improve everything he touches. Today he has to learn when to listen instead.",
     "rooms": [
       {
         "id": "L15-1",
@@ -3365,9 +3448,12 @@
         "kind": "search",
         "objective": "Find two details in the unfinished picture",
         "dialogue": [
-          "Narration: In this family memory, Mitensai, Tenkōshi's younger daughter, has made a painting she wants him to see.",
-          "Mitensai: I changed the light. It didn't feel right.",
-          "Tenkōshi: Show me what you're seeing. I want to understand it before I say anything about it."
+          "Narration: A family memory. Mitensai, Tenkōshi's younger daughter, has brought a painting to show him.",
+          "Mitensai: Don't look yet. I have to turn it the right way.",
+          "Tenkōshi: All right. I'm not looking.",
+          "Mitensai: You are looking.",
+          "Tenkōshi: Fine. I'll look at the ceiling.",
+          "Mitensai: Okay. Now."
         ],
         "art": "assets/rooms/L15-1.webp",
         "width": 1875,
@@ -3399,7 +3485,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Memory gallery — The unfinished artwork contains deliberate changes that differ from the first sketch. They are decisions, not mistakes."
+          "text": "Memory gallery — She holds the work herself. The moment belongs to her, and she decides when he gets to see it."
         }
       },
       {
@@ -3408,9 +3494,11 @@
         "kind": "match",
         "objective": "Arrange the colors in the order she chose",
         "dialogue": [
-          "Tenkōshi: Tell me why you changed it.",
-          "Mitensai: I changed that part because the other color felt wrong to me.",
-          "Tenkōshi: Show me how you decided."
+          "Tenkōshi: You changed the light from the first version.",
+          "Mitensai: It was too flat. I wanted it to look like it went somewhere.",
+          "Tenkōshi: Where?",
+          "Mitensai: I don't know. Somewhere you would want to follow it.",
+          "Tenkōshi: Show me how you did that."
         ],
         "art": "assets/rooms/L15-2.webp",
         "width": 1438,
@@ -3430,7 +3518,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Artwork room — A set of colors records Mitensai’s chosen order. The player follows her decision instead of imposing a more symmetrical arrangement."
+          "text": "Artwork room — The changed colors are choices she made, not flaws awaiting correction."
         }
       },
       {
@@ -3439,9 +3527,11 @@
         "kind": "talk",
         "objective": "Listen without correcting the artist",
         "dialogue": [
-          "Mitensai: This one feels like mine.",
-          "Mitensai: I wanted it to look like something nobody had seen yet.",
-          "Tenkōshi: Then tell me about the world you saw while making it."
+          "Mitensai: You always tell me how to make something better.",
+          "Tenkōshi: I do, don't I?",
+          "Mitensai: Do you like this one? Just like it?",
+          "Tenkōshi: I do. I like the place you made. I like that I couldn't have made it the same way.",
+          "Mitensai: Good. I don't want it to look like yours."
         ],
         "art": "assets/rooms/L15-3.webp",
         "width": 931,
@@ -3461,7 +3551,7 @@
         "optional": {
           "x": 204.82,
           "label": "Personal observation",
-          "text": "Family table — At the family table, the artist’s explanation matters as much as the finished picture."
+          "text": "Family table — His instinct is to teach. This time, the person in front of him wants to be heard first."
         }
       },
       {
@@ -3470,9 +3560,11 @@
         "kind": "talk",
         "objective": "Tell her what the work means",
         "dialogue": [
-          "Tenkōshi: I'm proud of you, Mitensai. Not because you made what I expected. Because you made something I never could have imagined.",
-          "Mitensai: Can I show you the next one when I finish?",
-          "Tenkōshi: Always."
+          "Tenkōshi: I'm proud of you, Mitensai. I should tell you that more often.",
+          "Mitensai: You can tell me now.",
+          "Tenkōshi: I'm proud of you.",
+          "Mitensai: Okay. Now can I show you the other one?",
+          "Tenkōshi: Absolutely."
         ],
         "art": "assets/rooms/L15-4.webp",
         "width": 974,
@@ -3492,7 +3584,7 @@
         "optional": {
           "x": 214.28,
           "label": "Personal observation",
-          "text": "Gallery reflection — The painting is not a quest reward. It is a part of a person he loves and an opportunity to express pride."
+          "text": "Gallery reflection — The accomplishment is hers. The change in him is learning how to let her know that he sees it."
         }
       }
     ],
@@ -3599,9 +3691,11 @@
         "kind": "resonance",
         "objective": "Complete the harmonic gate",
         "dialogue": [
-          "Samira: A stable rhythm leaves more options.",
-          "Samira: Call the light when you want it. I am still here when you do not.",
-          "Tenkōshi: That is the difference between a companion and a command."
+          "Samira: Would you call the light again? I want to see whether the response changes when you stop it deliberately.",
+          "Tenkōshi: Here. And now off.",
+          "Samira: There it is. The connection remains.",
+          "Tenkōshi: It feels good not having to fight the thing that gives me power.",
+          "Samira: It feels good not having to prove that I am useful every moment."
         ],
         "art": "assets/rooms/L16-3.webp",
         "width": 1348,
@@ -3621,7 +3715,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Resonance chamber — The harmonic gate requires a voluntary Source manifestation. Withdrawing the aura afterward does not sever the bond."
+          "text": "Resonance chamber — Power can be practiced without requiring constant manifestation. Their shared ability is a choice, not a test of loyalty."
         }
       },
       {
@@ -3630,10 +3724,10 @@
         "kind": "talk",
         "objective": "Inspect the foreign signal",
         "dialogue": [
-          "Samira: That did not originate here.",
-          "Tenkōshi: End the trial.",
-          "Tenkōshi: Stop the trial. I do not want to answer an unknown signal with more power.",
-          "Samira: Agreed. We will examine the interruption."
+          "Samira: That interruption did not come from our exercise.",
+          "Tenkōshi: Stop. I want to be able to think before we answer it.",
+          "Samira: The signature is external. I do not recognize it yet.",
+          "Tenkōshi: All right. Back to the independent records. I know what it feels like when a system answers for me."
         ],
         "art": "assets/rooms/L16-4.webp",
         "width": 1011,
@@ -3653,7 +3747,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Interrupted trial — A foreign signal interrupts the controlled training pattern. Its origin is unverified."
+          "text": "Interrupted trial — The sudden intrusion interrupts a period of trust, making it emotionally disruptive before its full nature is understood."
         }
       }
     ],
@@ -3675,8 +3769,11 @@
         "objective": "Find the conflicting transmission and local log",
         "dialogue": [
           "Unknown signal: Your companion concealed the original directive.",
-          "Samira: It says the earlier signal was mine.",
-          "Tenkōshi: What does the isolated record say?"
+          "Tenkōshi: What?",
+          "Samira: It is accusing me of originating the earlier command.",
+          "Tenkōshi: Did you?",
+          "Samira: No. But I understand why you need to ask. Compare our signatures against Ayame's original log.",
+          "Tenkōshi: I will. I don't want to accuse you just because it knows what I'm afraid of."
         ],
         "art": "assets/rooms/L17-1.webp",
         "width": 1949,
@@ -3708,7 +3805,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Relay neighborhood — A transmission claims a familiar signature without a valid independent source. The local log contradicts it."
+          "text": "Relay neighborhood — The message is effective because it targets an old fear: that the power inside his body might not truly be his."
         }
       },
       {
@@ -3792,9 +3889,10 @@
         "kind": "combat",
         "objective": "Recover the external route",
         "dialogue": [
-          "Tenkōshi: We examine it. We do not obey it.",
-          "Samira: The transmission is trying to isolate us.",
-          "Tenkōshi: We will not reward it with certainty we do not have."
+          "Samira: The sender is using information about the original neural log. It wants you to doubt me.",
+          "Tenkōshi: It picked the right thing to say. That's what frightens me.",
+          "Samira: We can acknowledge that without obeying it.",
+          "Tenkōshi: If I start treating fear as evidence, it gets to choose what I believe. Let's follow the physical relay."
         ],
         "art": "assets/rooms/L17-4.webp",
         "width": 1848,
@@ -3838,7 +3936,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Signal tower — The tower’s external route leads toward the reflection district. The message is designed to exploit fear, not simply to block access."
+          "text": "Signal tower — The recovered relay gives the player a concrete next action instead of leaving the conversation in abstract doubt."
         }
       }
     ],
@@ -3859,9 +3957,10 @@
         "kind": "match",
         "objective": "Identify the physical return signal",
         "dialogue": [
-          "Tenkōshi: One doorway has no shadow.",
-          "Tenkōshi: I see both of them.",
-          "Samira: The sensors disagree. Let us verify what remains when the projection is interrupted."
+          "Tenkōshi: Both doors look real. I can't tell which one is there.",
+          "Samira: The physical sensors disagree with one projection. Look for a shadow and compare the fixed reference.",
+          "Tenkōshi: I used to look at one thing and see two. I hated not knowing which image to follow.",
+          "Samira: We can check this one together."
         ],
         "art": "assets/rooms/L18-1.webp",
         "width": 1296,
@@ -3881,7 +3980,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Reflection hall — Two apparent paths occupy the same visual space. Only one has a corresponding physical return."
+          "text": "Reflection hall — The false reflection echoes his rehabilitation. The player is asked to verify a route, not endure inaccessible visual effects."
         }
       },
       {
@@ -3891,8 +3990,10 @@
         "objective": "Follow the verified relay order",
         "dialogue": [
           "Unknown signal: You already know she is lying.",
+          "Tenkōshi: Stop.",
           "Unknown signal: You already know what she is hiding.",
-          "Tenkōshi: You do not get to tell me what I know."
+          "Tenkōshi: No. You're repeating yourself because you want me to stop checking.",
+          "Samira: The stable reference is still here. Stay with that."
         ],
         "art": "assets/rooms/L18-2.webp",
         "width": 1499,
@@ -3929,7 +4030,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "False-route gallery — The gallery repeats a familiar scene with subtle changes. The independent relay order is the reliable guide."
+          "text": "False-route gallery — The hostile message tries to turn uncertainty into certainty. Its manipulative nature must be apparent without resolving its identity prematurely."
         }
       },
       {
@@ -3983,9 +4084,12 @@
         "kind": "combat",
         "objective": "Disable the proxy and leave",
         "dialogue": [
-          "Samira: The refuge perimeter is affected.",
-          "Tenkōshi: Himebiari needs to know.",
-          "Tenkōshi: First I need to tell Himebiari what happened. We can investigate the rest without hiding it from her."
+          "Samira: The refuge perimeter is affected. We should warn Himebiari.",
+          "Tenkōshi: I don't want her to see me like this.",
+          "Samira: Like what?",
+          "Tenkōshi: Like I can't even trust what I'm looking at.",
+          "Samira: You found the real route. And she needs to know what is happening.",
+          "Tenkōshi: You're right. I'm not going to hide it."
         ],
         "art": "assets/rooms/L18-4.webp",
         "width": 1885,
@@ -4029,7 +4133,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Escape threshold — The proxy is a mechanism supporting the interference. Disabling it opens an escape route but does not establish the identity of its creator."
+          "text": "Escape threshold — The exit is a return to the people at stake, not merely an escape from an enemy encounter."
         }
       }
     ],
@@ -4050,9 +4154,12 @@
         "kind": "talk",
         "objective": "Explain the interference",
         "dialogue": [
-          "Himebiari: Tell me what happened, without making it sound harmless.",
-          "Himebiari: Tell me exactly what you experienced.",
-          "Tenkōshi: Something interfered with my senses. It wanted me to distrust her. I do not know where it came from."
+          "Himebiari: You're doing that thing where you start explaining the machine instead of what happened to you.",
+          "Tenkōshi: It interfered with my senses. It made me question whether Samira had been lying to me.",
+          "Himebiari: Were you afraid?",
+          "Tenkōshi: Yes.",
+          "Himebiari: Thank you for telling me. What do you know for certain?",
+          "Tenkōshi: That it could affect what I saw. I don't know how much further it can reach."
         ],
         "art": "assets/rooms/L19-1.webp",
         "width": 993,
@@ -4072,7 +4179,7 @@
         "optional": {
           "x": 218.46,
           "label": "Personal observation",
-          "text": "Private refuge — The private refuge offers room for a conversation without an immediate external threat."
+          "text": "Private refuge — He has told her the most difficult part first. The conversation can now deal with the danger instead of a performance of certainty."
         }
       },
       {
@@ -4081,9 +4188,10 @@
         "kind": "talk",
         "objective": "Separate evidence from fear",
         "dialogue": [
-          "Tenkōshi: I know it affected my senses. I do not know how far it can reach.",
-          "Himebiari: I am allowed to be afraid. That does not mean I cannot decide for myself.",
-          "Tenkōshi: I will not pretend to know the parts I cannot explain."
+          "Himebiari: I'm scared too. I don't want to have to wait and wonder whether you're coming back.",
+          "Tenkōshi: I want to be able to tell you it won't happen again.",
+          "Himebiari: I know. But I would rather hear something true.",
+          "Tenkōshi: Then I can't promise that. I can promise to keep you informed and not go after it just because I'm angry."
         ],
         "art": "assets/rooms/L19-2.webp",
         "width": 1036,
@@ -4103,7 +4211,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Conversation terrace — There is a difference between an observed event, an interpretation and a fear. Neither person is asked to suppress their uncertainty."
+          "text": "Conversation terrace — She is allowed her own fear and judgment. His honesty does not instantly remove the danger."
         }
       },
       {
@@ -4112,8 +4220,10 @@
         "kind": "search",
         "objective": "Find two reminders of what matters",
         "dialogue": [
-          "Himebiari: I can be afraid and still choose to stand beside you.",
-          "Tenkōshi: There are things I want to come home to. I cannot make every answer another reason to leave."
+          "Tenkōshi: I keep thinking about all the time I've spent trying to become stronger.",
+          "Himebiari: I know how much that matters to you.",
+          "Tenkōshi: I don't want to get to the end of it and realize I was never here.",
+          "Himebiari: You're here now. That matters too."
         ],
         "art": "assets/rooms/L19-3.webp",
         "width": 1899,
@@ -4145,7 +4255,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Memory alcove — Ordinary objects recall the family’s life beyond the ongoing threat. They give the investigation a reason other than winning."
+          "text": "Memory alcove — Ordinary family objects are reminders of time that cannot be measured by performance improvements."
         }
       },
       {
@@ -4199,8 +4309,10 @@
         "kind": "rescue",
         "objective": "Restore safe access for the refuge",
         "dialogue": [
-          "Samira: The intrusion targets our connection itself.",
-          "Tenkōshi: Open a path first. The people inside are the reason we are here."
+          "Samira: The intrusion is targeting the connection between us.",
+          "Tenkōshi: The evacuation route first. Himebiari and the people here need a way out.",
+          "Samira: I can help you reach the controls.",
+          "Tenkōshi: Good. We aren't staying to fight for the sake of fighting."
         ],
         "art": "assets/rooms/L20-1.webp",
         "width": 1810,
@@ -4232,7 +4344,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Damaged perimeter — The damaged perimeter contains evacuation access and independent control points. Repairing the route matters more than destroying all hostile equipment."
+          "text": "Damaged perimeter — A repaired exit represents real safety for people the player has learned to care about."
         }
       },
       {
@@ -4296,9 +4408,11 @@
         "kind": "sequence",
         "objective": "Isolate the three compromised relays",
         "dialogue": [
-          "Samira: The physical proxy is holding the breach open.",
-          "Samira: This signal is not an ordinary security command. It is targeting our connection.",
-          "Tenkōshi: Isolate the relays without confusing the attacker’s goal with its identity."
+          "Samira: The proxy is holding the breach open. The pressure is directed toward my pathways.",
+          "Tenkōshi: Can it hurt you?",
+          "Samira: Yes.",
+          "Tenkōshi: Then tell me what you need. Not just how to fight it.",
+          "Samira: Isolate the three relays. I will tell you if the connection changes."
         ],
         "art": "assets/rooms/L20-3.webp",
         "width": 1616,
@@ -4335,7 +4449,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Breach chamber — Three compromised relays are maintaining an intrusion directed at the shared pathways. The original hostile mesh process remains an unresolved question."
+          "text": "Breach chamber — For the first time the player faces a threat to Samira as an individual, not simply a threat to a power source."
         }
       },
       {
@@ -4344,10 +4458,12 @@
         "kind": "boss",
         "objective": "Defeat the three-phase breach proxy",
         "dialogue": [
-          "Samira: I recognize the Exiled. It seeks to destroy me, not simply disconnect our communication.",
-          "Tenkōshi: Our systems are linked now. If it succeeds, I die with you.",
-          "Samira: Yes. But defeating this proxy does not destroy the Exiled itself.",
-          "Tenkōshi: Then we protect the connection and find out what it is. We don't pretend the danger is over."
+          "Samira: I recognize the Exiled. It seeks to destroy me.",
+          "Tenkōshi: Not disconnect you?",
+          "Samira: Destroy me. And because our pathways are joined, your life would end with mine.",
+          "Tenkōshi: Then we have to protect both of us.",
+          "Samira: This proxy is disabled. The Exiled itself is not.",
+          "Tenkōshi: We get everyone to safety. Then we find out what we're facing."
         ],
         "art": "assets/rooms/L20-4.webp",
         "width": 1149,
@@ -4372,7 +4488,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Proxy arena — The physical proxy loses its link in stages. Its defeat interrupts the breach, not the entire hostile consciousness."
+          "text": "Proxy arena — The immediate threat is interrupted. The relationship between the Exiled and the original red process remains unresolved."
         }
       }
     ],
@@ -4393,9 +4509,10 @@
         "kind": "search",
         "objective": "Find two independent records",
         "dialogue": [
-          "Samira: This is only a fragment of what came before.",
-          "Samira: There are things from before your world that I remember only as patterns.",
-          "Tenkōshi: Tell me what you can, and leave the rest open."
+          "Samira: These records are older than the world you know. I remember parts of them, not everything.",
+          "Tenkōshi: You don't have to give me the history of the universe in one conversation.",
+          "Samira: I am curious what you will think of it.",
+          "Tenkōshi: Start with what you remember. I'll listen."
         ],
         "art": "assets/rooms/L21-1.webp",
         "width": 1887,
@@ -4427,7 +4544,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Abstract archive — The abstract archive contains observations rather than a complete account of creation. The surviving information should not be treated as a finished religious text."
+          "text": "Abstract archive — For once the roles reverse: he is the listener as she tries to describe an existence that cannot be measured by his ordinary experience."
         }
       },
       {
@@ -4468,9 +4585,12 @@
         "kind": "resonance",
         "objective": "Align the surviving signatures",
         "dialogue": [
-          "Tenkōshi: You had a history before my world existed.",
-          "Tenkōshi: You have existed longer than anything I can imagine.",
-          "Samira: And yet I want to know why that little light bends when you move. I have never finished being curious."
+          "Tenkōshi: You existed before the things I can even imagine.",
+          "Samira: And yet I keep finding things I have never seen quite this way.",
+          "Tenkōshi: Like the water in the Sanctum?",
+          "Samira: Yes. And your description of riding the board. I wonder what that freedom would feel like.",
+          "Tenkōshi: I wish I could show you.",
+          "Samira: You have, in a way."
         ],
         "art": "assets/rooms/L21-3.webp",
         "width": 1323,
@@ -4490,7 +4610,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Celestial pathway — A pathway responds to the combined signatures. It does not require the two minds to surrender their distinction."
+          "text": "Celestial pathway — Ancient knowledge does not eliminate curiosity. Her fascination with an ordinary human memory makes the vast mythology personal."
         }
       },
       {
@@ -4542,9 +4662,11 @@
         "kind": "resonance",
         "objective": "Activate the complementary signatures",
         "dialogue": [
-          "Tenkōshi: Did I ever have a choice?",
-          "Tenkōshi: If a record named me before my world existed, what did it actually know?",
-          "Samira: Perhaps a possibility. It did not live your life for you."
+          "Tenkōshi: This says I was identified before my world existed.",
+          "Samira: That is what the surviving record suggests.",
+          "Tenkōshi: Then what about the accident? The years I spent learning to walk again? Was any of it actually mine?",
+          "Samira: A record of a possibility is not proof that someone chose those events for you.",
+          "Tenkōshi: I need to know the difference. I can't let a record make my whole life seem like it only happened to get me here."
         ],
         "art": "assets/rooms/L22-1.webp",
         "width": 1484,
@@ -4564,7 +4686,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Harmonic pathway — The harmonic pathway responds to Tenkōshi and Samira together, but the response is not an instruction to abandon personal choice."
+          "text": "Harmonic pathway — The Key revelation challenges his deepest fear without declaring that his suffering was predestined or necessary."
         }
       },
       {
@@ -4615,9 +4737,10 @@
         "kind": "match",
         "objective": "Match the record without inventing its missing parts",
         "dialogue": [
-          "Tenkōshi: I am more than what a record predicted.",
-          "Samira: You are more than a prediction.",
-          "Tenkōshi: And you are more than the function the record describes."
+          "Samira: I will not tell you what the missing information means.",
+          "Tenkōshi: Good. I want the truth, even if it doesn't make me feel better.",
+          "Samira: Would it change how you see me? If the record explained why I came to you?",
+          "Tenkōshi: It might change what I know. It doesn't change the fact that we both chose to stay."
         ],
         "art": "assets/rooms/L22-3.webp",
         "width": 1320,
@@ -4637,7 +4760,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Verification field — The verification field contains broken data channels. It permits a match to known signatures without manufacturing the missing information."
+          "text": "Verification field — Neither character is reduced to a role assigned by an ancient document."
         }
       },
       {
@@ -4757,9 +4880,11 @@
         "kind": "sequence",
         "objective": "Restore only the surviving channels",
         "dialogue": [
-          "Tenkōshi: We do not fill gaps with what we want to believe.",
-          "Samira: Some of these signals were never recorded here.",
-          "Tenkōshi: Then leave a space for them instead of inventing an answer."
+          "Tenkōshi: I want to fill that gap. I want it to finally tell me why.",
+          "Samira: I know.",
+          "Tenkōshi: But wanting an answer isn't the same as having one.",
+          "Samira: We can preserve the incomplete record and return if more evidence survives.",
+          "Tenkōshi: All right. Leave the blank."
         ],
         "art": "assets/rooms/L23-2.webp",
         "width": 1474,
@@ -4796,7 +4921,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Verification trial — The trial restores only the channels that can be independently identified. Missing sections remain intentionally blank."
+          "text": "Verification trial — The empty channel is frustrating precisely because so much of his life has been spent pursuing complete explanations."
         }
       },
       {
@@ -4805,9 +4930,11 @@
         "kind": "resonance",
         "objective": "Observe the response to both minds",
         "dialogue": [
-          "Tenkōshi: Something responds, but it does not address me directly.",
-          "Tenkōshi: The record responds to me without addressing me.",
-          "Samira: I noticed that too. It is a question, not a revelation."
+          "Tenkōshi: There. The record reacted before I moved.",
+          "Samira: I noticed it as well.",
+          "Tenkōshi: Can you tell what it was responding to?",
+          "Samira: Not yet.",
+          "Tenkōshi: Then we leave that question open. I don't want the next thing I believe to be something I invented because I was tired of not knowing."
         ],
         "art": "assets/rooms/L23-3.webp",
         "width": 1397,
@@ -4827,7 +4954,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Convergence chamber — The convergence chamber responds to two distinct minds. Something about the observation seems incomplete, but no definitive hidden observer is identified."
+          "text": "Convergence chamber — The unexpected response preserves the larger mystery without revealing its observer or defining the Directive."
         }
       },
       {
@@ -4879,9 +5006,10 @@
         "kind": "talk",
         "objective": "Listen to the returning silence",
         "dialogue": [
-          "Samira: The silence may not last. It is real for now.",
-          "Samira: The silence is real for now.",
-          "Tenkōshi: Then I want to notice it."
+          "Samira: The interference has receded for now.",
+          "Tenkōshi: For now is good enough to take a breath.",
+          "Samira: What would you like to do with the quiet?",
+          "Tenkōshi: Notice it. I have a bad habit of spending the quiet preparing for the next thing that could go wrong."
         ],
         "art": "assets/rooms/L24-1.webp",
         "width": 968,
@@ -4901,7 +5029,7 @@
         "optional": {
           "x": 212.96,
           "label": "Personal observation",
-          "text": "Quiet passage — The quiet passage restores a familiar harmonic without the compromised red signal. The absence of interference is a moment, not a guarantee."
+          "text": "Quiet passage — Silence is a temporary reality, not a guarantee of safety."
         }
       },
       {
@@ -4941,8 +5069,10 @@
         "kind": "search",
         "objective": "Review the two surviving records",
         "dialogue": [
-          "Tenkōshi: I want to bring what we learned home.",
-          "Tenkōshi: I have spent so long trying to become something more. I do not want to forget what I am becoming it for."
+          "Tenkōshi: Seventeen. I couldn't imagine a day when walking would be something worth celebrating.",
+          "Tenkōshi: Then I spent years trying to make sure nothing could take my life away again.",
+          "Samira: And now?",
+          "Tenkōshi: Now I want more than to keep it. I want to live it. Himebiari. The girls. You. All the things I keep saying I'll have time for later."
         ],
         "art": "assets/rooms/L24-3.webp",
         "width": 1874,
@@ -4974,7 +5104,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Horizon reflection — The surviving records contain evidence, questions, and the knowledge that the people waiting at home are not an obstacle to transcendence."
+          "text": "Horizon reflection — The road home recalls the distance of the first rehabilitation exercise. No claim is made that the injury or its consequences have vanished."
         }
       },
       {
@@ -4983,10 +5113,12 @@
         "kind": "talk",
         "objective": "Choose the next step",
         "dialogue": [
-          "Samira: Let that be part of what we build.",
-          "Tenkōshi: We choose what comes next.",
-          "Samira: What will you do now?",
-          "Tenkōshi: Go home. Tell them what we learned. Then choose the next step."
+          "Samira: There are still questions beyond this route.",
+          "Tenkōshi: They'll be there tomorrow.",
+          "Samira: Where are we going?",
+          "Tenkōshi: Home. I want to hear about the girls' day before I tell them about mine.",
+          "Samira: I would like that.",
+          "Tenkōshi: Then let's go."
         ],
         "art": "assets/rooms/L24-4.webp",
         "width": 1097,
@@ -5006,7 +5138,7 @@
         "optional": {
           "x": 220,
           "label": "Personal observation",
-          "text": "Homeward threshold — The horizon remains open. No definitive fate for Tenkōshi, Samira, the Source or the Exiled is invented."
+          "text": "Homeward threshold — The story ends this campaign segment with a return to life, not a definitive victory or explanation of the universe."
         }
       }
     ],
