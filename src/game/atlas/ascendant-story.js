@@ -8,7 +8,7 @@ export const ascendantStory=[
       "Maintenance market",
       "Shuttered transit plaza"
     ],
-    "setup": "Years after the crash, before Samira enters his life, Tenkōshi navigates the lower city with the experimental mesh his mother helped develop. A public display suddenly shows his face. The corporate network denies anything appeared.",
+    "setup": "Years after the crash, Tenkōshi navigates the lower city with the experimental mesh his mother helped develop. A public display suddenly shows his face. The corporate network denies anything appeared.",
     "intro": [
       "Tenkōshi: That display recognized me before I approached.",
       "Mesh diagnostic: Unexpected external acknowledgment. Source unidentified.",
@@ -138,7 +138,7 @@ export const ascendantStory=[
         ]
       },
       {
-        "label": "Download code from Ayame's computer",
+        "label": "Ayame's computer",
         "lines": [
           "Tenkōshi: Her workstation is still here. Her unfinished code is all that remains of the work we shared.",
           "Computer: Local code archive located. Transfer to neural interface requested.",
@@ -892,21 +892,26 @@ export const ascendantStory=[
   }
 ];
 export function expandLevel(l,r){
- const active=l.enemies.length>0, extra=active?2400:1600, start=l.width, width=start+extra*2;
+ const active=l.enemies.length>0, extra=active?2400:1600, start=l.width, base=start+extra*2;
+ // Kagami D-03: a real room for the download (L04 only) beyond the Warden; other levels keep their width.
+ const studyExtra=r.beats.some(b=>b.download===true)?560:0, width=base+studyExtra;
  const addStations=r.beats.map((b,i)=>({x:start+extra*i+Math.floor(extra*.60),label:b.label,lines:b.lines,story:true,download:b.download===true}));
  const original=l.stations.map(s=>({...s,lines:l.mode==="safe"?r.intro.slice(-2):undefined}));
- const enemies=l.enemies.map(e=>({...e,x:e.type==="heavy"&&l.mode==="boss"?width-430:e.x}));
+ const enemies=l.enemies.map(e=>({...e,x:e.type==="heavy"&&l.mode==="boss"?base-430:e.x}));
  if(active){
    const types=l.chapter===2?["enforcer","turret"]:l.chapter===3?["turret","drone"]:l.chapter===5?["enforcer","drone"]:["drone","enforcer"];
    for(let i=0;i<2;i++){const o=start+i*extra;enemies.push({type:types[i],x:o+480,y:335},{type:types[1-i],x:o+extra-390,y:335});}
  }
  const platforms=[...l.platforms], floor=l.floor.map(a=>[...a]), hazards=[...l.hazards];
- const last=floor[floor.length-1];last[2]+=extra*2;
+ const last=floor[floor.length-1];last[2]+=extra*2+studyExtra;
  for(let i=0;i<2;i++){const o=start+i*extra;
   if(active){platforms.push([o+200,365,230,16],[o+530,305,205,16],[o+900,355,270,16],[o+extra-570,350,240,16]);hazards.push({x:o+820,w:70,kind:i?"arc":"steam",phase:i+.5});}
   else platforms.push([o+240,375,230,16],[o+extra-490,370,240,16]);
  }
+ // Kagami D-03: the download is the last act of L04 and happens inside Ayame's study, after the Warden
+ // that guards the building is down. It ends the level directly into C06 (see mount.js codeDownload).
+ for(const s of addStations)if(s.download){s.x=width-250;s.requires='clear';s.endsLevel=true;s.interior='study';}
  const stations=[...original,...addStations].sort((a,b)=>a.x-b.x);
  const checkpoints=[l.checkpoint,start+Math.floor(extra*.82),start+extra+Math.floor(extra*.82)].filter(x=>!floor.every(([a,y,w])=>!(x>=a&&x+30<=a+w)));
- return {...l,width,description:r.setup,dialogue:r.intro,story:r.bridge,clue:{...l.clue,text:r.clue.lines.join("<br>"),label:r.clue.label},sectors:r.sectors.map((name,i)=>({name,x:i===0?0:start+(i-1)*extra,end:i===0?start:start+i*extra})),checkpoints,stations,platforms,floor,hazards,enemies,exit:width-105,bridge:r.bridge,objective:l.mode==="boss"?"Investigate the district, complete the story interactions, then disable the guardian and reach the exit.":l.mode==="practice"?"Complete the training actions, speak with Samira, and reach the threshold.":"Explore all three sectors, complete the marked interactions, and reach the exit."};
+ return {...l,width,description:r.setup,dialogue:r.intro,story:r.bridge,clue:{...l.clue,text:r.clue.lines.join("<br>"),label:r.clue.label},sectors:r.sectors.map((name,i)=>({name,x:i===0?0:start+(i-1)*extra,end:i===0?start:i===r.sectors.length-1?width:start+i*extra})),checkpoints,stations,platforms,floor,hazards,enemies,exit:width-105,interior:studyExtra?{kind:"study",x:base-310,end:width,desk:width-250}:null,bridge:r.bridge,objective:l.mode==="boss"?"Investigate the district, complete the story interactions, then disable the guardian and reach the exit.":l.mode==="practice"?"Complete the training actions, speak with Samira, and reach the threshold.":"Explore all three sectors, complete the marked interactions, and reach the exit."};
 }

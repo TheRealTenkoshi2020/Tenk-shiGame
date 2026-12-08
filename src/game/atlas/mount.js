@@ -8,7 +8,7 @@ import { sceneHasBond,normalizePace } from "./genesis-director.js";
 import { shotAt } from "./chronicle.js";
 import { canLoadLevel,bondedForLevel,downloadCode,acceptBond,resetBond,resumeLevel } from "./samira-progression.js";
 import { heroFrame, enemyFrame } from "./ascendant-animation.js";
-import { drawDistrict, drawSurface } from "./ascendant-render.js";
+import { drawDistrict, drawSurface, drawInterior } from "./ascendant-render.js";
 
 export function mountAtlas() {
 const root = document.querySelector(".atlas");
@@ -110,6 +110,30 @@ function drawImg(src, x, y, ww, hh) {
   if (im.complete && im.naturalWidth) ctx.drawImage(im, x, y, ww, hh);
 }
 
+// Kagami D-08: pre-bond neutrality must not depend on ctx.filter (unsupported in some WebKit builds).
+const neutralCache = new Map();
+function neutralCopy(im) {
+  const key = im.src;
+  if (neutralCache.has(key)) return neutralCache.get(key);
+  let out = im;
+  try {
+    const cv = document.createElement("canvas");
+    cv.width = im.naturalWidth;
+    cv.height = im.naturalHeight;
+    const g = cv.getContext("2d");
+    g.drawImage(im, 0, 0);
+    const d = g.getImageData(0, 0, cv.width, cv.height);
+    const px = d.data;
+    for (let i = 0; i < px.length; i += 4) {
+      const y = px[i] * 0.3 + px[i + 1] * 0.55 + px[i + 2] * 0.15;
+      px[i] = y * 0.96; px[i + 1] = y * 0.98; px[i + 2] = y * 1.04;
+    }
+    g.putImageData(d, 0, 0);
+    out = cv;
+  } catch { /* keep original if the canvas is tainted */ }
+  neutralCache.set(key, out);
+  return out;
+}
 function drawFeet(src, feetX, feetY, height, facing, neutral=false) {
   const im = image(src);
   if (!im.complete || !im.naturalWidth) return false;
@@ -117,8 +141,7 @@ function drawFeet(src, feetX, feetY, height, facing, neutral=false) {
   ctx.save();
   ctx.translate(feetX, feetY);
   ctx.scale(facing || 1, 1);
-  if(neutral)ctx.filter='grayscale(1)';
-  ctx.drawImage(im, -width / 2, -height, width, height);
+  ctx.drawImage(neutral ? neutralCopy(im) : im, -width / 2, -height, width, height);
   ctx.restore();
   return true;
 }
@@ -271,12 +294,12 @@ function pause() {
   bind("menu", title);
 }
 
-function dialogue(text, headingText="Reflection") {
+function dialogue(text, headingText="Reflection", onDone=play) {
   const lines=Array.isArray(text)?text:String(text).split("<br>");
   let position=0;
   function nextLine(){const line=lines[position]||"";const colon=line.indexOf(":");const speaker=colon>0&&colon<30?line.slice(0,colon):"Narration";const body=colon>0&&colon<30?line.slice(colon+1).trim():line;
   show(`<h2>${escapeMarkup(headingText)}</h2><p class="kicker">${escapeMarkup(speaker)} · ${position+1}/${lines.length}</p><p>${escapeMarkup(body)}</p><div class="menu">${button(position+1===lines.length?"Continue":"Next","resume")}${button("Skip conversation","skipDialogue")}</div>`,"dialogue");
-  bind("resume",()=>{position++;if(position<lines.length)nextLine();else play()});bind("skipDialogue",play);}
+  bind("resume",()=>{position++;if(position<lines.length)nextLine();else onDone()});bind("skipDialogue",onDone);}
   nextLine();
 }
 
@@ -410,7 +433,8 @@ function events() {
     }
     if (e === "codeDownload") {
       downloadCode(journal);persistJournal();
-      dialogue(w.lastStation.lines,"Ayame’s computer — code download");
+      const endsLevel=w.lastStation?.endsLevel===true;
+      dialogue(w.lastStation.lines,"Ayame’s computer — code download",()=>{if(endsLevel&&canExit(w)){w.completed=true;complete()}else play()});
       break;
     }
     if (e === "storyStation") {
@@ -480,6 +504,7 @@ function render() {
 
   if(painted && l.midground) cover(l.midground,.42,.22);
   drawDistrict(ctx,l,cam,w.t,save.reduced);
+  if (l.interior) drawInterior(ctx, l.interior, cam, w.t, save.reduced);
   ctx.save();
   ctx.translate(-cam, 0);
   for(const [x,y,ww] of l.floor) drawSurface(ctx,x,y,ww,34,l.palette,cam,false);
@@ -510,10 +535,12 @@ function render() {
     ctx.fill();
     label(txt, x - 36, 366, color, 12);
   }
-  for(const cp of l.checkpoints||[l.checkpoint]) marker(cp,(w.checkpointX??0)>=cp?"Saved":"Checkpoint","#b6ff00");
-  marker(l.clue.x, w.clue ? "Read" : (l.clue.label||"Discovery"), "#dc46ed");
-  for (const s of w.stations) marker(s.x, s.done ? "Done" : s.label, s.done ? "#b6ff00" : "#d4ff65");
-  marker(l.exit, canExit(w) ? "Exit · Use" : "Locked", "#d5a05b");
+  // Kagami D-09: lime is Samira's colour language; before the bond the UI uses neutral steel.
+  const ui = w.bonded ? { cp: "#b6ff00", st: "#d4ff65", clue: "#dc46ed" } : { cp: "#9fb6c3", st: "#dfe8ee", clue: "#c9a7b8" };
+  for(const cp of l.checkpoints||[l.checkpoint]) marker(cp,(w.checkpointX??0)>=cp?"Saved":"Checkpoint",ui.cp);
+  marker(l.clue.x, w.clue ? "Read" : (l.clue.label||"Discovery"), ui.clue);
+  for (const s of w.stations) marker(s.x, s.done ? "Done" : s.label, s.done ? ui.cp : ui.st);
+  if (!w.stations.some((s) => s.endsLevel)) marker(l.exit, canExit(w) ? "Exit · Use" : "Locked", "#d5a05b");
 
   for (const e of w.enemies) {
     if (e.hp <= 0) continue;
@@ -537,7 +564,19 @@ function render() {
   }
   for (const b of w.projectiles) {
     if (b.team === "player") {
-      if (!drawFeet("/game/fx/pulse/0.png", b.x, b.y + 8, 42, b.vx > 0 ? 1 : -1,!w.bonded)) {
+      if (!w.bonded) {
+        // Unbonded mesh pulse: pale steel discharge, no Samira asset.
+        const dir = b.vx > 0 ? 1 : -1;
+        const g = ctx.createLinearGradient(b.x - dir * 26, 0, b.x + dir * 8, 0);
+        g.addColorStop(0, "rgba(160,182,196,0)");
+        g.addColorStop(1, "rgba(226,236,242,.95)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.ellipse(b.x - dir * 9, b.y, 18, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(214,90,80,.75)";
+        ctx.fillRect(b.x + dir * 4 - 1.5, b.y - 1.5, 3, 3);
+      } else if (!drawFeet("/game/fx/pulse/0.png", b.x, b.y + 8, 42, b.vx > 0 ? 1 : -1)) {
         ctx.fillStyle = w.bonded?"#b6ff00":"#b8c4ce";
         ctx.fillRect(b.x - 7, b.y - 3, 14, 6);
       }
@@ -564,16 +603,24 @@ function render() {
     ctx.save();
     ctx.translate(p.x + p.w / 2, p.y + p.h);
     ctx.scale(p.facing, 1);
-    if(!w.bonded)ctx.filter="grayscale(1)";
     drawImg(`/campaign/assets/sprites/tenkoshi-${state}-0.svg`, -34, -76, 72, 80);
     ctx.restore();
   }
   if (p.attack > 0.08 && p.attack < 0.24) {
-    drawFeet("/game/fx/slash/1.png", p.x + p.w / 2 + p.facing * 28, p.y + 46, 70, p.facing,!w.bonded);
+    if (w.bonded) drawFeet("/game/fx/slash/1.png", p.x + p.w / 2 + p.facing * 28, p.y + 46, 70, p.facing);
+    else {
+      ctx.strokeStyle = "rgba(225,233,238,.8)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      const cx = p.x + p.w / 2 + p.facing * 18;
+      ctx.arc(cx, p.y + 30, 30, p.facing > 0 ? -1.1 : Math.PI - 0.5, p.facing > 0 ? 0.5 : Math.PI + 1.1);
+      ctx.stroke();
+    }
   }
   ctx.restore();
 
-  if (RAIN.has(l.biome) && !save.reduced && screen === "play") {
+  const indoors = l.interior && p.x > l.interior.x + 40;
+  if (RAIN.has(l.biome) && !save.reduced && screen === "play" && !indoors) {
     ctx.fillStyle = "rgba(190, 210, 220, 0.28)";
     const t = performance.now() / 16;
     for (let i = 0; i < 40; i++) {
@@ -590,11 +637,13 @@ function render() {
   if (w.noticeTime > 0) {
     ctx.fillStyle = "#0c141ce6";
     ctx.fillRect(220, 88, 520, 32);
-    label(w.notice, 232, 109, "#d4ff65", 15);
+    label(w.notice, 232, 109, w.bonded ? "#d4ff65" : "#e7efe4", 15);
   }
   const st = w.stations.find((s) => !s.done && near(p.x, s.x, 78));
   const prompt = st
-    ? st.action
+    ? st.requires === "clear" && w.enemies.some((e) => e.type === "heavy" && e.hp > 0)
+      ? "Security is still active"
+      : st.action
       ? `Perform ${st.label}`
       : `Use: ${st.label}`
     : near(p.x, l.exit, 70)

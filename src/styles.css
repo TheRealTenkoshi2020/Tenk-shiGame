@@ -351,3 +351,8 @@
   object-fit: contain;
   object-position: center center;
 }
+
+/* Kagami D-09: lime only after the bond. */
+.atlas #touch button[data-action="manifest"]:disabled { color: #7f8f97; border-color: #3a4a52; }
+/* Kagami D-01: memory grade (reversible, see MEMORY_GRADE in cinematics-live.js). */
+.atlas .continuity-panel .chronicle-media[data-tone="memory"] .continuity-image { filter: grayscale(1) sepia(.18) contrast(1.04); }
