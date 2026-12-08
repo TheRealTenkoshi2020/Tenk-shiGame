@@ -1,0 +1,60 @@
+{
+  "status": "WAITING_FOR_ARCHIVE_BYTES",
+  "base": "1b184b30826261c0c1f1f9e1ff1ff9a084ee0910",
+  "full": {
+    "name": "Tenkoshi_Odyssey_The_Source_Complete_Update.zip",
+    "sha256": "3210b9180271d976b669fabc04047364432642731a21668951b46dd8d5c338dd",
+    "entries": 460
+  },
+  "parts": [
+    {
+      "name": "Odyssey_01_Core_Code_Art.zip",
+      "bytes": 10047064,
+      "sha256": "c66518373d58fad2eeba472c0b0d404daf48ad6e8c7597b204d0296a5750aac8",
+      "entries": 328
+    },
+    {
+      "name": "Odyssey_02_Music_Stems.zip",
+      "bytes": 11669735,
+      "sha256": "2df9864f89c06f1514b352abd9b0f63faa49bf2c6a6bbc05ae068b23a1688d10",
+      "entries": 106
+    },
+    {
+      "name": "Odyssey_03_Films_C00_C01.zip",
+      "bytes": 17693019,
+      "sha256": "e326eb5151900caa43a2c15e8e32d89a2af97d8a7f3525c866de9ef83ca992ea",
+      "entries": 2
+    },
+    {
+      "name": "Odyssey_04_Films_C02_C07.zip",
+      "bytes": 17972348,
+      "sha256": "49813adaebb077f23768e7065cbb065721d0970c4e5e2d7454f64bbdefb6dbcd",
+      "entries": 6
+    },
+    {
+      "name": "Odyssey_05_Films_C08_C14.zip",
+      "bytes": 15544139,
+      "sha256": "cff4dbfd98a32d9aa294ec00c1505106e7e5565630649f2e40b8a069dc7cdecf",
+      "entries": 7
+    },
+    {
+      "name": "Odyssey_06_Films_C15_C21.zip",
+      "bytes": 12928683,
+      "sha256": "524f50bbec2b5b7633648a6e591825b7258a50337bae180a67363ae518285af3",
+      "entries": 7
+    },
+    {
+      "name": "Odyssey_07_Films_C22_C26.zip",
+      "bytes": 10236843,
+      "sha256": "91e7964faacfedbb2c72958be1ad7abbe4581600e02be120f1ba267b64fc1003",
+      "entries": 5
+    },
+    {
+      "name": "Odyssey_08_Optional_Portable_Preview.zip",
+      "bytes": 20528110,
+      "sha256": "3f57bd7b2ff359cfea2b1da437153f2d307cbee1f217d292a575cd2e99eac6d4",
+      "entries": 1
+    }
+  ],
+  "note": "Part 01 also contains the split-transfer manifest; duplicate identical members are accepted. Part 08 is the optional standalone preview; all runtime media is in parts 01–07."
+}
