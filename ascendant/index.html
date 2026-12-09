@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Tenkōshi — Odyssey: The Source | Project Ascendant IV (3D)</title>
+  <title>Tenkōshi — Odyssey: The Source | Project Ascendant V (3D)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <style>
@@ -218,6 +218,13 @@
     body.era-COMPLETE_SYMBIOSIS .synapse-panel,body.era-COMPLETE_SYMBIOSIS .btn-ui,body.era-COMPLETE_SYMBIOSIS .touch-btn{background:linear-gradient(165deg,#77848f 0%,#3c4853 8%,#17212a 43%,#394751 84%,#222b34 100%);border:1px solid #aebdc8;border-top:2px solid #d9e1e5;box-shadow:inset 0 -2px #b8ff46,inset 0 1px #d8e6ed,0 0 10px #b8ff4625;color:#eff9f0}
     .btn-ui{min-height:44px}#dlg-choices{flex-wrap:wrap}.modal-card{touch-action:pan-y}
     @media(max-height:500px) and (orientation:landscape){#move-zone{width:100px;height:100px;bottom:10px}#right-actions{bottom:10px;gap:5px}#btn-jump{width:58px;height:58px}#dialogue-box{max-width:calc(100vw - 230px);max-height:46vh;overflow:auto;touch-action:pan-y}.synapse-panel{padding:6px 9px;max-width:55vw!important}.btn-ui{padding:5px 8px}}
+
+    body.era-HUMAN .synapse-panel{background:rgba(26,24,25,.76);border:1px solid #c4ae8e88;border-radius:7px;box-shadow:0 3px 12px #0004}
+    body.era-HUMAN .synapse-badge{display:none}
+    body.era-HUMAN #move-zone{background:#19171b44;border-color:#e7d9c388}
+    body.era-HUMAN .touch-btn{background:#222027b8;border-color:#e7d9c388}
+    body.era-HUMAN #btn-jump{border-color:#ffd180}
+    .modal-overlay{backdrop-filter:blur(4px)}
   </style>
 </head>
 <body class="era-HUMAN">
@@ -275,7 +282,7 @@
   <div id="start-modal" class="modal-overlay">
     <div class="modal-card">
       <h1>TENKŌSHI — ODYSSEY: THE SOURCE</h1>
-      <p style="color:var(--hud-accent); font-weight:700;">Project Ascendant IV · Becoming</p>
+      <p style="color:var(--hud-accent); font-weight:700;">Project Ascendant V · Golden Hour</p>
       <p>Play the continuous story from P01 through P02, P03, P04, P05 and L01. The next chapter L02 is not yet built. L04, L05 and L14 remain separate development previews.</p>
       <div class="notice-box">
         <strong>Visual &amp; Model Status:</strong> Environments feature procedural textures, curved skatepark bowls, trees, cel-shaded materials, and ink outlines. Characters use articulated stylized 3D proxies separated from collision/physics and ready for Samira's rigged <code>.glb</code> models (see <code>GLB_IMPORT_SPEC.md</code> in the source ZIP).
@@ -382,6 +389,16 @@ function recordSettings(raw){const defaults={masterVol:.7,musicVol:.55,sfxVol:.7
 function validateStorySave(s){if(!s||!storyOrder.includes(s.chapter))return null;return {chapter:s.chapter,tricksLanded:Math.max(0,Math.min(999,Number.isFinite(s.tricksLanded)?Math.floor(s.tricksLanded):0)),talkedToRin:s.talkedToRin===true,settings:recordSettings(s.settings)}}
 // ASCENDANT_IV_LOGIC_END
 
+// ASCENDANT_V_CORE_BEGIN
+function rampHeight(r,x,z){if(x<r.minX||x>r.maxX||z<r.minZ||z>r.maxZ)return 0;let t=(r.maxZ-z)/(r.maxZ-r.minZ);if(r.reverse)t=1-t;return Math.pow(Math.max(0,Math.min(1,t)),1.7)*r.maxH}
+const PARK_RAIL={minX:-5.1,maxX:1.1,z:6,height:.72};
+function grindEntry(p,previous,r=PARK_RAIL){return !p.grounded&&p.vy<0&&previous.y>=r.height&&p.y<=r.height&&Math.abs(p.z-r.z)<.38&&p.x>=r.minX&&p.x<=r.maxX&&Math.abs(p.vx)>=2&&Math.abs(p.vz)<=Math.abs(p.vx)*.85}
+function grindStep(g,dt,r=PARK_RAIL){const x=g.x+g.speed*dt;return {x:Math.max(r.minX,Math.min(r.maxX,x)),speed:g.speed,time:g.time+dt,exit:x<=r.minX||x>=r.maxX}}
+function cameraHit(origin,dest,c){let near=0,far=1;const lo=[c.minX,-.05,c.minZ],hi=[c.maxX,c.topY,c.maxZ];if(c.topY<=0)return null;for(let i=0;i<3;i++){const d=dest[i]-origin[i];if(Math.abs(d)<1e-8){if(origin[i]<lo[i]||origin[i]>hi[i])return null;continue}let a=(lo[i]-origin[i])/d,b=(hi[i]-origin[i])/d;if(a>b)[a,b]=[b,a];near=Math.max(near,a);far=Math.min(far,b);if(near>far)return null}return near>0&&near<1?near:null}
+function cameraFraction(origin,dest,boxes){let t=1;for(const c of boxes){const hit=cameraHit(origin,dest,c);if(hit!==null)t=Math.min(t,hit)}return t===1?1:Math.max(.08,t-.045)}
+// ASCENDANT_V_CORE_END
+
+
 const storyData={"P04":{"title":"Becoming","intro":"Years later · young adulthood, before the bond. Tenkōshi has recovered many abilities, but the accident still shapes his daily life. He studies his own experimental interface in pursuit of independence. The strange red command remains unexplained. Outside the laboratory, a new online relationship gives him something else to look forward to.","rooms":[{"id":"P04-1","name":"Workbench","dialogue":["Tenkōshi: Another morning measuring how much sleep I got, how long I can concentrate, what my hands can do.","Tenkōshi: Some days I improve. Some days I can't repeat a result I had yesterday.","Tenkōshi: I want the next year of my life to be more than a list of things I lost.","Tenkōshi: One change at a time. Keep the result, even when I hate what it says."],"observation":"Workbench — His notebook contains crossed-out hopes as well as measurements. The failure pages are harder for him to reread, but he keeps them."},{"id":"P04-2","name":"Training room","dialogue":["Tenkōshi: I used to jump without asking myself whether my legs would respond.","Tenkōshi: Now I can feel the implant helping. It can give me force. What I need is control.","Tenkōshi: Stop on purpose. Start again on purpose. Don't mistake something powerful for something that belongs to me."],"observation":"Training room — The scuffs on the training surface record thousands of ordinary attempts, not a single miraculous breakthrough."},{"id":"P04-3","name":"Night laboratory","dialogue":["Tenkōshi: Mom wrote this note while I was unconscious. The red command was there before I could even speak.","Tenkōshi: I can live with a damaged body. I don't know how to live with the idea that something else could decide what happens inside it.","Tenkōshi: Keep the original log. I'll ask her what she remembers. I won't let it tell me what I am."],"observation":"Night laboratory — The red diagnostic entry is almost painfully impersonal. Beside it is Ayame's handwriting, a reminder that someone once insisted the person mattered more than the reading."},{"id":"P04-4","name":"A distant voice","dialogue":["Narration: Roughly six years after the crash, Tenkōshi meets Himebiari online. Their first connection is through words on a screen.","Himebiari: You vanished for twenty minutes. I thought I'd offended you.","Tenkōshi: No. I was trying to write a reply, then got distracted by the thing I was working on.","Himebiari: What thing?","Tenkōshi: The interface in my head. I had an accident when I was seventeen. It's a long story.","Himebiari: We have time. Or we can talk about something else. What's the last song you played twice?","Tenkōshi: Twice? You're assuming I stopped after two.","Himebiari: There he is."],"observation":"A distant voice — He rereads the last message for reasons that have nothing to do with the implant. For once, the thing he is looking forward to is not another successful test."}]},"P05":{"title":"The City Before the Bond","intro":"Later · Neo-Elysium, before the bond. Corporations control the city's essential infrastructure, including housing, employment, transit and identity records. Tenkōshi lives among the people who keep its machines running. His relationship with Himebiari is still online. A strange public broadcast is about to connect the city's network to the unexplained process inside him.","rooms":[{"id":"P05-1","name":"Apartment","dialogue":["Himebiari: Did you get any sleep?","Tenkōshi: Some. Enough to go out and check the lower district.","Himebiari: That's not a number.","Tenkōshi: I know.","Himebiari: Tell me about something that isn't a machine when you get back.","Tenkōshi: I'll find something."],"observation":"Apartment — A half-finished message waits beside an open diagnostic window. He can close the diagnostic, but he leaves the conversation open."},{"id":"P05-2","name":"Service stairs","dialogue":["Tenkōshi: I can see the upper city's glass lifts from here. The people who maintain them get the stairs.","Tenkōshi: Everything here needs a registry entry: your housing, your job, the door you use to get to either.","Tenkōshi: I wonder what the city would have put on my record when I couldn't walk. What would I have been worth to them then?"],"observation":"Service stairs — The service stairway sits in the shadow of the public elevator. The contrast makes the city's idea of human value visible without a speech from its rulers."},{"id":"P05-3","name":"Training alley","dialogue":["Tenkōshi: That drone's not following its pedestrian safety route. Get it stopped before it hurts someone.","Tenkōshi: Good. Shut down the command, leave the rest intact.","Tenkōshi: I spent years wishing I could make my own body stop when I wanted. I won't use that power carelessly now."],"observation":"Training alley — The disabled machine is still repairable. He does not need to destroy everything that malfunctions."},{"id":"P05-4","name":"Street threshold","dialogue":["Mesh diagnostic: External signature match. Source unidentified.","Tenkōshi: That's my face.","Tenkōshi: No. The timestamp is wrong. I wasn't here when that was recorded.","Tenkōshi: That's the same signature Mom found in my implant.","Tenkōshi: If it can reach a screen out here, what else can it reach? What if one day I'm the thing it decides to operate?"],"observation":"Street threshold — The reflection becomes ordinary again. The screen's return to normal is more disturbing than the brief anomaly, because everyone else continues past it."}]},"L01":{"title":"The City That Watches","intro":"Present investigation · before the bond. A public display has shown Tenkōshi's face before he reaches it, using a signal linked to his experimental mesh. He fears someone can access or manipulate the technology in his body. Follow the independent evidence instead of trusting the corporate system that produced the anomaly.","rooms":[{"id":"L01-1","name":"Residential alley","dialogue":["Tenkōshi: This terminal records broadcasts separately from the city's main network.","Tenkōshi: The image of me was scheduled before I arrived. That rules out an ordinary camera reflection.","Tenkōshi: I need the transmission's origin. If someone is using my implant's signature, I need to know what else they can reach."],"observation":"Residential alley — A corroded drain reflects a corporate display. For one instant the recorded image and its reflection disagree."},{"id":"L01-2","name":"Maintenance market","dialogue":["Worker: It says I'm not registered. I slept in that shelter last night. My things are still inside.","Tenkōshi: Did anyone actually come out to talk to you?","Worker: The terminal says there isn't a person to talk to.","Tenkōshi: You're standing right here. Let me restore the local access.","Worker: The freight relay started acting strangely this morning too. If you're looking for what changed, try there.","Tenkōshi: Keep your card. Don't let them take the last thing that proves you were here."],"observation":"Maintenance market — A shelter door and an identity record are not abstract infrastructure to the person waiting outside in the cold."},{"id":"L01-3","name":"Drainage crossing","dialogue":["Tenkōshi: The city's own record can be rewritten. This relay kept a separate copy of the broadcast.","Tenkōshi: The timestamps agree. The signal came through the freight network. That's something I can actually follow."],"observation":"Drainage crossing — The independent relay stands above the flood line. Its physical clock has not synchronized to the corporate network."},{"id":"L01-4","name":"Transit plaza","dialogue":["Tenkōshi: The patrol's dispatch record points to Rustline Crossing.","Tenkōshi: Someone could have used a freight relay to reach my implant. I'll check the physical records there before I accuse anyone."],"observation":"Transit plaza — An old dispatch printer preserves the route even after the display is erased. The freight line is the next independently verifiable lead."}]}};
 
 const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
@@ -401,7 +418,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       chapter: 'P01',
       era: 'HUMAN',
       onBoard: true,
-      tricksLanded: 0,
+      tricksLanded: 0, parkGrinds:0, parkRamps:0, parkRun:0,
       talkedToRin: false,
       p02InspectedMonitor: false,
       p02InspectedMeshLog: false,
@@ -757,7 +774,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     
 // Chapter Environment Builders
     function clearWorld() {
-      section=null;worldTick=null;storyObjects={};
+      section=null;worldTick=null;storyObjects={};player.grind=null;player.rampRide=false;parkMarkers=[];dirLight.position.set(28,36,-24);dirLight.shadow.bias=-.0005;
       while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
       colliders = [];
       rampZones = [];
@@ -842,6 +859,56 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     }
     function buildStoryEnvironment(ch){setEra('RED_SIGNAL');if(ch==='P04')lab();else if(ch==='P05')city();else lowerCity();const info=storyData[ch];startDialogue([{speaker:'Chapter '+ch,text:info.intro}]);}
 
+
+    // P01: original authored skatepark environment. No production character substitutes.
+    let parkMarkers=[];
+    function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+    function parkConcrete(){return makeTexture(512,512,(ctx,w,h)=>{const rand=seeded(2004);ctx.fillStyle='#9b958a';ctx.fillRect(0,0,w,h);for(let i=0;i<16000;i++){const v=rand()>.5?255:22;ctx.fillStyle='rgba('+v+','+v+','+v+','+(rand()*.1)+')';const s=.5+rand()*2;ctx.fillRect(rand()*w,rand()*h,s,s)}
+      ctx.strokeStyle='rgba(49,43,40,.28)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,1);ctx.lineTo(w,1);ctx.moveTo(1,0);ctx.lineTo(1,h);ctx.stroke();
+      for(let i=0;i<22;i++){ctx.beginPath();let x=rand()*w,y=rand()*h;ctx.moveTo(x,y);for(let j=0;j<5;j++){x+=rand()*14-7;y+=rand()*20-5;ctx.lineTo(x,y)}ctx.strokeStyle='rgba(64,54,49,.13)';ctx.lineWidth=.5+rand();ctx.stroke()}
+      for(let i=0;i<80;i++){ctx.strokeStyle='rgba(42,35,34,.05)';ctx.lineWidth=2;const x=rand()*w,y=rand()*h;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+10+rand()*22,y+rand()*7);ctx.stroke()}
+    },5,5)}
+    const parkTex=parkConcrete();
+    function parkPlane(x,z,w,d,hex,y=.012,tex=null){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),toonMat(hex,tex?{map:tex}:{}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;worldGroup.add(m);return m}
+    function parkTube(a,b,r,col){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),d=bv.clone().sub(av);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),toonMat(col));m.position.copy(av.clone().add(bv).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;worldGroup.add(m);return m}
+    function parkBatchBox(items,col){if(!items.length)return;const mesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),toonMat(col),items.length);const o=new THREE.Object3D();items.forEach((p,i)=>{o.position.set(p[0],p[1],p[2]);o.scale.set(p[3],p[4],p[5]);o.updateMatrix();mesh.setMatrixAt(i,o.matrix)});mesh.instanceMatrix.needsUpdate=true;mesh.receiveShadow=true;mesh.castShadow=true;worldGroup.add(mesh);return mesh}
+    function parkRamp(r){rampZones.push(r);const vertices=[],uv=[],idx=[],n=48;for(let i=0;i<=n;i++){const z=r.maxZ-(r.maxZ-r.minZ)*i/n,y=rampHeight(r,r.minX,z);vertices.push(r.minX,y,z,r.maxX,y,z);uv.push(0,i/n,1,i/n);if(i<n){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,toonMat(0xb9b3a7,{map:parkTex,side:THREE.DoubleSide}));m.receiveShadow=true;m.castShadow=true;worldGroup.add(m);
+      // Concrete side skirts, matching the rendered surface exactly.
+      for(const x of [r.minX,r.maxX]){const v=[],ids=[];for(let i=0;i<=n;i++){const z=r.maxZ-(r.maxZ-r.minZ)*i/n,y=rampHeight(r,x,z);v.push(x,0,z,x,y,z);if(i<n){const a=i*2;ids.push(a,a+1,a+2,a+1,a+3,a+2)}}const side=new THREE.BufferGeometry();side.setAttribute('position',new THREE.Float32BufferAttribute(v,3));side.setIndex(ids);side.computeVertexNormals();const wall=new THREE.Mesh(side,toonMat(0x807e76,{side:THREE.DoubleSide}));wall.castShadow=true;worldGroup.add(wall)}
+      const topZ=r.reverse?r.maxZ:r.minZ;parkTube([r.minX,r.maxH+.055,topZ],[r.maxX,r.maxH+.055,topZ],.075,0xc8c7c2);
+    }
+    function parkSky(){const sky=new THREE.Mesh(new THREE.SphereGeometry(170,32,20),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{sunDir:{value:new THREE.Vector3(-.72,.15,-.68).normalize()}},vertexShader:'varying vec3 vP; void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec3 vP; uniform vec3 sunDir; void main(){vec3 d=normalize(vP);float h=max(0.,d.y);vec3 c=mix(vec3(.96,.55,.29),vec3(.20,.19,.39),smoothstep(0.,.72,h));float s=max(0.,dot(d,sunDir));c+=vec3(.28,.15,.04)*pow(s,14.);c=mix(c,vec3(1.,.88,.53),smoothstep(.998,.9995,s));float cloud=sin(d.x*22.+d.z*12.)*sin(d.z*36.+h*47.);c=mix(c,vec3(.65,.40,.40),smoothstep(.55,.85,cloud)*smoothstep(.06,.19,h)*(1.-smoothstep(.25,.5,h))*.18);gl_FragColor=vec4(c,1.);}' }));sky.renderOrder=-10;worldGroup.add(sky)}
+    function parkArchitecture(){
+      parkSky();dirLight.position.set(-38,16,-30);dirLight.shadow.bias=-.0005;scene.fog=new THREE.FogExp2(0xc88d74,.009);
+      // Bound the concrete pad with grass, asphalt and sidewalk, rather than infinite grey ground.
+      parkPlane(0,0,66,62,0x787e58,.004);parkPlane(0,-1,44,43,0xb0a79a,.008,parkTex);parkPlane(18,19,23,15,0x56545a,.014);parkPlane(0,23,60,4,0xc2b9a6,.018,parkTex);parkPlane(0,28,80,6,0x52515a,.016);
+      const paving=[];for(let x=-24;x<=24;x+=4){paving.push([x,.035,21,.045,.03,4],[x,.035,27,2,.025,.10])}parkBatchBox(paving,0xd4c5a4);
+      const marks=[];for(let z=14;z<=22;z+=4)marks.push([18,.045,z,5,.016,.10]);parkBatchBox(marks,0xc5b89b);
+      // Existing brick building's facade: recessed-looking window groups, sill, cornice, door and canopy posts.
+      const windows=[],glass=[],trim=[];for(let x=-24;x<=-12;x+=3.5){for(const y of [2.1,4.65]){windows.push([x,y,-12.91,2.2,1.5,.15]);glass.push([x,y,-12.79,1.9,1.24,.05]);trim.push([x,y-.80,-12.72,2.45,.12,.30],[x,y,-12.72,.09,1.25,.08],[x,y,-12.72,1.9,.09,.08])}}
+      parkBatchBox(windows,0x3d414b);parkBatchBox(glass,0x78838d);parkBatchBox(trim,0xb6a38e);
+      parkBatchBox([[-18,6.4,-18,16.4,.32,10.4],[-18,.35,-12.76,16,.6,.28],[-23,1.05,-12.6,1.4,2.1,.20],[-4,3.4,-15,7.1,.12,4.0]],0x5d514c);
+      for(const x of [-7,-1]){parkTube([x,.03,-13.4],[x,3.3,-13.4],.075,0x595659);parkTube([x,.03,-16.6],[x,3.3,-16.6],.075,0x595659)}
+      // Fence is one line batch + instanced posts, instead of hundreds of independent objects.
+      const fence=[];for(let x=-21;x<=21;x+=1.5){fence.push([x,1,-23,.08,2,.08])}parkBatchBox(fence,0x56585a);
+      const lines=[];for(let x=-21;x<21;x+=.45){lines.push(x,.18,-23,x+.45,1.9,-23,x,1.9,-23,x+.45,.18,-23)}lines.push(-21,1.95,-23,21,1.95,-23,-21,.12,-23,21,.12,-23);
+      const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(lines,3));worldGroup.add(new THREE.LineSegments(fg,new THREE.LineBasicMaterial({color:0x79777a,transparent:true,opacity:.7})));
+      for(const [x,z] of [[-22,12],[23,-11],[-12,22]]){parkTube([x,0,z],[x,5.2,z],.085,0x4b494c);parkTube([x,5.2,z],[x+.85,5.2,z],.06,0x4b494c);objBox(x+.85,5.13,z,.45,.13,.25,0xe8cda6)}
+      // Distant neighborhood silhouettes set behind the fenced park.
+      const rng=seeded(91),far=[];for(let i=0;i<16;i++){const x=-75+i*10,z=-42-rng()*11,w=5+rng()*6,h=4+rng()*8;far.push([x,h/2,z,w,h,7]);}parkBatchBox(far,0x686172);
+      // Non-essential environmental route signs: human-era palette, no later neon UI.
+      labelPlate('SKATEPARK / STREET COURSE',-4,3.05,-13.15,4,.55);
+    }
+    function parkDetail(){
+      // Two opposing continuous transitions, a bank and the pre-existing street rail.
+      parkRamp({minX:7.75,maxX:16.25,minZ:-13.75,maxZ:-6.25,maxH:2.6});
+      parkRamp({minX:7.75,maxX:16.25,minZ:-4.5,maxZ:2.5,maxH:1.9,reverse:true});
+      parkRamp({minX:-17,maxX:-11,minZ:0,maxZ:6,maxH:1.15});
+      parkPlane(12,-5.35,8.5,1.75,0xb0ada0,.026,parkTex);
+      parkPlane(-2,6,8.2,2.4,0x999084,.027,parkTex);
+      labelPlate('TRANSITIONS',12,1.2,-4.9,3,.45);labelPlate('STREET RAIL',-2,1.4,4.7,2.5,.4);
+    }
+    
     function buildChapter(ch) {
       if(!allowed(ch,state)){showCaption('Complete the required story event first.');return}
       clearAllInputs();state.inDialogue=false;choicePending=false;dialogueDone=null;dlgQueue=[];document.getElementById('dialogue-box').style.display='none';document.getElementById('interact-banner').style.display='none';state.nearTarget=null;
@@ -855,28 +922,13 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         scene.background = new THREE.Color(0x281e32);
         scene.fog = new THREE.FogExp2(0x3a2636, 0.01);
         hemiLight.color.setHex(0xffcfa0); dirLight.color.setHex(0xffb870); dirLight.intensity = 1.35;
-        state.onBoard = true; boardGroup.visible = true;
+        state.onBoard = true; boardGroup.visible = true;state.parkGrinds=0;state.parkRamps=0;state.parkRun=0;
 
-        const ground = new THREE.Mesh(new THREE.PlaneGeometry(86, 76), toonMat(0x88807c, { map: texConcrete }));
+        const ground = new THREE.Mesh(new THREE.PlaneGeometry(86, 76), toonMat(0x737c56));
         ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
         worldGroup.add(ground);
 
-        // Curved Skatepark Bowl / Quarter-Pipe (Multi-segment smooth curve!)
-        const segs = 8, rX = 12, rZ = -10, rW = 8.5, rD = 7.5, rH = 2.6;
-        for (let i = 0; i < segs; i++) {
-          const t0 = i / segs, t1 = (i + 1) / segs;
-          const h0 = Math.pow(t0, 1.7) * rH, h1 = Math.pow(t1, 1.7) * rH;
-          const segD = rD / segs;
-          const seg = new THREE.Mesh(new THREE.BoxGeometry(rW, 0.25, segD + 0.12), toonMat(0x9b928b));
-          seg.position.set(rX, (h0 + h1) / 2, rZ + rD / 2 - (i + 0.5) * segD);
-          seg.rotation.x = -Math.atan2(h1 - h0, segD);
-          seg.receiveShadow = true; seg.castShadow = true;
-          worldGroup.add(seg);
-        }
-        rampZones.push({ minX: rX - rW / 2, maxX: rX + rW / 2, minZ: rZ - rD / 2, maxZ: rZ + rD / 2, maxH: rH });
-        const coping = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, rW, 12), toonMat(0xdcd8d4));
-        coping.rotation.z = Math.PI / 2; coping.position.set(rX, rH + 0.06, rZ - rD / 2 + 0.1);
-        worldGroup.add(coping);
+        parkArchitecture();parkDetail();
 
         // Grind Rail & Funbox
         const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 6.2, 10), toonMat(0xd4d0cc));
@@ -1075,13 +1127,13 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       const lat = state.settings.responsiveOverride ? 0 : (SYNAPSE_LATENCY[state.era] || 0);
       document.getElementById('synapse-pill').textContent = `SYNAPSE: ${state.era} (${lat}ms)`;
       document.getElementById('mode-pill').textContent = state.onBoard ? 'SKATEBOARD' : 'ON FOOT';
-      document.getElementById('trick-pill').textContent = `TRICKS: ${state.tricksLanded}`;
+      document.getElementById('trick-pill').textContent = state.chapter==='P01'?`TRICKS: ${state.tricksLanded} · RAILS: ${state.parkGrinds} · RAMPS: ${state.parkRamps}`:`TRICKS: ${state.tricksLanded}`;
 
       const obj = document.getElementById('objective-text');
       if(section){updateStoryObjective();return}
       if (state.chapter === 'P01') {
-        if (state.tricksLanded < 1) obj.textContent = '1. Practice on your board: ride the curved bowl or rail and land a trick (Jump).';
-        else if (!state.talkedToRin) obj.textContent = '2. Talk to Rin near the red-brick building & covered bench.';
+        if (state.tricksLanded < 1) obj.textContent = '1. Land an ollie or grind the street rail. Approach the rail along its length and jump onto it.';
+        else if (!state.talkedToRin) obj.textContent = '2. Keep skating if you like, or talk to Rin near the covered bench.';
         else obj.textContent = '3. Head to Kaito and the parked Ford Explorer to leave.';
       } else if (state.chapter === 'P02') {
         obj.textContent = 'Caregiver observation perspective: listen to Ayame and inspect the red sub-process.';
@@ -1494,6 +1546,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     document.getElementById('opt-touch-always').addEventListener('change', (e) => { state.settings.showTouchDesktop = e.target.checked; updateTouchVisibility(); });
     updateTouchVisibility();
 
+    function finishGrind(jump){const g=player.grind;if(!g)return;player.grind=null;player.vx=g.speed;player.vz=0;player.vy=jump?6.5:1;player.grounded=false;if(g.time>=.28){state.parkGrinds++;state.tricksLanded++;state.parkRun++;updateUI();saveProgress();showCaption('Clean rail grind! '+state.parkGrinds+' completed',1800)}}
     // Physics & Collision
     const player = { vx: 0, vy: 0, vz: 0, yaw: 0, grounded: true, trickTimer: 0 };
     const camState = { yaw: 0.25, pitch: 0.34, dist: 6.4 };
@@ -1502,8 +1555,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       let floorY = 0;
       for (const r of rampZones) {
         if (x >= r.minX && x <= r.maxX && z >= r.minZ && z <= r.maxZ) {
-          const t = (r.maxZ - z) / (r.maxZ - r.minZ);
-          floorY = Math.max(floorY, Math.pow(Math.max(0, Math.min(1, t)), 1.7) * r.maxH);
+          floorY=Math.max(floorY,rampHeight(r,x,z));
         }
       }
       for (const c of colliders) {
@@ -1579,26 +1631,32 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
           player.vz -= player.vz * Math.min(1, drag * dt);
         }
 
-        const spd = Math.hypot(player.vx, player.vz);
+        let spd = Math.hypot(player.vx, player.vz);
         if (spd > maxSpeed) { player.vx = (player.vx / spd) * maxSpeed; player.vz = (player.vz / spd) * maxSpeed; }
 
-        if (delayed.jump && player.grounded && state.chapter!=='P03') {
+        const prevY=playerGroup.position.y;
+        const wasGrinding=!!player.grind;
+        if(player.grind&&delayed.jump){finishGrind(true);}
+        if (delayed.jump && player.grounded && !wasGrinding && state.chapter!=='P03') {
           player.vy = state.onBoard ? 9.0 : 7.6;
           player.grounded = false;
           if (state.onBoard) { player.trickPending=true;player.trickTimer = 0.55; audio.playTone(190, 0.1, 0.14); }
         }
         jumpQueued = false;
 
+        if(player.grind){const g=grindStep(player.grind,dt);player.grind=g;playerGroup.position.set(g.x,PARK_RAIL.height-.04,PARK_RAIL.z);player.vx=g.speed;player.vz=0;player.vy=0;player.yaw=g.speed>0?Math.PI/2:-Math.PI/2;player.grounded=false;if(g.exit)finishGrind(false)}
+        else {
         player.vy -= 21 * dt;
         const res = resolveHorizontalCollisions(playerGroup.position.x + player.vx * dt, playerGroup.position.z + player.vz * dt, playerGroup.position.y);
         playerGroup.position.x = res.x; playerGroup.position.z = res.z; playerGroup.position.y += player.vy * dt;
 
+        if(state.chapter==='P01'&&state.onBoard&&grindEntry({...player,x:playerGroup.position.x,y:playerGroup.position.y,z:playerGroup.position.z},{y:prevY})){player.grind={x:playerGroup.position.x,speed:Math.sign(player.vx)*Math.max(3.5,Math.abs(player.vx)),time:0};playerGroup.position.set(player.grind.x,PARK_RAIL.height-.04,PARK_RAIL.z);player.vy=0;player.trickTimer=0;player.trickPending=false;boardGroup.rotation.z=0;showCaption('Rail locked — ride to the end or jump off.',2200)}
         player.landingTime=Math.max(0,(player.landingTime||0)-dt);const floorY = getSurfaceHeight(playerGroup.position.x, playerGroup.position.z, playerGroup.position.y);
         if (playerGroup.position.y <= floorY) {
           if (!player.grounded && player.vy < -2) {player.landingTime=.18;
             audio.playTone(90, 0.08, 0.12);
             if (state.onBoard && player.trickPending) {
-              state.tricksLanded++; updateUI(); saveProgress();
+              state.tricksLanded++;state.parkRun++; updateUI(); saveProgress();
               showCaption('Clean landing! Trick count: ' + state.tricksLanded, 1800);
             }
           }
@@ -1606,6 +1664,8 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
           boardGroup.rotation.z = 0;
         } else player.grounded = false;
 
+        }
+        if(state.chapter==='P01'&&state.onBoard&&player.grounded){const height=rampZones.reduce((y,r)=>Math.max(y,rampHeight(r,playerGroup.position.x,playerGroup.position.z)),0);if(height>1&&!player.rampRide){player.rampRide=true;state.parkRamps++;showCaption('Transition ridden',1600);updateUI()}else if(height<.2)player.rampRide=false;}
         if (player.trickTimer > 0) { player.trickTimer = Math.max(0, player.trickTimer - dt); boardGroup.rotation.z += dt * 18; }
 
         // Rehab pads in P03
@@ -1625,6 +1685,8 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         // Animation state synced to velocity
         playerGroup.rotation.y = player.yaw;
         const parts = tenkoshiRig.userData;
+        const lean=state.chapter==='P01'&&state.onBoard&&!player.grind?Math.max(-.18,Math.min(.18,inX*.12)):0;tenkoshiRig.rotation.z+=(lean-tenkoshiRig.rotation.z)*Math.min(1,dt*8);
+        if(state.chapter==='P01'&&state.onBoard){parts.armL.rotation.z=-.19-Math.min(.28,spd*.025);parts.armR.rotation.z=.19+Math.min(.28,spd*.025);parts.torso.rotation.x=player.grounded?-.08:.11}else{parts.armL.rotation.z=0;parts.armR.rotation.z=0;parts.torso.rotation.x=0;}
         if (!player.grounded) {
           parts.legL.rotation.x = -0.35; parts.legR.rotation.x = 0.35;
         } else if (state.onBoard) {
@@ -1653,7 +1715,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       const dX = lookTgt.x + Math.sin(camState.yaw) * Math.cos(camState.pitch) * camState.dist;
       const dY = Math.max(0.6, lookTgt.y + Math.sin(camState.pitch) * camState.dist);
       const dZ = lookTgt.z + Math.cos(camState.yaw) * Math.cos(camState.pitch) * camState.dist;
-      camera.position.lerp(new THREE.Vector3(dX, dY, dZ), state.settings.reducedMotion ? 0.12 : 0.22);
+      const dest=new THREE.Vector3(dX,dY,dZ),fraction=cameraFraction([lookTgt.x,lookTgt.y,lookTgt.z],[dX,dY,dZ],colliders);dest.lerpVectors(lookTgt,dest,fraction);camera.position.lerp(dest,fraction<1?.72:state.settings.reducedMotion?.12:.22);
       camera.lookAt(lookTgt);
       renderer.render(scene, camera);
     }

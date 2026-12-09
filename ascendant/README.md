@@ -18,3 +18,7 @@ Active successor: ascendant/index.html. See docs/ASCENDANT_III.md. Both original
 
 ## Ascendant IV
 Continuous playable engineering story path P01–P05–L01, with P04/P05/L01 newly authored in 3D; stops before L02. Read docs/ASCENDANT_IV.md. No production art or complete film claims.
+
+
+## Ascendant V — Golden Hour
+P01 world, terrain, rail and camera depth pass. See docs/ASCENDANT_V.md. No additional chapters or finished character art.
