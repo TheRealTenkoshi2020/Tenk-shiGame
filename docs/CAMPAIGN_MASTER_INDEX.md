@@ -13,3 +13,6 @@ Owner requests full campaign story for every worker and an independent complete-
 These are worker-facing documents containing spoilers; do not add to public game navigation. Latest Synapse update includes modular UI/input code; original baseline, assets and save compatibility preserved. New manuscript is a fictional adaptation requiring owner canon review. Previous branches remain recoverable. All workers with repository access can read this branch; this does not modify repository sharing permissions.
 
 Latest assignment: [Project Ascendant — Gemini takeover](../odyssey/docs/story/GEMINI_ASCENDANT_TAKEOVER.md). This is the current capability-specific handoff; the original 2D version remains recoverable.
+
+
+[Ascendant II — owner-selected 3D continuation](../odyssey/docs/story/ASCENDANT_II_PRODUCTION.md) supersedes the earlier optional 3D evaluation. Recover Gemini's actual source; the older 2D version is not the new baseline.
