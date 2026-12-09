@@ -2,6 +2,14 @@
 
 Status: **implemented engineering milestone; artistic production incomplete**. This is the first World Rebirth cycle, not completion of the full phase or campaign. The opening is more mechanically developed and supports real asset replacement. It remains visibly procedural and does not yet reach the requested Final Fantasy XII/XIII quality references.
 
+## Playable release
+
+- Runtime/source commit: `46a538183459b7d99778bf9d749c6e1b7a531555` on `feature/ascendant-vi-world-rebirth`.
+- Protected preview: https://tenkoshi-ascendant-playtest-lo1jj7inh-vulpes-ignis.vercel.app/
+- Deployment: `dpl_6GwHFw2kn31Q9FamXrR1mnVzCjZU`, READY, preview target. A temporary access link was delivered to the owner separately; its token is not stored here.
+- The deployed browser opened P01 with zero console errors. All 14 served runtime files matched SHA-256 hashes from the committed source; deployment Git metadata and release JSON identify the same commit.
+- A documentation-only follow-up records the receipt. The playable runtime remains the commit above. Main and production were not replaced.
+
 ## Verified baseline and continuity
 
 - Repository: `TheRealTenkoshi2020/Tenk-shiGame` (private). The separate `tenkoshi-game` repository contains a different implementation and was excluded.

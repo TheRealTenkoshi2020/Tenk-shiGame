@@ -1,0 +1,52 @@
+{
+  "designation": "Ascendant VI — World Rebirth",
+  "version": "6.0.0",
+  "status": "Playable engineering milestone; production art incomplete",
+  "repository": "TheRealTenkoshi2020/Tenk-shiGame",
+  "branch": "feature/ascendant-vi-world-rebirth",
+  "runtimeCommit": "46a538183459b7d99778bf9d749c6e1b7a531555",
+  "parentCommit": "b9175b1cc89a9aef2aae6f2605eed36cfc388ac6",
+  "deployment": {
+    "id": "dpl_6GwHFw2kn31Q9FamXrR1mnVzCjZU",
+    "url": "https://tenkoshi-ascendant-playtest-lo1jj7inh-vulpes-ignis.vercel.app/",
+    "target": "preview",
+    "state": "READY",
+    "protected": true,
+    "temporaryOwnerAccessExpiresUTC": "2026-12-10T14:54:04.000Z",
+    "sourceMetadataVerified": true,
+    "runtimeFilesSHA256Verified": 14
+  },
+  "qa": {
+    "nodeLogicPackaging": {
+      "passed": 24,
+      "total": 24
+    },
+    "packagedBrowser": {
+      "passed": 22,
+      "total": 22
+    },
+    "targetedC00": "Post-suite camera framing check passed",
+    "deployedBrowser": {
+      "browser": "158.0.8127.0",
+      "loadedChapter": "P01",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "hashesVerified": 14
+    },
+    "physicalAndroid": false,
+    "performanceConditions": "Headless Linux Chromium / SwiftShader software rendering; not a physical hardware benchmark"
+  },
+  "records": {
+    "milestone": "ASCENDANT_VI.md",
+    "testing": "TESTING_VI.md",
+    "assets": "../assets/registry.json",
+    "characterRequest": "CHARACTER_ASSET_REQUEST.md",
+    "deployedTest": "../tests/results-deployment.json"
+  },
+  "notes": [
+    "No main merge or production replacement",
+    "Original Gemini exports and canonical source artwork preserved",
+    "Documentation-only commits may advance this branch beyond runtimeCommit; deployed bytes remain traceable to runtimeCommit",
+    "Temporary share URL is delivered to the owner in chat; its capability token is not committed"
+  ]
+}

@@ -68,3 +68,6 @@ Actual Android/Z Fold play, perceived fun/tactile tuning, final character likene
 ## Release verification
 
 The protected preview source commit, deployment ID, release metadata and runtime hashes are recorded in `RELEASE_VI.json` after deployment. The final remote verification is distinct from the local packaged suite. No real-device claim is inferred from an HTTP success or desktop emulation.
+
+### Completed remote verification
+Protected deployment `dpl_6GwHFw2kn31Q9FamXrR1mnVzCjZU` returned HTTP 200, opened P01 in Chromium 158, rendered a non-empty scene and had zero console errors. Every one of the 14 runtime responses was SHA-256 checked against source commit `46a538183459b7d99778bf9d749c6e1b7a531555`. The final C00 framing revision was separately tested in the packaged build (shots 1/3/5, pause, skip, cleanup and P02 handoff). See `tests/results-deployment.json` and `tests/results-cinematic.json`. This remains automated browser evidence, not physical Android validation.
