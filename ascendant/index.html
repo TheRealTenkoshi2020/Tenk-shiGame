@@ -319,7 +319,7 @@
       <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
         <button id="btn-close-settings" class="btn-ui btn-accent" type="button">Resume</button>
         <button id="btn-reset-pos" class="btn-ui" type="button">Reset Position</button>
-        <label class="btn-ui">Import teenage character GLB<input id="teen-glb" type="file" accept=".glb" style="display:block;max-width:210px"/></label><p id="model-status" role="status">No production model installed. Existing proxy retained. New story spaces are functional engineering environments awaiting final anime asset production.</p>
+        <label class="btn-ui">Import teenage character GLB<input id="teen-glb" type="file" accept=".glb" style="display:block;max-width:210px"/></label><label class="btn-ui">Import C00 rendered film<input id="c00-import" type="file" accept="video/mp4,.mp4" style="display:block;max-width:210px"></label><p id="c00-import-status" role="status">No candidate selected.</p><p id="model-status" role="status">No production model installed. Existing proxy retained. New story spaces are functional engineering environments awaiting final anime asset production.</p>
       </div>
     </div>
   </div>
@@ -331,8 +331,8 @@
       <span id="c00-shot-label" style="font-size:12px; color:#bfb4a4;">Shot 1 / 6</span>
     </div>
     <div id="c00-stage">
-      <div id="c00-visual"><canvas id="c00-canvas" width="760" height="370" style="width:100%; height:100%; display:block;"></canvas></div>
-      <div id="c00-caption"></div>
+      <div id="c00-visual"><canvas id="c00-canvas" width="760" height="370" style="width:100%; height:100%; display:block;"></canvas><video id="c00-film" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;display:none"></video></div>
+      <div id="c00-caption"></div><p id="c00-media-status" role="status" style="font-size:12px;color:#e2d2c0">Legacy storyboard preview — no approved rendered film installed.</p>
     </div>
     <div id="c00-controls">
       <button id="c00-play-pause" class="btn-ui btn-accent" type="button">Pause</button>
@@ -787,7 +787,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     function objBox(x,y,z,w,h,d,col,solid=false,tex=null){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),toonMat(col,tex?{map:tex}:{}));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;worldGroup.add(m);if(solid)addColliderBox(x,z,w,d,y+h/2);return m}
     function labelPlate(text,x,y,z,w=2.3,h=.46){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const c=cv.getContext('2d');c.fillStyle='#19222a';c.fillRect(0,0,512,128);c.strokeStyle='#9db0bc';c.lineWidth=5;c.strokeRect(4,4,504,120);c.fillStyle='#f0e9d9';c.font='bold 31px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,256,64,482);const tex=new THREE.CanvasTexture(cv);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));m.position.set(x,y,z);worldGroup.add(m);return m}
     function lamp(x,y,z,col){const m=new THREE.Mesh(new THREE.SphereGeometry(.16,12,8),new THREE.MeshBasicMaterial({color:col}));m.position.set(x,y,z);worldGroup.add(m);return m}
-    function station(id,label,x,z,fn){const m=objBox(x,.62,z,.65,1.24,.56,color.steel);const indicator=lamp(x,1.32,z,color.amber);labelPlate(label,x,1.76,z+.32,1.9,.4);interactables.push({id,x,y:0,z,radius:1.65,label,fn,indicator});return indicator}
+    function station(id,label,x,z,fn,elevation=0){const m=objBox(x,.62+elevation,z,.65,1.24,.56,color.steel);const indicator=lamp(x,1.32+elevation,z,color.amber);labelPlate(label,x,1.76+elevation,z+.32,1.9,.4);interactables.push({id,x,y:elevation,z,radius:1.65,label,fn,indicator});return indicator}
     function roomDialogue(idx,done){const r=storyData[state.chapter].rooms[idx];const lines=r.dialogue.map(t=>{const i=t.indexOf(':');return i<0?{speaker:'Narration',text:t}:{speaker:t.slice(0,i),text:t.slice(i+1).trim()}});startDialogue(lines);finishDialogueWith(done||(()=>{}))}
     function storyStep(idx,next){if(section.step!==idx)return;roomDialogue(idx,()=>{section.step=next;updateStoryObjective();saveProgress()})}
     function finishStoryChapter(){const ch=nextStory(state.chapter);if(ch){buildChapter(ch);saveProgress()}else{section.complete=true;updateStoryObjective();saveProgress();showCaption('Independent record secured. Next: L02 Rustline Crossing (not yet built).',5000)}}
@@ -818,22 +818,22 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       const r={minX:-1.6,maxX:1.6,minZ:-6,maxZ:2,maxH:2};rampZones.push(r);
       // Same sampled height profile as collision; single continuous triangulated ramp.
       const verts=[],ids=[],n=24;for(let i=0;i<=n;i++){const t=i/n,y=Math.pow(t,1.7)*2,z=2-8*t;verts.push(-1.6,y,z,1.6,y,z);if(i<n){const a=i*2;ids.push(a,a+2,a+1,a+1,a+2,a+3)}}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(ids);geo.computeVertexNormals();const rm=new THREE.Mesh(geo,toonMat(0x727b84,{side:THREE.DoubleSide}));rm.receiveShadow=true;worldGroup.add(rm);objBox(0,1,-7.5,3.2,2,3,0x586674,true);
-      station('service','Service access',0,-8,()=>{if(!requireStep(1))return;if(playerGroup.position.y<1.6){showCaption('Use the maintenance ramp to reach the raised deck.');return}storyStep(1,2)});const st=interactables.at(-1);st.indicator.position.y+=2;labelPlate('PUBLIC LIFTS / STAFF STAIRS',0,4,-8,4,.5);
+      station('service','Service access',0,-8,()=>{if(!requireStep(1))return;if(playerGroup.position.y<1.6){showCaption('Use the maintenance ramp to reach the raised deck.');return}storyStep(1,2)},2);labelPlate('PUBLIC LIFTS / STAFF STAIRS',0,4,-8,4,.5);
       // Moving maintenance drone represents actual local machinery, not a replacement character mesh.
       const drone=new THREE.Group();const shell=new THREE.Mesh(new THREE.CylinderGeometry(.48,.62,.3,16),toonMat(0x7c8a92));drone.add(shell);const sig=new THREE.Mesh(new THREE.SphereGeometry(.14,12,8),new THREE.MeshBasicMaterial({color:0xd75d68}));sig.position.y=.18;drone.add(sig);drone.position.set(6,1.4,1);worldGroup.add(drone);
       station('drone','Safety controller',7,4,()=>{if(!requireStep(2))return;section.droneOff=true;sig.material.color.setHex(0x83b8d5);drone.position.set(6,.2,1);storyStep(2,3)});
       objBox(-5,2,-4,4,4,.4,color.steel,true);labelPlate('PUBLIC RECORD / TIMESTAMP ERROR',-5,2.7,-3.78,3.6,.75);station('broadcast','Compare broadcast',-5,-2,()=>{if(requireStep(3))roomDialogue(3,finishStoryChapter)});
       playerGroup.position.set(-5,0,8);worldTick=(dt,now)=>{if(!section.droneOff){drone.position.x=6+1.4*Math.sin(now*.0014);drone.position.z=1+1.8*Math.cos(now*.0014);drone.rotation.y=now*.001}};
     }
-    function lowerCity(){backdrop(0x25252d,0x34323b,0xa7b7c2,0xd1a98e);section={step:0,tasks:['Read the independent street terminal.','Restore shelter door and lights while isolating the corporate uplink.','Reach the independent drainage relay.','Recover the freight dispatch record.'],power:shelterCircuit({},'reset')};
+    function lowerCity(){backdrop(0x25252d,0x34323b,0xa7b7c2,0xd1a98e);section={step:0,tasks:['Read the independent street terminal.','Speak to the worker, then restore the door and lights while isolating the corporate uplink.','Reach the independent drainage relay.','Recover the freight dispatch record.'],power:shelterCircuit({},'reset'),workerHeard:false};
       objBox(-10,2,-1,.5,4,17,0x656065,true,texBrick);objBox(10,2,0,.5,4,18,0x58565c,true,texBrick);station('street_log','Street terminal',-7,8,()=>{if(requireStep(0))storyStep(0,1)});
       objBox(-5,1.5,-1,6,3,.4,0x6b6158,true,texBrick);
       // Shelter door is a real collision barrier; local power changes the door and light visibly.
       const door=objBox(-5,1.2,2,2,2.4,.32,0x735d59,false);addColliderBox(-5,2,2,.32,2.4);const doorCollider=colliders.at(-1);const lit=lamp(-5,2.8,2.3,0x4b4547);
       const wire=lamp(-2,1.35,4,0xc05d68);labelPlate('SHELTER / LOCAL ACCESS',-5,3.3,2.2,3.5,.5);
-      station('worker_card','Worker’s card',-7,4,()=>{if(!requireStep(1))return;startDialogue([{speaker:'Worker (intercom)',text:"It says I’m not registered. I slept here last night. My things are still inside."},{speaker:'Tenkōshi',text:"You're standing right here. Keep your card. I’ll restore local access."}])});
+      station('worker_card','Worker’s card',-7,4,()=>{if(!requireStep(1))return;section.workerHeard=true;startDialogue([{speaker:'Worker (intercom)',text:"It says I’m not registered. I slept here last night. My things are still inside."},{speaker:'Tenkōshi',text:"You're standing right here. Keep your card. I’ll restore local access."}])});
       function syncPower(){const q=section.power;door.position.y=q.door?4:1.2;doorCollider.topY=q.door?-1:2.4;lit.material.color.setHex(q.light?0xf6d19b:0x4b4547);wire.material.color.setHex(q.isolated?0x83b8d5:q.uplink?0xc05d68:0x6c6461);updateStoryObjective()}
-      station('power','Power allocator',-2,4,()=>{if(!requireStep(1))return;openPower()});
+      station('power','Power allocator',-2,4,()=>{if(!requireStep(1))return;if(!section.workerHeard){showCaption('Listen to the worker at the shelter first.');return}openPower()});
       function openPower(){const q=section.power;const opts=[['door','Door (2)'],['light','Safety lights (1)'],['isolated','Isolate uplink (1)'],['uplink','Central uplink (2)'],['reset','Reset']];startDialogue([{speaker:'Local relay',text:'Used '+powerUsed(q)+'/4. Door '+(q.door?'ON':'OFF')+' · lights '+(q.light?'ON':'OFF')+' · isolation '+(q.isolated?'ON':'OFF')+' · corporate '+(q.uplink?'ON':'OFF')+'. Toggle circuits. Restore safe local access.',choices:opts.map(([id,label])=>({label,onPick:()=>{section.power=shelterCircuit(section.power,id);state.inDialogue=false;document.getElementById('dialogue-box').style.display='none';syncPower();if(shelterReady(section.power))storyStep(1,2);else openPower()}})).concat([{label:'Leave',onPick:()=>{state.inDialogue=false;document.getElementById('dialogue-box').style.display='none'}}])}])}
       // Drainage channel with raised crossing: water surface below walkable bridge.
       objBox(3,.015,-3,6,.02,6,0x203c4c);objBox(3,.27,-3,1.8,.54,6,0x737c83,true);for(let z=0;z>=-6;z-=1.5)objBox(2,.8,z,.12,.6,.12,0x929aa0);
@@ -1343,27 +1343,52 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     let c00Idx = 0, c00Playing = false, c00Elapsed = 0;
     const c00Canvas = document.getElementById('c00-canvas'), c00Ctx = c00Canvas.getContext('2d');
 
+
+    // Native local MP4 candidate, no generated substitute or permanent promotion.
+    const film=document.getElementById('c00-film'),mediaStatus=document.getElementById('c00-media-status');
+    let filmURL=null,filmMode=false,filmEpoch=0;
+    document.getElementById('c00-import').addEventListener('change',async e=>{
+      const file=e.target.files[0],status=document.getElementById('c00-import-status');if(!file)return;
+      if(!/\.mp4$/i.test(file.name)||file.size>100*1024*1024){status.textContent='Choose a local MP4 under 100 MiB.';return}
+      const epoch=++filmEpoch,url=URL.createObjectURL(file),probe=document.createElement('video');probe.preload='metadata';probe.muted=true;probe.src=url;
+      try{await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{cleanup();reject(Error('Metadata timeout'))},12000);function cleanup(){clearTimeout(timer);probe.onloadedmetadata=null;probe.onerror=null}probe.onloadedmetadata=()=>{cleanup();resolve()};probe.onerror=()=>{cleanup();reject(Error('Unsupported or invalid video'))}});
+        if(epoch!==filmEpoch){URL.revokeObjectURL(url);return}
+        if(!Number.isFinite(probe.duration)||probe.duration<=0||probe.videoWidth<1280||probe.videoHeight<720){throw Error('Need a finite rendered film at least 1280×720')}
+        if(filmURL)URL.revokeObjectURL(filmURL);filmURL=url;status.textContent='Candidate ready: '+file.name+' · '+probe.videoWidth+'×'+probe.videoHeight+' · '+probe.duration.toFixed(1)+'s. Not owner-approved production media.';
+      }catch(err){URL.revokeObjectURL(url);if(epoch===filmEpoch)status.textContent='Rejected: '+err.message}finally{probe.removeAttribute('src');probe.load()}
+    });
+    function startFilm(){filmMode=!!filmURL;film.pause();film.style.display=filmMode?'block':'none';c00Canvas.style.display=filmMode?'none':'block';document.getElementById('c00-next').disabled=filmMode;document.getElementById('c00-caption').style.display=filmMode?'none':'block';
+      if(!filmMode){mediaStatus.textContent='Legacy storyboard preview — no approved rendered film installed.';return}
+      c00Playing=false;film.src=filmURL;film.volume=state.settings.masterVol;mediaStatus.textContent='Local rendered-film candidate · native controls · use film-embedded captions if supplied.';document.getElementById('c00-shot-label').textContent='C00 · Rendered candidate';film.play().then(()=>document.getElementById('c00-play-pause').textContent='Pause').catch(()=>{document.getElementById('c00-play-pause').textContent='Play';mediaStatus.textContent='Playback requires a tap. Press Play or use native controls.'});
+    }
+    film.addEventListener('error',()=>{if(filmMode)mediaStatus.textContent='Film failed to play. Continue to P02 only if you intentionally skip this candidate.'});
+    film.addEventListener('ended',()=>{if(filmMode){mediaStatus.textContent='Film ended. Continue to P02 when ready.';document.getElementById('c00-play-pause').textContent='Play'}});
+    film.addEventListener('play',()=>{if(filmMode)document.getElementById('c00-play-pause').textContent='Pause'});
+    film.addEventListener('pause',()=>{if(filmMode)document.getElementById('c00-play-pause').textContent='Play'});
+    window.addEventListener('blur',()=>{if(state.inC00&&filmMode)film.pause()});
+
     function launchC00() {
       if(state.chapter!=='P01'||!parkReady(state))return;
       state.inC00 = true; clearAllInputs(); c00Idx = 0; c00Elapsed = 0; c00Playing = true;
       document.getElementById('c00-overlay').style.display = 'flex';
       document.getElementById('c00-play-pause').textContent = 'Pause';
-      updateC00UI();
+      updateC00UI();startFilm();
     }
     function updateC00UI() {
       document.getElementById('c00-shot-label').textContent = c00Shots[c00Idx].title;
       document.getElementById('c00-caption').textContent = state.settings.captions ? c00Shots[c00Idx].caption : '';
     }
     document.getElementById('c00-play-pause').addEventListener('click', () => {
+      if(filmMode){if(film.paused)film.play().catch(()=>{mediaStatus.textContent='Tap the native Play control to retry.'});else film.pause();return}
       c00Playing = !c00Playing;
       document.getElementById('c00-play-pause').textContent = c00Playing ? 'Pause' : 'Play';
     });
     document.getElementById('c00-next').addEventListener('click', () => {
       if (c00Idx < c00Shots.length - 1) { c00Idx++; c00Elapsed = 0; updateC00UI(); }
     });
-    document.getElementById('c00-restart').addEventListener('click', () => { c00Idx = 0; c00Elapsed = 0; c00Playing = true; updateC00UI(); });
+    document.getElementById('c00-restart').addEventListener('click', () => { if(filmMode){film.currentTime=0;film.play().catch(()=>{});return}c00Idx = 0; c00Elapsed = 0; c00Playing = true; updateC00UI(); });
     document.getElementById('c00-continue-p02').addEventListener('click', () => {
-      state.inC00 = false; c00Playing = false;
+      film.pause();film.removeAttribute('src');film.load();filmMode=false;state.inC00 = false; c00Playing = false;
       document.getElementById('c00-overlay').style.display = 'none';
       buildChapter('P02');saveProgress();
     });
@@ -1514,6 +1539,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       lastTime = now;
 
       if (state.inC00) {
+        if(filmMode)return;
         if (c00Playing) {
           c00Elapsed += dt * 1000;
           if (c00Elapsed >= c00Shots[c00Idx].duration) {

@@ -341,3 +341,7 @@ Owner grants development control. Active ascendant/index.html implements correct
 
 ## 43. Ascendant IV — Becoming and Neo-Elysium
 Added P04, P05, L01 to actual 3D game. 12 canon room dialogue groups, fictional calibration, physical training, logs, Himebiari online, curved ramp, moving drone with shutdown, shelter power with moving door/collision. Continuous story through L01; L02 missing. 9/29 engineering slices, 20 absent. 14 executed source/logic assertions; browser/device testing outstanding. New environment geometry functional, final anime artwork and audio pending. No new proxy characters, no paid generation, no deployment. Read ascendant/docs/ASCENDANT_IV.md.
+
+
+## 44. Ascendant IV media intake and interaction refinement
+Native C00 rendered MP4 candidate import in Settings, session-only, 720p+/100 MiB limits, no generated film or approval claim. Native playback controls/error states; existing storyboard identified as legacy. Service station elevation corrected; worker interaction mandatory before shelter allocator. Syntax passed, no actual video/device verification. No deployment.
