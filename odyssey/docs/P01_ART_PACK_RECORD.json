@@ -1,0 +1,36 @@
+{
+  "package": "Project_Ink_P01_Art_Pack.zip",
+  "bytes": 499434,
+  "sha256": "745b906c687fa95658fa244cdf6caeb2705549bd4078a60d326182812becb4d1",
+  "asset": {
+    "path": "assets/production/P01-1/park-background.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 498036,
+    "review": "candidate"
+  },
+  "status": "LOCAL_BINARY_NOT_IN_REPOSITORY",
+  "manifest": {
+    "version": 1,
+    "rooms": {
+      "P01-1": {
+        "geometry": "{\"width\":1757,\"exit\":1682,\"floor\":430,\"platforms\":[{\"x\":640,\"y\":380,\"w\":180},{\"x\":1110,\"y\":365,\"w\":200}],\"gaps\":[],\"nodes\":[{\"x\":330,\"y\":430,\"kind\":\"ollie\"},{\"x\":720,\"y\":430,\"kind\":\"ollie\"},{\"x\":1110,\"y\":430,\"kind\":\"ollie\"}]}",
+        "review": "candidate",
+        "provenance": "Original generated anime background, 2026-12-08; candidate for owner visual review, not a full room.",
+        "layers": [
+          {
+            "path": "assets/production/P01-1/park-background.webp",
+            "plane": "back",
+            "parallax": 0.25,
+            "x": 0,
+            "y": -113,
+            "width": 1160,
+            "height": 653,
+            "cover": true
+          }
+        ]
+      }
+    },
+    "characters": {}
+  }
+}

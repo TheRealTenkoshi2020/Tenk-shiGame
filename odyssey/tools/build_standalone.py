@@ -7,7 +7,7 @@ for name in ['engine','evolution','art-contract','production-art','render','audi
  s=(G/'src'/f'{name}.mjs').read_text();s=re.sub(r'import\s*\{[^}]+\}\s*from\s*[\'\"][^\'\"]+[\'\"];','',s);s=re.sub(r'\bexport\s+(?=(const|function|class)\b)','',s);s=s.replace('i.src=path','i.src=asset(path)').replace('link.href=sc.video','link.href=asset(sc.video)').replace('im.src=url','im.src=asset(url)').replace('fetch(path)','fetch(asset(path))').replace("v.src=scene.video||''","v.src=asset(scene.video||'')").replace('src="${src}"','src="${asset(src)}"').replace("D('still').src=url||'assets/rooms/P04-1.webp'","D('still').src=asset(url||'assets/rooms/P04-1.webp')")
  if name=='app':
   s=re.sub(r'const \[levels,scenes,score\]=await Promise\.all\(.*?\);','const [levels,scenes,score,artPack]=OD_DATA;',s,count=1) if False else s
-  a=s.index('const [levels,scenes,score,artPack]');b=s.index('const recorded=',a);s=s[:a]+'const [levels,scenes,score,artPack]=OD_DATA;\n'+s[b:]
+  a=s.index('const [levels,scenes,score,artPack]');b=s.index('const artErrors=',a);s=s[:a]+'const [levels,scenes,score,artPack]=OD_DATA;\n'+s[b:]
   s=s.replace('localStorage.getItem(key)','safeStorage.getItem(key)').replace('localStorage.setItem(key,','safeStorage.setItem(key,')
  code.append(s)
 base=(G/'index.html').read_text().replace('<link rel="stylesheet" href="style.css">','<style>'+(G/'style.css').read_text()+'</style>');base=re.sub(r'<script type="module" src="src/app\.mjs(?:\?[^\"]*)?"></script>','',base)

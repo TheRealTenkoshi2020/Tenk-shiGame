@@ -22,3 +22,6 @@ Use repository's `.grok/skills/generate2dsprite/SKILL.md` for real image-generat
 
 ## Verification
 15 pure logic checks executed in JS environment: coverage, path rejection, stale geometry, review/provenance, action selection and frame timing. Node test file checked in; actual browser rendering, normal traversal, frame asset verification and visual review pending. No claim of full artwork completion.
+
+## First generated artwork pack
+`Project_Ink_P01_Art_Pack.zip` contains one actual original anime background WebP (1672×941), its manifest entry, SHA256 verification and installation README. The inactive record `docs/P01_ART_PACK_RECORD.json` identifies the candidate and archive checksum. The manifest geometry passes the actual validator. Binary is local, not checked into GitHub. The renderer retains legacy aura and combat effects when using a new character rig; actual anime replacement effects are still outstanding. The portable builder now preserves manifest initialization when bundling.
