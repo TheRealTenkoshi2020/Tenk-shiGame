@@ -1371,6 +1371,191 @@ export const strategicChallenges={
       }
     ],
     "success": "The surviving evidence is preserved, and the missing information remains missing."
+  },
+  "P02-2": {
+    "title": "A signal is not a person",
+    "brief": "Review fictional experimental interface records. Identify a repeatable response without treating it as evidence of consciousness. This is a story-world data puzzle, not a medical procedure.",
+    "resource": "Review capacity",
+    "budget": 5,
+    "goal": [
+      "baseline",
+      "repeat",
+      "limited"
+    ],
+    "clues": [
+      "The baseline and repeat samples share the same test identifier.",
+      "Neither sample can establish whether a person is aware."
+    ],
+    "actions": [
+      {
+        "id": "baseline",
+        "label": "Preserve baseline record",
+        "desc": "Keep the original sample unchanged.",
+        "requires": [],
+        "sets": [
+          "baseline"
+        ],
+        "cost": 1,
+        "clears": [],
+        "forbids": []
+      },
+      {
+        "id": "repeat",
+        "label": "Compare independent repeat",
+        "desc": "Use the matching test identifier.",
+        "requires": [
+          "baseline"
+        ],
+        "sets": [
+          "repeat"
+        ],
+        "cost": 2,
+        "clears": [],
+        "forbids": []
+      },
+      {
+        "id": "overclaim",
+        "label": "Label the signal as consciousness",
+        "desc": "The record cannot establish awareness.",
+        "requires": [
+          "repeat"
+        ],
+        "sets": [
+          "unsupported"
+        ],
+        "cost": 1,
+        "clears": [
+          "limited"
+        ],
+        "forbids": []
+      },
+      {
+        "id": "withdraw",
+        "label": "Withdraw unsupported interpretation",
+        "desc": "Keep the observed signal, not the claim.",
+        "requires": [
+          "unsupported"
+        ],
+        "sets": [],
+        "cost": 0,
+        "clears": [
+          "unsupported"
+        ],
+        "forbids": []
+      },
+      {
+        "id": "limit",
+        "label": "Record limited finding",
+        "desc": "Repeatable response; awareness remains unknown.",
+        "requires": [
+          "baseline",
+          "repeat"
+        ],
+        "sets": [
+          "limited"
+        ],
+        "cost": 1,
+        "clears": [],
+        "forbids": [
+          "unsupported"
+        ]
+      }
+    ],
+    "success": "The observation is preserved without confusing an interface response with Tenkōshi's consciousness."
+  },
+  "P02-3": {
+    "title": "The unexpected command",
+    "brief": "Ayame finds a command that is not in the fictional experiment's authored record. Preserve what it said, distinguish its channel from the original observations and document the unknown.",
+    "resource": "Archive operations",
+    "budget": 5,
+    "goal": [
+      "original",
+      "foreign",
+      "separate",
+      "saved"
+    ],
+    "clues": [
+      "The original research record contains observations; the unexpected channel contains an imperative.",
+      "Keep both records unchanged. Their difference does not establish the origin of the command."
+    ],
+    "actions": [
+      {
+        "id": "original",
+        "label": "Preserve original observations",
+        "desc": "Retain the initial experiment record.",
+        "requires": [],
+        "sets": [
+          "original"
+        ],
+        "cost": 1,
+        "clears": [],
+        "forbids": []
+      },
+      {
+        "id": "foreign",
+        "label": "Preserve foreign command",
+        "desc": "Keep the exact unexpected message.",
+        "requires": [],
+        "sets": [
+          "foreign"
+        ],
+        "cost": 1,
+        "clears": [],
+        "forbids": []
+      },
+      {
+        "id": "separate",
+        "label": "Compare record provenance",
+        "desc": "Document that the command came from a different channel.",
+        "requires": [
+          "original",
+          "foreign"
+        ],
+        "sets": [
+          "separate"
+        ],
+        "cost": 2,
+        "clears": [],
+        "forbids": []
+      },
+      {
+        "id": "erase",
+        "label": "Erase unexpected record",
+        "desc": "Destroys the evidence needed to understand it.",
+        "requires": [
+          "foreign"
+        ],
+        "sets": [
+          "erased"
+        ],
+        "cost": 1,
+        "clears": [
+          "foreign",
+          "separate",
+          "saved"
+        ],
+        "forbids": []
+      },
+      {
+        "id": "save",
+        "label": "Archive both records separately",
+        "desc": "Preserve the uncertainty.",
+        "requires": [
+          "original",
+          "foreign",
+          "separate"
+        ],
+        "sets": [
+          "saved"
+        ],
+        "cost": 1,
+        "clears": [],
+        "forbids": [
+          "erased"
+        ]
+      }
+    ],
+    "success": "Ayame has preserved the unexplained command for future investigation."
   }
 };
 export function makeState(p){return {remaining:p.budget,flags:[],used:[],history:[],complete:false}}

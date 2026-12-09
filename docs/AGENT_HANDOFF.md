@@ -301,3 +301,7 @@ Isolated branch feature/odyssey-anime-production from d93096f0e66c484b98162e1bef
 
 ## 33. Project Ink first asset and compatibility correction
 Generated first P01-1 background image and packaged actual WebP + manifest + checksum locally in Project_Ink_P01_Art_Pack.zip (499434 bytes; SHA256 745b906c687fa95658fa244cdf6caeb2705549bd4078a60d326182812becb4d1). Manifest validated against current geometry; inactive GitHub record at odyssey/docs/P01_ART_PACK_RECORD.json. No binary uploaded, no complete room or sprite claimed. Corrected portable builder config preservation and retained existing legacy aura/attack/pulse FX when real character art is installed. No new placeholders. Grok Build can generate and integrate directly in its sandbox using repo-native skills; no need to wait for the local artwork pack to start. No merge/deploy.
+
+
+## 34. Project Ink unified production
+Branch feature/odyssey-ink-unified consolidates Project Ink and production-film gate. Actual caregiver observation interaction mode, two medical-record strategy operations, differentiated second skate layout, timed captions, art pack schema and complete room inventory. 18 solvable strategy operations verified by solver; three source syntax checks passed. Two local candidate backgrounds validated but not installed or pushed as binaries. Existing character art, voices and films unchanged. Full runtime browser QA and production art remain outstanding. Read odyssey/docs/INK_UNIFIED_PRODUCTION.md. Grok Build implements; Kagami tests independently; no merge/deploy.

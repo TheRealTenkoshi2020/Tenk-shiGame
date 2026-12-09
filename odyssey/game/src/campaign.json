@@ -63,49 +63,59 @@
         "id": "P01-2",
         "name": "The bowl",
         "kind": "skate",
-        "objective": "Ride through the three lines and land cleanly",
+        "objective": "Choose your run-up, land three tricks and reach the raised final ledge",
         "dialogue": [
           "Tenkōshi: I could stay here all evening. Nobody telling me what I'm supposed to be good at. Just me and this stupid piece of wood.",
           "Tenkōshi: All right. One clean run. Rin's going to kill me if I make them wait again."
         ],
         "art": "assets/rooms/P01-2.webp",
-        "width": 1800,
+        "width": 1920,
         "floor": 430,
         "platforms": [
           {
-            "x": 640,
-            "y": 380,
-            "w": 180
+            "x": 240,
+            "y": 385,
+            "w": 160
           },
           {
-            "x": 1110,
-            "y": 365,
+            "x": 620,
+            "y": 350,
+            "w": 155
+          },
+          {
+            "x": 1090,
+            "y": 395,
             "w": 200
+          },
+          {
+            "x": 1500,
+            "y": 355,
+            "w": 170
           }
         ],
         "gaps": [],
         "enemies": [],
         "nodes": [
           {
-            "x": 330,
+            "x": 385,
             "y": 430,
-            "label": "Ollie mark 1",
+            "label": "First clean run",
             "kind": "ollie"
           },
           {
-            "x": 720,
+            "x": 930,
             "y": 430,
-            "label": "Ollie mark 2",
+            "label": "Second clean run",
             "kind": "ollie"
           },
           {
-            "x": 1110,
-            "y": 430,
-            "label": "Ollie mark 3",
+            "x": 1580,
+            "y": 355,
+            "label": "Final clean landing",
             "kind": "ollie"
           }
         ],
-        "exit": 1725,
+        "exit": 1845,
         "optional": {
           "x": 220,
           "label": "Personal observation",
@@ -228,8 +238,8 @@
       {
         "id": "P02-2",
         "name": "Research desk",
-        "kind": "match",
-        "objective": "Match the three neural response channels",
+        "kind": "strategy",
+        "objective": "A signal is not a person",
         "dialogue": [
           "Clinician: The damaged pathways aren't carrying signals reliably. The experimental interface could help bridge some of those connections.",
           "Ayame: I know. I wrote systems that detect failed communication. A person is not a system I can reboot.",
@@ -245,9 +255,23 @@
         "enemies": [],
         "nodes": [
           {
-            "x": 757.35,
+            "x": 245,
             "y": 430,
-            "label": "Compare signals",
+            "label": "Review first record",
+            "kind": "inspect",
+            "clue": "The baseline and repeat samples share the same test identifier."
+          },
+          {
+            "x": 661,
+            "y": 430,
+            "label": "Review second record",
+            "kind": "inspect",
+            "clue": "Neither sample can establish whether a person is aware."
+          },
+          {
+            "x": 1088,
+            "y": 430,
+            "label": "Review the findings",
             "kind": "match"
           }
         ],
@@ -256,13 +280,14 @@
           "x": 220,
           "label": "Personal observation",
           "text": "Research desk — Among her organized technical notes is a page with no measurements. It records the questions she wants to ask when her son can answer for himself."
-        }
+        },
+        "strategy": "P02-2"
       },
       {
         "id": "P02-3",
         "name": "Mesh chamber",
-        "kind": "sequence",
-        "objective": "Review the isolated diagnostic channels",
+        "kind": "strategy",
+        "objective": "The unexpected command",
         "dialogue": [
           "Ayame: Wait. That response wasn't in our procedure.",
           "Unknown process: Preserve host. Directive incomplete.",
@@ -279,35 +304,33 @@
         "enemies": [],
         "nodes": [
           {
-            "x": 280,
+            "x": 245,
             "y": 430,
-            "label": "Channel A",
-            "kind": "sequence"
+            "label": "Review first record",
+            "kind": "inspect",
+            "clue": "The original research record contains observations; the unexpected channel contains an imperative."
           },
           {
-            "x": 815,
+            "x": 758,
             "y": 430,
-            "label": "Channel B",
-            "kind": "sequence"
+            "label": "Review second record",
+            "kind": "inspect",
+            "clue": "Keep both records unchanged. Their difference does not establish the origin of the command."
           },
           {
-            "x": 1350,
+            "x": 1248,
             "y": 430,
-            "label": "Channel C",
-            "kind": "sequence"
+            "label": "Review the findings",
+            "kind": "match"
           }
-        ],
-        "order": [
-          1,
-          0,
-          2
         ],
         "exit": 1505,
         "optional": {
           "x": 220,
           "label": "Personal observation",
           "text": "Mesh chamber — A second log is saved apart from the medical measurements. For Ayame, protecting her son's independence now means asking questions even when the answer might be frightening."
-        }
+        },
+        "strategy": "P02-3"
       },
       {
         "id": "P02-4",
