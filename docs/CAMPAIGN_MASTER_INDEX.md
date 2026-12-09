@@ -11,3 +11,5 @@ Owner requests full campaign story for every worker and an independent complete-
 | [Gemini full-project mandate](../odyssey/docs/story/GEMINI_FULL_PROJECT_MANDATE.md) | Independent creative and engineering development assignment |
 
 These are worker-facing documents containing spoilers; do not add to public game navigation. Latest Synapse update includes modular UI/input code; original baseline, assets and save compatibility preserved. New manuscript is a fictional adaptation requiring owner canon review. Previous branches remain recoverable. All workers with repository access can read this branch; this does not modify repository sharing permissions.
+
+Latest assignment: [Project Ascendant — Gemini takeover](../odyssey/docs/story/GEMINI_ASCENDANT_TAKEOVER.md). This is the current capability-specific handoff; the original 2D version remains recoverable.

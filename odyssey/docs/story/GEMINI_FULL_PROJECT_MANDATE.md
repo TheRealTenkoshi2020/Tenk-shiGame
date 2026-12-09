@@ -19,3 +19,7 @@ Use your own judgment on how to produce the best playable experience. First prov
 
 ## Mandatory latest owner update — Project Synapse
 Read `odyssey/docs/story/PROJECT_SYNAPSE.md`. The interface and input feel must evolve with the story: ordinary responsive human controls, broken basic chassis invaded by Red Signal cybernetics and bounded awkward motor latency, same chassis partially green after Samira's code download, perfectly organized gunmetal chrome and glowing lime inlays with immediate high-sensitivity controls only after explicit yes. Preserve a brief damaged-human transition. Jump on the right thumb, directional controls on the left, simultaneous running/jumping mandatory. Retain accessibility override and all narrative gates. Use the latest handoff head, not the earlier reference commit alone.
+
+
+## Latest takeover instructions
+Read `GEMINI_ASCENDANT_TAKEOVER.md` for the updated capability-specific browser-first third-person evaluation and external package record. This is the latest assignment; no forced engine migration or authorized deletion of the old project.
