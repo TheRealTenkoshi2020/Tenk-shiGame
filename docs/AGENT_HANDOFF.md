@@ -305,3 +305,7 @@ Generated first P01-1 background image and packaged actual WebP + manifest + che
 
 ## 34. Project Ink unified production
 Branch feature/odyssey-ink-unified consolidates Project Ink and production-film gate. Actual caregiver observation interaction mode, two medical-record strategy operations, differentiated second skate layout, timed captions, art pack schema and complete room inventory. 18 solvable strategy operations verified by solver; three source syntax checks passed. Two local candidate backgrounds validated but not installed or pushed as binaries. Existing character art, voices and films unchanged. Full runtime browser QA and production art remain outstanding. Read odyssey/docs/INK_UNIFIED_PRODUCTION.md. Grok Build implements; Kagami tests independently; no merge/deploy.
+
+
+## 35. Project Ink external asset delivery
+The supplemental local archive `Project_Ink_Unified_Grok_Build.zip` has 12 files, 7,667,674 bytes, SHA256 `a4d949017e13d26b950e15f8e40f6db13e48bab984e978ae16dc88a656d749c1`; verified ZIP integrity and all listed file hashes. Includes P01-1 original candidate (identical WebP to previous pack), new P02-1 anime hospital environment candidate, both source PNG images, three existing owner-approved identity references, manifest and instructions. See `odyssey/docs/INK_EXTERNAL_PACKAGE_RECORD.json`. Binary archive is NOT present on GitHub. Install only if supplied; production generation can proceed in Grok Build without it. Reject erroneous dashboard outputs; no unapproved faces or fake completion claims. No deployment.

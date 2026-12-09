@@ -1,0 +1,25 @@
+{
+  "package": "Project_Ink_Unified_Grok_Build.zip",
+  "bytes": 7667674,
+  "sha256": "a4d949017e13d26b950e15f8e40f6db13e48bab984e978ae16dc88a656d749c1",
+  "entries": 12,
+  "base_commit": "42d065115c85f7b559aac2819516bdf75869bb7a",
+  "verification": "ZIP CRC and per-file SHA256 verified locally",
+  "status": "LOCAL_PACKAGE_NOT_UPLOADED",
+  "assets": {
+    "assets/production/P01-1/park-background.webp": "7f6a9019074f449412a07d9938ad94957c8d22034837b5fc5b9d54d57f5f93d1",
+    "assets/production/P02-1/hospital-background.webp": "9098dbe64094cc0b1f7bc3c7e34c771615d3bd2d662a87ccf4ed0e3789f94d82"
+  },
+  "includes": [
+    "Two generated anime environment candidates, optimized and source PNG",
+    "Three previously approved identity references",
+    "Install manifest, checksums and handoff"
+  ],
+  "excludes": [
+    "Rejected generated dashboard images",
+    "New cinematic footage",
+    "New voice recordings",
+    "Complete character rigs"
+  ],
+  "installation": "From odyssey: node tools/install-production-art.mjs /absolute/path/to/extracted/art-pack; repeat with --apply after validation. Owner visual review and actual browser QA required."
+}
