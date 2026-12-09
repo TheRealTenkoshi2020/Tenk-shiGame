@@ -1,0 +1,10 @@
+{
+  "schemaVersion":1,
+  "states": {
+    "HUMAN":{"stage":"I","label":"Human","presentation":"Warm, simple, ordinary","controlLatencyMs":0},
+    "DAMAGED_HUMAN":{"stage":"I-transition","label":"Caregiver observation","presentation":"Quiet blue clinical transition retained from earlier build","controlLatencyMs":0},
+    "RED_SIGNAL":{"stage":"II","label":"Foreign signal","presentation":"Red visual traces and displaced diagnostic echo; reliable controls","visualEchoMs":110,"controlLatencyMs":0},
+    "SAMIRA_DOWNLOADED":{"stage":"III","label":"Integration incomplete","presentation":"Red and green conflict; partial reorganization","visualEchoMs":65,"controlLatencyMs":0},
+    "COMPLETE_SYMBIOSIS":{"stage":"IV","label":"Samira integrated","presentation":"Gunmetal, chrome, lime circuitry","controlLatencyMs":0}
+  }
+}

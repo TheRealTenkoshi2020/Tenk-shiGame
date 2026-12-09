@@ -22,3 +22,8 @@ Continuous playable engineering story path P01–P05–L01, with P04/P05/L01 new
 
 ## Ascendant V — Golden Hour
 P01 world, terrain, rail and camera depth pass. See docs/ASCENDANT_V.md. No additional chapters or finished character art.
+
+
+
+## Ascendant VI — World Rebirth, 6.0.0
+Current engineering milestone builds directly on Golden Hour. Read [the milestone record](docs/ASCENDANT_VI.md), [testing record](docs/TESTING_VI.md), and [character intake contract](docs/CHARACTER_ASSET_REQUEST.md). Run `npm ci` then `npm run dev` from this directory; build with `npm run build`. Browser runtime dependencies are local. Character/vehicle assets remain explicit placeholders. No completed campaign or production-art claim.

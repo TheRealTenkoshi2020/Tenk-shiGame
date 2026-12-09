@@ -349,3 +349,17 @@ Native C00 rendered MP4 candidate import in Settings, session-only, 720p+/100 Mi
 
 ## 45. Ascendant V — Golden Hour depth pass
 Owner found Ascendant IV enjoyable but basic. Focused on P01: authored continuous ramp terrain, weathered surface, urban park architecture/sky, rail grind, simpler initial HUD, camera obstruction shortening. 14 syntax/logic assertions passed, browser/device visual and gameplay checks pending. Same nine abbreviated chapters. No replacement rig/model, no actual generated cinematic, no paid use. Read ascendant/docs/ASCENDANT_V.md.
+
+
+
+## Ascendant VI — World Rebirth, 6.0.0 · 2026-12-09
+
+This is the current scoped 3D engineering handoff. It builds on verified Golden Hour `b9175b1cc89a9aef2aae6f2605eed36cfc388ac6`, not the old 2D game. The newest owner directive authorizes implementation and protected preview builds, superseding older blanket no-deploy notes for this milestone. Main and prior branches remain intact.
+
+Read `ascendant/docs/ASCENDANT_VI.md`, `ascendant/docs/TESTING_VI.md`, `ascendant/docs/CHARACTER_ASSET_REQUEST.md`, `ascendant/assets/registry.json`, and the release receipt when present. Executable: `ascendant/index.html`; run/package scripts are in `ascendant/package.json`. Work branch: `feature/ascendant-vi-world-rebirth`.
+
+Delivered: momentum skating/braking/timed flips/combos, retained functional grind, fixed simulation, obstruction camera, shaped park kit and static batches, explicitly temporary revised jointed characters, registry/GLB/animation pipeline, real-time six-shot C00 staging, environmental synthesis, independent touch inputs, settings and versioned save migration/import/export. The five Synapse states and consent gates remain. Red/green discomfort is now presentation only, with zero intentional control latency per newest directive.
+
+Validation: 24 logic/packaging tests; 22 packaged-browser checks; zero console errors in the completed suite. QA uses software-rendered Chromium and desktop/mobile emulation. Physical Android testing and audio listening remain open. Character, vehicle, foliage, architecture and animation quality remain far below the requested production target; passing tests must not be described as final art or a completed campaign. The test GLB is not a character asset and does not ship in the normal build.
+
+Next engineering priority is integrating approved teen/adult character assets and authored animation clips, followed by authored environment materials, camera/skate tuning on the owner device and cinematic/audio production. Do not restart the project or add chapter count to conceal these gaps. The continuous path still stops at L01; later L04/L05/L14 are isolated previews.

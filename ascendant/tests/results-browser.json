@@ -1,0 +1,157 @@
+{
+  "environment": {
+    "browser": "158.0.8127.0",
+    "os": "linux 6.18.64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "renderer": "headless SwiftShader; no physical Android test",
+    "source": "/workspace/scratch/51fb34f3a0e5/tenkoshi-source/ascendant",
+    "deviceTests": "not performed"
+  },
+  "checks": [
+    {
+      "name": "startup and all local runtime assets",
+      "pass": true
+    },
+    {
+      "name": "W accelerates; A and D steer in the camera basis",
+      "pass": true
+    },
+    {
+      "name": "momentum continues after release and B brakes",
+      "pass": true
+    },
+    {
+      "name": "independent movement, ollie, timed kickflip and clean landing",
+      "pass": true
+    },
+    {
+      "name": "bounds and authored bowl surface",
+      "pass": true
+    },
+    {
+      "name": "settings, save, exportable schema and reload",
+      "pass": true
+    },
+    {
+      "name": "invalid GLB rejected while proxy remains available",
+      "pass": true
+    },
+    {
+      "name": "real skinned GLB loads and animation clips switch",
+      "pass": true
+    },
+    {
+      "name": "P01 gate blocks departure before Rin conversation",
+      "pass": true
+    },
+    {
+      "name": "Rin, departure dialogue, six-shot real-time C00, pause and skip to P02",
+      "pass": true
+    },
+    {
+      "name": "P02 caregiver progression and preserved Red Signal stage",
+      "pass": true
+    },
+    {
+      "name": "preview does not overwrite story checkpoint; all existing chapter builders survive",
+      "pass": true
+    },
+    {
+      "name": "static geometry and textures settle across repeated P01 visits",
+      "pass": true
+    },
+    {
+      "name": "phone-landscape layout, touch targets and settings recovery",
+      "pass": true
+    },
+    {
+      "name": "true multi-touch: movement + independent jump + camera; cancellation clears pointers",
+      "pass": true
+    },
+    {
+      "name": "phone-portrait layout, touch targets and settings recovery",
+      "pass": true
+    },
+    {
+      "name": "foldable-landscape layout, touch targets and settings recovery",
+      "pass": true
+    },
+    {
+      "name": "console has no uncaught errors or failed asset loads",
+      "pass": true,
+      "error": ""
+    }
+  ],
+  "performance": [
+    {
+      "viewport": "1280×800",
+      "preset": "performance",
+      "calls": 84,
+      "triangles": 36506,
+      "geometries": 84,
+      "textures": 8,
+      "width": 1280,
+      "height": 800,
+      "meanFrameMs": 151.64285714285714,
+      "p95FrameMs": 633.4000000000015,
+      "staticMeshesBefore": 100,
+      "hiddenIntoBatches": 59,
+      "batches": 12
+    },
+    {
+      "viewport": "phone-landscape 915×412",
+      "preset": "balanced",
+      "calls": 71,
+      "triangles": 21596,
+      "geometries": 108,
+      "textures": 10,
+      "width": 915,
+      "height": 412,
+      "meanFrameMs": 158.5888888888876,
+      "p95FrameMs": 450,
+      "staticMeshesBefore": 100,
+      "hiddenIntoBatches": 59,
+      "batches": 12
+    },
+    {
+      "viewport": "phone-portrait 390×844",
+      "preset": "balanced",
+      "calls": 79,
+      "triangles": 36184,
+      "geometries": 102,
+      "textures": 8,
+      "width": 390,
+      "height": 844,
+      "meanFrameMs": 132.28620833333335,
+      "p95FrameMs": 383.30000000000007,
+      "staticMeshesBefore": 100,
+      "hiddenIntoBatches": 59,
+      "batches": 12
+    },
+    {
+      "viewport": "foldable-landscape 1768×884",
+      "preset": "balanced",
+      "calls": 85,
+      "triangles": 36508,
+      "geometries": 105,
+      "textures": 9,
+      "width": 1768,
+      "height": 884,
+      "meanFrameMs": 388.83275862069127,
+      "p95FrameMs": 1266.6,
+      "staticMeshesBefore": 100,
+      "hiddenIntoBatches": 59,
+      "batches": 12
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "/workspace/screenshots/ascendant-vi-start.png",
+    "/workspace/screenshots/ascendant-vi-opening.png",
+    "/workspace/screenshots/ascendant-vi-c00-cabin.png",
+    "/workspace/screenshots/ascendant-vi-c00-roadside.png",
+    "/workspace/screenshots/ascendant-vi-phone-landscape.png",
+    "/workspace/screenshots/ascendant-vi-phone-portrait.png",
+    "/workspace/screenshots/ascendant-vi-foldable-landscape.png"
+  ]
+}

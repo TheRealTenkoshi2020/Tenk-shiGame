@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "tenkoshi-canonical-adult",
+      "purpose": "Canonical adult identity; reference only",
+      "location": "Tenkōshi",
+      "source": "Owner-approved artwork recovered unchanged from public/campaign/assets/canonical-tenkoshi.jpg at b9175b1",
+      "path": "reference/canonical-tenkoshi.jpg",
+      "gitBlob": "3429e3552564fcdef517a803e0f5d097039c2f4f",
+      "license": "Owner-provided project reference; no third-party rights audit claimed",
+      "version": 1,
+      "status": "owner-approved-reference",
+      "runtimeUrl": null,
+      "budget": "1536 × 1536 JPEG; never used as moving character",
+      "replacement": "Protected original; do not overwrite"
+    },
+    {
+      "id": "tenkoshi-teen",
+      "purpose": "P01 rigged teenage protagonist",
+      "location": "P01",
+      "source": null,
+      "license": null,
+      "version": 0,
+      "status": "missing",
+      "runtimeUrl": null,
+      "budget": "Target 20–45k triangles, <12 MiB GLB, 2k maps, mobile LOD",
+      "replacement": "Commission/export age-appropriate model against canonical identity; see docs/CHARACTER_ASSET_REQUEST.md"
+    },
+    {
+      "id": "teen-proxy",
+      "purpose": "Temporary playable figure",
+      "location": "P01 and legacy chapter previews",
+      "source": "Golden Hour character interface preserved; original Ascendant VI jointed placeholder geometry in index.html",
+      "license": "Project source; original contribution provenance retained",
+      "version": 6,
+      "status": "integrated-placeholder",
+      "runtimeUrl": null,
+      "budget": "Jointed procedural meshes; rigid facial/hair surfaces batched by material",
+      "replacement": "Canonical rigged character; adult chapters currently reuse this proxy"
+    },
+    {
+      "id": "park-rebirth-kit",
+      "purpose": "Oval flow bowl, curved canopy, slatted bench, drainage, tower supports, rounded board",
+      "location": "P01",
+      "source": "Original geometry in src/rebirth-world.js",
+      "license": "Original project code/assets",
+      "version": 6,
+      "status": "integrated",
+      "runtimeUrl": null,
+      "budget": "Static geometry batching; no downloaded texture dependencies",
+      "replacement": "Art review and authored surface maps still required"
+    },
+    {
+      "id": "opening-c00-staging",
+      "purpose": "Six-shot real-time C00 engineering sequence",
+      "location": "C00",
+      "source": "Original procedural staging in src/rebirth-cinematic.js; existing captions retained",
+      "license": "Original project code; recovered proxy contributors retained",
+      "version": 6,
+      "status": "integrated-placeholder",
+      "runtimeUrl": null,
+      "budget": "Separate context created on launch, disposed on exit",
+      "replacement": "Approved character/vehicle assets, facial animation and recorded speech"
+    },
+    {
+      "id": "environment-audio",
+      "purpose": "Wind, distant positional traffic, board surfaces and footsteps",
+      "location": "P01 and chapter ambience",
+      "source": "Original seeded Web Audio synthesis",
+      "license": "Original project audio synthesis",
+      "version": 6,
+      "status": "integrated",
+      "runtimeUrl": null,
+      "budget": "Reusable two-second noise buffer, disposable one-shots",
+      "replacement": "Recorded ambience, speech and production music remain missing"
+    },
+    {
+      "id": "three-r128",
+      "purpose": "Renderer, GLTF loader, geometry utilities",
+      "source": "npm three@0.128.0; pinned and vendored",
+      "license": "MIT; vendor/THREE-LICENSE.txt",
+      "version": "0.128.0",
+      "status": "integrated",
+      "runtimeUrl": "vendor/three-r128.min.js",
+      "budget": "One local cached dependency; no runtime CDN"
+    }
+  ]
+}

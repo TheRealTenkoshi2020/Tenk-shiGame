@@ -3,9 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Tenkōshi — Odyssey: The Source | Project Ascendant V (3D)</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <title>Tenkōshi — Odyssey: The Source | Ascendant VI — World Rebirth</title>
+  <script src="vendor/three-r128.min.js"></script>
+  <script src="vendor/GLTFLoader-r128.js"></script>
+  <script src="vendor/BufferGeometryUtils-r128.js"></script>
+  <script src="src/rebirth-core.js"></script>
+  <script src="src/rebirth-world.js"></script>
+  <script src="src/rebirth-assets.js"></script>
+  <script src="src/rebirth-audio.js"></script>
+  <script src="src/rebirth-cinematic.js"></script>
   <style>
     :root {
       --safe-bottom: env(safe-area-inset-bottom, 12px);
@@ -226,6 +232,7 @@
     body.era-HUMAN #btn-jump{border-color:#ffd180}
     .modal-overlay{backdrop-filter:blur(4px)}
   </style>
+  <link rel="stylesheet" href="src/rebirth.css" />
 </head>
 <body class="era-HUMAN">
   <canvas id="game-canvas"></canvas>
@@ -274,19 +281,21 @@
         <button id="btn-skate" class="touch-btn" type="button">SKATE</button>
         <button id="btn-interact-touch" class="touch-btn" type="button">USE</button>
       </div>
-      <button id="btn-jump" class="touch-btn" type="button">JUMP</button>
+      <div class="action-bottom"><button id="btn-trick" class="touch-btn" type="button" aria-label="Hold to brake; kickflip in air">BRAKE</button><button id="btn-jump" class="touch-btn" type="button">OLLIE</button></div>
     </div>
   </div>
+
+  <div id="skate-feedback"><span id="skate-speed"></span><div id="skate-line" role="status" aria-live="polite"></div></div>
 
   <!-- START MODAL -->
   <div id="start-modal" class="modal-overlay">
     <div class="modal-card">
       <h1>TENKŌSHI — ODYSSEY: THE SOURCE</h1>
-      <p style="color:var(--hud-accent); font-weight:700;">Project Ascendant V · Golden Hour</p>
-      <p>Play the continuous story from P01 through P02, P03, P04, P05 and L01. The next chapter L02 is not yet built. L04, L05 and L14 remain separate development previews.</p>
-      <div class="notice-box">
-        <strong>Visual &amp; Model Status:</strong> Environments feature procedural textures, curved skatepark bowls, trees, cel-shaded materials, and ink outlines. Characters use articulated stylized 3D proxies separated from collision/physics and ready for Samira's rigged <code>.glb</code> models (see <code>GLB_IMPORT_SPEC.md</code> in the source ZIP).
-      </div>
+      <p style="color:var(--hud-accent); font-weight:700;">Project Ascendant VI · World Rebirth</p>
+      <p>One more run before sunset. Ride the park, say goodbye to Rin, and meet Kaito by the car.</p>
+      <p>Move with WASD or the left pad. Jump with Space or the separate Jump button. While airborne, press T or Kickflip. Hold B or Brake to slow down. Shift toggles your board; drag the view to orbit.</p>
+      <p class="build-caption">Development playtest · character models remain temporary. Nine chapter environments are engineering slices.</p>
+      <p id="boot-status" role="status"></p>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button id="btn-start-new" class="btn-ui btn-accent" type="button">Begin P01: Seventeen</button>
         <button id="btn-continue-save" class="btn-ui" type="button" style="display:none;">Continue Saved Chapter</button>
@@ -317,17 +326,34 @@
       <h2>Settings &amp; Accessibility</h2>
       <div class="setting-row"><label for="vol-master">Master Volume</label><input id="vol-master" type="range" min="0" max="100" value="70" /></div>
       <div class="setting-row"><label for="vol-music">Music Volume</label><input id="vol-music" type="range" min="0" max="100" value="55" /></div>
-      <div class="setting-row"><label for="vol-sfx">Ambience &amp; SFX</label><input id="vol-sfx" type="range" min="0" max="100" value="75" /></div>
+      <div class="setting-row"><label for="vol-sfx">Gameplay Effects</label><input id="vol-sfx" type="range" min="0" max="100" value="75" /></div>
+      <div class="setting-row"><label for="vol-environment">Environment Volume</label><input id="vol-environment" type="range" min="0" max="100" value="60" /></div>
+      <div class="setting-row"><label for="vol-dialogue">Dialogue / Imported Film Mix</label><input id="vol-dialogue" type="range" min="0" max="100" value="85" /></div>
+      <div class="setting-row"><label for="graphics">Graphics Quality</label><select id="graphics"><option value="performance">Performance</option><option value="balanced" selected>Balanced</option><option value="high">High</option><option value="cinematic">Cinematic</option></select></div>
+      <div class="setting-row"><label for="camera-distance">Camera Distance</label><input id="camera-distance" type="range" min="420" max="900" value="640" /></div>
+      <div class="setting-row"><label for="touch-size">Touch Control Size</label><input id="touch-size" type="range" min="80" max="125" value="100" /></div>
+      <div class="setting-row"><label for="touch-inset">Touch Control Inset</label><input id="touch-inset" type="range" min="8" max="70" value="18" /></div>
+      <div class="setting-row"><label for="text-size">Text Size</label><input id="text-size" type="range" min="100" max="150" value="100" /></div>
       <div class="setting-row"><label for="cam-sens">Camera Sensitivity</label><input id="cam-sens" type="range" min="30" max="200" value="100" /></div>
       <div class="setting-row"><label for="opt-captions">Synchronized Captions</label><input id="opt-captions" type="checkbox" checked /></div>
-      <div class="setting-row"><label for="opt-responsive">Responsive Controls Override (No Delay)</label><input id="opt-responsive" type="checkbox" /></div>
+      <div class="setting-row"><label for="opt-responsive">Simplify Signal Presentation</label><input id="opt-responsive" type="checkbox" /></div>
       <div class="setting-row"><label for="opt-reduced-motion">Reduced Motion</label><input id="opt-reduced-motion" type="checkbox" /></div>
       <div class="setting-row"><label for="opt-touch-always">Show Touch Controls on Desktop</label><input id="opt-touch-always" type="checkbox" /></div>
       <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
         <button id="btn-close-settings" class="btn-ui btn-accent" type="button">Resume</button>
         <button id="btn-reset-pos" class="btn-ui" type="button">Reset Position</button>
-        <label class="btn-ui">Import teenage character GLB<input id="teen-glb" type="file" accept=".glb" style="display:block;max-width:210px"/></label><label class="btn-ui">Import C00 rendered film<input id="c00-import" type="file" accept="video/mp4,.mp4" style="display:block;max-width:210px"></label><p id="c00-import-status" role="status">No candidate selected.</p><p id="model-status" role="status">No production model installed. Existing proxy retained. New story spaces are functional engineering environments awaiting final anime asset production.</p>
+        <button id="btn-export-save" class="btn-ui" type="button">Export Save</button>
+        <label class="btn-ui">Import Save<input id="import-save" type="file" accept="application/json,.json" /></label>
+        <button id="btn-clear-save" class="btn-ui" type="button">Reset Saved Story</button>
       </div>
+      <p id="save-status" role="status"></p>
+      <details class="asset-tools"><summary>Development assets</summary>
+        <label>Import teenage character GLB<input id="teen-glb" type="file" accept=".glb" /></label>
+        <label>Import C00 rendered film<input id="c00-import" type="file" accept="video/mp4,.mp4" /></label>
+        <p id="c00-import-status" role="status">No candidate selected.</p>
+        <p id="model-status" role="status">Temporary character proxy. No production model installed.</p>
+        <p>Asset candidates stay in this session. Imported film uses a single mixed audio channel; speech is not separately recorded yet.</p>
+      </details>
     </div>
   </div>
 
@@ -339,7 +365,7 @@
     </div>
     <div id="c00-stage">
       <div id="c00-visual"><canvas id="c00-canvas" width="760" height="370" style="width:100%; height:100%; display:block;"></canvas><video id="c00-film" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;display:none"></video></div>
-      <div id="c00-caption"></div><p id="c00-media-status" role="status" style="font-size:12px;color:#e2d2c0">Legacy storyboard preview — no approved rendered film installed.</p>
+      <div id="c00-caption"></div><p id="c00-media-status" role="status" style="font-size:12px;color:#e2d2c0">Real-time staging · temporary character assets · no recorded dialogue.</p>
     </div>
     <div id="c00-controls">
       <button id="c00-play-pause" class="btn-ui btn-accent" type="button">Pause</button>
@@ -352,6 +378,11 @@
   <script>
   (function () {
     'use strict';
+    const WR=globalThis.WorldRebirth;
+    const trickRun=new WR.TrickRun(),environmentAudio=new WR.EnvironmentalAudio();
+    let worldMetrics={},cameraMetrics={},brakePointer=null,trickQueued=false,simTime=0,accumulator=0;
+    const frameTimes=[];
+
 
     // ASCENDANT_CORE_BEGIN
 function phase(ch,s){if(ch==='P01')return 'HUMAN';if(ch==='P02')return 'DAMAGED_HUMAN';if(ch==='L04')return s.l04Downloaded?'SAMIRA_DOWNLOADED':'RED_SIGNAL';if(ch==='L05'&&s.l04Downloaded)return s.samiraConsentYes?'COMPLETE_SYMBIOSIS':'SAMIRA_DOWNLOADED';if(ch==='L14'&&s.l04Downloaded&&s.samiraConsentYes)return 'COMPLETE_SYMBIOSIS';return 'RED_SIGNAL'}
@@ -385,7 +416,7 @@ function shelterCircuit(s,action){
 }
 function powerUsed(q){return (q.door?2:0)+(q.light?1:0)+(q.isolated?1:0)+(q.uplink?2:0)}
 function shelterReady(q){return q.door&&q.light&&q.isolated&&!q.uplink}
-function recordSettings(raw){const defaults={masterVol:.7,musicVol:.55,sfxVol:.75,camSens:1,captions:true,responsiveOverride:false,reducedMotion:false,showTouchDesktop:false};if(!raw||typeof raw!=='object')return defaults;for(const k of Object.keys(defaults)){if(typeof defaults[k]==='boolean'){if(typeof raw[k]==='boolean')defaults[k]=raw[k]}else if(Number.isFinite(raw[k]))defaults[k]=Math.max(k==='camSens'?.3:0,Math.min(k==='camSens'?2:1,raw[k]))}return defaults}
+function recordSettings(raw){return WR.settings(raw)}
 function validateStorySave(s){if(!s||!storyOrder.includes(s.chapter))return null;return {chapter:s.chapter,tricksLanded:Math.max(0,Math.min(999,Number.isFinite(s.tricksLanded)?Math.floor(s.tricksLanded):0)),talkedToRin:s.talkedToRin===true,settings:recordSettings(s.settings)}}
 // ASCENDANT_IV_LOGIC_END
 
@@ -428,12 +459,8 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       l04Downloaded: false,
       samiraConsentYes: false,
       auraActive: false,
-      nearTarget: null,
-      settings: {
-        masterVol: 0.7, musicVol: 0.55, sfxVol: 0.75,
-        camSens: 1.0, captions: true, responsiveOverride: false,
-        reducedMotion: false, showTouchDesktop: false
-      }
+      nearTarget: null, c00Seen:false,
+      settings: WR.settings({reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches})
     };
 
     const motor=motorQueue();let choicePending=false,dialogueDone=null;function finishDialogueWith(fn){dialogueDone=fn}
@@ -443,7 +470,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       c.width = w; c.height = h;
       const ctx = c.getContext('2d');
       drawFn(ctx, w, h);
-      const tex = new THREE.CanvasTexture(c);
+      const tex = new THREE.CanvasTexture(c);tex.userData={persistent:true};
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
       tex.repeat.set(repeatX, repeatY);
@@ -605,13 +632,13 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.2, 260);
 
     const gradData = new Uint8Array([82, 84, 98, 255, 178, 170, 174, 255, 255, 246, 234, 255]);
-    const toonGrad = new THREE.DataTexture(gradData, 3, 1, THREE.RGBAFormat);
+    const toonGrad = new THREE.DataTexture(gradData, 3, 1, THREE.RGBAFormat);toonGrad.userData={persistent:true};
     toonGrad.minFilter = THREE.NearestFilter; toonGrad.magFilter = THREE.NearestFilter; toonGrad.needsUpdate = true;
 
     function toonMat(hex, opts = {}) {
@@ -653,81 +680,29 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     }
 
     // Articulated Stylized Anime Proxy Rig (Separated from Collision & Physics; GLB-ready)
-    function buildStylizedCharacter(opts) {
-      const root = new THREE.Group();
-      const hoodieMat = toonMat(opts.hoodie || 0x25232b);
-      const jeansMat = toonMat(opts.jeans || 0x3b5374);
-      const skinMat = toonMat(0xf4cbb0);
-      const hairMat = toonMat(opts.hair || 0xf2c84b);
-      const shoeMat = toonMat(0x1a1a1f);
-
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.72, 12), hoodieMat);
-      torso.position.y = 1.16; torso.castShadow = true; addInkOutline(torso, 1.05);
-      root.add(torso);
-
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.055, 8, 16), hoodieMat);
-      collar.rotation.x = Math.PI / 2; collar.position.y = 1.52;
-      root.add(collar);
-
-      if (opts.isTenkoshi) {
-        const skull = new THREE.Mesh(new THREE.CircleGeometry(0.12, 12), new THREE.MeshBasicMaterial({ color: 0xeae5dc }));
-        skull.position.set(0, 1.18, 0.26);
-        root.add(skull);
-      }
-
-      // Expressive Head with Anime Face Texture
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 14, 12), [
-        skinMat, skinMat, skinMat, skinMat,
-        new THREE.MeshBasicMaterial({ map: texAnimeFace }),
-        skinMat
-      ]);
-      // Use single material on sphere + front face plane for clean orientation
-      head.material = skinMat;
-      head.position.y = 1.76; head.scale.set(0.95, 1.06, 0.95); head.castShadow = true;
-      addInkOutline(head, 1.05);
-      const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), new THREE.MeshBasicMaterial({ map: texAnimeFace }));
-      facePlane.position.set(0, 0, 0.19);
-      head.add(facePlane);
-      root.add(head);
-
-      // Layered Anime Hair Spikes
-      const hairGroup = new THREE.Group();
-      hairGroup.position.set(0, 1.88, -0.02);
-      const crown = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), hairMat);
-      hairGroup.add(crown);
-      for (let i = 0; i < 7; i++) {
-        const ang = (i / 7) * Math.PI * 2;
-        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.24, 6), hairMat);
-        spike.position.set(Math.sin(ang) * 0.16, 0.1, Math.cos(ang) * 0.16);
-        spike.rotation.z = -Math.sin(ang) * 0.7;
-        spike.rotation.x = Math.cos(ang) * 0.7;
-        hairGroup.add(spike);
-      }
-      root.add(hairGroup);
-
-      // Tapered Articulated Limbs
-      const legL = new THREE.Group(); legL.position.set(-0.14, 0.82, 0);
-      const legLMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.085, 0.72, 10), jeansMat);
-      legLMesh.position.y = -0.36; legLMesh.castShadow = true; addInkOutline(legLMesh, 1.05);
-      const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.3), shoeMat);
-      shoeL.position.set(0, -0.76, 0.05);
-      legL.add(legLMesh, shoeL);
-
-      const legR = legL.clone(); legR.position.x = 0.14;
-      root.add(legL, legR);
-
-      const armL = new THREE.Group(); armL.position.set(-0.33, 1.44, 0);
-      const armLMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.065, 0.6, 10), hoodieMat);
-      armLMesh.position.y = -0.28; armLMesh.castShadow = true; addInkOutline(armLMesh, 1.05);
-      const handL = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), skinMat);
-      handL.position.y = -0.6;
-      armL.add(armLMesh, handL);
-
-      const armR = armL.clone(); armR.position.x = 0.33;
-      root.add(armL, armR);
-
-      root.userData = { torso, head, legL, legR, armL, armR };
-      return root;
+    function buildStylizedCharacter(opts={}) {
+      // Interim original jointed mesh, explicitly a placeholder pending approved GLB assets.
+      const root=new THREE.Group();
+      const cloth=new THREE.MeshStandardMaterial({color:opts.hoodie||0x343338,roughness:.94}),denim=new THREE.MeshStandardMaterial({color:opts.jeans||0x3c4858,roughness:1}),skin=new THREE.MeshStandardMaterial({color:0xcda88e,roughness:.87}),hair=new THREE.MeshStandardMaterial({color:opts.hair||0xbfa46d,roughness:.95}),rubber=new THREE.MeshStandardMaterial({color:0x282a2b,roughness:.98});
+      function ellipsoid(r,x,y,z,sx,sy,sz,m,parent=root){const o=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;parent.add(o);return o;}
+      function volume(rings,material,parent=root){const v=[],uv=[],idx=[],n=20;for(let j=0;j<rings.length;j++){const [y,rx,rz]=rings[j];for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;v.push(Math.cos(a)*rx,y,Math.sin(a)*rz);uv.push(i/n,j/(rings.length-1));if(j<rings.length-1&&i<n){const q=j*(n+1)+i;idx.push(q,q+n+1,q+1,q+1,q+n+1,q+n+2);}}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,material);m.castShadow=true;parent.add(m);return m;}
+      const torso=volume([[.79,.18,.115],[.92,.19,.13],[1.16,.22,.14],[1.36,.265,.13],[1.43,.21,.105],[1.46,.095,.08]],cloth);
+      ellipsoid(.08,0,1.49,0,1,1.45,1,skin);
+      const head=new THREE.Group();head.position.y=1.66;root.add(head);
+      // Tapered jaw, smaller adolescent face, actual facial geometry instead of a textured rectangle.
+      volume([[-.135,.055,.068],[-.11,.085,.085],[-.065,.112,.092],[.015,.123,.105],[.09,.115,.098],[.135,.082,.075],[.15,.018,.02]],skin,head);
+      const eyes=new THREE.MeshStandardMaterial({color:0xe0d9cc,roughness:.62}),iris=new THREE.MeshStandardMaterial({color:0x505d67,roughness:.55}),brow=new THREE.MeshStandardMaterial({color:0x8d754f,roughness:1});
+      for(const x of [-.052,.052]){ellipsoid(.023,x,.023,.095,1.1,.45,.4,eyes,head);ellipsoid(.011,x,.023,.105,.72,.85,.3,iris,head);const e=ellipsoid(.023,x,.052,.095,1.12,.17,.38,brow,head);e.rotation.z=x<0?-.08:.08;ellipsoid(.025,x<0?-.126:.126,-.004,0,.33,1,.65,skin,head);}
+      ellipsoid(.032,0,-.012,.109,.38,.95,.67,skin,head);const mouth=ellipsoid(.023,0,-.073,.084,1.1,.13,.28,new THREE.MeshStandardMaterial({color:0x916f62,roughness:1}),head);
+      const hairRoot=new THREE.Group();hairRoot.position.y=.092;head.add(hairRoot);ellipsoid(.128,0,.018,-.015,1.02,.68,1.02,hair,hairRoot);
+      for(let i=0;i<14;i++){const a=i*2.3999,r=.035+(i%4)*.023;const lock=ellipsoid(.048,Math.cos(a)*r,.032+(i%3)*.011,Math.sin(a)*r,1,.6,1.4,hair,hairRoot);lock.rotation.y=a;lock.rotation.z=.12;}
+      const legL=new THREE.Group();legL.position.set(-.105,.82,0);const legR=new THREE.Group();legR.position.set(.105,.82,0);root.add(legL,legR);
+      for(const leg of [legL,legR]){volume([[-.72,.063,.075],[-.40,.066,.075],[-.28,.081,.085],[-.03,.091,.10],[.035,.075,.075]],denim,leg);const shoe=ellipsoid(.105,0,-.74,.035,.8,.55,1.55,rubber,leg);}
+      const armL=new THREE.Group();armL.position.set(-.275,1.35,0);const armR=new THREE.Group();armR.position.set(.275,1.35,0);root.add(armL,armR);
+      for(const [arm,side] of [[armL,-1],[armR,1]]){volume([[-.48,.049,.055],[-.30,.060,.062],[-.08,.073,.076],[.04,.066,.068]],cloth,arm);ellipsoid(.065,0,-.535,.012,.68,1,.6,skin,arm);arm.rotation.z=side*.07;}
+      // Batch rigid facial/hair surfaces inside the animated head transform.
+      if(THREE.BufferGeometryUtils){head.updateMatrixWorld(true);const inverse=head.matrixWorld.clone().invert(),sets=new Map();head.traverse(o=>{if(o.isMesh){if(!sets.has(o.material))sets.set(o.material,[]);sets.get(o.material).push(o);}});for(const [material,list] of sets){if(list.length<2)continue;const geos=list.map(o=>{let g=o.geometry.clone();if(g.index)g=g.toNonIndexed();g.applyMatrix4(inverse.clone().multiply(o.matrixWorld));return g;});const g=THREE.BufferGeometryUtils.mergeBufferGeometries(geos,false);for(const x of geos)x.dispose();if(g){const m=new THREE.Mesh(g,material);m.castShadow=true;head.add(m);for(const o of list){o.parent.remove(o);o.geometry.dispose();}}}}
+      root.userData={torso,head,legL,legR,armL,armR};return root;
     }
 
     // Player Group + Skateboard + Voluntary Source Aura Ring
@@ -758,24 +733,20 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     playerGroup.add(auraGroup);
     scene.add(playerGroup);
 
-    // Session-local skinned GLB candidate; physics root unchanged.
-    let candidate=null,mixer=null,actions={},playing=null;
-    const clipNames=['idle','walk','run','skate','ollie','fall','land'];
-    function modelStatus(s){document.getElementById('model-status').textContent=s}
-    function disposeCandidate(root){root.traverse(o=>{if(o.geometry)o.geometry.dispose();for(const m of [].concat(o.material||[])){for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose()}})}
-    async function importTeen(file){if(!file)return;if(!THREE.GLTFLoader){modelStatus('GLTFLoader unavailable; check CDN access.');return}if(file.size>40*1024*1024){modelStatus('GLB exceeds initial 40 MiB budget.');return}
-      try{const b=await file.arrayBuffer();validateGLB(b);const g=await new Promise((res,rej)=>new THREE.GLTFLoader().parse(b,'',res,rej));const root=g.scene;let skinned=false;root.traverse(o=>{if(o.isSkinnedMesh)skinned=true});const clips=new Map(g.animations.map(c=>[c.name.toLowerCase(),c]));if(!skinned||clipNames.some(n=>!clips.has(n)||clips.get(n).duration<=0)){disposeCandidate(root);throw Error('Requires skin and idle/walk/run/skate/ollie/fall/land animation clips')}
-      const box=new THREE.Box3().setFromObject(root),size=box.getSize(new THREE.Vector3());if(!Number.isFinite(size.y)||size.y<=0){disposeCandidate(root);throw Error('Invalid character bounds')}root.scale.multiplyScalar(1.95/size.y);const bounds=new THREE.Box3().setFromObject(root),center=bounds.getCenter(new THREE.Vector3());root.position.x-=center.x;root.position.z-=center.z;root.position.y-=bounds.min.y;root.userData.baseY=root.position.y;root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-      if(candidate){mixer.stopAllAction();playerGroup.remove(candidate);disposeCandidate(candidate)}candidate=root;mixer=new THREE.AnimationMixer(root);actions={};for(const n of clipNames){const a=mixer.clipAction(clips.get(n));if(n==='ollie'||n==='land'){a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true}actions[n]=a}playing=null;playerGroup.add(root);syncCandidate();modelStatus('Candidate loaded: '+file.name+'. Session only; identity, facing and deformation require review.')}
-      catch(e){modelStatus('Model rejected: '+e.message)}}
-    function syncCandidate(){if(candidate){candidate.visible=state.chapter==='P01';tenkoshiRig.visible=!candidate.visible}}
-    function updateCandidate(dt,speed){if(!candidate)return;syncCandidate();if(!candidate.visible)return;candidate.position.y=candidate.userData.baseY+(state.onBoard?.12:0);const k=!player.grounded?(player.vy>0?'ollie':'fall'):player.landingTime>0?'land':state.onBoard?(speed>.2?'skate':'idle'):speed>4?'run':speed>.2?'walk':'idle';if(k!==playing){const old=actions[playing],next=actions[k];next.reset().play();if(old)old.crossFadeTo(next,.12,false);playing=k}mixer.update(dt)}
-    document.getElementById('teen-glb').addEventListener('change',e=>importTeen(e.target.files[0]));
-    
+    // Registry-driven GLB pipeline; physics and canonical identity remain independent.
+    const characters=new WR.CharacterAssets(THREE,playerGroup,tenkoshiRig,modelStatus);
+    WR.validateGLB=validateGLB;
+    function modelStatus(text){document.getElementById('model-status').textContent=text}
+    function syncCandidate(){characters.sync(state.chapter)}
+    function updateCandidate(dt){characters.update(dt,player,state,trickRun)}
+    document.getElementById('teen-glb').addEventListener('change',e=>characters.loadFile(e.target.files[0]));
+    characters.init();
+    /* Superseded importer retained in Git history. */
 // Chapter Environment Builders
     function clearWorld() {
       section=null;worldTick=null;storyObjects={};player.grind=null;player.rampRide=false;parkMarkers=[];dirLight.position.set(28,36,-24);dirLight.shadow.bias=-.0005;
-      while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
+      const keep=new Set([texConcrete,texBrick,texWood,texSanctumWater,texAnimeFace,parkTex,toonGrad]);
+      WR.disposeTree(worldGroup,keep);while(worldGroup.children.length)worldGroup.remove(worldGroup.children[0]);
       colliders = [];
       rampZones = [];
       interactables = [];
@@ -877,7 +848,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       for(const x of [r.minX,r.maxX]){const v=[],ids=[];for(let i=0;i<=n;i++){const z=r.maxZ-(r.maxZ-r.minZ)*i/n,y=rampHeight(r,x,z);v.push(x,0,z,x,y,z);if(i<n){const a=i*2;ids.push(a,a+1,a+2,a+1,a+3,a+2)}}const side=new THREE.BufferGeometry();side.setAttribute('position',new THREE.Float32BufferAttribute(v,3));side.setIndex(ids);side.computeVertexNormals();const wall=new THREE.Mesh(side,toonMat(0x807e76,{side:THREE.DoubleSide}));wall.castShadow=true;worldGroup.add(wall)}
       const topZ=r.reverse?r.maxZ:r.minZ;parkTube([r.minX,r.maxH+.055,topZ],[r.maxX,r.maxH+.055,topZ],.075,0xc8c7c2);
     }
-    function parkSky(){const sky=new THREE.Mesh(new THREE.SphereGeometry(170,32,20),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{sunDir:{value:new THREE.Vector3(-.72,.15,-.68).normalize()}},vertexShader:'varying vec3 vP; void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec3 vP; uniform vec3 sunDir; void main(){vec3 d=normalize(vP);float h=max(0.,d.y);vec3 c=mix(vec3(.96,.55,.29),vec3(.20,.19,.39),smoothstep(0.,.72,h));float s=max(0.,dot(d,sunDir));c+=vec3(.28,.15,.04)*pow(s,14.);c=mix(c,vec3(1.,.88,.53),smoothstep(.998,.9995,s));float cloud=sin(d.x*22.+d.z*12.)*sin(d.z*36.+h*47.);c=mix(c,vec3(.65,.40,.40),smoothstep(.55,.85,cloud)*smoothstep(.06,.19,h)*(1.-smoothstep(.25,.5,h))*.18);gl_FragColor=vec4(c,1.);}' }));sky.renderOrder=-10;worldGroup.add(sky)}
+    function parkSky(){const sky=new THREE.Mesh(new THREE.SphereGeometry(170,32,20),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{sunDir:{value:new THREE.Vector3(-.72,.15,-.68).normalize()}},vertexShader:'varying vec3 vP; void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec3 vP; uniform vec3 sunDir; void main(){vec3 d=normalize(vP);float h=max(0.,d.y);vec3 c=mix(vec3(.73,.58,.45),vec3(.25,.32,.43),smoothstep(0.,.72,h));float s=max(0.,dot(d,sunDir));c+=vec3(.16,.10,.045)*pow(s,22.);c=mix(c,vec3(.97,.87,.68),smoothstep(.998,.9995,s));float cloud=sin(d.x*22.+d.z*12.)*sin(d.z*36.+h*47.);c=mix(c,vec3(.65,.40,.40),smoothstep(.55,.85,cloud)*smoothstep(.06,.19,h)*(1.-smoothstep(.25,.5,h))*.18);gl_FragColor=vec4(c,1.);}' }));sky.renderOrder=-10;worldGroup.add(sky)}
     function parkArchitecture(){
       parkSky();dirLight.position.set(-38,16,-30);dirLight.shadow.bias=-.0005;scene.fog=new THREE.FogExp2(0xc88d74,.009);
       // Bound the concrete pad with grass, asphalt and sidewalk, rather than infinite grey ground.
@@ -895,7 +866,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(lines,3));worldGroup.add(new THREE.LineSegments(fg,new THREE.LineBasicMaterial({color:0x79777a,transparent:true,opacity:.7})));
       for(const [x,z] of [[-22,12],[23,-11],[-12,22]]){parkTube([x,0,z],[x,5.2,z],.085,0x4b494c);parkTube([x,5.2,z],[x+.85,5.2,z],.06,0x4b494c);objBox(x+.85,5.13,z,.45,.13,.25,0xe8cda6)}
       // Distant neighborhood silhouettes set behind the fenced park.
-      const rng=seeded(91),far=[];for(let i=0;i<16;i++){const x=-75+i*10,z=-42-rng()*11,w=5+rng()*6,h=4+rng()*8;far.push([x,h/2,z,w,h,7]);}parkBatchBox(far,0x686172);
+      const rng=seeded(91),far=[];for(let i=0;i<16;i++){const x=-75+i*10,z=-42-rng()*11,w=5+rng()*6,h=4+rng()*8;far.push([x,h/2,z,w,h,7]);}parkBatchBox(far,0x686172).name='Neighborhood volumes';
       // Non-essential environmental route signs: human-era palette, no later neon UI.
       labelPlate('SKATEPARK / STREET COURSE',-4,3.05,-13.15,4,.55);
     }
@@ -912,7 +883,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     function buildChapter(ch) {
       if(!allowed(ch,state)){showCaption('Complete the required story event first.');return}
       clearAllInputs();state.inDialogue=false;choicePending=false;dialogueDone=null;dlgQueue=[];document.getElementById('dialogue-box').style.display='none';document.getElementById('interact-banner').style.display='none';state.nearTarget=null;
-      clearWorld();
+      clearWorld();trickRun.reset();cameraRig.reset();
       state.chapter = ch;
       player.vx = 0; player.vy = 0; player.vz = 0;
       playerGroup.visible = true;player.grounded=true;player.trickPending=false;player.trickTimer=0;state.onBoard=false;boardGroup.visible=false;
@@ -1100,12 +1071,13 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         interactables.push({ id: 'l14_samira', x: 0, y: 0, z: 0, radius: 4.0, label: 'Rest & Speak with Samira (L14 Sanctum)' });
         playerGroup.position.set(0, 0, 6);
       }
-      syncCandidate();updateUI();
+      if(ch==='P01'){hemiLight.intensity=.72;dirLight.intensity=1.1;dirLight.color.setHex(0xffdfba);texBrick.repeat.set(24,9);WR.buildPark({T:THREE,group:worldGroup,concrete:parkTex,board:boardGroup});worldMetrics=WR.finishPark(THREE,worldGroup);}
+      syncCandidate();applyPresentation();updateUI();
     }
 
     function setEra(era) {
       state.era=phase(state.chapter,state);era=state.era;motor.reset();
-      document.body.className = 'era-' + era;
+      for(const cls of [...document.body.classList])if(cls.startsWith('era-'))document.body.classList.remove(cls);document.body.classList.add('era-'+era);
       const showAura = state.samiraConsentYes && (era === 'COMPLETE_SYMBIOSIS');
       document.getElementById('btn-aura-desktop').style.display = showAura ? 'inline-block' : 'none';
       document.getElementById('btn-aura-touch').style.display = showAura ? 'flex' : 'none';
@@ -1124,8 +1096,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         L14: 'L14 — THE SANCTUM · TWO, NOT ONE LESS'
       };
       document.getElementById('stage-title').textContent = (state.preview?'PREVIEW · ':'')+(titles[state.chapter] || state.chapter);
-      const lat = state.settings.responsiveOverride ? 0 : (SYNAPSE_LATENCY[state.era] || 0);
-      document.getElementById('synapse-pill').textContent = `SYNAPSE: ${state.era} (${lat}ms)`;
+      document.getElementById('synapse-pill').textContent = synapseConfig?.states?.[state.era]?.label || state.era.replaceAll('_',' ');
       document.getElementById('mode-pill').textContent = state.onBoard ? 'SKATEBOARD' : 'ON FOOT';
       document.getElementById('trick-pill').textContent = state.chapter==='P01'?`TRICKS: ${state.tricksLanded} · RAILS: ${state.parkGrinds} · RAMPS: ${state.parkRamps}`:`TRICKS: ${state.tricksLanded}`;
 
@@ -1163,7 +1134,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       Object.keys(keys).forEach((k) => { keys[k] = false; });
       touchMove.active = false; touchMove.pointerId = null; touchMove.x = 0; touchMove.y = 0;
       document.getElementById('move-knob').style.transform = 'translate(0px, 0px)';
-      touchCam.active = false; touchCam.pointerId = null; jumpQueued = false;
+      touchCam.active = false; touchCam.pointerId = null; jumpQueued = false;brakePointer=null;trickQueued=false;document.getElementById('btn-trick').classList.remove('is-held');
       inputHistory.length = 0;motor.reset();
     }
     window.addEventListener('blur', clearAllInputs);
@@ -1171,7 +1142,11 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
 
     window.addEventListener('keydown', (e) => {
       if(e.repeat&&['Space','KeyE','KeyF','Escape','ShiftLeft','ShiftRight'].includes(e.code))return;
+      if(e.target.matches('input,select,textarea')&&e.code!=='Escape')return;
+      if(state.inC00){if(e.code==='Escape'||e.code==='Space'){document.getElementById('c00-play-pause').click();e.preventDefault();}return;}
       keys[e.code] = true;
+      if(e.code==='KeyT'&&!e.repeat)trickQueued=true;
+      if(['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyB'].includes(e.code))e.preventDefault();
       if (e.code === 'Space') {
         if (state.inDialogue) { advanceDialogue(); e.preventDefault(); return; }
         jumpQueued = true; e.preventDefault();
@@ -1192,7 +1167,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       audio.init();
       if (!state.started || state.paused || state.inC00) return;
       if (!touchCam.active) {
-        touchCam.active = true; touchCam.pointerId = e.pointerId;
+        canvas.setPointerCapture(e.pointerId);touchCam.active = true; touchCam.pointerId = e.pointerId;
         touchCam.lastX = e.clientX; touchCam.lastY = e.clientY;
       }
     });
@@ -1207,6 +1182,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       if (touchMove.active && e.pointerId === touchMove.pointerId) updateMoveStick(e.clientX, e.clientY);
     });
     function releasePointer(e) {
+      if(e.pointerId===brakePointer){brakePointer=null;document.getElementById('btn-trick').classList.remove('is-held');}
       if (touchCam.active && e.pointerId === touchCam.pointerId) { touchCam.active = false; touchCam.pointerId = null; }
       if (touchMove.active && e.pointerId === touchMove.pointerId) {
         touchMove.active = false; touchMove.pointerId = null; touchMove.x = 0; touchMove.y = 0;
@@ -1239,6 +1215,9 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     document.getElementById('btn-aura-touch').addEventListener('pointerdown', (e) => { e.stopPropagation(); toggleAura(); });
     document.getElementById('btn-aura-desktop').addEventListener('click', toggleAura);
 
+    const trickButton=document.getElementById('btn-trick');
+    trickButton.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio.init();if(!state.started||state.paused||state.inDialogue||state.inC00)return;if(!player.grounded&&!player.grind){trickQueued=true;}else{brakePointer=e.pointerId;trickButton.setPointerCapture(e.pointerId);trickButton.classList.add('is-held');}});
+    canvas.addEventListener('wheel',e=>{if(!state.started||state.paused||state.inC00)return;e.preventDefault();camState.dist=WR.clamp(camState.dist+e.deltaY*.005,4.2,9);state.settings.camZoom=camState.dist;},{passive:false});
     function toggleBoard() {
       if(state.chapter!=='P01'||!state.started||state.paused||state.inDialogue||state.inC00||!player.grounded)return;state.onBoard = !state.onBoard;
       boardGroup.visible = state.onBoard;
@@ -1393,7 +1372,8 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       { title: 'Shot 6 / 6 · Fade to Black', caption: 'Narration: "At seventeen, the life he understood was interrupted. Survival was only the beginning."', duration: 4200 }
     ];
     let c00Idx = 0, c00Playing = false, c00Elapsed = 0;
-    const c00Canvas = document.getElementById('c00-canvas'), c00Ctx = c00Canvas.getContext('2d');
+    const c00Canvas = document.getElementById('c00-canvas');
+    const cinema=new WR.OpeningCinematic(THREE,document.getElementById('c00-visual'),buildStylizedCharacter);
 
 
     // Native local MP4 candidate, no generated substitute or permanent promotion.
@@ -1409,9 +1389,9 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         if(filmURL)URL.revokeObjectURL(filmURL);filmURL=url;status.textContent='Candidate ready: '+file.name+' · '+probe.videoWidth+'×'+probe.videoHeight+' · '+probe.duration.toFixed(1)+'s. Not owner-approved production media.';
       }catch(err){URL.revokeObjectURL(url);if(epoch===filmEpoch)status.textContent='Rejected: '+err.message}finally{probe.removeAttribute('src');probe.load()}
     });
-    function startFilm(){filmMode=!!filmURL;film.pause();film.style.display=filmMode?'block':'none';c00Canvas.style.display=filmMode?'none':'block';document.getElementById('c00-next').disabled=filmMode;document.getElementById('c00-caption').style.display=filmMode?'none':'block';
-      if(!filmMode){mediaStatus.textContent='Legacy storyboard preview — no approved rendered film installed.';return}
-      c00Playing=false;film.src=filmURL;film.volume=state.settings.masterVol;mediaStatus.textContent='Local rendered-film candidate · native controls · use film-embedded captions if supplied.';document.getElementById('c00-shot-label').textContent='C00 · Rendered candidate';film.play().then(()=>document.getElementById('c00-play-pause').textContent='Pause').catch(()=>{document.getElementById('c00-play-pause').textContent='Play';mediaStatus.textContent='Playback requires a tap. Press Play or use native controls.'});
+    function startFilm(){filmMode=!!filmURL;if(filmMode)cinema.stop();film.pause();film.style.display=filmMode?'block':'none';c00Canvas.style.display=filmMode?'none':'block';document.getElementById('c00-next').disabled=filmMode;document.getElementById('c00-caption').style.display=filmMode?'none':'block';
+      if(!filmMode){mediaStatus.textContent='Real-time staging · temporary character assets · no recorded dialogue.';return}
+      c00Playing=false;film.src=filmURL;film.volume=state.settings.masterVol*state.settings.dialogueVol;mediaStatus.textContent='Local rendered-film candidate · native controls · use film-embedded captions if supplied.';document.getElementById('c00-shot-label').textContent='C00 · Rendered candidate';film.play().then(()=>document.getElementById('c00-play-pause').textContent='Pause').catch(()=>{document.getElementById('c00-play-pause').textContent='Play';mediaStatus.textContent='Playback requires a tap. Press Play or use native controls.'});
     }
     film.addEventListener('error',()=>{if(filmMode)mediaStatus.textContent='Film failed to play. Continue to P02 only if you intentionally skip this candidate.'});
     film.addEventListener('ended',()=>{if(filmMode){mediaStatus.textContent='Film ended. Continue to P02 when ready.';document.getElementById('c00-play-pause').textContent='Play'}});
@@ -1440,59 +1420,30 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     });
     document.getElementById('c00-restart').addEventListener('click', () => { if(filmMode){film.currentTime=0;film.play().catch(()=>{});return}c00Idx = 0; c00Elapsed = 0; c00Playing = true; updateC00UI(); });
     document.getElementById('c00-continue-p02').addEventListener('click', () => {
-      film.pause();film.removeAttribute('src');film.load();filmMode=false;state.inC00 = false; c00Playing = false;
+      film.pause();film.removeAttribute('src');film.load();filmMode=false;cinema.stop();state.c00Seen=true;state.inC00 = false; c00Playing = false;
       document.getElementById('c00-overlay').style.display = 'none';
       buildChapter('P02');saveProgress();
     });
 
-    function renderC00Frame(t) {
-      const w = c00Canvas.width, h = c00Canvas.height;
-      c00Ctx.fillStyle = c00Idx === 5 ? '#050507' : '#1b1622';
-      c00Ctx.fillRect(0, 0, w, h);
-      if (c00Idx === 0 || c00Idx === 1) {
-        c00Ctx.fillStyle = '#f2a65a'; c00Ctx.fillRect(w * 0.22, h * 0.14, w * 0.56, h * 0.25);
-        const seats = [
-          { x: 0.2, y: 0.52, l: 'Coworker (Rear L)' }, { x: 0.5, y: 0.46, l: 'Tenkōshi (Center)', blond: true },
-          { x: 0.8, y: 0.52, l: 'Rin (Rear R)' }, { x: 0.14, y: 0.72, l: 'Aya (Front Pass.)' }, { x: 0.86, y: 0.72, l: 'Kaito (Driver)' }
-        ];
-        seats.forEach((s) => {
-          c00Ctx.fillStyle = s.blond ? '#f0c850' : '#2e2636';
-          c00Ctx.beginPath(); c00Ctx.arc(w * s.x, h * s.y + Math.sin(t * 2 + s.x * 5) * 2, 18, 0, Math.PI * 2); c00Ctx.fill();
-          c00Ctx.fillStyle = '#eee'; c00Ctx.font = '12px Inter, sans-serif'; c00Ctx.textAlign = 'center';
-          c00Ctx.fillText(s.l, w * s.x, h * s.y + 34);
-        });
-      } else if (c00Idx === 4) {
-        c00Ctx.fillStyle = Math.sin(t * 7) > 0 ? 'rgba(220,60,60,0.35)' : 'rgba(70,130,240,0.35)';
-        c00Ctx.beginPath(); c00Ctx.arc(w * 0.25, h * 0.55, 80, 0, Math.PI * 2); c00Ctx.fill();
-      }
-    }
+    function renderC00Frame(t){t=(c00Shots.slice(0,c00Idx).reduce((n,s)=>n+s.duration,0)+c00Elapsed)/1000;c00Canvas.style.display='none';cinema.render(c00Idx,c00Elapsed/c00Shots[c00Idx].duration,t,state.settings.reducedMotion);environmentAudio.cinematic(c00Idx);}
 
     // Save / Load (Isolated Namespace)
-    function saveProgress() {
-      try {
-        if(state.preview)return;localStorage.setItem(SAVE_KEY, JSON.stringify({
-          chapter: state.chapter, era: state.era, tricksLanded: state.tricksLanded,
-          talkedToRin: state.talkedToRin, l04Downloaded: state.l04Downloaded,
-          samiraConsentYes: state.samiraConsentYes,settings:state.settings
-        }));
-      } catch (e) {}
-    }
-    function loadProgress() {
-      try { const r = localStorage.getItem(SAVE_KEY); const s=r?JSON.parse(r):null;return validateStorySave(s); } catch (e) { return null; }
-    }
-    const saved = loadProgress();
+    const saves=new WR.Saves(localStorage,SAVE_KEY);
+    function saveProgress(){if(state.preview||!state.started)return false;try{saves.write({schemaVersion:6,chapter:state.chapter,tricksLanded:state.tricksLanded,talkedToRin:state.talkedToRin,c00Seen:state.c00Seen,settings:state.settings});localStorage.setItem('tenkoshi_ascendant_settings_v6',JSON.stringify(state.settings));return true;}catch(e){document.getElementById('save-status').textContent='Save failed: '+e.message;showCaption('Unable to save. Export a backup from Settings.',3500);return false;}}
+    function loadProgress(){const s=saves.read();document.getElementById('save-status').textContent=saves.status;return s;}
+    let saved = loadProgress();
     if (saved) document.getElementById('btn-continue-save').style.display = 'inline-block';
 
     document.getElementById('btn-start-new').addEventListener('click', () => {
-      audio.init(); state.started = true;
-      document.getElementById('start-modal').style.display = 'none';
-      buildChapter('P01');
+      if(saves.read()&&!confirm('Start a new story? Your previous checkpoint will be kept as the automatic backup.'))return;
+      audio.init();state.started=true;state.preview=false;state.tricksLanded=0;state.talkedToRin=false;state.l04Downloaded=false;state.samiraConsentYes=false;state.c00Seen=false;
+      document.getElementById('start-modal').style.display='none';buildChapter('P01');saveProgress();
     });
     document.getElementById('btn-continue-save').addEventListener('click', () => {
       audio.init(); state.started = true;
-      if (saved) {
+      saved=loadProgress();if (saved) {
         state.settings=recordSettings(saved.settings);audio.applyVolumes();syncSettings();state.tricksLanded = saved.tricksLanded || 0;
-        state.talkedToRin = !!saved.talkedToRin;
+        state.talkedToRin = !!saved.talkedToRin;state.c00Seen=!!saved.c00Seen;
         state.l04Downloaded=false;
         state.samiraConsentYes=false;
         buildChapter(saved.chapter || 'P01');
@@ -1527,7 +1478,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     }
     document.getElementById('btn-settings').addEventListener('click', () => toggleSettings(true));
     document.getElementById('btn-close-settings').addEventListener('click', () => toggleSettings(false));
-    document.getElementById('btn-save').addEventListener('click', () => { saveProgress(); showCaption('Saved checkpoint (' + state.chapter + ').', 2000); });
+    document.getElementById('btn-save').addEventListener('click', () => { if(saveProgress())showCaption('Chapter checkpoint saved.',2000); });
     document.getElementById('btn-reset-pos').addEventListener('click', () => { buildChapter(state.chapter); toggleSettings(false); });
 
     document.getElementById('vol-master').addEventListener('input', (e) => { state.settings.masterVol = e.target.value / 100; audio.applyVolumes(); });
@@ -1546,13 +1497,15 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     document.getElementById('opt-touch-always').addEventListener('change', (e) => { state.settings.showTouchDesktop = e.target.checked; updateTouchVisibility(); });
     updateTouchVisibility();
 
-    function finishGrind(jump){const g=player.grind;if(!g)return;player.grind=null;player.vx=g.speed;player.vz=0;player.vy=jump?6.5:1;player.grounded=false;if(g.time>=.28){state.parkGrinds++;state.tricksLanded++;state.parkRun++;updateUI();saveProgress();showCaption('Clean rail grind! '+state.parkGrinds+' completed',1800)}}
+    function finishGrind(jump){const g=player.grind;if(!g)return;player.grind=null;player.vx=g.speed;player.vz=0;player.vy=jump?6.5:1;player.grounded=false;if(jump)trickRun.launch();if(g.time>=.28){const combo=trickRun.add('Rail grind',400);showSkateFeedback('Rail grind · '+combo.score+' ×'+combo.multiplier);state.parkGrinds++;state.tricksLanded++;state.parkRun++;updateUI();saveProgress();showCaption('Clean rail grind! '+state.parkGrinds+' completed',1800)}}
     // Physics & Collision
     const player = { vx: 0, vy: 0, vz: 0, yaw: 0, grounded: true, trickTimer: 0 };
     const camState = { yaw: 0.25, pitch: 0.34, dist: 6.4 };
+    const cameraRig=new WR.CameraRig(THREE);
+    const cameraTarget=new THREE.Vector3();
 
     function getSurfaceHeight(x, z, curY) {
-      let floorY = 0;
+      let floorY = state.chapter==='P01'?WR.bowlHeight(x,z):0;
       for (const r of rampZones) {
         if (x >= r.minX && x <= r.maxX && z >= r.minZ && z <= r.maxZ) {
           floorY=Math.max(floorY,rampHeight(r,x,z));
@@ -1575,8 +1528,8 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
           const cz = Math.max(c.minZ, Math.min(rz, c.maxZ));
           const dx = rx - cx, dz = rz - cz, dSq = dx * dx + dz * dz;
           if (dSq < rad * rad) {
-            const d = Math.sqrt(dSq) || 0.001;
-            rx += (dx / d) * (rad - d); rz += (dz / d) * (rad - d);
+            if(dSq<1e-9){const sides=[[Math.abs(rx-c.minX),0,c.minX-rad],[Math.abs(rx-c.maxX),0,c.maxX+rad],[Math.abs(rz-c.minZ),1,c.minZ-rad],[Math.abs(rz-c.maxZ),1,c.maxZ+rad]].sort((a,b)=>a[0]-b[0]);if(sides[0][1]===0)rx=sides[0][2];else rz=sides[0][2];}
+            else{const d=Math.sqrt(dSq);rx+=(dx/d)*(rad-d);rz+=(dz/d)*(rad-d);}
           }
         }
       }
@@ -1584,25 +1537,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       return { x: Math.max(-bound, Math.min(bound, rx)), z: Math.max(-bound, Math.min(bound, rz)) };
     }
 
-    let lastTime = performance.now();
-    function tick(now) {
-      requestAnimationFrame(tick);
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      if (state.inC00) {
-        if(filmMode)return;
-        if (c00Playing) {
-          c00Elapsed += dt * 1000;
-          if (c00Elapsed >= c00Shots[c00Idx].duration) {
-            if (c00Idx < c00Shots.length - 1) { c00Idx++; c00Elapsed = 0; updateC00UI(); }
-            else { c00Playing = false; document.getElementById('c00-play-pause').textContent = 'Play'; }
-          }
-        }
-        renderC00Frame(now * 0.001);
-        return;
-      }
-
+    function simulate(dt,now){
       if (state.started && !state.paused && !state.inDialogue && state.chapter !== 'P02') {
         if (keys['KeyQ']) camState.yaw += 1.8 * dt * state.settings.camSens;
         if (keys['KeyR']) camState.yaw -= 1.8 * dt * state.settings.camSens;
@@ -1613,34 +1548,21 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         const rawLen = Math.hypot(rawX, rawZ);
         if (rawLen > 1) { rawX /= rawLen; rawZ /= rawLen; }
 
-        const t=tuning(state.era,state.onBoard,state.settings.responsiveOverride),delayed=motor.sample(now,rawX,rawZ,jumpQueued,t.delay);jumpQueued=false;
+        const t=tuning(state.era,state.onBoard,true),delayed=motor.sample(now,rawX,rawZ,jumpQueued,0);jumpQueued=false;
         const inX=delayed.x,inZ=delayed.z,inLen=Math.hypot(inX,inZ);
-        const maxSpeed=state.era==='COMPLETE_SYMBIOSIS'?12.5:state.onBoard?11.5:6.2,accel=t.accel,drag=t.drag;
-        const sinY = Math.sin(camState.yaw), cosY = Math.cos(camState.yaw);
-        const wX = inX * cosY + inZ * sinY, wZ = -inX * sinY + inZ * cosY;
-
-        if (inLen > 0.05) {
-          player.vx += wX * accel * dt; player.vz += wZ * accel * dt;
-          const targetYaw = Math.atan2(wX, wZ);
-          let diff = targetYaw - player.yaw;
-          while (diff > Math.PI) diff -= Math.PI * 2;
-          while (diff < -Math.PI) diff += Math.PI * 2;
-          player.yaw += diff * Math.min(1, dt * 12);
-        } else {
-          player.vx -= player.vx * Math.min(1, drag * dt);
-          player.vz -= player.vz * Math.min(1, drag * dt);
-        }
-
-        let spd = Math.hypot(player.vx, player.vz);
-        if (spd > maxSpeed) { player.vx = (player.vx / spd) * maxSpeed; player.vz = (player.vz / spd) * maxSpeed; }
-
+        if(state.onBoard&&state.chapter==='P01'&&!player.grind){const pos=playerGroup.position,h=.08;const slope=player.grounded?{x:(getSurfaceHeight(pos.x+h,pos.z,pos.y)-getSurfaceHeight(pos.x-h,pos.z,pos.y))/(2*h),z:(getSurfaceHeight(pos.x,pos.z+h,pos.y)-getSurfaceHeight(pos.x,pos.z-h,pos.y))/(2*h)}:null;WR.skateStep(player,inX,inZ,camState.yaw,dt,{grounded:player.grounded,brake:keys.KeyB||brakePointer!==null,surface:WR.surfaceAt(pos.x,pos.z),slope:slope?{x:WR.clamp(slope.x,-.9,.9),z:WR.clamp(slope.z,-.9,.9)}:null});}
+        else if(!player.grind){const sinY=Math.sin(camState.yaw),cosY=Math.cos(camState.yaw),wx=inX*cosY+inZ*sinY,wz=-inX*sinY+inZ*cosY;const max=state.era==='COMPLETE_SYMBIOSIS'?12.5:6.2;
+          if(inLen>.05){player.vx+=wx*t.accel*dt;player.vz+=wz*t.accel*dt;player.yaw+=WR.angle(Math.atan2(wx,wz)-player.yaw)*(1-Math.exp(-12*dt));}else{player.vx*=Math.exp(-t.drag*dt);player.vz*=Math.exp(-t.drag*dt);}const speed=Math.hypot(player.vx,player.vz);if(speed>max){player.vx*=max/speed;player.vz*=max/speed;}}
+        const spd=Math.hypot(player.vx,player.vz);
+        const wasGrounded=player.grounded;
+        trickRun.update(dt);if(trickQueued){if(trickRun.kickflip()){audio.playTone(240,.06,.06);showSkateFeedback('Kickflip');}trickQueued=false;}
         const prevY=playerGroup.position.y;
         const wasGrinding=!!player.grind;
         if(player.grind&&delayed.jump){finishGrind(true);}
         if (delayed.jump && player.grounded && !wasGrinding && state.chapter!=='P03') {
-          player.vy = state.onBoard ? 9.0 : 7.6;
+          player.vy = state.onBoard ? 6.6 : 7.6;
           player.grounded = false;
-          if (state.onBoard) { player.trickPending=true;player.trickTimer = 0.55; audio.playTone(190, 0.1, 0.14); }
+          if(state.onBoard){player.trickPending=true;player.trickTimer=.55;trickRun.launch();audio.playTone(190,.1,.10);}
         }
         jumpQueued = false;
 
@@ -1650,14 +1572,13 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         const res = resolveHorizontalCollisions(playerGroup.position.x + player.vx * dt, playerGroup.position.z + player.vz * dt, playerGroup.position.y);
         playerGroup.position.x = res.x; playerGroup.position.z = res.z; playerGroup.position.y += player.vy * dt;
 
-        if(state.chapter==='P01'&&state.onBoard&&grindEntry({...player,x:playerGroup.position.x,y:playerGroup.position.y,z:playerGroup.position.z},{y:prevY})){player.grind={x:playerGroup.position.x,speed:Math.sign(player.vx)*Math.max(3.5,Math.abs(player.vx)),time:0};playerGroup.position.set(player.grind.x,PARK_RAIL.height-.04,PARK_RAIL.z);player.vy=0;player.trickTimer=0;player.trickPending=false;boardGroup.rotation.z=0;showCaption('Rail locked — ride to the end or jump off.',2200)}
+        if(state.chapter==='P01'&&state.onBoard&&grindEntry({...player,x:playerGroup.position.x,y:playerGroup.position.y,z:playerGroup.position.z},{y:prevY})){player.grind={x:playerGroup.position.x,speed:Math.sign(player.vx)*Math.max(3.5,Math.abs(player.vx)),time:0};playerGroup.position.set(player.grind.x,PARK_RAIL.height-.04,PARK_RAIL.z);player.vy=0;player.trickTimer=0;player.trickPending=false;trickRun.airborne=false;boardGroup.rotation.z=0;showCaption('Rail locked — ride to the end or jump off.',2200)}
         player.landingTime=Math.max(0,(player.landingTime||0)-dt);const floorY = getSurfaceHeight(playerGroup.position.x, playerGroup.position.z, playerGroup.position.y);
-        if (playerGroup.position.y <= floorY) {
+        if (playerGroup.position.y <= floorY || wasGrounded&&!delayed.jump&&player.vy<=0&&playerGroup.position.y-floorY<.28) {
           if (!player.grounded && player.vy < -2) {player.landingTime=.18;
-            audio.playTone(90, 0.08, 0.12);
+            environmentAudio.hit('land',WR.surfaceAt(playerGroup.position.x,playerGroup.position.z));
             if (state.onBoard && player.trickPending) {
-              state.tricksLanded++;state.parkRun++; updateUI(); saveProgress();
-              showCaption('Clean landing! Trick count: ' + state.tricksLanded, 1800);
+              const landed=trickRun.land();if(!landed||landed.clean){state.tricksLanded++;state.parkRun++;updateUI();saveProgress();showSkateFeedback(landed?landed.label+' · '+landed.score+' ×'+landed.multiplier:'Ollie');}else{player.vx*=.5;player.vz*=.5;showSkateFeedback('Sketchy landing — finish the flip earlier.');}
             }
           }
           playerGroup.position.y = floorY; player.vy = 0; player.grounded = true; player.trickTimer = 0;player.trickPending=false;
@@ -1666,7 +1587,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
 
         }
         if(state.chapter==='P01'&&state.onBoard&&player.grounded){const height=rampZones.reduce((y,r)=>Math.max(y,rampHeight(r,playerGroup.position.x,playerGroup.position.z)),0);if(height>1&&!player.rampRide){player.rampRide=true;state.parkRamps++;showCaption('Transition ridden',1600);updateUI()}else if(height<.2)player.rampRide=false;}
-        if (player.trickTimer > 0) { player.trickTimer = Math.max(0, player.trickTimer - dt); boardGroup.rotation.z += dt * 18; }
+        if (player.trickTimer > 0) { player.trickTimer = Math.max(0, player.trickTimer - dt); boardGroup.rotation.z = trickRun.flip?Math.PI*2*trickRun.progress:0; }
 
         // Rehab pads in P03
         if (state.chapter === 'P03') {
@@ -1685,12 +1606,12 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         // Animation state synced to velocity
         playerGroup.rotation.y = player.yaw;
         const parts = tenkoshiRig.userData;
-        const lean=state.chapter==='P01'&&state.onBoard&&!player.grind?Math.max(-.18,Math.min(.18,inX*.12)):0;tenkoshiRig.rotation.z+=(lean-tenkoshiRig.rotation.z)*Math.min(1,dt*8);
+        const lean=state.chapter==='P01'&&state.onBoard&&!player.grind?Math.max(-.18,Math.min(.18,inX*.12)):0;tenkoshiRig.rotation.z+=(lean-tenkoshiRig.rotation.z)*(1-Math.exp(-8*dt));tenkoshiRig.position.y=state.onBoard?(player.landingTime>0?-.12:!player.grounded?-.06:0):0;
         if(state.chapter==='P01'&&state.onBoard){parts.armL.rotation.z=-.19-Math.min(.28,spd*.025);parts.armR.rotation.z=.19+Math.min(.28,spd*.025);parts.torso.rotation.x=player.grounded?-.08:.11}else{parts.armL.rotation.z=0;parts.armR.rotation.z=0;parts.torso.rotation.x=0;}
         if (!player.grounded) {
           parts.legL.rotation.x = -0.35; parts.legR.rotation.x = 0.35;
         } else if (state.onBoard) {
-          parts.legL.rotation.x = 0.12; parts.legR.rotation.x = -0.12;
+          parts.legL.rotation.x=.16;parts.legR.rotation.x=player.pushing?Math.max(0,Math.sin(now*.009))*.62:-.12;
         } else if (spd > 0.3) {
           const cyc = Math.sin(now * 0.012);
           parts.legL.rotation.x = cyc * 0.55; parts.legR.rotation.x = -cyc * 0.55;
@@ -1709,21 +1630,61 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         } else banner.style.display = 'none';
       }
 
-      const lookTgt = state.chapter === 'P02'
-        ? new THREE.Vector3(0, 1.0, 0)
-        : new THREE.Vector3(playerGroup.position.x, playerGroup.position.y + 1.45, playerGroup.position.z);
-      const dX = lookTgt.x + Math.sin(camState.yaw) * Math.cos(camState.pitch) * camState.dist;
-      const dY = Math.max(0.6, lookTgt.y + Math.sin(camState.pitch) * camState.dist);
-      const dZ = lookTgt.z + Math.cos(camState.yaw) * Math.cos(camState.pitch) * camState.dist;
-      const dest=new THREE.Vector3(dX,dY,dZ),fraction=cameraFraction([lookTgt.x,lookTgt.y,lookTgt.z],[dX,dY,dZ],colliders);dest.lerpVectors(lookTgt,dest,fraction);camera.position.lerp(dest,fraction<1?.72:state.settings.reducedMotion?.12:.22);
-      camera.lookAt(lookTgt);
+    }
+    function showSkateFeedback(text){document.getElementById('skate-line').textContent=text;}
+    let lastTime = performance.now();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      const rawDelta=Math.max(0,(now-lastTime)/1000),dt=Math.min(.1,rawDelta);
+      lastTime = now;
+
+      if(state.inC00){document.body.classList.add('in-cinematic');environmentAudio.pause(true);if(filmMode)return;
+        if (c00Playing) {
+          c00Elapsed += dt * 1000;
+          if (c00Elapsed >= c00Shots[c00Idx].duration) {
+            if (c00Idx < c00Shots.length - 1) { c00Idx++; c00Elapsed = 0; updateC00UI(); }
+            else { c00Playing = false; document.getElementById('c00-play-pause').textContent = 'Play'; }
+          }
+        }
+        renderC00Frame(now * 0.001);
+        return;
+      }
+      document.body.classList.remove('in-cinematic');
+
+      if(state.started&&!state.paused&&!state.inDialogue){accumulator=Math.min(.1,accumulator+dt);while(accumulator>=1/60){simTime+=1000/60;simulate(1/60,simTime);accumulator-=1/60;}}else accumulator=0;
+      cameraTarget.set(state.chapter==='P02'?0:playerGroup.position.x,state.chapter==='P02'?1:playerGroup.position.y+1.25,state.chapter==='P02'?0:playerGroup.position.z);
+      cameraMetrics=cameraRig.update(camera,cameraTarget,camState,Math.hypot(player.vx,player.vz),colliders,dt,state.settings.reducedMotion);
+      updatePresentation(dt);environmentAudio.attach(audio);environmentAudio.update(dt,player,playerGroup.position,state,camera);audio.master?.gain.setTargetAtTime(state.paused?0:state.settings.masterVol,audio.ctx.currentTime,.03);if(audio.rollGain)audio.rollGain.gain.value=0;
+      frameTimes.push(rawDelta*1000);if(frameTimes.length>240)frameTimes.shift();
       renderer.render(scene, camera);
     }
 
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight); updateTouchVisibility();
+      renderer.setSize(window.innerWidth,window.innerHeight);cinema.resize();updateTouchVisibility();
     });
+    let synapseConfig=null;
+    fetch('assets/synapse-states.json').then(r=>{if(!r.ok)throw Error('Synapse registry');return r.json()}).then(j=>{synapseConfig=j;updateUI()}).catch(()=>{});
+    function applyPresentation(){const s=state.settings,p=WR.PRESETS[s.graphics];renderer.setPixelRatio(Math.min(devicePixelRatio||1,p.dpr));renderer.shadowMap.enabled=p.shadows;dirLight.shadow.mapSize.set(p.shadowSize,p.shadowSize);if(dirLight.shadow.map){dirLight.shadow.map.dispose();dirLight.shadow.map=null;}renderer.setSize(innerWidth,innerHeight);camState.dist=s.camZoom;
+      document.documentElement.style.setProperty('--control-size',s.touchScale);document.documentElement.style.setProperty('--control-inset',s.touchInset+'px');document.documentElement.style.setProperty('--reading-scale',s.textScale);document.body.classList.toggle('reduced-motion',s.reducedMotion||s.responsiveOverride);audio.applyVolumes();environmentAudio.volumes(s);film.volume=WR.clamp(s.masterVol*s.dialogueVol,0,1);}
+    function updatePresentation(){document.body.classList.toggle('in-dialogue',state.inDialogue);document.body.classList.toggle('is-paused',state.paused);const active=state.started&&state.chapter==='P01'&&!state.inDialogue;document.getElementById('skate-feedback').style.display=active?'block':'none';document.getElementById('skate-speed').textContent=state.onBoard?(Math.hypot(player.vx,player.vz)*3.6).toFixed(0)+' km/h'+(player.grind?' · RAIL':player.braking?' · BRAKING':''):'ON FOOT';trickButton.style.display=state.chapter==='P01'&&state.onBoard?'flex':'none';trickButton.textContent=player.grounded||player.grind?'BRAKE':'KICKFLIP';document.getElementById('btn-jump').textContent=state.onBoard?'OLLIE':'JUMP';document.getElementById('btn-interact-touch').style.display=state.nearTarget||state.inDialogue?'flex':'none';document.getElementById('btn-skate').style.display=state.chapter==='P01'?'flex':'none';}
+    const originalSyncSettings=syncSettings;
+    syncSettings=function(){originalSyncSettings();for(const [id,key,mul] of [['vol-environment','environmentVol',100],['vol-dialogue','dialogueVol',100],['camera-distance','camZoom',100],['touch-size','touchScale',100],['touch-inset','touchInset',1],['text-size','textScale',100]])document.getElementById(id).value=state.settings[key]*mul;document.getElementById('graphics').value=state.settings.graphics;applyPresentation();};
+    const originalTouchVisibility=updateTouchVisibility;
+    updateTouchVisibility=function(){originalTouchVisibility();document.body.classList.toggle('show-touch',document.getElementById('touch-controls').style.display==='block');};
+    for(const [id,key,mul] of [['vol-environment','environmentVol',100],['vol-dialogue','dialogueVol',100],['camera-distance','camZoom',100],['touch-size','touchScale',100],['touch-inset','touchInset',1],['text-size','textScale',100]])document.getElementById(id).addEventListener('input',e=>{state.settings[key]=Number(e.target.value)/mul;applyPresentation();saveProgress();});
+    document.getElementById('graphics').addEventListener('change',e=>{state.settings.graphics=e.target.value;applyPresentation();saveProgress();});
+    for(const id of ['vol-master','vol-music','vol-sfx','cam-sens','opt-captions','opt-responsive','opt-reduced-motion','opt-touch-always'])document.getElementById(id).addEventListener('change',()=>{applyPresentation();saveProgress();});
+    document.getElementById('btn-export-save').addEventListener('click',()=>{try{const q=WR.migrateSave(state.preview?state.checkpoint:{...state,settings:state.settings});if(!q)throw Error('No campaign checkpoint');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(q,null,2)],{type:'application/json'}));a.href=url;a.download='Tenkoshi-Ascendant-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('save-status').textContent='Save exported.';}catch(e){document.getElementById('save-status').textContent=e.message;}});
+    document.getElementById('import-save').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>65536)throw Error('Save exceeds 64 KiB');const q=saves.import(await f.text());state.preview=false;state.settings=q.settings;state.tricksLanded=q.tricksLanded;state.talkedToRin=q.talkedToRin;state.c00Seen=q.c00Seen;buildChapter(q.chapter);syncSettings();toggleSettings(true);document.getElementById('save-status').textContent='Checkpoint imported. Previous checkpoint kept as backup.';}catch(err){document.getElementById('save-status').textContent='Import rejected: '+err.message;}e.target.value='';});
+    document.getElementById('btn-clear-save').addEventListener('click',()=>{if(!confirm('Reset the saved story and its automatic backup? Export a copy first if you want to keep it.'))return;localStorage.removeItem(SAVE_KEY);localStorage.removeItem(SAVE_KEY+'_backup');saved=null;document.getElementById('save-status').textContent='Saved story reset. Current session remains playable.';});
+    window.addEventListener('blur',()=>{if(state.inC00){c00Playing=false;document.getElementById('c00-play-pause').textContent='Play';}environmentAudio.pause(true);if(state.started&&!state.inC00&&!state.inDialogue)toggleSettings(true);});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){saveProgress();environmentAudio.pause(true);}else audio.ctx?.resume().catch(()=>{});});
+    try{const raw=localStorage.getItem('tenkoshi_ascendant_settings_v6');if(raw)state.settings=WR.settings(JSON.parse(raw));}catch{}syncSettings();
+    // Read-only telemetry; mutation hooks exist only for an explicit QA URL.
+    const telemetry=()=>({build:'Ascendant VI — World Rebirth',simTime,chapter:state.chapter,era:state.era,onBoard:state.onBoard,paused:state.paused,dialogue:state.inDialogue,inC00:state.inC00,c00Index:c00Idx,c00Elapsed,c00Playing,parkGrinds:state.parkGrinds,tricks:state.tricksLanded,position:playerGroup.position.toArray(),velocity:[player.vx,player.vy,player.vz],yaw:player.yaw,grounded:player.grounded,grind:player.grind,run:{label:trickRun.label,points:trickRun.points,best:trickRun.best},camera:{position:camera.position.toArray(),yaw:camState.yaw,...cameraMetrics},settings:{...state.settings},assets:{candidate:!!characters.root,animation:characters.active},render:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height,meanFrameMs:frameTimes.reduce((a,b)=>a+b,0)/Math.max(1,frameTimes.length),p95FrameMs:frameTimes.slice().sort((a,b)=>a-b)[Math.floor(frameTimes.length*.95)]||0,...worldMetrics},input:{movementPointer:touchMove.pointerId,cameraPointer:touchCam.pointerId,brakePointer}});
+    window.__ascendantStatus=telemetry;
+    if(new URLSearchParams(location.search).has('qa')){window.__controlsTest={getYaw:()=>player.yaw,getSpeed:()=>Math.hypot(player.vx,player.vz),setKeys:codes=>{Object.keys(keys).forEach(k=>keys[k]=false);for(const k of codes)keys[k]=true;}};window.__ascendantTest={status:telemetry,warp:(x,z,y=0)=>{clearAllInputs();playerGroup.position.set(x,y,z);player.vx=player.vy=player.vz=0;player.grounded=true;cameraRig.reset();},jump:()=>jumpQueued=true,trick:()=>trickQueued=true,interact:id=>{state.nearTarget=interactables.find(q=>q.id===id);triggerInteract();},chapter:ch=>{state.started=true;state.preview=true;buildChapter(ch);},loadModel:async b=>characters.load(new Uint8Array(b).buffer,'QA fixture'),launchC00:()=>launchC00(),resetCamera:()=>{camState.yaw=0;cameraRig.reset();},orbit:(yaw,pitch)=>{camState.yaw=yaw;camState.pitch=pitch;cameraRig.reset();},runState:()=>trickRun};}
     window.onload = function () { requestAnimationFrame(tick); };
   })();
   </script>
