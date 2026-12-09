@@ -8,7 +8,7 @@ Integrate the owner's original zero-cost 3D production package into the establis
 
 Private repository: `TheRealTenkoshi2020/Tenk-shiGame`. Baseline branch: `feature/ascendant-vi-opening-atmosphere`, documentation head `051c42cb3186b6c7eb090328fb087bd6708f5bfd`; its deployed runtime is `30f1d2925be4b424e37efa6a4f004443d3f4db4c`. Both the latest branch and its READY deployment were independently checked. All 16 frozen baseline runtime files match their Git blob hashes.
 
-Integration branch: `feature/kitsune-foundry-01`. Exact runtime commit, preview ID and final verification are recorded in [RELEASE_FOUNDRY_01.json](RELEASE_FOUNDRY_01.json) after publication. Main, earlier branches, canonical artwork and the old releases are preserved. No production deployment or alias promotion is part of this release.
+Integration branch: `feature/kitsune-foundry-01`. Runtime source commit: `90535fabf407fd7a2cb29a12f5e79e372042a205`. Exact preview identity and final verification are recorded in [RELEASE_FOUNDRY_01.json](RELEASE_FOUNDRY_01.json). A documentation-only child commit records the verification without changing deployed runtime bytes. Main, earlier branches, canonical artwork and the old releases are preserved. No production deployment or alias promotion is part of this release.
 
 ## Completed implementation
 
@@ -44,7 +44,7 @@ Solid prop footprints come from their transformed asset bounds, including yaw/sc
 
 ## Quality assurance
 
-JavaScript syntax/local-import checks and the deterministic static build pass. **31 Node logic/packaging tests, 16 Foundry browser checks, 12 opening-scene regression checks and 22 retained gameplay/browser checks pass** (81 checks across these suites; individual assertions are not counted as additional tests). Happy-path suites report zero console errors. The broken-prop test deliberately aborts one request and verifies recovery; that expected failure is isolated from the clean-load verdict. The final deployed build receives separate served-byte and scene verification.
+JavaScript syntax/local-import checks and the deterministic static build pass. **31 Node logic/packaging tests, 16 Foundry browser checks, 12 opening-scene regression checks and 22 retained gameplay/browser checks pass** (81 checks across these suites; individual assertions are not counted as additional tests). Happy-path suites report zero console errors. The broken-prop test deliberately aborts one request and verifies recovery; that expected failure is isolated from the clean-load verdict. The READY deployed build also passes 10 scene render/layout checks (P01–P05 on desktop and landscape phone); all 45 runtime responses match their source SHA-256 hashes, and the served release receipt plus Vercel Git metadata identify the runtime commit above. The complete source tree was independently checked against all 45 runtime paths, with the canonical image unchanged. Deployed happy-path console errors: zero. Final deployed screenshots were visually inspected on both layouts.
 
 Executed output files: `tests/results-unit-6.2.txt`, `tests/results-foundry.json`, `tests/results-opening-foundry.json`, `tests/results-foundry-regression.json`, `tests/results-foundry-performance.json`. Screenshots of all five scenes in desktop/landscape-phone viewports and four prop-detail views were inspected. Phone portrait (390×844) and foldable landscape (1768×884) receive layout/recovery checks in the retained suite. Multi-touch uses actual CDP simultaneous touch contacts, not serial button clicks. The normal pipeline also explicitly clears GLTFLoader's inherited flat-shading flag so the prepared curved normals reach the shader. A QA-server startup race was corrected in the test harness; no test failure is left unresolved. The audit checks GLB v2 headers/lengths, aligned binary chunks, accessor/view bounds, finite positions, valid triangle indices, expected triangle/byte counts, world bounds, self-contained buffers, and absent external resources/required extensions. [FOUNDRY_01_ASSET_AUDIT.json](FOUNDRY_01_ASSET_AUDIT.json) contains each model's raw hash, dimensions and findings. A rendered contact sheet of all 55 models was visually inspected separately from structural validation.
 
@@ -78,6 +78,7 @@ The added props cost 2–7 sampled calls in P01–P04. P05 falls from 54 to 45 s
 - No new character, skeletal/facial animation, recorded dialogue/music, authored high-resolution PBR textures or LOD chain is included. Existing proxies and synthesized audio remain.
 - The supplied full layouts are retained as editable source references, not substituted for the current game. New ramps/rails need an explicit mesh/surface/grind binding before gameplay use.
 - Device performance, tactile skating/camera quality and owner acceptance of the opening artistic standard remain open. Browser emulation is not physical-device testing.
+- Asynchronous props can appear after the existing scene on a slow connection. Failed new scenery is omitted; original required interactions stay available.
 - Preview access stays protected. A temporary owner access link is delivered in chat; its capability token is never committed.
 
 ## Engineering decisions
@@ -91,7 +92,7 @@ The added props cost 2–7 sampled calls in P01–P04. P05 falls from 54 to 45 s
 
 ## Playable build and recommended testing
 
-See the exact release receipt for the verified protected preview and runtime source commit. Start with P01: inspect the maintenance/bench corner, ollie onto the low pad at the open right side, then test the original rail/bowl and Rin → departure → C00. Continue through the caregiver scene and all three rehab pads. In P04, inspect the right-wall equipment while completing the existing notebook/calibration/practice/record/message gates. P05's local safety controller should stop the detailed drone and change its lens colour. Independent left movement/right jump and touch camera remain a core phone test.
+Verified protected preview: [Kitsune Foundry 01 / 6.2.0](https://tenkoshi-ascendant-playtest-ha2rzunj3-vulpes-ignis.vercel.app/). Deployment `dpl_Eh5XrTenKGjuzh4jezubzq6C51Aj` is READY and identifies runtime `90535fabf407fd7a2cb29a12f5e79e372042a205`. Protection remains enabled for all deployments. The temporary access link is delivered in chat only; request a renewed authorized link after it expires. The exact release receipt records these checks. Start with P01: inspect the maintenance/bench corner, ollie onto the low pad at the open right side, then test the original rail/bowl and Rin → departure → C00. Continue through the caregiver scene and all three rehab pads. In P04, inspect the right-wall equipment while completing the existing notebook/calibration/practice/record/message gates. P05's local safety controller should stop the detailed drone and change its lens colour. Independent left movement/right jump and touch camera remain a core phone test.
 
 ## Next development priorities
 

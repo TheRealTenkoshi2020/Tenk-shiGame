@@ -1,0 +1,2192 @@
+{
+  "designation": "Kitsune Foundry 01 / 6.2.0",
+  "deployment": "https://tenkoshi-ascendant-playtest-ha2rzunj3-vulpes-ignis.vercel.app/",
+  "runtimeCommit": "90535fabf407fd7a2cb29a12f5e79e372042a205",
+  "environment": {
+    "browser": "158.0.8127.0",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "renderer": "Chromium / SwiftShader",
+    "physicalDevice": false
+  },
+  "hashes": [
+    {
+      "file": "assets/foundry-01/catalog.json",
+      "sha256": "e91d2ee35e181fb46cad65f49659213a98265b7b1697fb9bb1fe62098051054d"
+    },
+    {
+      "file": "assets/foundry-01/models/bench.glb",
+      "sha256": "eb4003c65514e50632b750c878728a907397402ec61034b5232a523a6bf14e93"
+    },
+    {
+      "file": "assets/foundry-01/models/bike_rack.glb",
+      "sha256": "59e70224be0ddaed856db9d4e6af9214c37302ed4e11b7793575e0c9015e60d3"
+    },
+    {
+      "file": "assets/foundry-01/models/bollard.glb",
+      "sha256": "a82ea939dd109485ac9942ba2711bc1ff763bde82672278f0260b354c106d04c"
+    },
+    {
+      "file": "assets/foundry-01/models/cable_tray.glb",
+      "sha256": "a5bfdcf830ba208e64ad3d896b66709e210cddf75857e7ffd5f616698d4df6ec"
+    },
+    {
+      "file": "assets/foundry-01/models/ceiling_light.glb",
+      "sha256": "6006655549b42ece24d2ea25012fa82895fbf4d87f2037c4d95ba464f42c4272"
+    },
+    {
+      "file": "assets/foundry-01/models/clinic_bed.glb",
+      "sha256": "772aa9ee4d46f3756b057b6f8abb335dd982fa73b6a65c19d2a68b5dfb34889b"
+    },
+    {
+      "file": "assets/foundry-01/models/crate.glb",
+      "sha256": "24f633f73bf4f0cda510b192de6fe5df0a39dd0494676ff7fefd1c80de04af6e"
+    },
+    {
+      "file": "assets/foundry-01/models/drain_grate.glb",
+      "sha256": "50f0c218314f372f2b0a964a2e6c83fc8d85c637c8e04f8bb6ec3b47b152de8c"
+    },
+    {
+      "file": "assets/foundry-01/models/hydrant.glb",
+      "sha256": "7def0297ddc35af1a35286ba81d70aa228bb9d596dff76fdec1b090bbb6620ab"
+    },
+    {
+      "file": "assets/foundry-01/models/iv_stand.glb",
+      "sha256": "ff12de90bde1caaa0b310dc0962750e489ab71b244ea1812d23d2d70671088a5"
+    },
+    {
+      "file": "assets/foundry-01/models/junction_box.glb",
+      "sha256": "bcdf7f644c040201ec4d16d4acd08df90ab39e6285fa84244b597e6183a7b564"
+    },
+    {
+      "file": "assets/foundry-01/models/manual_pad.glb",
+      "sha256": "b92a8f215eb8c99f5eb3e004fd666a6a204a829a35e21307be6ff0520e752ecb"
+    },
+    {
+      "file": "assets/foundry-01/models/medical_cart.glb",
+      "sha256": "b6fda26c082df53aae1c777c9286d184007558bd1e5be20f00b7ba89c9f82647"
+    },
+    {
+      "file": "assets/foundry-01/models/medical_monitor.glb",
+      "sha256": "ca95d34958e46ce487262c48708f5ab22f0942874b534cc34f7f0cf07fa7c0bd"
+    },
+    {
+      "file": "assets/foundry-01/models/pallet.glb",
+      "sha256": "9ece5c809243d244609bee46dea8f97746094456a5eaf8820752979766afbef6"
+    },
+    {
+      "file": "assets/foundry-01/models/pipe_small.glb",
+      "sha256": "43318151cdc1ca582b9833a064d863027fcc779dc75548b6fc98ca75764541dd"
+    },
+    {
+      "file": "assets/foundry-01/models/power_cabinet.glb",
+      "sha256": "6d7c3b943e7a27a25566d78ce6c37a437fde6e0e410274012077514a9c3ecad1"
+    },
+    {
+      "file": "assets/foundry-01/models/server_rack.glb",
+      "sha256": "6fdf3a7d563384ef475de03fd7d11cb5d2179ce1661a82db91544deec9487a15"
+    },
+    {
+      "file": "assets/foundry-01/models/skateboard.glb",
+      "sha256": "37af3d43fab1be8a3c456f22684aff4d61f9ad6287e7561264134031fd1ec53f"
+    },
+    {
+      "file": "assets/foundry-01/models/street_terminal.glb",
+      "sha256": "ee9d281f9cb63bb224ec8f714fadc2383eec6022bda64378659fc6a7c8ed2cea"
+    },
+    {
+      "file": "assets/foundry-01/models/streetlight.glb",
+      "sha256": "0907312dcb35fb423d0173fe021f5eb7ad10f3d4e3708b0e274bb683e06a8218"
+    },
+    {
+      "file": "assets/foundry-01/models/surveillance_drone.glb",
+      "sha256": "27d4036a21aced6397c6409250a66ce07548d536b0293d58247889b37c44f20b"
+    },
+    {
+      "file": "assets/foundry-01/models/transformer.glb",
+      "sha256": "71b5498234333b34e23fb4b1db5b3e69c289252a5f8ac0d9d17479d7836d2c8e"
+    },
+    {
+      "file": "assets/foundry-01/models/trash_bin.glb",
+      "sha256": "acc41a9568387a2b008282c5cad8653b95bf83647f64633f43c676b48b67f9a3"
+    },
+    {
+      "file": "assets/foundry-01/models/vent_unit.glb",
+      "sha256": "90764d895f6cd717dba8bf89cfb011beb889199a3410c888d4fc3bc77f9e5101"
+    },
+    {
+      "file": "assets/foundry-01/models/wall_window.glb",
+      "sha256": "2b6d2876127b7466ad46016d92bf536d0cdcac100b1cf186ea35c8bd415ed69a"
+    },
+    {
+      "file": "assets/foundry-01/placements.json",
+      "sha256": "937d6d16ff3ab0659e098503676f64e20e6d2263459a2ba302381ded49227d5d"
+    },
+    {
+      "file": "assets/reference/canonical-tenkoshi.jpg",
+      "sha256": "1c6a5d50a6038a9e1d9d4970bd0091e9da9cdb41800590292453841da936f5da"
+    },
+    {
+      "file": "assets/registry.json",
+      "sha256": "4f49a2e0b2a43a547bc8dd60a61f2d7b9660361cb398a34093ef0f05bfe0b577"
+    },
+    {
+      "file": "assets/synapse-states.json",
+      "sha256": "bca5c799311ac3ec5c264e796a4b7056241fa5b74bd0c533b409d9395e772ae8"
+    },
+    {
+      "file": "index.html",
+      "sha256": "7a8c98a65c8100851af46c8d5096146ee0878fee4ca3beecd03d1ccf0db95314"
+    },
+    {
+      "file": "src/foundry-environment.js",
+      "sha256": "74c0fca9e7c67080d2bba84cb9ef5e353448a85f51f1acd1ea44e833e7bd7bfd"
+    },
+    {
+      "file": "src/opening-atmosphere.js",
+      "sha256": "3cd621cf83c1f535d242b17aa67b171cf963d3c1811869dec606566cb51e1964"
+    },
+    {
+      "file": "src/opening-style.js",
+      "sha256": "99c3973408d5cbd3a1084a6bffd2d95f92de271c139ec0d27b165d3e68e36608"
+    },
+    {
+      "file": "src/rebirth-assets.js",
+      "sha256": "746a4c4580bffdf3821996a2c4a5212f9003b8f299717f68b589774464749546"
+    },
+    {
+      "file": "src/rebirth-audio.js",
+      "sha256": "25dfd3e29b11292e7fe9e3ecf79b600baface53097e07ce15ca5fd88f68df1f1"
+    },
+    {
+      "file": "src/rebirth-cinematic.js",
+      "sha256": "46b1c7c36bb32011aa6540a4b621e7f16a2d457eed54877026826ce4bccd0261"
+    },
+    {
+      "file": "src/rebirth-core.js",
+      "sha256": "4b9bb5fc4ea9ae94531bde2b263577f6fcd8eb75dec4eb5e58d54fded192876b"
+    },
+    {
+      "file": "src/rebirth-world.js",
+      "sha256": "6f19859b5d903bb4bad4330a4b21ad86f7b5e0c57bf3afa1fbfe02821cbfb8ea"
+    },
+    {
+      "file": "src/rebirth.css",
+      "sha256": "11f5394c78ec8f87dabd2591c885452da56fff2bfc3486f737f8dda8519ea554"
+    },
+    {
+      "file": "vendor/BufferGeometryUtils-r128.js",
+      "sha256": "4e74c34e958820047e3acc5fde3956f6e0fb4cd548c590228554ef86a806a269"
+    },
+    {
+      "file": "vendor/GLTFLoader-r128.js",
+      "sha256": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6"
+    },
+    {
+      "file": "vendor/THREE-LICENSE.txt",
+      "sha256": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
+    },
+    {
+      "file": "vendor/three-r128.min.js",
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    }
+  ],
+  "scenes": [
+    {
+      "viewport": "desktop",
+      "build": "Ascendant VI — Kitsune Foundry 01 / 6.2",
+      "simTime": 716.6666666666664,
+      "chapter": "P01",
+      "era": "HUMAN",
+      "onBoard": true,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        -6,
+        0,
+        10
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          -4.507256084112727,
+          3.3843173897012124,
+          15.846058918758905
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "foundry": {
+        "chapter": "P01",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "park-rack--13.2",
+            "asset": "bike_rack",
+            "position": [
+              -13.2,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-rack--11.9",
+            "asset": "bike_rack",
+            "position": [
+              -11.9,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-bench",
+            "asset": "bench",
+            "position": [
+              -16,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-spare-board",
+            "asset": "skateboard",
+            "position": [
+              -16,
+              0.515,
+              -10.1
+            ],
+            "collision": "none",
+            "host": null
+          },
+          {
+            "id": "park-vent",
+            "asset": "vent_unit",
+            "position": [
+              -24,
+              0,
+              -12.35
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-cabinet",
+            "asset": "power_cabinet",
+            "position": [
+              -21.4,
+              0,
+              -12.55
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-pallet",
+            "asset": "pallet",
+            "position": [
+              -18.6,
+              0,
+              -11.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-crate",
+            "asset": "crate",
+            "position": [
+              -18.6,
+              0.195,
+              -11.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-practice-pad",
+            "asset": "manual_pad",
+            "position": [
+              7,
+              0,
+              10
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-drain",
+            "asset": "drain_grate",
+            "position": [
+              9.7,
+              -0.035,
+              5
+            ],
+            "collision": "none",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 8,
+        "triangles": 1856,
+        "cachedAssets": 9,
+        "networkRequests": 9,
+        "receivedBytes": 47880,
+        "signals": {}
+      },
+      "art": {
+        "style": "Last light",
+        "features": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "render": {
+        "calls": 94,
+        "triangles": 42016,
+        "geometries": 118,
+        "textures": 14,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 168.221875,
+        "p95FrameMs": 1366.6000000000004,
+        "staticMeshesBefore": 82,
+        "hiddenIntoBatches": 27,
+        "batches": 3,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "desktop",
+      "build": "Ascendant VI — Kitsune Foundry 01 / 6.2",
+      "simTime": 2450,
+      "chapter": "P02",
+      "era": "DAMAGED_HUMAN",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        3.2
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          2.1372296917304863,
+          2.7369395954312186,
+          4.785851054911147
+        ],
+        "yaw": 0.42,
+        "fraction": 0.8627643423209495,
+        "distance": 5.521691790854077
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "foundry": {
+        "chapter": "P02",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "ward-cart",
+            "asset": "medical_cart",
+            "position": [
+              2.55,
+              0,
+              1.4
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "ward-light--1.9",
+            "asset": "ceiling_light",
+            "position": [
+              -1.9,
+              3.5,
+              -0.5
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "ward-light-1.9",
+            "asset": "ceiling_light",
+            "position": [
+              1.9,
+              3.5,
+              -0.5
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 6,
+        "triangles": 452,
+        "cachedAssets": 11,
+        "networkRequests": 11,
+        "receivedBytes": 60040,
+        "signals": {}
+      },
+      "art": {
+        "style": "The bedside",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "render": {
+        "calls": 69,
+        "triangles": 24866,
+        "geometries": 93,
+        "textures": 18,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 309.3101694915254,
+        "p95FrameMs": 1366.6000000000004,
+        "staticMeshesBefore": 107,
+        "hiddenIntoBatches": 83,
+        "batches": 9,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "desktop",
+      "build": "Ascendant VI — Kitsune Foundry 01 / 6.2",
+      "simTime": 3183.3333333333267,
+      "chapter": "P03",
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        6
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          1.0946142984082032,
+          3.141329322632573,
+          12.015371387626082
+        ],
+        "yaw": 0.18,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "foundry": {
+        "chapter": "P03",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "therapy-assessment-bed",
+            "asset": "clinic_bed",
+            "position": [
+              -8,
+              0,
+              -6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-monitor",
+            "asset": "medical_monitor",
+            "position": [
+              -9.05,
+              0,
+              -6.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-iv",
+            "asset": "iv_stand",
+            "position": [
+              -7,
+              0,
+              -6.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-cart",
+            "asset": "medical_cart",
+            "position": [
+              -9,
+              0,
+              -4.5
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-rest-bench",
+            "asset": "bench",
+            "position": [
+              -7,
+              0,
+              8
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-vent",
+            "asset": "vent_unit",
+            "position": [
+              -11,
+              2.75,
+              -10.7
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 8,
+        "triangles": 1552,
+        "cachedAssets": 14,
+        "networkRequests": 14,
+        "receivedBytes": 85884,
+        "signals": {}
+      },
+      "art": {
+        "style": "The first steps",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "render": {
+        "calls": 72,
+        "triangles": 29546,
+        "geometries": 85,
+        "textures": 18,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 365.36923076923074,
+        "p95FrameMs": 1166.5999999999985,
+        "staticMeshesBefore": 153,
+        "hiddenIntoBatches": 134,
+        "batches": 16,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "desktop",
+      "build": "Ascendant VI — Kitsune Foundry 01 / 6.2",
+      "simTime": 5200.0000000000055,
+      "chapter": "P04",
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        9
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          0.6629166059109545,
+          2.2821881885632895,
+          12.270270286557139
+        ],
+        "yaw": 0.2,
+        "fraction": 0.545747467779207,
+        "distance": 3.4927837937869253
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "foundry": {
+        "chapter": "P04",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "workshop-rack-8.7",
+            "asset": "server_rack",
+            "position": [
+              11.15,
+              0,
+              -2.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "workshop-rack-9.65",
+            "asset": "server_rack",
+            "position": [
+              11.15,
+              0,
+              -1.65
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "workshop-cable-tray",
+            "asset": "cable_tray",
+            "position": [
+              11,
+              3.6,
+              -1.9
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-service-pipe",
+            "asset": "pipe_small",
+            "position": [
+              10.75,
+              3.3,
+              -1.9
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-vent",
+            "asset": "vent_unit",
+            "position": [
+              11.25,
+              2.8,
+              -4.2
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-junction",
+            "asset": "junction_box",
+            "position": [
+              11.45,
+              1.9,
+              0.2
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 5,
+        "triangles": 1300,
+        "cachedAssets": 18,
+        "networkRequests": 18,
+        "receivedBytes": 110240,
+        "signals": {}
+      },
+      "art": {
+        "style": "A room kept awake",
+        "features": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "render": {
+        "calls": 70,
+        "triangles": 31326,
+        "geometries": 82,
+        "textures": 25,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 344.38559999999995,
+        "p95FrameMs": 1149.9000000000015,
+        "staticMeshesBefore": 257,
+        "hiddenIntoBatches": 223,
+        "batches": 16,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "desktop",
+      "build": "Ascendant VI — Kitsune Foundry 01 / 6.2",
+      "simTime": 5200.0000000000055,
+      "chapter": "P05",
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        -5,
+        0,
+        8
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          -3.7853052097364004,
+          3.141329322632573,
+          13.992277526938874
+        ],
+        "yaw": 0.2,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "foundry": {
+        "chapter": "P05",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "street-light--8.7",
+            "asset": "streetlight",
+            "position": [
+              -8.7,
+              0,
+              -1.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-light-9.5",
+            "asset": "streetlight",
+            "position": [
+              9.5,
+              0,
+              1.5
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-vent",
+            "asset": "vent_unit",
+            "position": [
+              -9.6,
+              0,
+              -3.5
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-cabinet",
+            "asset": "power_cabinet",
+            "position": [
+              9.6,
+              0,
+              -4.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-transformer",
+            "asset": "transformer",
+            "position": [
+              -9.5,
+              0,
+              -8
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-hydrant",
+            "asset": "hydrant",
+            "position": [
+              -8.6,
+              0,
+              1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-bin",
+            "asset": "trash_bin",
+            "position": [
+              9.3,
+              0,
+              7.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard--2.25--5.7",
+            "asset": "bollard",
+            "position": [
+              -2.25,
+              0,
+              -5.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard-2.25--5.7",
+            "asset": "bollard",
+            "position": [
+              2.25,
+              0,
+              -5.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard--2.25--8.7",
+            "asset": "bollard",
+            "position": [
+              -2.25,
+              0,
+              -8.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard-2.25--8.7",
+            "asset": "bollard",
+            "position": [
+              2.25,
+              0,
+              -8.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-safety-controller",
+            "asset": "street_terminal",
+            "position": [
+              7,
+              0,
+              4
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-drone",
+            "asset": "surveillance_drone",
+            "position": [
+              0,
+              -0.15,
+              0
+            ],
+            "collision": "none",
+            "host": "service-drone"
+          },
+          {
+            "id": "street-apartment-window",
+            "asset": "wall_window",
+            "position": [
+              -8,
+              0,
+              7.15
+            ],
+            "collision": "solid",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 9,
+        "triangles": 3128,
+        "cachedAssets": 26,
+        "networkRequests": 26,
+        "receivedBytes": 173408,
+        "signals": {
+          "service-drone": 11958379
+        }
+      },
+      "art": null,
+      "render": {
+        "calls": 45,
+        "triangles": 12092,
+        "geometries": 57,
+        "textures": 13,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 327.29870967741937,
+        "p95FrameMs": 1099.8999999999978,
+        "staticMeshesBefore": 45,
+        "hiddenIntoBatches": 32,
+        "batches": 2
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "build": "Ascendant VI — Kitsune Foundry 01 / 6.2",
+      "simTime": 600,
+      "chapter": "P01",
+      "era": "HUMAN",
+      "onBoard": true,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        -6,
+        0,
+        10
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          -4.507256084112727,
+          3.3843173897012124,
+          15.846058918758905
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "foundry": {
+        "chapter": "P01",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "park-rack--13.2",
+            "asset": "bike_rack",
+            "position": [
+              -13.2,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-rack--11.9",
+            "asset": "bike_rack",
+            "position": [
+              -11.9,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-bench",
+            "asset": "bench",
+            "position": [
+              -16,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-spare-board",
+            "asset": "skateboard",
+            "position": [
+              -16,
+              0.515,
+              -10.1
+            ],
+            "collision": "none",
+            "host": null
+          },
+          {
+            "id": "park-vent",
+            "asset": "vent_unit",
+            "position": [
+              -24,
+              0,
+              -12.35
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-cabinet",
+            "asset": "power_cabinet",
+            "position": [
+              -21.4,
+              0,
+              -12.55
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-pallet",
+            "asset": "pallet",
+            "position": [
+              -18.6,
+              0,
+              -11.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-crate",
+            "asset": "crate",
+            "position": [
+              -18.6,
+              0.195,
+              -11.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-practice-pad",
+            "asset": "manual_pad",
+            "position": [
+              7,
+              0,
+              10
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-drain",
+            "asset": "drain_grate",
+            "position": [
+              9.7,
+              -0.035,
+              5
+            ],
+            "collision": "none",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 8,
+        "triangles": 1856,
+        "cachedAssets": 9,
+        "networkRequests": 9,
+        "receivedBytes": 47880,
+        "signals": {}
+      },
+      "art": {
+        "style": "Last light",
+        "features": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "render": {
+        "calls": 100,
+        "triangles": 42402,
+        "geometries": 121,
+        "textures": 15,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 86.82333333333955,
+        "p95FrameMs": 533.1999999999998,
+        "staticMeshesBefore": 82,
+        "hiddenIntoBatches": 27,
+        "batches": 3,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "build": "Ascendant VI — Kitsune Foundry 01 / 6.2",
+      "simTime": 2150.0000000000027,
+      "chapter": "P02",
+      "era": "DAMAGED_HUMAN",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        3.2
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          2.1372296917304863,
+          2.7369395954312186,
+          4.785851054911147
+        ],
+        "yaw": 0.42,
+        "fraction": 0.8627643423209495,
+        "distance": 5.521691790854077
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "foundry": {
+        "chapter": "P02",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "ward-cart",
+            "asset": "medical_cart",
+            "position": [
+              2.55,
+              0,
+              1.4
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "ward-light--1.9",
+            "asset": "ceiling_light",
+            "position": [
+              -1.9,
+              3.5,
+              -0.5
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "ward-light-1.9",
+            "asset": "ceiling_light",
+            "position": [
+              1.9,
+              3.5,
+              -0.5
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 6,
+        "triangles": 452,
+        "cachedAssets": 11,
+        "networkRequests": 11,
+        "receivedBytes": 60040,
+        "signals": {}
+      },
+      "art": {
+        "style": "The bedside",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "render": {
+        "calls": 69,
+        "triangles": 24866,
+        "geometries": 93,
+        "textures": 18,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 151.46333333333644,
+        "p95FrameMs": 733.3999999999996,
+        "staticMeshesBefore": 107,
+        "hiddenIntoBatches": 83,
+        "batches": 9,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "build": "Ascendant VI — Kitsune Foundry 01 / 6.2",
+      "simTime": 2916.6666666666624,
+      "chapter": "P03",
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        6
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          1.0946142984082032,
+          3.141329322632573,
+          12.015371387626082
+        ],
+        "yaw": 0.18,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "foundry": {
+        "chapter": "P03",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "therapy-assessment-bed",
+            "asset": "clinic_bed",
+            "position": [
+              -8,
+              0,
+              -6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-monitor",
+            "asset": "medical_monitor",
+            "position": [
+              -9.05,
+              0,
+              -6.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-iv",
+            "asset": "iv_stand",
+            "position": [
+              -7,
+              0,
+              -6.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-cart",
+            "asset": "medical_cart",
+            "position": [
+              -9,
+              0,
+              -4.5
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-rest-bench",
+            "asset": "bench",
+            "position": [
+              -7,
+              0,
+              8
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-vent",
+            "asset": "vent_unit",
+            "position": [
+              -11,
+              2.75,
+              -10.7
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 8,
+        "triangles": 1552,
+        "cachedAssets": 14,
+        "networkRequests": 14,
+        "receivedBytes": 85884,
+        "signals": {}
+      },
+      "art": {
+        "style": "The first steps",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "render": {
+        "calls": 74,
+        "triangles": 29774,
+        "geometries": 85,
+        "textures": 19,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 159.6936842105283,
+        "p95FrameMs": 583.3000000000011,
+        "staticMeshesBefore": 153,
+        "hiddenIntoBatches": 134,
+        "batches": 16,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "build": "Ascendant VI — Kitsune Foundry 01 / 6.2",
+      "simTime": 4683.333333333329,
+      "chapter": "P04",
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        9
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          0.6629166059109545,
+          2.2821881885632895,
+          12.270270286557139
+        ],
+        "yaw": 0.2,
+        "fraction": 0.545747467779207,
+        "distance": 3.4927837937869253
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "foundry": {
+        "chapter": "P04",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "workshop-rack-8.7",
+            "asset": "server_rack",
+            "position": [
+              11.15,
+              0,
+              -2.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "workshop-rack-9.65",
+            "asset": "server_rack",
+            "position": [
+              11.15,
+              0,
+              -1.65
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "workshop-cable-tray",
+            "asset": "cable_tray",
+            "position": [
+              11,
+              3.6,
+              -1.9
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-service-pipe",
+            "asset": "pipe_small",
+            "position": [
+              10.75,
+              3.3,
+              -1.9
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-vent",
+            "asset": "vent_unit",
+            "position": [
+              11.25,
+              2.8,
+              -4.2
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-junction",
+            "asset": "junction_box",
+            "position": [
+              11.45,
+              1.9,
+              0.2
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 5,
+        "triangles": 1300,
+        "cachedAssets": 18,
+        "networkRequests": 18,
+        "receivedBytes": 110240,
+        "signals": {}
+      },
+      "art": {
+        "style": "A room kept awake",
+        "features": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "render": {
+        "calls": 74,
+        "triangles": 32240,
+        "geometries": 84,
+        "textures": 26,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 159.13307692307833,
+        "p95FrameMs": 566.6999999999989,
+        "staticMeshesBefore": 257,
+        "hiddenIntoBatches": 223,
+        "batches": 16,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "build": "Ascendant VI — Kitsune Foundry 01 / 6.2",
+      "simTime": 4683.333333333329,
+      "chapter": "P05",
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        -5,
+        0,
+        8
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          -3.7853052097364004,
+          3.141329322632573,
+          13.992277526938874
+        ],
+        "yaw": 0.2,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "foundry": {
+        "chapter": "P05",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "street-light--8.7",
+            "asset": "streetlight",
+            "position": [
+              -8.7,
+              0,
+              -1.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-light-9.5",
+            "asset": "streetlight",
+            "position": [
+              9.5,
+              0,
+              1.5
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-vent",
+            "asset": "vent_unit",
+            "position": [
+              -9.6,
+              0,
+              -3.5
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-cabinet",
+            "asset": "power_cabinet",
+            "position": [
+              9.6,
+              0,
+              -4.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-transformer",
+            "asset": "transformer",
+            "position": [
+              -9.5,
+              0,
+              -8
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-hydrant",
+            "asset": "hydrant",
+            "position": [
+              -8.6,
+              0,
+              1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-bin",
+            "asset": "trash_bin",
+            "position": [
+              9.3,
+              0,
+              7.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard--2.25--5.7",
+            "asset": "bollard",
+            "position": [
+              -2.25,
+              0,
+              -5.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard-2.25--5.7",
+            "asset": "bollard",
+            "position": [
+              2.25,
+              0,
+              -5.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard--2.25--8.7",
+            "asset": "bollard",
+            "position": [
+              -2.25,
+              0,
+              -8.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard-2.25--8.7",
+            "asset": "bollard",
+            "position": [
+              2.25,
+              0,
+              -8.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-safety-controller",
+            "asset": "street_terminal",
+            "position": [
+              7,
+              0,
+              4
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-drone",
+            "asset": "surveillance_drone",
+            "position": [
+              0,
+              -0.15,
+              0
+            ],
+            "collision": "none",
+            "host": "service-drone"
+          },
+          {
+            "id": "street-apartment-window",
+            "asset": "wall_window",
+            "position": [
+              -8,
+              0,
+              7.15
+            ],
+            "collision": "solid",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 9,
+        "triangles": 3128,
+        "cachedAssets": 26,
+        "networkRequests": 26,
+        "receivedBytes": 173408,
+        "signals": {
+          "service-drone": 11958379
+        }
+      },
+      "art": null,
+      "render": {
+        "calls": 49,
+        "triangles": 12732,
+        "geometries": 59,
+        "textures": 13,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 155.8818181818193,
+        "p95FrameMs": 533.1999999999998,
+        "staticMeshesBefore": 45,
+        "hiddenIntoBatches": 32,
+        "batches": 2
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    }
+  ],
+  "errors": [],
+  "receipt": {
+    "designation": "Ascendant VI — Kitsune Foundry 01",
+    "version": "6.2.0",
+    "repository": "TheRealTenkoshi2020/Tenk-shiGame",
+    "branch": "feature/kitsune-foundry-01",
+    "runtimeCommit": "90535fabf407fd7a2cb29a12f5e79e372042a205",
+    "parentCommit": "051c42cb3186b6c7eb090328fb087bd6708f5bfd",
+    "sourcePackageSHA256": "af33a4e20e19df9f6d6a0d87fab2db8ce225891eed36db65d569135f560f9a40",
+    "selectedModels": 26,
+    "placements": 39,
+    "budget": {
+      "spentUSD": 0,
+      "remainingUSD": 25
+    }
+  },
+  "pass": true
+}

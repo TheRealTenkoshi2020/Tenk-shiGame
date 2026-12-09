@@ -4,8 +4,8 @@
   "repository": "TheRealTenkoshi2020/Tenk-shiGame",
   "branch": "feature/kitsune-foundry-01",
   "parentCommit": "051c42cb3186b6c7eb090328fb087bd6708f5bfd",
-  "runtimeCommit": null,
-  "status": "Local verification complete; deployment receipt pending",
+  "runtimeCommit": "90535fabf407fd7a2cb29a12f5e79e372042a205",
+  "status": "Verified protected playable preview; integrated working art",
   "assets": {
     "auditedModels": 55,
     "auditedLayouts": 3,
@@ -20,7 +20,14 @@
     "openingRegression": 12,
     "retainedRegression": 22,
     "consoleErrors": [],
-    "physicalAndroid": false
+    "physicalAndroid": false,
+    "deployedBrowser": {
+      "browser": "158.0.8127.0",
+      "sceneViews": 10,
+      "hashesVerified": 45,
+      "consoleErrors": [],
+      "physicalDevice": false
+    }
   },
   "budget": {
     "spentUSD": 0,
@@ -31,5 +38,22 @@
     "Main, prior branches and production preserved",
     "Documentation-only follow-up records source and preview identity without self-referential commit hashes",
     "Preview protection remains enabled; temporary owner access tokens are never committed"
-  ]
+  ],
+  "deployment": {
+    "id": "dpl_Eh5XrTenKGjuzh4jezubzq6C51Aj",
+    "url": "https://tenkoshi-ascendant-playtest-ha2rzunj3-vulpes-ignis.vercel.app/",
+    "state": "READY",
+    "target": "preview",
+    "protected": true,
+    "sourceMetadataVerified": true,
+    "runtimeFilesSHA256Verified": 45,
+    "sceneViewsVerified": 10,
+    "temporaryOwnerAccess": "Authorized temporary share link delivered in chat; token not committed"
+  },
+  "records": {
+    "report": "FOUNDRY_01_INTEGRATION.md",
+    "audit": "FOUNDRY_01_ASSET_AUDIT.json",
+    "deployedTest": "../tests/results-foundry-deployment.json",
+    "performance": "../tests/results-foundry-performance.json"
+  }
 }
