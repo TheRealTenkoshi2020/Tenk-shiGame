@@ -1,0 +1,35 @@
+{
+  "designation": "Ascendant VI \u2014 Kitsune Foundry 01",
+  "version": "6.2.0",
+  "repository": "TheRealTenkoshi2020/Tenk-shiGame",
+  "branch": "feature/kitsune-foundry-01",
+  "parentCommit": "051c42cb3186b6c7eb090328fb087bd6708f5bfd",
+  "runtimeCommit": null,
+  "status": "Local verification complete; deployment receipt pending",
+  "assets": {
+    "auditedModels": 55,
+    "auditedLayouts": 3,
+    "integratedModels": 26,
+    "placements": 39,
+    "modelBytes": 173408,
+    "packageSHA256": "af33a4e20e19df9f6d6a0d87fab2db8ce225891eed36db65d569135f560f9a40"
+  },
+  "qa": {
+    "logicPackaging": 31,
+    "foundryBrowser": 16,
+    "openingRegression": 12,
+    "retainedRegression": 22,
+    "consoleErrors": [],
+    "physicalAndroid": false
+  },
+  "budget": {
+    "spentUSD": 0,
+    "remainingUSD": 25
+  },
+  "report": "FOUNDRY_01_INTEGRATION.md",
+  "notes": [
+    "Main, prior branches and production preserved",
+    "Documentation-only follow-up records source and preview identity without self-referential commit hashes",
+    "Preview protection remains enabled; temporary owner access tokens are never committed"
+  ]
+}

@@ -7,7 +7,7 @@ const shotRoot=process.env.SCREENSHOT_ROOT||'/workspace/screenshots';fs.mkdirSyn
 require('./make-fixture.cjs');
 let server;
 async function run(){
-  if(!process.env.TEST_URL)server=spawn(process.execPath,[path.join(root,'scripts/serve.cjs'),destination,'8080'],{stdio:'ignore'});
+  if(!process.env.TEST_URL){server=spawn(process.execPath,[path.join(root,'scripts/serve.cjs'),destination,'8080'],{stdio:['ignore','pipe','pipe']});await new Promise((resolve,reject)=>{let errors='';server.stderr.on('data',d=>errors+=d);server.stdout.on('data',d=>{if(d.toString().includes('server ready'))resolve();});server.once('error',reject);server.once('exit',code=>reject(Error('QA server exited '+code+' '+errors)));});}
   let executablePath=process.env.CHROMIUM_EXECUTABLE,args=['--no-sandbox','--enable-unsafe-swiftshader'];
   if(!executablePath){const vendor=require('@sparticuz/chromium').default;executablePath=await vendor.executablePath();args=[...vendor.args,'--enable-unsafe-swiftshader'];}
   const browser=await chromium.launch({executablePath,args,headless:true});

@@ -1,0 +1,1857 @@
+{
+  "schemaVersion": 1,
+  "pack": "Kitsune Foundry 01",
+  "packageSHA256": "af33a4e20e19df9f6d6a0d87fab2db8ce225891eed36db65d569135f560f9a40",
+  "sourceArchive": "source-assets/kitsune-foundry-01/Kitsune_Foundry_01_Zero_Cost.zip",
+  "assets": [
+    {
+      "id": "wall_solid",
+      "category": "architecture",
+      "file": "models/wall_solid.glb",
+      "triangles": 60,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.19
+        ],
+        [
+          2.0,
+          3.0,
+          0.22
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "darkconcrete",
+        "steel"
+      ],
+      "collision_hint": "box",
+      "bytes": 3348,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "3715b0bb5bf3922c9dd1a72ff119c20b7ddef07fff5c3f7ee1521d2149f485af",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "wall_ribbed",
+      "category": "architecture",
+      "file": "models/wall_ribbed.glb",
+      "triangles": 144,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.19
+        ],
+        [
+          2.0,
+          3.0,
+          0.235
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "darkconcrete",
+        "steel"
+      ],
+      "collision_hint": "box",
+      "bytes": 5292,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "21d36820f62264e9911095a227d9a8cdc94b93d2b1643075ae13228d6de5e793",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "wall_window",
+      "category": "architecture",
+      "file": "models/wall_window.glb",
+      "triangles": 120,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.19
+        ],
+        [
+          2.0,
+          3.0,
+          0.2875
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "darkconcrete",
+        "steel",
+        "black",
+        "glass",
+        "trim"
+      ],
+      "collision_hint": "box",
+      "bytes": 5648,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "2b6d2876127b7466ad46016d92bf536d0cdcac100b1cf186ea35c8bd415ed69a",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P05"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "wall_service",
+      "category": "architecture",
+      "file": "models/wall_service.glb",
+      "triangles": 108,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.19
+        ],
+        [
+          2.0,
+          3.0,
+          0.3
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "darkconcrete",
+        "steel",
+        "black",
+        "trim",
+        "amber",
+        "blue"
+      ],
+      "collision_hint": "box",
+      "bytes": 6264,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "7cc1acfc99514e2a33bc5cb262ffdf560a3922606b3e36d17f2a486d9d8a9174",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "wall_vent",
+      "category": "architecture",
+      "file": "models/wall_vent.glb",
+      "triangles": 180,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.19
+        ],
+        [
+          2.0,
+          3.0,
+          0.32
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "darkconcrete",
+        "steel",
+        "black",
+        "trim"
+      ],
+      "collision_hint": "box",
+      "bytes": 6916,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "06d3562a19b51e7ae3fe88250a90ce124b3e982a7e7031e504a12f65a61676d1",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "portal_open",
+      "category": "architecture",
+      "file": "models/portal_open.glb",
+      "triangles": 48,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.2
+        ],
+        [
+          2.0,
+          3.0,
+          0.265
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "steel",
+        "amber"
+      ],
+      "collision_hint": "compound",
+      "bytes": 3196,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "2f8f738b64917301176f6f7cd389b500bdb1e0659b634eea0cdd95a935dafebf",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "floor_concrete",
+      "category": "architecture",
+      "file": "models/floor_concrete.glb",
+      "triangles": 48,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.24,
+          -2.0
+        ],
+        [
+          2.0,
+          0.004,
+          2.0
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "darkconcrete"
+      ],
+      "collision_hint": "box",
+      "bytes": 2660,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "b2407220dd76bd12ea3331bcded00b51c0c0c15bc79ec5e6f1c615f78c0a386a",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "floor_metal",
+      "category": "architecture",
+      "file": "models/floor_metal.glb",
+      "triangles": 48,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.24,
+          -2.0
+        ],
+        [
+          2.0,
+          0.011,
+          2.0
+        ]
+      ],
+      "materials": [
+        "steel",
+        "black"
+      ],
+      "collision_hint": "box",
+      "bytes": 2660,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "a00d21fbb5443c65777d72b8981c7bc8f8aa9adf38935463fee88ffdbfa25015",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "floor_road",
+      "category": "architecture",
+      "file": "models/floor_road.glb",
+      "triangles": 36,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.24,
+          -2.0
+        ],
+        [
+          2.0,
+          0.005,
+          2.0
+        ]
+      ],
+      "materials": [
+        "asphalt",
+        "paint"
+      ],
+      "collision_hint": "box",
+      "bytes": 2396,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "541599b4c396e41c565a9fb8d417daa57a13e0157bfe8030e857c6ad8c07dbc0",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "column",
+      "category": "architecture",
+      "file": "models/column.glb",
+      "triangles": 60,
+      "bounds_m": [
+        [
+          -0.36,
+          -0.0,
+          -0.36
+        ],
+        [
+          0.36,
+          3.0,
+          0.36
+        ]
+      ],
+      "materials": [
+        "steel",
+        "darkconcrete",
+        "trim",
+        "black"
+      ],
+      "collision_hint": "box",
+      "bytes": 3908,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "37174f495ca4678146b5cd26bf3baec2cc7ff7fac81b271f6f13b4a2d5e1726c",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "girder",
+      "category": "architecture",
+      "file": "models/girder.glb",
+      "triangles": 36,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.27,
+          -0.19
+        ],
+        [
+          2.0,
+          0.27,
+          0.19
+        ]
+      ],
+      "materials": [
+        "steel",
+        "trim"
+      ],
+      "collision_hint": "box",
+      "bytes": 2408,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "6df767f3704c0ed80de94cd6181a87245b01dd7bd1bad37e9fe8a07bc32c9e00",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "parapet",
+      "category": "architecture",
+      "file": "models/parapet.glb",
+      "triangles": 24,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.23
+        ],
+        [
+          2.0,
+          0.93,
+          0.23
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "steel"
+      ],
+      "collision_hint": "box",
+      "bytes": 1924,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "2a0e5da6f16fadc2c9b161d7d29b8863b81c3ce73346e401190784e0a00ca975",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "fence",
+      "category": "architecture",
+      "file": "models/fence.glb",
+      "triangles": 264,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.05
+        ],
+        [
+          2.0,
+          1.8,
+          0.05
+        ]
+      ],
+      "materials": [
+        "steel",
+        "trim",
+        "black"
+      ],
+      "collision_hint": "box",
+      "bytes": 7708,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "6f01016bcf7008f70922a17a9750b8cfb2257e975eb394ef078a8b15ceb7f5b8",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "pipe_small",
+      "category": "utility",
+      "file": "models/pipe_small.glb",
+      "triangles": 256,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.03,
+          -0.15
+        ],
+        [
+          2.0,
+          0.27,
+          0.15
+        ]
+      ],
+      "materials": [
+        "steel",
+        "trim"
+      ],
+      "collision_hint": "compound",
+      "bytes": 6428,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "43318151cdc1ca582b9833a064d863027fcc779dc75548b6fc98ca75764541dd",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P04"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "pipe_large",
+      "category": "utility",
+      "file": "models/pipe_large.glb",
+      "triangles": 256,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.07,
+          -0.35
+        ],
+        [
+          2.0,
+          0.63,
+          0.35
+        ]
+      ],
+      "materials": [
+        "steel",
+        "trim"
+      ],
+      "collision_hint": "compound",
+      "bytes": 6420,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "4f44e76c5344d22486bbc3a014739ebc685a668d74e9e0e0bbd39cae0aa06d93",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "pipe_elbow",
+      "category": "utility",
+      "file": "models/pipe_elbow.glb",
+      "triangles": 1456,
+      "bounds_m": [
+        [
+          -0.0234,
+          0.01,
+          -1.3796
+        ],
+        [
+          1.3796,
+          0.37,
+          0.0234
+        ]
+      ],
+      "materials": [
+        "steel"
+      ],
+      "collision_hint": "compound",
+      "bytes": 27752,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "e762f27cc782277688a065b8dc2cfb70d8ec42c79f8c850585ac78338238c598",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "junction_box",
+      "category": "utility",
+      "file": "models/junction_box.glb",
+      "triangles": 48,
+      "bounds_m": [
+        [
+          -0.325,
+          -0.0,
+          -0.18
+        ],
+        [
+          0.325,
+          0.6,
+          0.305
+        ]
+      ],
+      "materials": [
+        "steel",
+        "black",
+        "trim",
+        "amber"
+      ],
+      "collision_hint": "box",
+      "bytes": 3460,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "bcdf7f644c040201ec4d16d4acd08df90ab39e6285fa84244b597e6183a7b564",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P04"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "vent_unit",
+      "category": "utility",
+      "file": "models/vent_unit.glb",
+      "triangles": 120,
+      "bounds_m": [
+        [
+          -0.725,
+          -0.0,
+          -0.425
+        ],
+        [
+          0.725,
+          0.9,
+          0.56
+        ]
+      ],
+      "materials": [
+        "steel",
+        "black",
+        "trim"
+      ],
+      "collision_hint": "box",
+      "bytes": 4604,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "90764d895f6cd717dba8bf89cfb011beb889199a3410c888d4fc3bc77f9e5101",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P01",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "power_cabinet",
+      "category": "utility",
+      "file": "models/power_cabinet.glb",
+      "triangles": 60,
+      "bounds_m": [
+        [
+          -0.55,
+          -0.0,
+          -0.325
+        ],
+        [
+          0.55,
+          2.0,
+          0.465
+        ]
+      ],
+      "materials": [
+        "steel",
+        "black",
+        "trim",
+        "green"
+      ],
+      "collision_hint": "box",
+      "bytes": 3928,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "6d7c3b943e7a27a25566d78ce6c37a437fde6e0e410274012077514a9c3ecad1",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P01",
+        "P05"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "transformer",
+      "category": "utility",
+      "file": "models/transformer.glb",
+      "triangles": 852,
+      "bounds_m": [
+        [
+          -0.65,
+          0.05,
+          -0.5
+        ],
+        [
+          0.65,
+          1.605,
+          0.5
+        ]
+      ],
+      "materials": [
+        "darkconcrete",
+        "steel",
+        "black",
+        "trim"
+      ],
+      "collision_hint": "box",
+      "bytes": 19120,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "71b5498234333b34e23fb4b1db5b3e69c289252a5f8ac0d9d17479d7836d2c8e",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P05"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "coolant_pump",
+      "category": "utility",
+      "file": "models/coolant_pump.glb",
+      "triangles": 220,
+      "bounds_m": [
+        [
+          -0.75,
+          -0.0,
+          -0.4
+        ],
+        [
+          0.75,
+          1.25,
+          0.4
+        ]
+      ],
+      "materials": [
+        "black",
+        "blue",
+        "trim",
+        "steel"
+      ],
+      "collision_hint": "box",
+      "bytes": 6280,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "cb7ead1c7c0de5eeed4ceebecad222a742934651b482577b8ee5947933b04fda",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "cable_tray",
+      "category": "utility",
+      "file": "models/cable_tray.glb",
+      "triangles": 276,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.005,
+          -0.265
+        ],
+        [
+          2.0,
+          0.16,
+          0.265
+        ]
+      ],
+      "materials": [
+        "steel",
+        "trim",
+        "black"
+      ],
+      "collision_hint": "box",
+      "bytes": 7788,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "a5bfdcf830ba208e64ad3d896b66709e210cddf75857e7ffd5f616698d4df6ec",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P04"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "bollard",
+      "category": "street",
+      "file": "models/bollard.glb",
+      "triangles": 176,
+      "bounds_m": [
+        [
+          -0.11,
+          -0.0,
+          -0.11
+        ],
+        [
+          0.11,
+          0.8672,
+          0.11
+        ]
+      ],
+      "materials": [
+        "steel",
+        "amber",
+        "black"
+      ],
+      "collision_hint": "box",
+      "bytes": 5212,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "a82ea939dd109485ac9942ba2711bc1ff763bde82672278f0260b354c106d04c",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P05"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "streetlight",
+      "category": "street",
+      "file": "models/streetlight.glb",
+      "triangles": 120,
+      "bounds_m": [
+        [
+          -0.075,
+          -0.0,
+          -0.125
+        ],
+        [
+          1.125,
+          4.8485,
+          0.125
+        ]
+      ],
+      "materials": [
+        "steel",
+        "black",
+        "amber"
+      ],
+      "collision_hint": "box",
+      "bytes": 4504,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "0907312dcb35fb423d0173fe021f5eb7ad10f3d4e3708b0e274bb683e06a8218",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P05"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "bench",
+      "category": "street",
+      "file": "models/bench.glb",
+      "triangles": 108,
+      "bounds_m": [
+        [
+          -1.0,
+          -0.0,
+          -0.275
+        ],
+        [
+          1.0,
+          1.105,
+          0.275
+        ]
+      ],
+      "materials": [
+        "steel",
+        "wood"
+      ],
+      "collision_hint": "compound",
+      "bytes": 3848,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "eb4003c65514e50632b750c878728a907397402ec61034b5232a523a6bf14e93",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P01",
+        "P03"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "barrier",
+      "category": "street",
+      "file": "models/barrier.glb",
+      "triangles": 84,
+      "bounds_m": [
+        [
+          -1.0,
+          -0.0,
+          -0.29
+        ],
+        [
+          1.0,
+          0.75,
+          0.29
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "paint"
+      ],
+      "collision_hint": "box",
+      "bytes": 3380,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "a0dde69c0b245913ffe0ac85506d939e78de3123b373f272f01c8a462d8b9524",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "trash_bin",
+      "category": "street",
+      "file": "models/trash_bin.glb",
+      "triangles": 140,
+      "bounds_m": [
+        [
+          -0.29,
+          -0.0,
+          -0.29
+        ],
+        [
+          0.29,
+          0.92,
+          0.29
+        ]
+      ],
+      "materials": [
+        "steel",
+        "black"
+      ],
+      "collision_hint": "box",
+      "bytes": 4308,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "acc41a9568387a2b008282c5cad8653b95bf83647f64633f43c676b48b67f9a3",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P05"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "planter",
+      "category": "street",
+      "file": "models/planter.glb",
+      "triangles": 344,
+      "bounds_m": [
+        [
+          -0.7,
+          -0.0,
+          -0.325
+        ],
+        [
+          0.7,
+          1.08,
+          0.325
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "soil",
+        "leaf"
+      ],
+      "collision_hint": "box",
+      "bytes": 8548,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "890439ac51d137cd73ef390a1d6cde426164786f6f82cb47ef517f69ac92d974",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "street_terminal",
+      "category": "street",
+      "file": "models/street_terminal.glb",
+      "triangles": 60,
+      "bounds_m": [
+        [
+          -0.35,
+          -0.0,
+          -0.275
+        ],
+        [
+          0.35,
+          1.875,
+          0.2925
+        ]
+      ],
+      "materials": [
+        "black",
+        "steel",
+        "glass",
+        "green"
+      ],
+      "collision_hint": "box",
+      "bytes": 3948,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "ee9d281f9cb63bb224ec8f714fadc2383eec6022bda64378659fc6a7c8ed2cea",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P05"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "crate",
+      "category": "street",
+      "file": "models/crate.glb",
+      "triangles": 96,
+      "bounds_m": [
+        [
+          -0.57,
+          -0.02,
+          -0.445
+        ],
+        [
+          0.57,
+          0.92,
+          0.455
+        ]
+      ],
+      "materials": [
+        "black",
+        "trim",
+        "steel",
+        "paint"
+      ],
+      "collision_hint": "box",
+      "bytes": 4872,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "24f633f73bf4f0cda510b192de6fe5df0a39dd0494676ff7fefd1c80de04af6e",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P01"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "pallet",
+      "category": "street",
+      "file": "models/pallet.glb",
+      "triangles": 120,
+      "bounds_m": [
+        [
+          -0.605,
+          -0.0,
+          -0.445
+        ],
+        [
+          0.605,
+          0.175,
+          0.445
+        ]
+      ],
+      "materials": [
+        "wood"
+      ],
+      "collision_hint": "box",
+      "bytes": 3400,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "9ece5c809243d244609bee46dea8f97746094456a5eaf8820752979766afbef6",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P01"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "traffic_signal",
+      "category": "street",
+      "file": "models/traffic_signal.glb",
+      "triangles": 252,
+      "bounds_m": [
+        [
+          -0.17,
+          -0.0,
+          -0.12
+        ],
+        [
+          0.17,
+          3.06,
+          0.17
+        ]
+      ],
+      "materials": [
+        "steel",
+        "black",
+        "red",
+        "amber",
+        "green"
+      ],
+      "collision_hint": "box",
+      "bytes": 7244,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "e48e6acb75bf99cec03a44ee0f6d0099d7d6d6e19d0f1c6d1c47b117bde1b0d2",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "sign_post",
+      "category": "street",
+      "file": "models/sign_post.glb",
+      "triangles": 84,
+      "bounds_m": [
+        [
+          -0.28,
+          -0.0,
+          -0.045
+        ],
+        [
+          0.28,
+          2.65,
+          0.057
+        ]
+      ],
+      "materials": [
+        "steel",
+        "black",
+        "blue",
+        "white"
+      ],
+      "collision_hint": "box",
+      "bytes": 4352,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "655cb71ceb4c597112d3db17a8a00df1152654f47114087a925fab09a5e5978e",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "drain_grate",
+      "category": "street",
+      "file": "models/drain_grate.glb",
+      "triangles": 156,
+      "bounds_m": [
+        [
+          -0.4,
+          -0.0,
+          -0.25
+        ],
+        [
+          0.4,
+          0.0725,
+          0.25
+        ]
+      ],
+      "materials": [
+        "black",
+        "steel"
+      ],
+      "collision_hint": "box",
+      "bytes": 4852,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "50f0c218314f372f2b0a964a2e6c83fc8d85c637c8e04f8bb6ec3b47b152de8c",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P01"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "hydrant",
+      "category": "street",
+      "file": "models/hydrant.glb",
+      "triangles": 192,
+      "bounds_m": [
+        [
+          -0.27,
+          -0.0,
+          -0.15
+        ],
+        [
+          0.27,
+          0.77,
+          0.15
+        ]
+      ],
+      "materials": [
+        "rust",
+        "steel"
+      ],
+      "collision_hint": "box",
+      "bytes": 5300,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "7def0297ddc35af1a35286ba81d70aa228bb9d596dff76fdec1b090bbb6620ab",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P05"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "bike_rack",
+      "category": "street",
+      "file": "models/bike_rack.glb",
+      "triangles": 288,
+      "bounds_m": [
+        [
+          -0.445,
+          -0.0,
+          -0.395
+        ],
+        [
+          0.445,
+          0.795,
+          0.395
+        ]
+      ],
+      "materials": [
+        "trim"
+      ],
+      "collision_hint": "compound",
+      "bytes": 6316,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "59e70224be0ddaed856db9d4e6af9214c37302ed4e11b7793575e0c9015e60d3",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P01"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "quarterpipe_small",
+      "category": "skatepark",
+      "file": "models/quarterpipe_small.glb",
+      "triangles": 244,
+      "bounds_m": [
+        [
+          -1.2,
+          -0.12,
+          -1.25
+        ],
+        [
+          1.2,
+          1.25,
+          1.2
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "trim"
+      ],
+      "collision_hint": "mesh",
+      "bytes": 6196,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "e456abb8f1e3030e6c80dc3a7fac37f565b6eef6ab064464b726f820e8fa7583",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "quarterpipe_large",
+      "category": "skatepark",
+      "file": "models/quarterpipe_large.glb",
+      "triangles": 244,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.12,
+          -1.8
+        ],
+        [
+          2.0,
+          2.05,
+          1.75
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "trim"
+      ],
+      "collision_hint": "mesh",
+      "bytes": 6124,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "373b83a2abfc3cfebaed69a1879b79e9dd4d58e3390033962957fe69daec4cfa",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "bank_ramp",
+      "category": "skatepark",
+      "file": "models/bank_ramp.glb",
+      "triangles": 244,
+      "bounds_m": [
+        [
+          -1.5,
+          -0.12,
+          -1.55
+        ],
+        [
+          1.5,
+          1.15,
+          1.5
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "trim"
+      ],
+      "collision_hint": "mesh",
+      "bytes": 6136,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "6c07c679a9f60082a9b898dbe2806a057aaacd2f843e7200f0824f1c67a7f392",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "grind_rail",
+      "category": "skatepark",
+      "file": "models/grind_rail.glb",
+      "triangles": 184,
+      "bounds_m": [
+        [
+          -1.6,
+          -0.0,
+          -0.12
+        ],
+        [
+          1.6,
+          0.895,
+          0.12
+        ]
+      ],
+      "materials": [
+        "trim",
+        "steel",
+        "black"
+      ],
+      "collision_hint": "compound",
+      "bytes": 5936,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "dd1f14825231c7fb1e7dd117e1ac98d7f69911a50aeb174708fb3f7dc6646d66",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "grind_rail_low",
+      "category": "skatepark",
+      "file": "models/grind_rail_low.glb",
+      "triangles": 184,
+      "bounds_m": [
+        [
+          -1.6,
+          -0.0,
+          -0.12
+        ],
+        [
+          1.6,
+          0.495,
+          0.12
+        ]
+      ],
+      "materials": [
+        "trim",
+        "steel",
+        "black"
+      ],
+      "collision_hint": "compound",
+      "bytes": 5940,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "6418f9d2e5405916e1a7c7f898a4010523b7b80d7804bbe08e4c3450162cbf50",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "grind_ledge",
+      "category": "skatepark",
+      "file": "models/grind_ledge.glb",
+      "triangles": 24,
+      "bounds_m": [
+        [
+          -1.525,
+          -0.0,
+          -0.35
+        ],
+        [
+          1.525,
+          0.5,
+          0.35
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "trim"
+      ],
+      "collision_hint": "mesh",
+      "bytes": 1936,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "c1e4ebf49fd20fb234be7544ae0fb3c4a36d02abd56a6935fb2b63a2c48de660",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "manual_pad",
+      "category": "skatepark",
+      "file": "models/manual_pad.glb",
+      "triangles": 24,
+      "bounds_m": [
+        [
+          -1.52,
+          -0.0,
+          -1.02
+        ],
+        [
+          1.52,
+          0.3225,
+          1.02
+        ]
+      ],
+      "materials": [
+        "concrete",
+        "trim"
+      ],
+      "collision_hint": "compound",
+      "bytes": 1920,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "b92a8f215eb8c99f5eb3e004fd666a6a204a829a35e21307be6ff0520e752ecb",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P01"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "skateboard",
+      "category": "skatepark",
+      "file": "models/skateboard.glb",
+      "triangles": 596,
+      "bounds_m": [
+        [
+          -0.41,
+          0.003,
+          -0.124
+        ],
+        [
+          0.41,
+          0.175,
+          0.124
+        ]
+      ],
+      "materials": [
+        "black",
+        "trim",
+        "steel",
+        "rubber"
+      ],
+      "collision_hint": "compound",
+      "bytes": 14140,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "37af3d43fab1be8a3c456f22684aff4d61f9ad6287e7561264134031fd1ec53f",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P01"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "park_steps",
+      "category": "skatepark",
+      "file": "models/park_steps.glb",
+      "triangles": 60,
+      "bounds_m": [
+        [
+          -1.2,
+          -0.0,
+          -1.0
+        ],
+        [
+          1.2,
+          0.9,
+          1.0
+        ]
+      ],
+      "materials": [
+        "concrete"
+      ],
+      "collision_hint": "mesh",
+      "bytes": 2180,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "8355e4f81a7c5fb292b8b52abbbc03b8fbb41c8725a408964267866ae18d18a0",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "clinic_bed",
+      "category": "clinic",
+      "file": "models/clinic_bed.glb",
+      "triangles": 476,
+      "bounds_m": [
+        [
+          -0.485,
+          0.005,
+          -1.025
+        ],
+        [
+          0.485,
+          0.895,
+          1.025
+        ]
+      ],
+      "materials": [
+        "steel",
+        "white",
+        "rubber",
+        "trim"
+      ],
+      "collision_hint": "compound",
+      "bytes": 12024,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "772aa9ee4d46f3756b057b6f8abb335dd982fa73b6a65c19d2a68b5dfb34889b",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P03"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "medical_monitor",
+      "category": "clinic",
+      "file": "models/medical_monitor.glb",
+      "triangles": 96,
+      "bounds_m": [
+        [
+          -0.31,
+          -0.0,
+          -0.175
+        ],
+        [
+          0.31,
+          1.63,
+          0.175
+        ]
+      ],
+      "materials": [
+        "black",
+        "steel",
+        "glass",
+        "green"
+      ],
+      "collision_hint": "box",
+      "bytes": 4936,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "ca95d34958e46ce487262c48708f5ab22f0942874b534cc34f7f0cf07fa7c0bd",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P03"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "iv_stand",
+      "category": "clinic",
+      "file": "models/iv_stand.glb",
+      "triangles": 348,
+      "bounds_m": [
+        [
+          -0.2579,
+          0.0441,
+          -0.2935
+        ],
+        [
+          0.3026,
+          1.95,
+          0.2935
+        ]
+      ],
+      "materials": [
+        "trim",
+        "steel",
+        "glass"
+      ],
+      "collision_hint": "compound",
+      "bytes": 8884,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "ff12de90bde1caaa0b310dc0962750e489ab71b244ea1812d23d2d70671088a5",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P03"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "medical_cart",
+      "category": "clinic",
+      "file": "models/medical_cart.glb",
+      "triangles": 404,
+      "bounds_m": [
+        [
+          -0.315,
+          -0.005,
+          -0.255
+        ],
+        [
+          0.315,
+          0.955,
+          0.31
+        ]
+      ],
+      "materials": [
+        "white",
+        "steel",
+        "trim",
+        "rubber"
+      ],
+      "collision_hint": "box",
+      "bytes": 10184,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "b6fda26c082df53aae1c777c9286d184007558bd1e5be20f00b7ba89c9f82647",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P02",
+        "P03"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "neural_chair",
+      "category": "clinic",
+      "file": "models/neural_chair.glb",
+      "triangles": 180,
+      "bounds_m": [
+        [
+          -0.495,
+          -0.0,
+          -0.475
+        ],
+        [
+          0.495,
+          1.62,
+          0.475
+        ]
+      ],
+      "materials": [
+        "black",
+        "steel",
+        "trim",
+        "green"
+      ],
+      "collision_hint": "box",
+      "bytes": 6728,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "c86c1f6adc162c2db61e32a4b5f31bc0df0bb5f39764ea09560ca65fa5d06d8f",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "server_rack",
+      "category": "clinic",
+      "file": "models/server_rack.glb",
+      "triangles": 300,
+      "bounds_m": [
+        [
+          -0.375,
+          -0.0,
+          -0.4
+        ],
+        [
+          0.375,
+          2.2,
+          0.47
+        ]
+      ],
+      "materials": [
+        "black",
+        "steel",
+        "green"
+      ],
+      "collision_hint": "box",
+      "bytes": 6680,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "6fdf3a7d563384ef475de03fd7d11cb5d2179ce1661a82db91544deec9487a15",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P04"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "security_camera",
+      "category": "clinic",
+      "file": "models/security_camera.glb",
+      "triangles": 136,
+      "bounds_m": [
+        [
+          -0.125,
+          -0.0,
+          -0.15
+        ],
+        [
+          0.125,
+          0.46,
+          0.4
+        ]
+      ],
+      "materials": [
+        "steel",
+        "trim",
+        "black",
+        "glass"
+      ],
+      "collision_hint": "box",
+      "bytes": 5596,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "7e0a9820169fbcd8b3716b0d69eaa0a3fc46db388dcef29b263c38eead2bad6a",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    },
+    {
+      "id": "surveillance_drone",
+      "category": "clinic",
+      "file": "models/surveillance_drone.glb",
+      "triangles": 640,
+      "bounds_m": [
+        [
+          -0.53,
+          -0.006,
+          -0.405
+        ],
+        [
+          0.53,
+          0.306,
+          0.405
+        ]
+      ],
+      "materials": [
+        "black",
+        "red",
+        "steel",
+        "trim"
+      ],
+      "collision_hint": "box",
+      "bytes": 15128,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "27d4036a21aced6397c6409250a66ce07548d536b0293d58247889b37c44f20b",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P05"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "ceiling_light",
+      "category": "clinic",
+      "file": "models/ceiling_light.glb",
+      "triangles": 24,
+      "bounds_m": [
+        [
+          -0.6,
+          -0.09,
+          -0.16
+        ],
+        [
+          0.6,
+          0.06,
+          0.16
+        ]
+      ],
+      "materials": [
+        "steel",
+        "white"
+      ],
+      "collision_hint": "box",
+      "bytes": 1976,
+      "source": "original procedural geometry, generated in this session",
+      "status": "integrated-working-art",
+      "sha256": "6006655549b42ece24d2ea25012fa82895fbf4d87f2037c4d95ba464f42c4272",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [
+        "P02"
+      ],
+      "runtimePreparation": "Creased normals, meter-scaled face UVs, chapter materials and static batching"
+    },
+    {
+      "id": "sliding_door",
+      "category": "clinic",
+      "file": "models/sliding_door.glb",
+      "triangles": 96,
+      "bounds_m": [
+        [
+          -1.0,
+          -0.0,
+          -0.15
+        ],
+        [
+          1.0,
+          2.44,
+          0.2
+        ]
+      ],
+      "materials": [
+        "trim",
+        "steel",
+        "black",
+        "glass",
+        "green"
+      ],
+      "collision_hint": "box",
+      "bytes": 4784,
+      "source": "original procedural geometry, generated in this session",
+      "status": "archived-not-integrated",
+      "sha256": "889cc2bfc0185698ee3e246b7ea951f5cb4e2c56416adcc76f494fd0cf0d2de1",
+      "license": "Owner-supplied original Samira procedural project asset; authorized project use. No external CC0 grant or third-party audit asserted.",
+      "version": "1.0.0",
+      "locations": [],
+      "runtimePreparation": null,
+      "reasonDeferred": "Current authored geometry/character staging is superior, or asset requires future approved placement and collision binding."
+    }
+  ]
+}

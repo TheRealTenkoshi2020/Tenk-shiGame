@@ -1,0 +1,937 @@
+{
+  "environment": {
+    "browser": "158.0.8127.0",
+    "os": "linux 6.18.64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "renderer": "SwiftShader software rendering",
+    "viewport": [
+      1100,
+      720
+    ],
+    "deviceScaleFactor": 1,
+    "preset": "balanced",
+    "framesPerSample": 32,
+    "physicalDevice": false
+  },
+  "samples": [
+    {
+      "label": "6.1 baseline",
+      "chapter": "P01",
+      "meanRAFms": 198.95,
+      "p95RAFms": 700,
+      "frames": 32,
+      "render": {
+        "calls": 87,
+        "triangles": 40172,
+        "geometries": 110,
+        "textures": 11,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 220.73999999999904,
+        "p95FrameMs": 700,
+        "staticMeshesBefore": 82,
+        "hiddenIntoBatches": 27,
+        "batches": 3,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "foundry": null,
+      "camera": {
+        "position": [
+          -4.507256084112727,
+          3.3843173897012124,
+          15.846058918758905
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "position": [
+        -6,
+        0,
+        10
+      ]
+    },
+    {
+      "label": "6.1 baseline",
+      "chapter": "P02",
+      "meanRAFms": 183.328125,
+      "p95RAFms": 566.5999999999985,
+      "frames": 32,
+      "render": {
+        "calls": 63,
+        "triangles": 24414,
+        "geometries": 87,
+        "textures": 16,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 213.0804347826082,
+        "p95FrameMs": 700,
+        "staticMeshesBefore": 107,
+        "hiddenIntoBatches": 83,
+        "batches": 9,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "foundry": null,
+      "camera": {
+        "position": [
+          2.1372296917304863,
+          2.7369395954312186,
+          4.785851054911147
+        ],
+        "yaw": 0.42,
+        "fraction": 0.8627643423209495,
+        "distance": 5.521691790854077
+      },
+      "position": [
+        0,
+        0,
+        3.2
+      ]
+    },
+    {
+      "label": "6.1 baseline",
+      "chapter": "P03",
+      "meanRAFms": 195.82499999999993,
+      "p95RAFms": 500,
+      "frames": 32,
+      "render": {
+        "calls": 65,
+        "triangles": 28054,
+        "geometries": 77,
+        "textures": 16,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 210.71865671641754,
+        "p95FrameMs": 700,
+        "staticMeshesBefore": 153,
+        "hiddenIntoBatches": 134,
+        "batches": 16,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "foundry": null,
+      "camera": {
+        "position": [
+          1.0946142984082032,
+          3.141329322632573,
+          12.015371387626082
+        ],
+        "yaw": 0.18,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "position": [
+        0,
+        0,
+        6
+      ]
+    },
+    {
+      "label": "6.1 baseline",
+      "chapter": "P04",
+      "meanRAFms": 241.13749999999993,
+      "p95RAFms": 499.8999999999978,
+      "frames": 32,
+      "render": {
+        "calls": 68,
+        "triangles": 30782,
+        "geometries": 77,
+        "textures": 24,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 214.23333333333306,
+        "p95FrameMs": 616.7,
+        "staticMeshesBefore": 257,
+        "hiddenIntoBatches": 223,
+        "batches": 16,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "foundry": null,
+      "camera": {
+        "position": [
+          0.6629166059109545,
+          2.2821881885632895,
+          12.270270286557139
+        ],
+        "yaw": 0.2,
+        "fraction": 0.545747467779207,
+        "distance": 3.4927837937869253
+      },
+      "position": [
+        0,
+        0,
+        9
+      ]
+    },
+    {
+      "label": "6.1 baseline",
+      "chapter": "P05",
+      "meanRAFms": 118.22499999999991,
+      "p95RAFms": 300.09999999999854,
+      "frames": 32,
+      "render": {
+        "calls": 54,
+        "triangles": 9460,
+        "geometries": 74,
+        "textures": 11,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 199.4780821917806,
+        "p95FrameMs": 566.5999999999985
+      },
+      "foundry": null,
+      "camera": {
+        "position": [
+          -3.7853052097364004,
+          3.141329322632573,
+          13.992277526938874
+        ],
+        "yaw": 0.2,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "position": [
+        -5,
+        0,
+        8
+      ]
+    },
+    {
+      "label": "6.2 foundry",
+      "chapter": "P01",
+      "meanRAFms": 199.46874999999997,
+      "p95RAFms": 699.9000000000005,
+      "frames": 32,
+      "render": {
+        "calls": 94,
+        "triangles": 42016,
+        "geometries": 118,
+        "textures": 14,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 227.67999999999904,
+        "p95FrameMs": 699.9000000000005,
+        "staticMeshesBefore": 82,
+        "hiddenIntoBatches": 27,
+        "batches": 3,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "foundry": {
+        "chapter": "P01",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "park-rack--13.2",
+            "asset": "bike_rack",
+            "position": [
+              -13.2,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-rack--11.9",
+            "asset": "bike_rack",
+            "position": [
+              -11.9,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-bench",
+            "asset": "bench",
+            "position": [
+              -16,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-spare-board",
+            "asset": "skateboard",
+            "position": [
+              -16,
+              0.515,
+              -10.1
+            ],
+            "collision": "none",
+            "host": null
+          },
+          {
+            "id": "park-vent",
+            "asset": "vent_unit",
+            "position": [
+              -24,
+              0,
+              -12.35
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-cabinet",
+            "asset": "power_cabinet",
+            "position": [
+              -21.4,
+              0,
+              -12.55
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-pallet",
+            "asset": "pallet",
+            "position": [
+              -18.6,
+              0,
+              -11.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-crate",
+            "asset": "crate",
+            "position": [
+              -18.6,
+              0.195,
+              -11.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-practice-pad",
+            "asset": "manual_pad",
+            "position": [
+              7,
+              0,
+              10
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-drain",
+            "asset": "drain_grate",
+            "position": [
+              9.7,
+              -0.035,
+              5
+            ],
+            "collision": "none",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 8,
+        "triangles": 1856,
+        "cachedAssets": 9,
+        "networkRequests": 9,
+        "receivedBytes": 47880,
+        "signals": {}
+      },
+      "camera": {
+        "position": [
+          -4.507256084112727,
+          3.3843173897012124,
+          15.846058918758905
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "position": [
+        -6,
+        0,
+        10
+      ]
+    },
+    {
+      "label": "6.2 foundry",
+      "chapter": "P02",
+      "meanRAFms": 194.2625,
+      "p95RAFms": 483.3000000000029,
+      "frames": 32,
+      "render": {
+        "calls": 69,
+        "triangles": 24866,
+        "geometries": 93,
+        "textures": 18,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 215.07446808510588,
+        "p95FrameMs": 683.2999999999993,
+        "staticMeshesBefore": 107,
+        "hiddenIntoBatches": 83,
+        "batches": 9,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "foundry": {
+        "chapter": "P02",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "ward-cart",
+            "asset": "medical_cart",
+            "position": [
+              2.55,
+              0,
+              1.4
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "ward-light--1.9",
+            "asset": "ceiling_light",
+            "position": [
+              -1.9,
+              3.5,
+              -0.5
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "ward-light-1.9",
+            "asset": "ceiling_light",
+            "position": [
+              1.9,
+              3.5,
+              -0.5
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 6,
+        "triangles": 452,
+        "cachedAssets": 11,
+        "networkRequests": 11,
+        "receivedBytes": 60040,
+        "signals": {}
+      },
+      "camera": {
+        "position": [
+          2.1372296917304863,
+          2.7369395954312186,
+          4.785851054911147
+        ],
+        "yaw": 0.42,
+        "fraction": 0.8627643423209495,
+        "distance": 5.521691790854077
+      },
+      "position": [
+        0,
+        0,
+        3.2
+      ]
+    },
+    {
+      "label": "6.2 foundry",
+      "chapter": "P03",
+      "meanRAFms": 198.42812500000002,
+      "p95RAFms": 366.7000000000007,
+      "frames": 32,
+      "render": {
+        "calls": 72,
+        "triangles": 29546,
+        "geometries": 85,
+        "textures": 18,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 212.99044117647026,
+        "p95FrameMs": 683.2999999999993,
+        "staticMeshesBefore": 153,
+        "hiddenIntoBatches": 134,
+        "batches": 16,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "foundry": {
+        "chapter": "P03",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "therapy-assessment-bed",
+            "asset": "clinic_bed",
+            "position": [
+              -8,
+              0,
+              -6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-monitor",
+            "asset": "medical_monitor",
+            "position": [
+              -9.05,
+              0,
+              -6.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-iv",
+            "asset": "iv_stand",
+            "position": [
+              -7,
+              0,
+              -6.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-cart",
+            "asset": "medical_cart",
+            "position": [
+              -9,
+              0,
+              -4.5
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-rest-bench",
+            "asset": "bench",
+            "position": [
+              -7,
+              0,
+              8
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-vent",
+            "asset": "vent_unit",
+            "position": [
+              -11,
+              2.75,
+              -10.7
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 8,
+        "triangles": 1552,
+        "cachedAssets": 14,
+        "networkRequests": 14,
+        "receivedBytes": 85884,
+        "signals": {}
+      },
+      "camera": {
+        "position": [
+          1.0946142984082032,
+          3.141329322632573,
+          12.015371387626082
+        ],
+        "yaw": 0.18,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "position": [
+        0,
+        0,
+        6
+      ]
+    },
+    {
+      "label": "6.2 foundry",
+      "chapter": "P04",
+      "meanRAFms": 191.13750000000005,
+      "p95RAFms": 416.7000000000007,
+      "frames": 32,
+      "render": {
+        "calls": 70,
+        "triangles": 31326,
+        "geometries": 82,
+        "textures": 25,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 203.86574585635333,
+        "p95FrameMs": 583.2000000000007,
+        "staticMeshesBefore": 257,
+        "hiddenIntoBatches": 223,
+        "batches": 16,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "foundry": {
+        "chapter": "P04",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "workshop-rack-8.7",
+            "asset": "server_rack",
+            "position": [
+              11.15,
+              0,
+              -2.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "workshop-rack-9.65",
+            "asset": "server_rack",
+            "position": [
+              11.15,
+              0,
+              -1.65
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "workshop-cable-tray",
+            "asset": "cable_tray",
+            "position": [
+              11,
+              3.6,
+              -1.9
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-service-pipe",
+            "asset": "pipe_small",
+            "position": [
+              10.75,
+              3.3,
+              -1.9
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-vent",
+            "asset": "vent_unit",
+            "position": [
+              11.25,
+              2.8,
+              -4.2
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-junction",
+            "asset": "junction_box",
+            "position": [
+              11.45,
+              1.9,
+              0.2
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 5,
+        "triangles": 1300,
+        "cachedAssets": 18,
+        "networkRequests": 18,
+        "receivedBytes": 110240,
+        "signals": {}
+      },
+      "camera": {
+        "position": [
+          0.6629166059109545,
+          2.2821881885632895,
+          12.270270286557139
+        ],
+        "yaw": 0.2,
+        "fraction": 0.545747467779207,
+        "distance": 3.4927837937869253
+      },
+      "position": [
+        0,
+        0,
+        9
+      ]
+    },
+    {
+      "label": "6.2 foundry",
+      "chapter": "P05",
+      "meanRAFms": 169.78437500000018,
+      "p95RAFms": 350,
+      "frames": 32,
+      "render": {
+        "calls": 45,
+        "triangles": 12092,
+        "geometries": 56,
+        "textures": 13,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 198.2780269058294,
+        "p95FrameMs": 483.40000000000055,
+        "staticMeshesBefore": 45,
+        "hiddenIntoBatches": 32,
+        "batches": 2
+      },
+      "foundry": {
+        "chapter": "P05",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "street-light--8.7",
+            "asset": "streetlight",
+            "position": [
+              -8.7,
+              0,
+              -1.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-light-9.5",
+            "asset": "streetlight",
+            "position": [
+              9.5,
+              0,
+              1.5
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-vent",
+            "asset": "vent_unit",
+            "position": [
+              -9.6,
+              0,
+              -3.5
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-cabinet",
+            "asset": "power_cabinet",
+            "position": [
+              9.6,
+              0,
+              -4.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-transformer",
+            "asset": "transformer",
+            "position": [
+              -9.5,
+              0,
+              -8
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-hydrant",
+            "asset": "hydrant",
+            "position": [
+              -8.6,
+              0,
+              1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-bin",
+            "asset": "trash_bin",
+            "position": [
+              9.3,
+              0,
+              7.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard--2.25--5.7",
+            "asset": "bollard",
+            "position": [
+              -2.25,
+              0,
+              -5.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard-2.25--5.7",
+            "asset": "bollard",
+            "position": [
+              2.25,
+              0,
+              -5.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard--2.25--8.7",
+            "asset": "bollard",
+            "position": [
+              -2.25,
+              0,
+              -8.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-deck-bollard-2.25--8.7",
+            "asset": "bollard",
+            "position": [
+              2.25,
+              0,
+              -8.7
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-safety-controller",
+            "asset": "street_terminal",
+            "position": [
+              7,
+              0,
+              4
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "street-drone",
+            "asset": "surveillance_drone",
+            "position": [
+              0,
+              -0.15,
+              0
+            ],
+            "collision": "none",
+            "host": "service-drone"
+          },
+          {
+            "id": "street-apartment-window",
+            "asset": "wall_window",
+            "position": [
+              -8,
+              0,
+              7.15
+            ],
+            "collision": "solid",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 9,
+        "triangles": 3128,
+        "cachedAssets": 26,
+        "networkRequests": 26,
+        "receivedBytes": 173408,
+        "signals": {
+          "service-drone": 11958379
+        }
+      },
+      "camera": {
+        "position": [
+          -3.7853052097364004,
+          3.141329322632573,
+          13.992277526938874
+        ],
+        "yaw": 0.2,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "position": [
+        -5,
+        0,
+        8
+      ]
+    }
+  ],
+  "errors": []
+}

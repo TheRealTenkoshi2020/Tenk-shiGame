@@ -1,0 +1,1525 @@
+{
+  "package": "Kitsune Foundry 01",
+  "audit": "GLB headers/chunks/accessor ranges/finite vertices/index ranges/triangle counts/bounds/material structure; no author scripts executed",
+  "assets": [
+    {
+      "id": "wall_solid",
+      "bytes": 3348,
+      "sha256": "3715b0bb5bf3922c9dd1a72ff119c20b7ddef07fff5c3f7ee1521d2149f485af",
+      "triangles": 60,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.19
+        ],
+        [
+          2.0,
+          3.0,
+          0.22
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "wall_ribbed",
+      "bytes": 5292,
+      "sha256": "21d36820f62264e9911095a227d9a8cdc94b93d2b1643075ae13228d6de5e793",
+      "triangles": 144,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.19
+        ],
+        [
+          2.0,
+          3.0,
+          0.235
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "wall_window",
+      "bytes": 5648,
+      "sha256": "2b6d2876127b7466ad46016d92bf536d0cdcac100b1cf186ea35c8bd415ed69a",
+      "triangles": 120,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.19
+        ],
+        [
+          2.0,
+          3.0,
+          0.2875
+        ]
+      ],
+      "primitives": 6,
+      "missingNormals": 6,
+      "missingUVs": 6,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "wall_service",
+      "bytes": 6264,
+      "sha256": "7cc1acfc99514e2a33bc5cb262ffdf560a3922606b3e36d17f2a486d9d8a9174",
+      "triangles": 108,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.19
+        ],
+        [
+          2.0,
+          3.0,
+          0.3
+        ]
+      ],
+      "primitives": 7,
+      "missingNormals": 7,
+      "missingUVs": 7,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "wall_vent",
+      "bytes": 6916,
+      "sha256": "06d3562a19b51e7ae3fe88250a90ce124b3e982a7e7031e504a12f65a61676d1",
+      "triangles": 180,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.19
+        ],
+        [
+          2.0,
+          3.0,
+          0.32
+        ]
+      ],
+      "primitives": 5,
+      "missingNormals": 5,
+      "missingUVs": 5,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "portal_open",
+      "bytes": 3196,
+      "sha256": "2f8f738b64917301176f6f7cd389b500bdb1e0659b634eea0cdd95a935dafebf",
+      "triangles": 48,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.2
+        ],
+        [
+          2.0,
+          3.0,
+          0.265
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "floor_concrete",
+      "bytes": 2660,
+      "sha256": "b2407220dd76bd12ea3331bcded00b51c0c0c15bc79ec5e6f1c615f78c0a386a",
+      "triangles": 48,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.24,
+          -2.0
+        ],
+        [
+          2.0,
+          0.004,
+          2.0
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "floor_metal",
+      "bytes": 2660,
+      "sha256": "a00d21fbb5443c65777d72b8981c7bc8f8aa9adf38935463fee88ffdbfa25015",
+      "triangles": 48,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.24,
+          -2.0
+        ],
+        [
+          2.0,
+          0.011,
+          2.0
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "floor_road",
+      "bytes": 2396,
+      "sha256": "541599b4c396e41c565a9fb8d417daa57a13e0157bfe8030e857c6ad8c07dbc0",
+      "triangles": 36,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.24,
+          -2.0
+        ],
+        [
+          2.0,
+          0.005,
+          2.0
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "column",
+      "bytes": 3908,
+      "sha256": "37174f495ca4678146b5cd26bf3baec2cc7ff7fac81b271f6f13b4a2d5e1726c",
+      "triangles": 60,
+      "bounds_m": [
+        [
+          -0.36,
+          -0.0,
+          -0.36
+        ],
+        [
+          0.36,
+          3.0,
+          0.36
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "girder",
+      "bytes": 2408,
+      "sha256": "6df767f3704c0ed80de94cd6181a87245b01dd7bd1bad37e9fe8a07bc32c9e00",
+      "triangles": 36,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.27,
+          -0.19
+        ],
+        [
+          2.0,
+          0.27,
+          0.19
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "parapet",
+      "bytes": 1924,
+      "sha256": "2a0e5da6f16fadc2c9b161d7d29b8863b81c3ce73346e401190784e0a00ca975",
+      "triangles": 24,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.23
+        ],
+        [
+          2.0,
+          0.93,
+          0.23
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "fence",
+      "bytes": 7708,
+      "sha256": "6f01016bcf7008f70922a17a9750b8cfb2257e975eb394ef078a8b15ceb7f5b8",
+      "triangles": 264,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.0,
+          -0.05
+        ],
+        [
+          2.0,
+          1.8,
+          0.05
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "pipe_small",
+      "bytes": 6428,
+      "sha256": "43318151cdc1ca582b9833a064d863027fcc779dc75548b6fc98ca75764541dd",
+      "triangles": 256,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.03,
+          -0.15
+        ],
+        [
+          2.0,
+          0.27,
+          0.15
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "pipe_large",
+      "bytes": 6420,
+      "sha256": "4f44e76c5344d22486bbc3a014739ebc685a668d74e9e0e0bbd39cae0aa06d93",
+      "triangles": 256,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.07,
+          -0.35
+        ],
+        [
+          2.0,
+          0.63,
+          0.35
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "pipe_elbow",
+      "bytes": 27752,
+      "sha256": "e762f27cc782277688a065b8dc2cfb70d8ec42c79f8c850585ac78338238c598",
+      "triangles": 1456,
+      "bounds_m": [
+        [
+          -0.023369,
+          0.01,
+          -1.379615
+        ],
+        [
+          1.379615,
+          0.37,
+          0.023369
+        ]
+      ],
+      "primitives": 1,
+      "missingNormals": 1,
+      "missingUVs": 1,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "junction_box",
+      "bytes": 3460,
+      "sha256": "bcdf7f644c040201ec4d16d4acd08df90ab39e6285fa84244b597e6183a7b564",
+      "triangles": 48,
+      "bounds_m": [
+        [
+          -0.325,
+          -0.0,
+          -0.18
+        ],
+        [
+          0.325,
+          0.6,
+          0.305
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "vent_unit",
+      "bytes": 4604,
+      "sha256": "90764d895f6cd717dba8bf89cfb011beb889199a3410c888d4fc3bc77f9e5101",
+      "triangles": 120,
+      "bounds_m": [
+        [
+          -0.725,
+          -0.0,
+          -0.425
+        ],
+        [
+          0.725,
+          0.9,
+          0.56
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "power_cabinet",
+      "bytes": 3928,
+      "sha256": "6d7c3b943e7a27a25566d78ce6c37a437fde6e0e410274012077514a9c3ecad1",
+      "triangles": 60,
+      "bounds_m": [
+        [
+          -0.55,
+          -0.0,
+          -0.325
+        ],
+        [
+          0.55,
+          2.0,
+          0.465
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "transformer",
+      "bytes": 19120,
+      "sha256": "71b5498234333b34e23fb4b1db5b3e69c289252a5f8ac0d9d17479d7836d2c8e",
+      "triangles": 852,
+      "bounds_m": [
+        [
+          -0.65,
+          0.05,
+          -0.5
+        ],
+        [
+          0.65,
+          1.605,
+          0.5
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "coolant_pump",
+      "bytes": 6280,
+      "sha256": "cb7ead1c7c0de5eeed4ceebecad222a742934651b482577b8ee5947933b04fda",
+      "triangles": 220,
+      "bounds_m": [
+        [
+          -0.75,
+          -0.0,
+          -0.4
+        ],
+        [
+          0.75,
+          1.25,
+          0.4
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "cable_tray",
+      "bytes": 7788,
+      "sha256": "a5bfdcf830ba208e64ad3d896b66709e210cddf75857e7ffd5f616698d4df6ec",
+      "triangles": 276,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.005,
+          -0.265
+        ],
+        [
+          2.0,
+          0.16,
+          0.265
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "bollard",
+      "bytes": 5212,
+      "sha256": "a82ea939dd109485ac9942ba2711bc1ff763bde82672278f0260b354c106d04c",
+      "triangles": 176,
+      "bounds_m": [
+        [
+          -0.11,
+          -0.0,
+          -0.11
+        ],
+        [
+          0.11,
+          0.86725,
+          0.11
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "streetlight",
+      "bytes": 4504,
+      "sha256": "0907312dcb35fb423d0173fe021f5eb7ad10f3d4e3708b0e274bb683e06a8218",
+      "triangles": 120,
+      "bounds_m": [
+        [
+          -0.075,
+          -0.0,
+          -0.125
+        ],
+        [
+          1.125,
+          4.848529,
+          0.125
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "bench",
+      "bytes": 3848,
+      "sha256": "eb4003c65514e50632b750c878728a907397402ec61034b5232a523a6bf14e93",
+      "triangles": 108,
+      "bounds_m": [
+        [
+          -1.0,
+          -0.0,
+          -0.275
+        ],
+        [
+          1.0,
+          1.105,
+          0.275
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "barrier",
+      "bytes": 3380,
+      "sha256": "a0dde69c0b245913ffe0ac85506d939e78de3123b373f272f01c8a462d8b9524",
+      "triangles": 84,
+      "bounds_m": [
+        [
+          -1.0,
+          -0.0,
+          -0.29
+        ],
+        [
+          1.0,
+          0.75,
+          0.29
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "trash_bin",
+      "bytes": 4308,
+      "sha256": "acc41a9568387a2b008282c5cad8653b95bf83647f64633f43c676b48b67f9a3",
+      "triangles": 140,
+      "bounds_m": [
+        [
+          -0.29,
+          -0.0,
+          -0.29
+        ],
+        [
+          0.29,
+          0.92,
+          0.29
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "planter",
+      "bytes": 8548,
+      "sha256": "890439ac51d137cd73ef390a1d6cde426164786f6f82cb47ef517f69ac92d974",
+      "triangles": 344,
+      "bounds_m": [
+        [
+          -0.7,
+          -0.0,
+          -0.325
+        ],
+        [
+          0.7,
+          1.08,
+          0.325
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "street_terminal",
+      "bytes": 3948,
+      "sha256": "ee9d281f9cb63bb224ec8f714fadc2383eec6022bda64378659fc6a7c8ed2cea",
+      "triangles": 60,
+      "bounds_m": [
+        [
+          -0.35,
+          -0.0,
+          -0.275
+        ],
+        [
+          0.35,
+          1.875,
+          0.2925
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "crate",
+      "bytes": 4872,
+      "sha256": "24f633f73bf4f0cda510b192de6fe5df0a39dd0494676ff7fefd1c80de04af6e",
+      "triangles": 96,
+      "bounds_m": [
+        [
+          -0.57,
+          -0.02,
+          -0.445
+        ],
+        [
+          0.57,
+          0.92,
+          0.455
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "pallet",
+      "bytes": 3400,
+      "sha256": "9ece5c809243d244609bee46dea8f97746094456a5eaf8820752979766afbef6",
+      "triangles": 120,
+      "bounds_m": [
+        [
+          -0.605,
+          -0.0,
+          -0.445
+        ],
+        [
+          0.605,
+          0.175,
+          0.445
+        ]
+      ],
+      "primitives": 1,
+      "missingNormals": 1,
+      "missingUVs": 1,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "traffic_signal",
+      "bytes": 7244,
+      "sha256": "e48e6acb75bf99cec03a44ee0f6d0099d7d6d6e19d0f1c6d1c47b117bde1b0d2",
+      "triangles": 252,
+      "bounds_m": [
+        [
+          -0.17,
+          -0.0,
+          -0.12
+        ],
+        [
+          0.17,
+          3.06,
+          0.17
+        ]
+      ],
+      "primitives": 5,
+      "missingNormals": 5,
+      "missingUVs": 5,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "sign_post",
+      "bytes": 4352,
+      "sha256": "655cb71ceb4c597112d3db17a8a00df1152654f47114087a925fab09a5e5978e",
+      "triangles": 84,
+      "bounds_m": [
+        [
+          -0.28,
+          -0.0,
+          -0.045
+        ],
+        [
+          0.28,
+          2.65,
+          0.057
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "drain_grate",
+      "bytes": 4852,
+      "sha256": "50f0c218314f372f2b0a964a2e6c83fc8d85c637c8e04f8bb6ec3b47b152de8c",
+      "triangles": 156,
+      "bounds_m": [
+        [
+          -0.4,
+          -0.0,
+          -0.25
+        ],
+        [
+          0.4,
+          0.0725,
+          0.25
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "hydrant",
+      "bytes": 5300,
+      "sha256": "7def0297ddc35af1a35286ba81d70aa228bb9d596dff76fdec1b090bbb6620ab",
+      "triangles": 192,
+      "bounds_m": [
+        [
+          -0.27,
+          -0.0,
+          -0.15
+        ],
+        [
+          0.27,
+          0.77,
+          0.15
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "bike_rack",
+      "bytes": 6316,
+      "sha256": "59e70224be0ddaed856db9d4e6af9214c37302ed4e11b7793575e0c9015e60d3",
+      "triangles": 288,
+      "bounds_m": [
+        [
+          -0.445,
+          -0.0,
+          -0.395
+        ],
+        [
+          0.445,
+          0.795,
+          0.395
+        ]
+      ],
+      "primitives": 1,
+      "missingNormals": 1,
+      "missingUVs": 1,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "quarterpipe_small",
+      "bytes": 6196,
+      "sha256": "e456abb8f1e3030e6c80dc3a7fac37f565b6eef6ab064464b726f820e8fa7583",
+      "triangles": 244,
+      "bounds_m": [
+        [
+          -1.2,
+          -0.12,
+          -1.25
+        ],
+        [
+          1.2,
+          1.25,
+          1.2
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "quarterpipe_large",
+      "bytes": 6124,
+      "sha256": "373b83a2abfc3cfebaed69a1879b79e9dd4d58e3390033962957fe69daec4cfa",
+      "triangles": 244,
+      "bounds_m": [
+        [
+          -2.0,
+          -0.12,
+          -1.8
+        ],
+        [
+          2.0,
+          2.05,
+          1.75
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "bank_ramp",
+      "bytes": 6136,
+      "sha256": "6c07c679a9f60082a9b898dbe2806a057aaacd2f843e7200f0824f1c67a7f392",
+      "triangles": 244,
+      "bounds_m": [
+        [
+          -1.5,
+          -0.12,
+          -1.55
+        ],
+        [
+          1.5,
+          1.15,
+          1.5
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "grind_rail",
+      "bytes": 5936,
+      "sha256": "dd1f14825231c7fb1e7dd117e1ac98d7f69911a50aeb174708fb3f7dc6646d66",
+      "triangles": 184,
+      "bounds_m": [
+        [
+          -1.6,
+          -0.0,
+          -0.12
+        ],
+        [
+          1.6,
+          0.895,
+          0.12
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "grind_rail_low",
+      "bytes": 5940,
+      "sha256": "6418f9d2e5405916e1a7c7f898a4010523b7b80d7804bbe08e4c3450162cbf50",
+      "triangles": 184,
+      "bounds_m": [
+        [
+          -1.6,
+          -0.0,
+          -0.12
+        ],
+        [
+          1.6,
+          0.495,
+          0.12
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "grind_ledge",
+      "bytes": 1936,
+      "sha256": "c1e4ebf49fd20fb234be7544ae0fb3c4a36d02abd56a6935fb2b63a2c48de660",
+      "triangles": 24,
+      "bounds_m": [
+        [
+          -1.525,
+          -0.0,
+          -0.35
+        ],
+        [
+          1.525,
+          0.5,
+          0.35
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "manual_pad",
+      "bytes": 1920,
+      "sha256": "b92a8f215eb8c99f5eb3e004fd666a6a204a829a35e21307be6ff0520e752ecb",
+      "triangles": 24,
+      "bounds_m": [
+        [
+          -1.52,
+          -0.0,
+          -1.02
+        ],
+        [
+          1.52,
+          0.3225,
+          1.02
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "skateboard",
+      "bytes": 14140,
+      "sha256": "37af3d43fab1be8a3c456f22684aff4d61f9ad6287e7561264134031fd1ec53f",
+      "triangles": 596,
+      "bounds_m": [
+        [
+          -0.41,
+          0.003,
+          -0.124
+        ],
+        [
+          0.41,
+          0.175,
+          0.124
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "park_steps",
+      "bytes": 2180,
+      "sha256": "8355e4f81a7c5fb292b8b52abbbc03b8fbb41c8725a408964267866ae18d18a0",
+      "triangles": 60,
+      "bounds_m": [
+        [
+          -1.2,
+          -0.0,
+          -1.0
+        ],
+        [
+          1.2,
+          0.9,
+          1.0
+        ]
+      ],
+      "primitives": 1,
+      "missingNormals": 1,
+      "missingUVs": 1,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "clinic_bed",
+      "bytes": 12024,
+      "sha256": "772aa9ee4d46f3756b057b6f8abb335dd982fa73b6a65c19d2a68b5dfb34889b",
+      "triangles": 476,
+      "bounds_m": [
+        [
+          -0.485,
+          0.005,
+          -1.025
+        ],
+        [
+          0.485,
+          0.895,
+          1.025
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "medical_monitor",
+      "bytes": 4936,
+      "sha256": "ca95d34958e46ce487262c48708f5ab22f0942874b534cc34f7f0cf07fa7c0bd",
+      "triangles": 96,
+      "bounds_m": [
+        [
+          -0.31,
+          -0.0,
+          -0.175
+        ],
+        [
+          0.31,
+          1.63,
+          0.175
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "iv_stand",
+      "bytes": 8884,
+      "sha256": "ff12de90bde1caaa0b310dc0962750e489ab71b244ea1812d23d2d70671088a5",
+      "triangles": 348,
+      "bounds_m": [
+        [
+          -0.257912,
+          0.044129,
+          -0.293508
+        ],
+        [
+          0.302587,
+          1.95,
+          0.293508
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "medical_cart",
+      "bytes": 10184,
+      "sha256": "b6fda26c082df53aae1c777c9286d184007558bd1e5be20f00b7ba89c9f82647",
+      "triangles": 404,
+      "bounds_m": [
+        [
+          -0.315,
+          -0.005,
+          -0.255
+        ],
+        [
+          0.315,
+          0.955,
+          0.31
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "neural_chair",
+      "bytes": 6728,
+      "sha256": "c86c1f6adc162c2db61e32a4b5f31bc0df0bb5f39764ea09560ca65fa5d06d8f",
+      "triangles": 180,
+      "bounds_m": [
+        [
+          -0.495,
+          -0.0,
+          -0.475
+        ],
+        [
+          0.495,
+          1.62,
+          0.475
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "server_rack",
+      "bytes": 6680,
+      "sha256": "6fdf3a7d563384ef475de03fd7d11cb5d2179ce1661a82db91544deec9487a15",
+      "triangles": 300,
+      "bounds_m": [
+        [
+          -0.375,
+          -0.0,
+          -0.4
+        ],
+        [
+          0.375,
+          2.2,
+          0.47
+        ]
+      ],
+      "primitives": 3,
+      "missingNormals": 3,
+      "missingUVs": 3,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "security_camera",
+      "bytes": 5596,
+      "sha256": "7e0a9820169fbcd8b3716b0d69eaa0a3fc46db388dcef29b263c38eead2bad6a",
+      "triangles": 136,
+      "bounds_m": [
+        [
+          -0.125,
+          -0.0,
+          -0.15
+        ],
+        [
+          0.125,
+          0.46,
+          0.4
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "surveillance_drone",
+      "bytes": 15128,
+      "sha256": "27d4036a21aced6397c6409250a66ce07548d536b0293d58247889b37c44f20b",
+      "triangles": 640,
+      "bounds_m": [
+        [
+          -0.53,
+          -0.006,
+          -0.405
+        ],
+        [
+          0.53,
+          0.306,
+          0.405
+        ]
+      ],
+      "primitives": 4,
+      "missingNormals": 4,
+      "missingUVs": 4,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "ceiling_light",
+      "bytes": 1976,
+      "sha256": "6006655549b42ece24d2ea25012fa82895fbf4d87f2037c4d95ba464f42c4272",
+      "triangles": 24,
+      "bounds_m": [
+        [
+          -0.6,
+          -0.09,
+          -0.16
+        ],
+        [
+          0.6,
+          0.06,
+          0.16
+        ]
+      ],
+      "primitives": 2,
+      "missingNormals": 2,
+      "missingUVs": 2,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "sliding_door",
+      "bytes": 4784,
+      "sha256": "889cc2bfc0185698ee3e246b7ea951f5cb4e2c56416adcc76f494fd0cf0d2de1",
+      "triangles": 96,
+      "bounds_m": [
+        [
+          -1.0,
+          -0.0,
+          -0.15
+        ],
+        [
+          1.0,
+          2.44,
+          0.2
+        ]
+      ],
+      "primitives": 5,
+      "missingNormals": 5,
+      "missingUVs": 5,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "neo_elysium_service_street",
+      "bytes": 146824,
+      "sha256": "203218725dacfeaf2c5719127151da590c3b7868d0c578253df0ff16590e10f4",
+      "triangles": 3864,
+      "bounds_m": [
+        [
+          -12.19,
+          -0.24,
+          -14.0
+        ],
+        [
+          12.19,
+          9.0,
+          14.0
+        ]
+      ],
+      "primitives": 75,
+      "missingNormals": 75,
+      "missingUVs": 75,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "p01_skatepark",
+      "bytes": 85216,
+      "sha256": "22e0b5c2cc10efbce6c11cce4c440c5ee94bc9f476027370e06d22a0b4dc5c78",
+      "triangles": 3008,
+      "bounds_m": [
+        [
+          -12.05,
+          -0.24,
+          -12.23
+        ],
+        [
+          12.05,
+          4.848529,
+          12.05
+        ]
+      ],
+      "primitives": 40,
+      "missingNormals": 40,
+      "missingUVs": 40,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    },
+    {
+      "id": "rehabilitation_room",
+      "bytes": 60920,
+      "sha256": "fc0fd961da980ee5008c59c7d83c5dae63fa825f8c4507172ea4c974e7b05bc7",
+      "triangles": 2248,
+      "bounds_m": [
+        [
+          -6.19,
+          -0.24,
+          -6.19
+        ],
+        [
+          6.19,
+          3.0,
+          6.2
+        ]
+      ],
+      "primitives": 41,
+      "missingNormals": 41,
+      "missingUVs": 41,
+      "degenerateTriangles": 0,
+      "skins": 0,
+      "animations": 0,
+      "externalResources": false,
+      "structuralValidation": "passed"
+    }
+  ],
+  "assetCount": 55,
+  "layoutCount": 3,
+  "assetBytes": 337620,
+  "assetTriangles": 11444,
+  "limitations": [
+    "No normals or UVs supplied; runtime preparation required",
+    "No collision meshes, skins, animations or textures supplied",
+    "Structural validation is separate from gameplay and visual acceptance"
+  ]
+}

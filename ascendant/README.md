@@ -31,3 +31,7 @@ Current engineering milestone builds directly on Golden Hour. Read [the mileston
 
 ## Ascendant VI — Opening Atmosphere 6.1.0
 The active opening aesthetic pass is documented in [OPENING_ATMOSPHERE.md](docs/OPENING_ATMOSPHERE.md). It develops P01/P02/P03/P04 as a working visual reference while preserving the story and mechanics. The release receipt is `docs/RELEASE_6_1.json`. The 6.0.0 and Golden Hour records remain historical references.
+
+
+## Kitsune Foundry 01 · 6.2.0
+The current asset-integration cycle continues Opening Atmosphere. Read [the detailed integration report](docs/FOUNDRY_01_INTEGRATION.md), [per-model audit](docs/FOUNDRY_01_ASSET_AUDIT.json) and `docs/RELEASE_FOUNDRY_01.json` for verified source/deployment/test details. 26 original model types in 39 curated placements; existing layouts/story preserved. New environment GLBs have a separate loading/material/batching pipeline from character assets. $0 spent; $25 remains.

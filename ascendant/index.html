@@ -14,6 +14,7 @@
   <script src="src/rebirth-cinematic.js"></script>
   <script src="src/opening-style.js"></script>
   <script src="src/opening-atmosphere.js"></script>
+  <script src="src/foundry-environment.js"></script>
   <style>
     :root {
       --safe-bottom: env(safe-area-inset-bottom, 12px);
@@ -294,7 +295,7 @@
   <div id="start-modal" class="modal-overlay">
     <div class="modal-card">
       <h1>TENKŌSHI — ODYSSEY: THE SOURCE</h1>
-      <p style="color:var(--hud-accent); font-weight:700;">Project Ascendant VI · Opening Atmosphere 6.1</p>
+      <p style="color:var(--hud-accent); font-weight:700;">Project Ascendant VI · Kitsune Foundry 01 · 6.2</p>
       <p>One more run before sunset. Ride the park, say goodbye to Rin, and meet Kaito by the car.</p>
       <p>Move with WASD or the left pad. Jump with Space or the separate Jump button. While airborne, press T or Kickflip. Hold B or Brake to slow down. Shift toggles your board; drag the view to orbit.</p>
       <p class="build-caption">Development playtest · character models remain temporary. Nine chapter environments are engineering slices.</p>
@@ -744,9 +745,11 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     function updateCandidate(dt){characters.update(dt,player,state,trickRun)}
     document.getElementById('teen-glb').addEventListener('change',e=>characters.loadFile(e.target.files[0]));
     characters.init();
+    const foundry=new WR.FoundryEnvironment(THREE);
     /* Superseded importer retained in Git history. */
 // Chapter Environment Builders
     function clearWorld() {
+      foundry.clear();
       section=null;worldTick=null;storyObjects={};openingArt=null;openingTime=0;hemiLight.intensity=.85;player.grind=null;player.rampRide=false;parkMarkers=[];dirLight.position.set(28,36,-24);dirLight.shadow.bias=-.0005;
       const keep=new Set([texConcrete,texBrick,texWood,texSanctumWater,texAnimeFace,parkTex,toonGrad]);
       WR.disposeTree(worldGroup,keep);while(worldGroup.children.length)worldGroup.remove(worldGroup.children[0]);
@@ -811,8 +814,9 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       const verts=[],ids=[],n=24;for(let i=0;i<=n;i++){const t=i/n,y=Math.pow(t,1.7)*2,z=2-8*t;verts.push(-1.6,y,z,1.6,y,z);if(i<n){const a=i*2;ids.push(a,a+2,a+1,a+1,a+2,a+3)}}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(ids);geo.computeVertexNormals();const rm=new THREE.Mesh(geo,toonMat(0x727b84,{side:THREE.DoubleSide}));rm.receiveShadow=true;worldGroup.add(rm);objBox(0,1,-7.5,3.2,2,3,0x586674,true);
       station('service','Service access',0,-8,()=>{if(!requireStep(1))return;if(playerGroup.position.y<1.6){showCaption('Use the maintenance ramp to reach the raised deck.');return}storyStep(1,2)},2);labelPlate('PUBLIC LIFTS / STAFF STAIRS',0,4,-8,4,.5);
       // Moving maintenance drone represents actual local machinery, not a replacement character mesh.
-      const drone=new THREE.Group();const shell=new THREE.Mesh(new THREE.CylinderGeometry(.48,.62,.3,16),toonMat(0x7c8a92));drone.add(shell);const sig=new THREE.Mesh(new THREE.SphereGeometry(.14,12,8),new THREE.MeshBasicMaterial({color:0xd75d68}));sig.position.y=.18;drone.add(sig);drone.position.set(6,1.4,1);worldGroup.add(drone);
-      station('drone','Safety controller',7,4,()=>{if(!requireStep(2))return;section.droneOff=true;sig.material.color.setHex(0x83b8d5);drone.position.set(6,.2,1);storyStep(2,3)});
+      const drone=new THREE.Group();drone.userData.dynamic=true;drone.userData.foundryHost='service-drone';const shell=new THREE.Mesh(new THREE.CylinderGeometry(.48,.62,.3,16),toonMat(0x7c8a92));drone.add(shell);const sig=new THREE.Mesh(new THREE.SphereGeometry(.14,12,8),new THREE.MeshBasicMaterial({color:0xd75d68}));sig.position.y=.18;drone.add(sig);drone.position.set(6,1.4,1);worldGroup.add(drone);
+      station('drone','Safety controller',7,4,()=>{if(!requireStep(2))return;section.droneOff=true;drone.userData.safe=true;foundry.setHostState('service-drone',true);sig.material.color.setHex(0x83b8d5);drone.position.set(6,.2,1);storyStep(2,3)});
+      for(const o of [interactables.find(t=>t.id==='drone').body,interactables.find(t=>t.id==='drone').indicator])o.userData.foundryReplacement='city-controller';
       objBox(-5,2,-4,4,4,.4,color.steel,true);labelPlate('PUBLIC RECORD / TIMESTAMP ERROR',-5,2.7,-3.78,3.6,.75);station('broadcast','Compare broadcast',-5,-2,()=>{if(requireStep(3))roomDialogue(3,finishStoryChapter)});
       playerGroup.position.set(-5,0,8);worldTick=(dt,now)=>{if(!section.droneOff){drone.position.x=6+1.4*Math.sin(now*.0014);drone.position.z=1+1.8*Math.cos(now*.0014);drone.rotation.y=now*.001}};
     }
@@ -1080,7 +1084,8 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         openingArt=WR.applyOpeningAtmosphere(ch,{T:THREE,group:worldGroup,scene,hemi:hemiLight,sun:dirLight,colliders,addCollider:addColliderBox,buildCharacter:buildStylizedCharacter,rehabPads,interactables});
         const framing=WR.OPENING_STYLE.chapters[ch].camera;if(framing){camState.yaw=framing.yaw;camState.pitch=framing.pitch;}
         const merged=WR.finishPark(THREE,worldGroup);worldMetrics={...merged,artStyle:openingArt.style,artFeatures:openingArt.features};
-      }else worldMetrics={};
+      }else worldMetrics=ch==='P05'?WR.finishPark(THREE,worldGroup):{};
+      foundry.enter(ch,{group:worldGroup,colliders});
       syncCandidate();applyPresentation();updateUI();const reveal=document.getElementById('scene-reveal');for(const a of reveal.getAnimations())a.cancel();if(!state.settings.reducedMotion)reveal.animate([{opacity:.94},{opacity:0}],{duration:420,easing:'ease-out'});
     }
 
@@ -1694,7 +1699,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     document.addEventListener('visibilitychange',()=>{if(document.hidden){saveProgress();environmentAudio.pause(true);}else audio.ctx?.resume().catch(()=>{});});
     try{const raw=localStorage.getItem('tenkoshi_ascendant_settings_v6');if(raw)state.settings=WR.settings(JSON.parse(raw));}catch{}syncSettings();
     // Read-only telemetry; mutation hooks exist only for an explicit QA URL.
-    const telemetry=()=>({build:'Ascendant VI — Opening Atmosphere 6.1',simTime,chapter:state.chapter,era:state.era,onBoard:state.onBoard,paused:state.paused,dialogue:state.inDialogue,inC00:state.inC00,c00Index:c00Idx,c00Elapsed,c00Playing,parkGrinds:state.parkGrinds,tricks:state.tricksLanded,position:playerGroup.position.toArray(),velocity:[player.vx,player.vy,player.vz],yaw:player.yaw,grounded:player.grounded,grind:player.grind,run:{label:trickRun.label,points:trickRun.points,best:trickRun.best},camera:{position:camera.position.toArray(),yaw:camState.yaw,...cameraMetrics},settings:{...state.settings},assets:{candidate:!!characters.root,animation:characters.active},art:openingArt?{style:openingArt.style,features:openingArt.features}:null,render:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height,meanFrameMs:frameTimes.reduce((a,b)=>a+b,0)/Math.max(1,frameTimes.length),p95FrameMs:frameTimes.slice().sort((a,b)=>a-b)[Math.floor(frameTimes.length*.95)]||0,...worldMetrics},input:{movementPointer:touchMove.pointerId,cameraPointer:touchCam.pointerId,brakePointer}});
+    const telemetry=()=>({build:'Ascendant VI — Kitsune Foundry 01 / 6.2',simTime,chapter:state.chapter,era:state.era,onBoard:state.onBoard,paused:state.paused,dialogue:state.inDialogue,inC00:state.inC00,c00Index:c00Idx,c00Elapsed,c00Playing,parkGrinds:state.parkGrinds,tricks:state.tricksLanded,position:playerGroup.position.toArray(),velocity:[player.vx,player.vy,player.vz],yaw:player.yaw,grounded:player.grounded,grind:player.grind,run:{label:trickRun.label,points:trickRun.points,best:trickRun.best},camera:{position:camera.position.toArray(),yaw:camState.yaw,...cameraMetrics},settings:{...state.settings},assets:{candidate:!!characters.root,animation:characters.active},foundry:foundry.status(),art:openingArt?{style:openingArt.style,features:openingArt.features}:null,render:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height,meanFrameMs:frameTimes.reduce((a,b)=>a+b,0)/Math.max(1,frameTimes.length),p95FrameMs:frameTimes.slice().sort((a,b)=>a-b)[Math.floor(frameTimes.length*.95)]||0,...worldMetrics},input:{movementPointer:touchMove.pointerId,cameraPointer:touchCam.pointerId,brakePointer}});
     window.__ascendantStatus=telemetry;
     if(new URLSearchParams(location.search).has('qa')){window.__controlsTest={getYaw:()=>player.yaw,getSpeed:()=>Math.hypot(player.vx,player.vz),setKeys:codes=>{Object.keys(keys).forEach(k=>keys[k]=false);for(const k of codes)keys[k]=true;}};window.__ascendantTest={status:telemetry,warp:(x,z,y=0)=>{clearAllInputs();playerGroup.position.set(x,y,z);player.vx=player.vy=player.vz=0;player.grounded=true;cameraRig.reset();},jump:()=>jumpQueued=true,trick:()=>trickQueued=true,interact:id=>{state.nearTarget=interactables.find(q=>q.id===id);triggerInteract();},chapter:ch=>{state.started=true;state.preview=true;buildChapter(ch);},loadModel:async b=>characters.load(new Uint8Array(b).buffer,'QA fixture'),launchC00:()=>launchC00(),resetCamera:()=>{camState.yaw=0;cameraRig.reset();},orbit:(yaw,pitch)=>{camState.yaw=yaw;camState.pitch=pitch;cameraRig.reset();},runState:()=>trickRun};}
     window.onload = function () { requestAnimationFrame(tick); };

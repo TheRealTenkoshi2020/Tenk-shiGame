@@ -118,6 +118,30 @@
       "runtimeUrl": "src/opening-style.js",
       "budget": "No texture download or remote runtime dependency",
       "replacement": "Do not roll out across the campaign before the owner accepts this opening standard"
+    },
+    {
+      "id": "kitsune-foundry-01",
+      "purpose": "Curated original GLB props in the preserved P01-P05 environments",
+      "location": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "source": "Owner-supplied Kitsune_Foundry_01_Zero_Cost.zip; SHA-256 af33a4e20e19df9f6d6a0d87fab2db8ce225891eed36db65d569135f560f9a40",
+      "license": "Owner-supplied original Samira project geometry; project use authorized. No external licensing audit claimed.",
+      "version": "6.2.0",
+      "status": "integrated-working-art",
+      "runtimeUrl": "assets/foundry-01/catalog.json",
+      "budget": {
+        "selectedModels": 26,
+        "instances": 39,
+        "modelBytes": 173408,
+        "spentUSD": 0,
+        "remainingUSD": 25
+      },
+      "replacement": "Procedural starter props, not production-final characters/environment art. Full pack including unused props/layouts preserved in source archive."
     }
   ]
 }

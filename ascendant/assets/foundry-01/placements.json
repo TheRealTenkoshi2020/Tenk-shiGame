@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 1,
+  "version": "6.2.0",
+  "pack": "Kitsune Foundry 01",
+  "units": "meters",
+  "notes": "Curated placements in existing levels; supplied full layouts are archived references. Bounds collisions are conservative per prop, not ramp/rail mesh collision.",
+  "chapters": {
+    "P01": [
+      {
+        "id": "park-rack--13.2",
+        "asset": "bike_rack",
+        "position": [
+          -13.2,
+          0,
+          -10.1
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "park-rack--11.9",
+        "asset": "bike_rack",
+        "position": [
+          -11.9,
+          0,
+          -10.1
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "park-bench",
+        "asset": "bench",
+        "position": [
+          -16,
+          0,
+          -10.1
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "park-spare-board",
+        "asset": "skateboard",
+        "position": [
+          -16,
+          0.515,
+          -10.1
+        ],
+        "yaw": 0,
+        "collision": "none"
+      },
+      {
+        "id": "park-vent",
+        "asset": "vent_unit",
+        "position": [
+          -24,
+          0,
+          -12.35
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "park-cabinet",
+        "asset": "power_cabinet",
+        "position": [
+          -21.4,
+          0,
+          -12.55
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "park-pallet",
+        "asset": "pallet",
+        "position": [
+          -18.6,
+          0,
+          -11.6
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "park-crate",
+        "asset": "crate",
+        "position": [
+          -18.6,
+          0.195,
+          -11.6
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "park-practice-pad",
+        "asset": "manual_pad",
+        "position": [
+          7,
+          0,
+          10
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "park-drain",
+        "asset": "drain_grate",
+        "position": [
+          9.7,
+          -0.035,
+          5
+        ],
+        "yaw": 0,
+        "collision": "none"
+      }
+    ],
+    "P02": [
+      {
+        "id": "ward-cart",
+        "asset": "medical_cart",
+        "position": [
+          2.55,
+          0,
+          1.4
+        ],
+        "yaw": -25,
+        "collision": "solid"
+      },
+      {
+        "id": "ward-light--1.9",
+        "asset": "ceiling_light",
+        "position": [
+          -1.9,
+          3.5,
+          -0.5
+        ],
+        "yaw": 0,
+        "collision": "camera",
+        "variant": "ceiling"
+      },
+      {
+        "id": "ward-light-1.9",
+        "asset": "ceiling_light",
+        "position": [
+          1.9,
+          3.5,
+          -0.5
+        ],
+        "yaw": 0,
+        "collision": "camera",
+        "variant": "ceiling"
+      }
+    ],
+    "P03": [
+      {
+        "id": "therapy-assessment-bed",
+        "asset": "clinic_bed",
+        "position": [
+          -8,
+          0,
+          -6
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "therapy-monitor",
+        "asset": "medical_monitor",
+        "position": [
+          -9.05,
+          0,
+          -6.2
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "therapy-iv",
+        "asset": "iv_stand",
+        "position": [
+          -7,
+          0,
+          -6.2
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "therapy-cart",
+        "asset": "medical_cart",
+        "position": [
+          -9.0,
+          0,
+          -4.5
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "therapy-rest-bench",
+        "asset": "bench",
+        "position": [
+          -7,
+          0,
+          8
+        ],
+        "yaw": 180,
+        "collision": "solid"
+      },
+      {
+        "id": "therapy-vent",
+        "asset": "vent_unit",
+        "position": [
+          -11.0,
+          2.75,
+          -10.7
+        ],
+        "yaw": 90,
+        "collision": "camera"
+      }
+    ],
+    "P04": [
+      {
+        "id": "workshop-rack-8.7",
+        "asset": "server_rack",
+        "position": [
+          11.15,
+          0,
+          -2.6
+        ],
+        "yaw": -90,
+        "collision": "solid"
+      },
+      {
+        "id": "workshop-rack-9.65",
+        "asset": "server_rack",
+        "position": [
+          11.15,
+          0,
+          -1.65
+        ],
+        "yaw": -90,
+        "collision": "solid"
+      },
+      {
+        "id": "workshop-cable-tray",
+        "asset": "cable_tray",
+        "position": [
+          11.0,
+          3.6,
+          -1.9
+        ],
+        "yaw": 90,
+        "collision": "camera"
+      },
+      {
+        "id": "workshop-service-pipe",
+        "asset": "pipe_small",
+        "position": [
+          10.75,
+          3.3,
+          -1.9
+        ],
+        "yaw": 90,
+        "collision": "camera"
+      },
+      {
+        "id": "workshop-vent",
+        "asset": "vent_unit",
+        "position": [
+          11.25,
+          2.8,
+          -4.2
+        ],
+        "yaw": -90,
+        "collision": "camera"
+      },
+      {
+        "id": "workshop-junction",
+        "asset": "junction_box",
+        "position": [
+          11.45,
+          1.9,
+          0.2
+        ],
+        "yaw": -90,
+        "collision": "camera"
+      }
+    ],
+    "P05": [
+      {
+        "id": "street-light--8.7",
+        "asset": "streetlight",
+        "position": [
+          -8.7,
+          0,
+          -1.2
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "street-light-9.5",
+        "asset": "streetlight",
+        "position": [
+          9.5,
+          0,
+          1.5
+        ],
+        "yaw": 180,
+        "collision": "solid"
+      },
+      {
+        "id": "street-vent",
+        "asset": "vent_unit",
+        "position": [
+          -9.6,
+          0,
+          -3.5
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "street-cabinet",
+        "asset": "power_cabinet",
+        "position": [
+          9.6,
+          0,
+          -4.6
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "street-transformer",
+        "asset": "transformer",
+        "position": [
+          -9.5,
+          0,
+          -8.0
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "street-hydrant",
+        "asset": "hydrant",
+        "position": [
+          -8.6,
+          0,
+          1
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "street-bin",
+        "asset": "trash_bin",
+        "position": [
+          9.3,
+          0,
+          7.2
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "street-deck-bollard--2.25--5.7",
+        "asset": "bollard",
+        "position": [
+          -2.25,
+          0,
+          -5.7
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "street-deck-bollard-2.25--5.7",
+        "asset": "bollard",
+        "position": [
+          2.25,
+          0,
+          -5.7
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "street-deck-bollard--2.25--8.7",
+        "asset": "bollard",
+        "position": [
+          -2.25,
+          0,
+          -8.7
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "street-deck-bollard-2.25--8.7",
+        "asset": "bollard",
+        "position": [
+          2.25,
+          0,
+          -8.7
+        ],
+        "yaw": 0,
+        "collision": "solid"
+      },
+      {
+        "id": "street-safety-controller",
+        "asset": "street_terminal",
+        "position": [
+          7,
+          0,
+          4
+        ],
+        "yaw": 0,
+        "collision": "solid",
+        "replace": "city-controller",
+        "hideSign": "Safety controller"
+      },
+      {
+        "id": "street-drone",
+        "asset": "surveillance_drone",
+        "position": [
+          0,
+          -0.15,
+          0
+        ],
+        "yaw": 0,
+        "collision": "none",
+        "host": "service-drone"
+      },
+      {
+        "id": "street-apartment-window",
+        "asset": "wall_window",
+        "position": [
+          -8,
+          0,
+          7.15
+        ],
+        "yaw": 0,
+        "scale": [
+          1.25,
+          1.0666666667,
+          1
+        ],
+        "collision": "solid"
+      }
+    ]
+  }
+}

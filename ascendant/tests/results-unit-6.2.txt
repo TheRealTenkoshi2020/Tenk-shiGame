@@ -1,0 +1,43 @@
+
+> tenkoshi-ascendant@6.2.0 test
+> node --test tests/*.test.mjs tests/*.test.cjs
+
+✔ continuous story (1.25773ms)
+✔ calibration solvable and recoverable (0.990306ms)
+✔ shelter power (0.484216ms)
+✔ save isolation (0.476718ms)
+✔ continuous terrain (1.854786ms)
+✔ rail (0.525915ms)
+✔ camera (0.338315ms)
+✔ syntax (7.451959ms)
+✔ gates (0.343401ms)
+✔ motor (1.008026ms)
+✔ reject invalid GLB (0.399837ms)
+✔ all curated GLBs retain original audited bytes; every placement has a known status, collision policy and asset (5.029692ms)
+✔ normal and UV preparation preserves box corners, dimensions and triangle count (4.70348ms)
+✔ collision respects actual pad top, rotated bounds and suspended camera-only services (2.655591ms)
+✔ imported flat-shading flag is cleared so prepared curved normals reach the shader (7.46907ms)
+✔ late GLB delivery cannot attach props or collision to a chapter that has been left (9.928527ms)
+✔ missing model leaves an existing functional fallback and its collider intact (1.096485ms)
+✔ repeated static builds have identical, verifiable non-recursive manifests (295.513406ms)
+✔ skating accelerates forward, coasts, then brakes (1.6551ms)
+✔ steering moves left/right in the camera basis without instant lateral acceleration (0.217836ms)
+✔ grass slows the board more than concrete (0.313925ms)
+✔ movement speed is stable between 60 and 120 Hz integration (0.842473ms)
+✔ kickflip requires time to finish, rewards clean chains, banks after timeout (0.453305ms)
+✔ oval bowl is continuous and bounded at inner and outer joins (0.455689ms)
+✔ v4 saves migrate without changing the original on read (0.606023ms)
+✔ corrupt saves are retained and failed imports do not overwrite (0.765121ms)
+✔ future schemas and unsafe settings are rejected or bounded (0.379132ms)
+✔ camera shortens at a wall, recovers gradually, remains frame-rate independent (4.373603ms)
+✔ migrating a legacy key leaves legacy data intact and cannot resurrect it after reset (0.44094ms)
+✔ camera orbit around a corner never eases through the padded blocker (9.839972ms)
+✔ ceiling blockers clip high camera rays while leaving the room below clear (0.292381ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 549.562426
