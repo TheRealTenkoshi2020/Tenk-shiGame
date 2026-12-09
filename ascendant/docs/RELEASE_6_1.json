@@ -1,0 +1,71 @@
+{
+  "designation": "Ascendant VI — Opening Atmosphere",
+  "version": "6.1.0",
+  "status": "Verified playable opening aesthetic pass; working visual reference",
+  "repository": "TheRealTenkoshi2020/Tenk-shiGame",
+  "branch": "feature/ascendant-vi-opening-atmosphere",
+  "runtimeCommit": "30f1d2925be4b424e37efa6a4f004443d3f4db4c",
+  "parentCommit": "4b757ec4389bc6def9f5de9889995948a860cad6",
+  "scope": [
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "deployment": {
+    "id": "dpl_3i8UUMo3jGAQ2CzjWesQNcNcMjtr",
+    "url": "https://tenkoshi-ascendant-playtest-1n7t9tch8-vulpes-ignis.vercel.app/",
+    "target": "preview",
+    "state": "READY",
+    "protected": true,
+    "temporaryOwnerAccess": "23-hour share link issued; token delivered in chat only",
+    "sourceMetadataVerified": true,
+    "runtimeFilesSHA256Verified": 16
+  },
+  "qa": {
+    "logicPackaging": {
+      "passed": 25,
+      "total": 25
+    },
+    "openingScenes": {
+      "passed": 12,
+      "total": 12
+    },
+    "packagedRegression": {
+      "passed": 22,
+      "total": 22
+    },
+    "deployedBrowser": {
+      "browser": "158.0.8127.0",
+      "httpStatus": 200,
+      "scenes": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "consoleErrors": [],
+      "hashesVerified": 16
+    },
+    "physicalAndroid": false,
+    "performanceConditions": "Linux headless Chromium / SwiftShader software rendering; not representative device framerate"
+  },
+  "records": {
+    "report": "OPENING_ATMOSPHERE.md",
+    "openingTests": "../tests/results-opening-aesthetic.json",
+    "regressionTests": "../tests/results-opening-regression.json",
+    "deployedTest": "../tests/results-opening-deployment.json"
+  },
+  "limitations": [
+    "Character and patient meshes remain interim",
+    "Room/prop/material kits are original procedural working art",
+    "Final character/animation, recorded speech and physical Android testing remain open",
+    "Owner acceptance is required before this working visual reference is applied across the remaining campaign"
+  ],
+  "notes": [
+    "No main merge or production replacement",
+    "Previous 6.0.0 branch and playable release preserved",
+    "Original exports and canonical artwork unchanged",
+    "Documentation-only commits may advance the branch beyond runtimeCommit without changing deployed bytes"
+  ]
+}

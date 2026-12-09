@@ -1,0 +1,32 @@
+{
+  "designation": "Ascendant VI — Opening Atmosphere 6.1.0",
+  "sourceCommit": "30f1d2925be4b424e37efa6a4f004443d3f4db4c",
+  "deployment": "dpl_3i8UUMo3jGAQ2CzjWesQNcNcMjtr",
+  "browser": "158.0.8127.0",
+  "httpStatus": 200,
+  "scenes": [
+    {
+      "chapter": "P01",
+      "style": "Last light",
+      "calls": 87
+    },
+    {
+      "chapter": "P02",
+      "style": "The bedside",
+      "calls": 63
+    },
+    {
+      "chapter": "P03",
+      "style": "The first steps",
+      "calls": 65
+    },
+    {
+      "chapter": "P04",
+      "style": "A room kept awake",
+      "calls": 68
+    }
+  ],
+  "sourceHashesVerified": 16,
+  "consoleErrors": [],
+  "physicalDevice": false
+}

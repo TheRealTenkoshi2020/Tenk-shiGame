@@ -6,7 +6,7 @@ Continuation of the 6.0.0 visual direction following Myke's positive playtest fe
 
 ## Repository state
 
-Repository: `TheRealTenkoshi2020/Tenk-shiGame` (private). Base: `4b757ec4389bc6def9f5de9889995948a860cad6`, the documentation head of the verified 6.0.0 release. The previous playable source remains `46a538183459b7d99778bf9d749c6e1b7a531555`. Work branch: `feature/ascendant-vi-opening-atmosphere`. The release receipt is `RELEASE_6_1.json` once the preview is verified. Main, the 6.0.0 branch and production remain separate.
+Repository: `TheRealTenkoshi2020/Tenk-shiGame` (private). Base: `4b757ec4389bc6def9f5de9889995948a860cad6`, the documentation head of the verified 6.0.0 release. The previous playable source remains `46a538183459b7d99778bf9d749c6e1b7a531555`. Work branch: `feature/ascendant-vi-opening-atmosphere`. Runtime commit: `30f1d2925be4b424e37efa6a4f004443d3f4db4c`. The verified release receipt is `RELEASE_6_1.json`. Main, the 6.0.0 branch and production remain separate.
 
 ## Completed implementation
 
@@ -63,7 +63,9 @@ The owner asked to continue the improved aesthetic of the first few levels. The 
 
 ## Playable build
 
-The protected 6.1 preview and exact runtime commit are in `RELEASE_6_1.json`. The deployment must pass a remote browser startup and hash check before it is described as verified. Temporary share-link tokens are delivered to the owner in chat and are never committed.
+Protected preview: https://tenkoshi-ascendant-playtest-1n7t9tch8-vulpes-ignis.vercel.app/
+
+Deployment `dpl_3i8UUMo3jGAQ2CzjWesQNcNcMjtr` is READY and identifies runtime commit `30f1d2925be4b424e37efa6a4f004443d3f4db4c`. A remote Chromium browser loaded all four scenes with zero console errors, and all 16 runtime responses matched source SHA-256 hashes. The exact receipt is `RELEASE_6_1.json`. Temporary share-link tokens are delivered to the owner in chat and are never committed.
 
 ## Next development priorities
 
@@ -94,3 +96,5 @@ Owner review of these four opening spaces comes before broad visual rollout. Tun
 | foldable-landscape 1768×884 | balanced | 91 | 341.73 | 1349.9 |
 
 These raw timings are slow software-renderer measurements, not a claim of smooth physical-device performance. The asset registry received provenance-only entries after the gameplay suite; final startup/hash verification covers the packaged registry too.
+
+A documentation-only follow-up records this release. The deployed game remains the runtime commit above. Temporary access links are private capabilities and are not included in source.
