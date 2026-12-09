@@ -1,0 +1,101 @@
+{
+  "designation": "Ascendant VI \u2014 Visual Rebirth",
+  "version": "6.3.0",
+  "date": "2026-12-09",
+  "repository": "TheRealTenkoshi2020/Tenk-shiGame",
+  "branch": "feature/ascendant-vi-visual-rebirth",
+  "parentCommit": "8042014416035206804054b430810cc873094557",
+  "runtimeCommit": "abb330f58d5d289af23220d5a662b694631be014",
+  "runtimeTree": "d37fe62a560dd90031af28e9cdff5a93f71ee0d0",
+  "status": "Verified protected playable review candidate; final artistic acceptance remains open",
+  "sourceVerification": {
+    "changedBlobsVerified": 62,
+    "treeEntries": 1891,
+    "otherBranchesUnchanged": 13,
+    "runtimeUnchangedDuringFinalDocumentation": true
+  },
+  "deployment": {
+    "id": "dpl_De9UDY6gtw2Zweg7kaxk9ccr8RDM",
+    "url": "https://tenkoshi-ascendant-playtest-o777andil-vulpes-ignis.vercel.app/",
+    "state": "READY",
+    "target": "preview",
+    "protected": true,
+    "sourceMetadataVerified": true,
+    "runtimeFilesSHA256Verified": 76,
+    "sceneViewsVerified": 8,
+    "temporaryOwnerAccess": "Delivered separately; renew via authorized Vercel access link. No access token committed."
+  },
+  "budget": {
+    "spentUSD": 0,
+    "remainingUSD": 25,
+    "paidGeneration": false,
+    "paidPurchases": false
+  },
+  "qa": {
+    "freshCodeAndAssetTests": 36,
+    "freshSyntaxAndImportChecks": true,
+    "freshBuiltVisualResourceFailureChecks": 13,
+    "retainedMatchingSource": {
+      "gameplayBrowserChecks": 22,
+      "openingChecks": 12,
+      "foundryChecks": 2,
+      "note": "Completed in preceding workspaces; recovered runtime source hashes verified unchanged."
+    },
+    "deployed": {
+      "browser": "158.0.8127.0",
+      "renderer": "SwiftShader",
+      "sceneViews": 8,
+      "viewports": [
+        [
+          1100,
+          720
+        ],
+        [
+          915,
+          412
+        ]
+      ],
+      "runtimeHashes": 76,
+      "consoleErrors": []
+    },
+    "physicalAndroid": false,
+    "audioListening": false,
+    "Safari": false,
+    "controller": false
+  },
+  "performance": {
+    "record": "../tests/results-visual-performance.json",
+    "baselineGitBlobsVerified": 45,
+    "sequential": true,
+    "renderer": "SwiftShader software rendering",
+    "viewport": [
+      1100,
+      720
+    ],
+    "deviceScaleFactor": 1,
+    "preset": "balanced",
+    "measuredFramesPerScene": 16,
+    "p02FramingDiffers": true,
+    "initialOverlappingRunExcluded": true,
+    "conclusion": "New surfaces and skinned characters increase rendering cost. No physical-device FPS or performance improvement claim."
+  },
+  "report": "VISUAL_REBIRTH.md",
+  "handoff": "CONTINUE_HERE.md",
+  "records": {
+    "freshVisual": "../tests/results-6.3-continuation-visual.json",
+    "freshUnits": "../tests/results-unit-6.3-continuation.txt",
+    "syntax": "../tests/results-typecheck-6.3-continuation.txt",
+    "deployed": "../tests/results-visual-deployment.json",
+    "performance": "../tests/results-visual-performance.json",
+    "retainedGameplay": "../tests/results-6.3-regression.json",
+    "retainedOpening": "../tests/results-visual-opening.json",
+    "retainedFoundry": "../tests/results-visual-foundry.json"
+  },
+  "limitations": [
+    "Working character interpretation; canonical likeness, NPC differentiation and natural animation remain unfinished.",
+    "Procedural architecture, equipment and C00 vehicle/aftermath art remain.",
+    "Physical Android performance and owner acceptance of the visual template are pending.",
+    "P01\u2013P04 remain abbreviated narrative slices; continuous route ends after L01.",
+    "Main, production, earlier branches, original references, Foundry models and saved-game contracts are preserved."
+  ]
+}

@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tenkoshi-ascendant@6.3.0 typecheck
+> node scripts/check.cjs
+
+JavaScript syntax and local import checks passed (JavaScript project, no TypeScript compiler).

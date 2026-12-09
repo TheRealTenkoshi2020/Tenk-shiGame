@@ -1,0 +1,490 @@
+{
+  "environment": {
+    "browser": "158.0.8127.0",
+    "os": "linux 6.18.64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "renderer": "SwiftShader software rendering",
+    "viewport": [
+      1100,
+      720
+    ],
+    "deviceScaleFactor": 1,
+    "preset": "balanced",
+    "framesPerSample": 16,
+    "physicalDevice": false,
+    "conditions": "Sequential contexts; equal viewport, requested orbit and Balanced preset. Chapter positions match; P02 caregiver camera framing differs. No concurrent QA browsers during measurement",
+    "limitations": "Software-rendered sample only; 16 measured frames per scene. Not physical-device FPS, not a general performance improvement claim. Initial overlapping run discarded."
+  },
+  "samples": [
+    {
+      "label": "6.2 baseline",
+      "chapter": "P01",
+      "meanRAFms": 49.99374999999998,
+      "p95RAFms": 350,
+      "frames": 16,
+      "render": {
+        "calls": 94,
+        "triangles": 42016,
+        "geometries": 118,
+        "textures": 14,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 145.6527777777726,
+        "p95FrameMs": 599.9999999999999,
+        "staticMeshesBefore": 82,
+        "hiddenIntoBatches": 27,
+        "batches": 3,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "camera": {
+        "position": [
+          -4.487334209088061,
+          3.141329322632573,
+          15.92407930385431
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "position": [
+        -6,
+        0,
+        10
+      ],
+      "visual": null,
+      "character": {
+        "candidate": false,
+        "animation": ""
+      }
+    },
+    {
+      "label": "6.2 baseline",
+      "chapter": "P02",
+      "meanRAFms": 257.28125,
+      "p95RAFms": 1316.5999999999985,
+      "frames": 16,
+      "render": {
+        "calls": 68,
+        "triangles": 24854,
+        "geometries": 93,
+        "textures": 18,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 207.03492063491768,
+        "p95FrameMs": 599.9999999999999,
+        "staticMeshesBefore": 107,
+        "hiddenIntoBatches": 83,
+        "batches": 9,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "camera": {
+        "position": [
+          1.218659464998843,
+          2.5237248004838477,
+          4.7726572243650995
+        ],
+        "yaw": 0.25,
+        "fraction": 0.805636957165635,
+        "distance": 5.1560765258600645
+      },
+      "position": [
+        0,
+        0,
+        3.2
+      ],
+      "visual": null,
+      "character": {
+        "candidate": false,
+        "animation": ""
+      }
+    },
+    {
+      "label": "6.2 baseline",
+      "chapter": "P03",
+      "meanRAFms": 289.56875000000014,
+      "p95RAFms": 1866.5,
+      "frames": 16,
+      "render": {
+        "calls": 70,
+        "triangles": 29190,
+        "geometries": 85,
+        "textures": 18,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 215.50217391304147,
+        "p95FrameMs": 599.9999999999999,
+        "staticMeshesBefore": 153,
+        "hiddenIntoBatches": 134,
+        "batches": 16,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "camera": {
+        "position": [
+          1.5126657909119388,
+          3.141329322632573,
+          11.92407930385431
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "position": [
+        0,
+        0,
+        6
+      ],
+      "visual": null,
+      "character": {
+        "candidate": false,
+        "animation": ""
+      }
+    },
+    {
+      "label": "6.2 baseline",
+      "chapter": "P04",
+      "meanRAFms": 372.90625,
+      "p95RAFms": 1466.7000000000007,
+      "frames": 16,
+      "render": {
+        "calls": 69,
+        "triangles": 30950,
+        "geometries": 83,
+        "textures": 25,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 233.1333333333318,
+        "p95FrameMs": 683.3000000000029,
+        "staticMeshesBefore": 257,
+        "hiddenIntoBatches": 223,
+        "batches": 16,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "camera": {
+        "position": [
+          0.8356465831672887,
+          2.2948328345874662,
+          12.2726572243651
+        ],
+        "yaw": 0.25,
+        "fraction": 0.5524330544049016,
+        "distance": 3.5355715481913705
+      },
+      "position": [
+        0,
+        0,
+        9
+      ],
+      "visual": null,
+      "character": {
+        "candidate": false,
+        "animation": ""
+      }
+    },
+    {
+      "label": "6.3 Visual Rebirth",
+      "chapter": "P01",
+      "meanRAFms": 508.3125,
+      "p95RAFms": 1266.5,
+      "frames": 16,
+      "render": {
+        "calls": 102,
+        "triangles": 102106,
+        "geometries": 113,
+        "textures": 73,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 404.56756756757767,
+        "p95FrameMs": 2483.2999999999997,
+        "staticMeshesBefore": 635,
+        "hiddenIntoBatches": 589,
+        "batches": 24,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "camera": {
+        "position": [
+          -4.487334209088061,
+          3.141329322632573,
+          15.92407930385431
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "position": [
+        -6,
+        0,
+        10
+      ],
+      "visual": {
+        "chapter": "P01",
+        "features": {
+          "neighborhood-ground-connection": 1,
+          "surface-sign": 1,
+          "branched-leaf-tree": 3,
+          "contact-shadows": 1,
+          "recessed-brick-facade": 1,
+          "layered-roofline": 1,
+          "real-surface-maps": 1
+        },
+        "textures": 17,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 22
+      },
+      "character": {
+        "candidate": true,
+        "animation": "skate_idle",
+        "bundled": true,
+        "triangles": 33776
+      }
+    },
+    {
+      "label": "6.3 Visual Rebirth",
+      "chapter": "P02",
+      "meanRAFms": 521.8500000000001,
+      "p95RAFms": 2099.9000000000015,
+      "frames": 16,
+      "render": {
+        "calls": 65,
+        "triangles": 69024,
+        "geometries": 86,
+        "textures": 69,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 471.4194029850802,
+        "p95FrameMs": 2099.9000000000015,
+        "staticMeshesBefore": 280,
+        "hiddenIntoBatches": 256,
+        "batches": 14,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "camera": {
+        "position": [
+          1.2206392643660287,
+          2.7687166310113613,
+          4.69622661523762
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 5.376
+      },
+      "position": [
+        0,
+        0,
+        3.2
+      ],
+      "visual": {
+        "chapter": "P02",
+        "features": {
+          "physical-window-outlook": 1,
+          "contact-shadows": 1,
+          "draped-linen": 1,
+          "architectural-returns": 1,
+          "mapped-clinical-materials": 1
+        },
+        "textures": 20,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 32
+      },
+      "character": {
+        "candidate": true,
+        "animation": "skate_idle",
+        "bundled": true,
+        "triangles": 33776
+      }
+    },
+    {
+      "label": "6.3 Visual Rebirth",
+      "chapter": "P03",
+      "meanRAFms": 628.0999999999999,
+      "p95RAFms": 2433.199999999997,
+      "frames": 16,
+      "render": {
+        "calls": 74,
+        "triangles": 76184,
+        "geometries": 93,
+        "textures": 64,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 491.76631578947763,
+        "p95FrameMs": 2099.9000000000015,
+        "staticMeshesBefore": 330,
+        "hiddenIntoBatches": 310,
+        "batches": 21,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "camera": {
+        "position": [
+          1.5126657909119388,
+          3.141329322632573,
+          11.92407930385431
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "position": [
+        0,
+        0,
+        6
+      ],
+      "visual": {
+        "chapter": "P03",
+        "features": {
+          "physical-window-outlook": 1,
+          "curtain": 2,
+          "contact-shadows": 1,
+          "therapy-wainscot": 1,
+          "architectural-returns": 1,
+          "mapped-clinical-materials": 1
+        },
+        "textures": 20,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 40
+      },
+      "character": {
+        "candidate": true,
+        "animation": "idle",
+        "bundled": true,
+        "triangles": 33776
+      }
+    },
+    {
+      "label": "6.3 Visual Rebirth",
+      "chapter": "P04",
+      "meanRAFms": 526.0250000000001,
+      "p95RAFms": 2083.300000000003,
+      "frames": 16,
+      "render": {
+        "calls": 77,
+        "triangles": 61756,
+        "geometries": 108,
+        "textures": 57,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 487.23629032258367,
+        "p95FrameMs": 2083.300000000003,
+        "staticMeshesBefore": 482,
+        "hiddenIntoBatches": 446,
+        "batches": 22,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "camera": {
+        "position": [
+          0.8356465831672887,
+          2.2948328345874662,
+          12.2726572243651
+        ],
+        "yaw": 0.25,
+        "fraction": 0.5524330544049016,
+        "distance": 3.5355715481913705
+      },
+      "position": [
+        0,
+        0,
+        9
+      ],
+      "visual": {
+        "chapter": "P04",
+        "features": {
+          "physical-window-outlook": 1,
+          "contact-shadows": 1,
+          "machined-workbench-details": 1,
+          "architectural-returns": 1,
+          "mapped-clinical-materials": 1
+        },
+        "textures": 20,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 56
+      },
+      "character": {
+        "candidate": true,
+        "animation": "idle",
+        "bundled": true,
+        "triangles": 33776
+      }
+    }
+  ],
+  "errors": []
+}

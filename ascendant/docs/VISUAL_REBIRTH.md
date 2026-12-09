@@ -67,3 +67,35 @@ Performance uses software-rendered Chromium on the recorded Linux CPU, not a phy
 - P01–P04 retain their existing short narrative structure. No major lore/ending/character relationship has been invented. The continuous route still ends after L01, and later previews remain partial. This cycle is an art integration milestone, not completion of the game.
 
 Owner review should focus on the P01 skater/park at different camera angles, patient/caregiver readability in P02, target visibility and movement in P03, and floor/bench/character consistency in P04. The next production priority is a hand-refined canonical likeness and natural locomotion/board-contact pass against this playable candidate, followed by authored hero environment assets and device performance work. Do not propagate the candidate across the full campaign before that standard is accepted.
+
+
+## Continuation verification — December 9, 2026
+
+The recovered runtime was committed as `abb330f58d5d289af23220d5a662b694631be014` on `feature/ascendant-vi-visual-rebirth`. All 62 changed/new source blobs were verified against tree `d37fe62a560dd90031af28e9cdff5a93f71ee0d0`; the complete tree retains 1,891 entries. Fresh syntax/import checks, 36 code/asset tests and 13 packaged visual/resource/failure checks pass. The earlier completed 22 gameplay, 12 opening and 2 Foundry browser checks are retained matching-source evidence, separately labeled in the release receipt.
+
+The frozen 6.2 comparison folder contains 45 files and every Git blob matches the original 6.2 source tree. The following comparison ran sequentially in Chromium 158 with SwiftShader, a 1100×720 viewport/backing resolution, DPR 1 and Balanced graphics. Each row uses 16 measured RAF intervals after settling. Chapter start positions and requested orbit match. P02 uses the revised caregiver framing, so that row is not an identical-camera comparison. An initial overlapping run was discarded.
+
+| Scene | 6.2 calls | 6.3 calls | 6.2 triangles | 6.3 triangles | 6.2 mean RAF ms | 6.3 mean RAF ms |
+|---|---:|---:|---:|---:|---:|---:|
+| P01 | 94 | 102 | 42,016 | 102,106 | 50.0 | 508.3 |
+| P02 | 68 | 65 | 24,854 | 69,024 | 257.3 | 521.9 |
+| P03 | 70 | 74 | 29,190 | 76,184 | 289.6 | 628.1 |
+| P04 | 69 | 77 | 30,950 | 61,756 | 372.9 | 526.0 |
+
+The new surface maps and skinned characters increase shader, triangle and texture cost. These software measurements do not establish physical Android FPS or a speed improvement. The draw-call reduction in P02 is not a claim of improved frame time. A physical Galaxy Z Fold playtest and subsequent LOD/texture/shader optimization remain required before treating the candidate as a production standard. Raw results and camera states are in `tests/results-visual-performance.json`.
+
+Preview saves remain browser/origin-local. Use the existing Settings save export/import controls when transferring progress between distinct preview URLs. No owner save was used for QA.
+
+## Verified protected preview
+
+- Runtime commit: `abb330f58d5d289af23220d5a662b694631be014`.
+- Branch: `feature/ascendant-vi-visual-rebirth`. Documentation-only follow-ups may advance the branch.
+- Deployment: `dpl_De9UDY6gtw2Zweg7kaxk9ccr8RDM`, READY, preview target.
+- Clean URL: https://tenkoshi-ascendant-playtest-o777andil-vulpes-ignis.vercel.app/
+- Deployed Chromium rendered P01–P04 at desktop 1100×720 and landscape-phone 915×412; all eight views passed character/material/loading/layout checks.
+- Every one of the 76 served runtime files matches the packaged SHA-256 manifest. Deployed manifest equality, source metadata and clean console were verified.
+- All 13 other repository branches, including main and the prior Foundry branch, retain their original heads. Protection remains enabled. No production alias or promotion was applied.
+- Temporary owner access links are delivered separately and can expire; regenerate through authorized Vercel access. Never commit them.
+- Budget: $0 spent; $25 remains.
+
+Detailed evidence is in RELEASE_VISUAL_REBIRTH.json and its linked reports. The next artistic milestone is canonical likeness and natural character motion, followed by hero environment refinement and physical-device performance work. Owner approval of the campaign visual template remains open.

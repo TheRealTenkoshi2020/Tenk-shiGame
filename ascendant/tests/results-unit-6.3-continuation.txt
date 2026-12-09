@@ -1,0 +1,49 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tenkoshi-ascendant@6.3.0 test
+> node --test tests/*.test.mjs tests/*.test.cjs
+
+✔ continuous story (3.725492ms)
+✔ calibration solvable and recoverable (0.566787ms)
+✔ shelter power (0.498141ms)
+✔ save isolation (0.428313ms)
+✔ continuous terrain (10.301825ms)
+✔ rail (1.037234ms)
+✔ camera (0.595072ms)
+✔ syntax (23.354301ms)
+✔ gates (0.814551ms)
+✔ motor (5.703642ms)
+✔ reject invalid GLB (0.646727ms)
+✔ all curated GLBs retain original audited bytes; every placement has a known status, collision policy and asset (12.905156ms)
+✔ normal and UV preparation preserves box corners, dimensions and triangle count (9.079867ms)
+✔ collision respects actual pad top, rotated bounds and suspended camera-only services (3.682561ms)
+✔ imported flat-shading flag is cleared so prepared curved normals reach the shader (8.639648ms)
+✔ late GLB delivery cannot attach props or collision to a chapter that has been left (15.325163ms)
+✔ missing model leaves an existing functional fallback and its collider intact (1.328508ms)
+✔ repeated static builds have identical, verifiable non-recursive manifests (401.85636ms)
+✔ skating accelerates forward, coasts, then brakes (2.615648ms)
+✔ steering moves left/right in the camera basis without instant lateral acceleration (0.322129ms)
+✔ grass slows the board more than concrete (0.697437ms)
+✔ movement speed is stable between 60 and 120 Hz integration (2.12379ms)
+✔ kickflip requires time to finish, rewards clean chains, banks after timeout (0.657763ms)
+✔ oval bowl is continuous and bounded at inner and outer joins (0.29945ms)
+✔ v4 saves migrate without changing the original on read (0.559548ms)
+✔ corrupt saves are retained and failed imports do not overwrite (0.651045ms)
+✔ future schemas and unsafe settings are rejected or bounded (0.51615ms)
+✔ camera shortens at a wall, recovers gradually, remains frame-rate independent (2.32083ms)
+✔ migrating a legacy key leaves legacy data intact and cannot resurrect it after reset (0.572489ms)
+✔ camera orbit around a corner never eases through the padded blocker (13.768196ms)
+✔ ceiling blockers clip high camera rays while leaving the room below clear (5.892791ms)
+✔ bundled opening GLB is self contained, skinned and within the character budget (117.675564ms)
+✔ opening rig has finite movement, trick and seated animation tracks (26.991643ms)
+✔ age and supporting face variants fit the shared head and wrist anchors (37.270461ms)
+✔ protected canonical artwork is byte identical to the recovered source (1.801956ms)
+✔ every distributed surface and sky file matches its provenance digest with zero spend (27.064208ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 842.313974
