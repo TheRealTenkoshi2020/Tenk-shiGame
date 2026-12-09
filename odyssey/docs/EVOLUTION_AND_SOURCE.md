@@ -18,3 +18,7 @@ Q or the Aura touch button toggles `w.aura` (0/1) only while bonded, independent
 
 ## Final production standard
 Create an exact prebond adult turnaround (flesh/steel and red/inert circuitry, no green), then canonical postbond adult sheet, separate nine-tailed Source effects, and 16+ fluid action states. The supplied character drawing is functional articulated prototype, not final canon-quality sprite. Preserve the approved full-body images. Introduce Samira's motifs and abilities through meaningful scenes, not a generic buff popup. Her sound, environment responses and visual particles should make the chosen manifestation immediately perceptible.
+
+
+## Superseding owner direction — Project Synapse
+Read `story/PROJECT_SYNAPSE.md`. Five runtime states including the brief damaged-human transition and mandatory partial-green post-download/pre-consent phase; no complete chrome before consent. Red Signal is identified as the Exiled AI in worker-facing direction; do not reveal early. Controls change feel, Jump remains under the right thumb. Reduced motion does not force films to stills. This overrides conflicting earlier wording.

@@ -14,18 +14,18 @@ html[data-evolution="human"] #objective,html[data-evolution="human"] #health{col
 html[data-evolution="broken"]{--accent:#a7b9c4;--line:#83919b;background:#151c23}
 html[data-evolution="broken"] body{background:linear-gradient(125deg,#27323a,#11171d 65%);}
 html[data-evolution="broken"] #viewport{border-color:#82909a;border-radius:1px;box-shadow:inset 0 0 40px #06090f,0 8px 30px #0007}
-html[data-evolution="broken"] #viewport:after,html[data-evolution="hostile"] #viewport:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.42;background:linear-gradient(123deg,transparent 8%,#c1cbd733 8.1%,transparent 8.3%),linear-gradient(42deg,transparent 88%,#b7c4d52a 88.1%,transparent 88.3%),radial-gradient(ellipse,transparent 75%,#05080d8c)}
+html[data-evolution="broken"] #viewport:after,html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) #viewport:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.42;background:linear-gradient(123deg,transparent 8%,#c1cbd733 8.1%,transparent 8.3%),linear-gradient(42deg,transparent 88%,#b7c4d52a 88.1%,transparent 88.3%),radial-gradient(ellipse,transparent 75%,#05080d8c)}
 html[data-evolution="broken"] #hud{border-bottom:1px solid #91a7b64d;background:linear-gradient(#18232bfa,#18232b99,transparent)}
 html[data-evolution="broken"] .overlay:not(.scene){background:linear-gradient(140deg,#313c43f5,#111a24f5)}
-html[data-evolution="hostile"]{--accent:#ef7676;--line:#79434b;background:#150c11;font-family:system-ui,sans-serif}
-html[data-evolution="hostile"] body{background:radial-gradient(ellipse at 50% 0%,#3b1921,#0d1017 75%)}
-html[data-evolution="hostile"] #viewport{border-color:#b44b51;border-radius:2px;box-shadow:0 0 26px #bf323633}
-html[data-evolution="hostile"] #viewport:after{opacity:.36;background:repeating-linear-gradient(0deg,transparent 0 3px,#ae46551c 3px 4px),linear-gradient(130deg,transparent 8%,#d05d5d55 8.2%,transparent 8.5%),radial-gradient(ellipse,transparent 70%,#a52d3c45)}
-html[data-evolution="hostile"] .overlay:not(.scene){background:linear-gradient(125deg,#2c1921f5,#0e141df8)}
-html[data-evolution="hostile"] header small,html[data-evolution="hostile"] .overlay .label{color:#e59696}
-html[data-evolution="hostile"] button,html[data-evolution="hostile"] select{border-color:#82545b;background:#2d222b;border-radius:2px}
-html[data-evolution="hostile"] .actions button:first-child{background:#693941;border-color:#b16a6c}
-html[data-evolution="hostile"] #hud{background:linear-gradient(#25121df5,#25121d99,transparent);border-top:2px solid #c45863}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]){--accent:#ef7676;--line:#79434b;background:#150c11;font-family:system-ui,sans-serif}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) body{background:radial-gradient(ellipse at 50% 0%,#3b1921,#0d1017 75%)}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) #viewport{border-color:#b44b51;border-radius:2px;box-shadow:0 0 26px #bf323633}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) #viewport:after{opacity:.36;background:repeating-linear-gradient(0deg,transparent 0 3px,#ae46551c 3px 4px),linear-gradient(130deg,transparent 8%,#d05d5d55 8.2%,transparent 8.5%),radial-gradient(ellipse,transparent 70%,#a52d3c45)}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) .overlay:not(.scene){background:linear-gradient(125deg,#2c1921f5,#0e141df8)}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) header small,html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) .overlay .label{color:#e59696}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) button,html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) select{border-color:#82545b;background:#2d222b;border-radius:2px}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) .actions button:first-child{background:#693941;border-color:#b16a6c}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) #hud{background:linear-gradient(#25121df5,#25121d99,transparent);border-top:2px solid #c45863}
 html[data-evolution="symbiotic"]{--accent:#b6ff52;--line:#475e47;background:#0a1212}
 html[data-evolution="symbiotic"] body{background:radial-gradient(ellipse at 50% 0%,#293b30,#071113 72%)}
 html[data-evolution="symbiotic"] #viewport{border-color:#798e7c;border-radius:8px;box-shadow:0 10px 38px #0009}
@@ -47,3 +47,43 @@ html[data-evolution="human"] .scene .actions button:first-child{color:#fff}
 
 /* Caregiver perspective is a different interaction mode, not a walking unconscious player. */
 .medical-observation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;height:100%;min-height:0;align-items:start;overflow:auto}.medical-art{position:sticky;top:0}.medical-art img{display:block;width:100%;height:auto;max-height:45vh;object-fit:contain;border:1px solid var(--line);border-radius:4px}.medical-copy .actions{display:grid;grid-template-columns:1fr;gap:7px;margin:10px 0}.medical-copy h2{margin:.4em 0}.medical-copy #medicalFeedback{font-size:14px;line-height:1.5;min-height:2em}@media(max-width:600px){.medical-observation{display:block}.medical-art{position:static}.medical-art img{max-height:22vh}.medical-copy{padding-bottom:12px}.medical-copy .actions{grid-template-columns:repeat(2,minmax(0,1fr))}.medical-copy button{white-space:normal;overflow-wrap:anywhere}}
+
+/* SYNAPSE: stable thumb anchors in every story era; disabled actions never shift Jump. */
+#touch:not([hidden]){display:flex;justify-content:space-between;align-items:end;gap:12px;touch-action:none;padding:3px 0}
+#touch>.movement-cluster{display:grid;grid-template-columns:repeat(2,minmax(48px,64px));gap:6px;flex:0 0 auto}
+#touch>.action-cluster{display:grid;grid-template-columns:repeat(4,minmax(44px,64px));grid-template-rows:repeat(2,minmax(44px,auto));gap:5px;flex:0 1 auto}
+#touch button{min-width:44px;min-height:44px;max-width:100%;padding:5px 3px;font-size:clamp(10px,1.5vw,13px);touch-action:none;-webkit-touch-callout:none}
+#touch button[hidden]{display:block;visibility:hidden;pointer-events:none}
+#touch [data-key="jump"]{grid-column:4;grid-row:1;font-weight:750;min-width:50px;min-height:48px}
+#touch [data-key="use"]{grid-column:3;grid-row:1}
+#touch [data-key="attack"]{grid-column:2;grid-row:1}
+#touch [data-key="guard"]{grid-column:1;grid-row:1}
+#touch [data-key="dodge"]{grid-column:1;grid-row:2}
+#touch [data-key="pulse"]{grid-column:2;grid-row:2}
+#touch [data-key="aura"]{grid-column:3 / 5;grid-row:2}
+#touch button:active{filter:brightness(1.3);outline:1px solid currentColor;outline-offset:-3px}
+@media(max-width:360px){#touch:not([hidden]){gap:5px}#touch>.movement-cluster{grid-template-columns:repeat(2,44px);gap:4px}#touch>.action-cluster{grid-template-columns:repeat(4,44px);gap:3px}#touch [data-key="jump"]{min-width:44px}}
+@media(max-height:500px) and (orientation:landscape){#touch:not([hidden]){padding:0 max(4px,env(safe-area-inset-right)) 0 max(4px,env(safe-area-inset-left));gap:8px}#touch>.action-cluster{grid-template-columns:repeat(4,minmax(44px,64px));grid-template-rows:repeat(2,44px);gap:3px}#touch [data-key="jump"]{min-height:44px}#viewport{width:min(100%,calc((100dvh - 132px)*16/9))}}
+/* The Red Signal is grafted over the damaged human chassis. Retain geometry and touch targets. */
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]){--signal-red:#d64b59;--signal-right:#d64b59}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) #touch button,html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) #menu{position:relative;background:linear-gradient(146deg,#b9b5aa 0 11%,#535359 11.4% 24%,#343139 24.4% 82%,#15191e 82.4%);border:1px solid #77747a;border-bottom:3px solid #703943;box-shadow:inset 3px 0 #a65158,2px 2px #141417;color:#f0e6e4}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) #touch button::after{content:"";position:absolute;inset:3px 3px auto;height:4px;background:linear-gradient(90deg,var(--signal-red) 0 22%,transparent 22% 31%,var(--signal-right) 31% 47%,transparent 47%);pointer-events:none}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) #viewport{border:3px solid #76747a;border-top-color:#b3535c;outline:1px solid #4b3036}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) #hud{background:linear-gradient(108deg,#b1aca3 0 7%,#4e4b50 7.2% 17%,#30262ce8 17.3% 70%,#191c22db 70.3%);border-top:2px solid var(--signal-red);color:#fff}
+html:is([data-evolution="hostile"],[data-evolution="stabilizing"]) #viewport::after{background:linear-gradient(130deg,transparent 8%,#c1b9b14f 8.2%,transparent 8.5%),linear-gradient(42deg,transparent 88%,#c1b9b155 88.3%,transparent 88.5%),linear-gradient(90deg,var(--signal-red) 0 7%,transparent 7% 85%,var(--signal-right) 85%) top/100% 2px no-repeat,repeating-linear-gradient(0deg,transparent 0 5px,#9c59601b 5px 6px);opacity:.45}
+html[data-evolution="stabilizing"]{--signal-right:#b8ff46}
+html[data-evolution="stabilizing"] #touch .action-cluster button{border-bottom-color:#6b9f45;box-shadow:inset 3px 0 #87c848,2px 2px #141417}
+html[data-evolution="stabilizing"] #health,html[data-evolution="stabilizing"] header small{color:#c6e7a6}
+/* Final chassis: machined gunmetal, chrome bevels and precise lime inlays. No aura-dependent loss of UI. */
+html[data-evolution="symbiotic"]{--line:#64717e;--accent:#b8ff46;--ink:#edf5ed;background:#111820}
+html[data-evolution="symbiotic"] body{background:radial-gradient(ellipse at 50% 0%,#313b45,#10171f 74%)}
+html[data-evolution="symbiotic"] #viewport{border:2px solid #8796a2;border-top-color:#d4dfe3;box-shadow:0 0 0 1px #182129,0 0 0 2px #52616a,0 8px 30px #0008}
+html[data-evolution="symbiotic"] #hud{border-top:2px solid #b8ff46;border-bottom:1px solid #6a7882;background:linear-gradient(110deg,#33404be8,#131d24ed 46%,#303d47e8);box-shadow:inset 0 1px #d7ff9e7a;color:#edf5ed}
+html[data-evolution="symbiotic"] #hud #health{color:#c8ff83}
+html[data-evolution="symbiotic"] button,html[data-evolution="symbiotic"] select{border:1px solid #8897a4;border-top-color:#d2dce1;border-bottom-color:#3e4a55;background:linear-gradient(180deg,#626e7a 0%,#37424d 10%,#1c2630 48%,#313c47 90%,#151d24 100%);color:#eff7f3;box-shadow:inset 0 2px 0 #c6ff5a7a,0 2px 4px #0005;border-radius:5px}
+html[data-evolution="symbiotic"] button:focus-visible,html[data-evolution="symbiotic"] button:active{border-color:#b8ff46;box-shadow:inset 0 2px #c6ff5a,0 0 8px #b8ff4640}
+html[data-evolution="symbiotic"] #touch button{position:relative}
+html[data-evolution="symbiotic"] #touch button::after{content:"";position:absolute;inset:5px 5px auto;height:3px;background:linear-gradient(90deg,#b8ff46 0 16%,transparent 16% 21%,#b8ff46 21% 32%,transparent 32%);pointer-events:none}
+html[data-evolution="symbiotic"] .overlay:not(.scene){background:linear-gradient(140deg,#38434df7,#131d26f8);border-top:2px solid #b8ff46}
+html[data-evolution="symbiotic"] .actions button:first-child{background:linear-gradient(180deg,#51606a,#28343f);border-color:#b8ff46}
+html[data-reduced="true"] #viewport::after{display:none}

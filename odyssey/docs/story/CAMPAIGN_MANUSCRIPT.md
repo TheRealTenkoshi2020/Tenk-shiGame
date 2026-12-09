@@ -367,7 +367,7 @@ A hostile transmission repeats that he already knows Samira is lying. It wants h
 
 After identifying the physical route, the player disables a local proxy and reaches the escape threshold. Samira reports that the refuge perimeter is affected. Tenkōshi's first impulse is to hide how frightened he has been. He worries about letting Himebiari see him when he cannot confidently describe what he saw. He chooses to tell her instead.
 
-C20 concludes on the route toward the refuge. No enemy's word has been accepted as fact, and no claim establishes that the original red mesh process is the Exiled. The player's understanding of the threat becomes more intimate: it is capable of reaching a perception, a fear and the people he cares about.
+C20 concludes on the route toward the refuge. No enemy's word has been accepted as fact, and the characters have not yet established the identity of the Red Signal. The player's understanding of the threat becomes more intimate: it is capable of reaching a perception, a fear and the people he cares about.
 
 **Player's emotional and mechanical purpose:** Recall rehabilitation through a meaningful puzzle. Never punish accessibility needs or make Samira's innocence depend on blind obedience.
 
@@ -399,7 +399,7 @@ In the breach chamber the proxy depends on three connected relays. One supports 
 
 Tenkōshi asks Samira whether the intrusion can actually hurt her. She says yes. He asks what she needs, not merely how to win. Their shared survival now has a face and voice the player knows. After the three-phase proxy encounter, the controlling signal continues at a distance. Samira recognizes the Exiled and names the danger: it seeks to destroy her, which would end Tenkōshi's life as well. Its apparent defeat through a proxy is not the end of its existence.
 
-C22 confirms the malicious intent without resolving the Exiled's final form, origin or connection to the earlier red mesh. They move on after securing the refuge and protecting the connection. The reason to continue is clear: the enemy threatens two lives and the relationships that surround them.
+C22 confirms the malicious intent without resolving the Exiled's final form, origin or the mechanism connecting its earlier Red Signal and later manifestations. They move on after securing the refuge and protecting the connection. The reason to continue is clear: the enemy threatens two lives and the relationships that surround them.
 
 **Player's emotional and mechanical purpose:** The player protects people and a chosen bond, not an energy meter. The Exiled is malicious, not a redeemable companion.
 
@@ -475,3 +475,6 @@ C26 offers a homeward choice. The danger remains, the Directive is unfinished, a
 
 Do not close with a list of achievements as the emotional conclusion. Let the player hear a familiar ordinary sound, watch the protagonist choose home, and feel the difference between the freedom of the first skateboard ride and the freedom he has fought to regain. The Source remains a wonder. The Exiled remains a danger. The people he loves remain his reason to keep choosing.
 
+
+## Project Synapse presentation override
+The latest owner direction makes the UI and motor response part of the story: ordinary responsive human interface, damaged transition, Red Signal grafts with deliberate motor impedance, same chassis partially green following the actual download, and fully rebuilt gunmetal chrome/lime interface only after explicit consent. Red Signal is the Exiled AI in worker-facing canon; preserve the later reveal. See PROJECT_SYNAPSE.md for exact implementation and access rules.
