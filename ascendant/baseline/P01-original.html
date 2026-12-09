@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Tenkōshi — Odyssey: The Source | P01 Seventeen (3D Vertical Slice)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #141218;
+      --panel-bg: rgba(22, 20, 26, 0.86);
+      --panel-border: rgba(255, 224, 178, 0.22);
+      --text-main: #f5efe6;
+      --text-muted: #bfb4a4;
+      --accent-warm: #f2a65a;
+      --accent-amber: #ffd180;
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
+      --safe-left: env(safe-area-inset-left, 12px);
+      --safe-right: env(safe-area-inset-right, 12px);
+      --safe-top: env(safe-area-inset-top, 12px);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      touch-action: none;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    /* HUMAN PHASE UI: Simple, ordinary, warm, uncluttered */
+    #hud {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(12px, var(--safe-top)) max(16px, var(--safe-right)) max(12px, var(--safe-bottom)) max(16px, var(--safe-left));
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-human {
+      pointer-events: auto;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+
+    .stage-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-amber);
+      margin-bottom: 2px;
+    }
+
+    .objective-text {
+      font-size: 13px;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .btn-human {
+      pointer-events: auto;
+      background: rgba(34, 30, 38, 0.9);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 224, 178, 0.28);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn-human:hover {
+      background: rgba(54, 47, 60, 0.95);
+      border-color: var(--accent-warm);
+    }
+
+    .btn-human:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: var(--accent-warm);
+      color: #19130e;
+      border-color: var(--accent-amber);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-amber);
+    }
+
+    .status-strip {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Prompt / Dialogue / Captions */
+    .center-prompts {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    #interact-banner {
+      display: none;
+      pointer-events: auto;
+      background: rgba(24, 21, 28, 0.92);
+      border: 1px solid var(--accent-warm);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-amber);
+      cursor: pointer;
+    }
+
+    #dialogue-box {
+      display: none;
+      pointer-events: auto;
+      width: min(640px, 92vw);
+      background: rgba(18, 16, 22, 0.94);
+      border: 1px solid rgba(255, 224, 178, 0.32);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .dlg-speaker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-warm);
+      margin-bottom: 4px;
+    }
+
+    .dlg-line {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .dlg-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    #caption-bar {
+      display: none;
+      background: rgba(12, 11, 14, 0.85);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      color: #fff;
+      text-align: center;
+      max-width: min(600px, 90vw);
+    }
+
+    /* Mobile / Touch Controls: Left Thumb Movement, Right Thumb Prominent Jump */
+    #touch-controls {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    #move-zone {
+      position: fixed;
+      left: max(18px, var(--safe-left));
+      bottom: max(22px, var(--safe-bottom));
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 2px solid rgba(255, 224, 178, 0.25);
+      pointer-events: auto;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #move-knob {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(242, 166, 90, 0.65);
+      border: 2px solid #fff3e0;
+      pointer-events: none;
+      transform: translate(0px, 0px);
+    }
+
+    #right-actions {
+      position: fixed;
+      right: max(18px, var(--safe-right));
+      bottom: max(22px, var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .touch-btn {
+      pointer-events: auto;
+      touch-action: none;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 224, 178, 0.45);
+      background: rgba(28, 24, 32, 0.78);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .touch-btn:active, .touch-btn.active {
+      background: rgba(242, 166, 90, 0.85);
+      color: #19130e;
+    }
+
+    #btn-jump {
+      width: 68px;
+      height: 68px;
+      font-size: 13px;
+      border-color: var(--accent-amber);
+    }
+
+    #btn-skate, #btn-interact-touch {
+      width: 52px;
+      height: 52px;
+    }
+
+    /* Modals: Start Overlay, Settings, C00 Cinematic */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(14, 12, 18, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-card {
+      width: min(560px, 95vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #1b1822;
+      border: 1px solid rgba(255, 224, 178, 0.28);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-card h1, .modal-card h2 {
+      margin: 0 0 8px 0;
+      color: var(--accent-amber);
+    }
+
+    .modal-card p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-main);
+      margin: 0 0 12px 0;
+    }
+
+    .notice-box {
+      background: rgba(242, 166, 90, 0.1);
+      border-left: 3px solid var(--accent-warm);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #ecd9c0;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .setting-row input[type="range"] {
+      width: 150px;
+      accent-color: var(--accent-warm);
+    }
+
+    /* C00 Cinematic Overlay */
+    #c00-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: #0a090d;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    #c00-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    #c00-visual {
+      width: min(760px, 92vw);
+      height: min(380px, 50vh);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 224, 178, 0.22);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(180deg, #2a1d28 0%, #121017 100%);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #c00-caption {
+      max-width: 680px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: #f7f1e8;
+      min-height: 54px;
+    }
+
+    #c00-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .controls-grid { grid-template-columns: 1fr; }
+      #move-zone { width: 112px; height: 112px; }
+      #btn-jump { width: 62px; height: 62px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- HUMAN PHASE HUD -->
+  <div id="hud">
+    <div class="hud-top">
+      <div class="card-human" style="max-width: 390px;">
+        <div class="stage-title">P01 — SEVENTEEN · SUNSET SKATEPARK</div>
+        <div id="objective-text" class="objective-text">Warm up on your board: land a trick off the quarter-pipe or plaza.</div>
+        <div class="status-strip">
+          <span id="mode-pill" class="pill">SKATEBOARD</span>
+          <span id="trick-pill" class="pill">TRICKS: 0</span>
+          <span id="synapse-pill" class="pill">SYNAPSE: HUMAN (0ms)</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-save" class="btn-human" type="button">Save</button>
+        <button id="btn-settings" class="btn-human" type="button">Settings</button>
+        <button id="btn-pause" class="btn-human" type="button">Pause</button>
+      </div>
+    </div>
+
+    <div class="center-prompts">
+      <div id="caption-bar"></div>
+      <button id="interact-banner" type="button">Press E / Tap to Talk</button>
+      <div id="dialogue-box">
+        <div id="dlg-speaker" class="dlg-speaker">Rin</div>
+        <div id="dlg-line" class="dlg-line"></div>
+        <div class="dlg-footer">
+          <span>Click or press E / Space to continue</span>
+          <button id="dlg-next" class="btn-human btn-primary" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE / TOUCH CONTROLS: Left thumb move, Right thumb prominent Jump -->
+  <div id="touch-controls">
+    <div id="move-zone" aria-label="Movement Pad">
+      <div id="move-knob"></div>
+    </div>
+    <div id="right-actions">
+      <div class="action-row">
+        <button id="btn-skate" class="touch-btn" type="button">SKATE</button>
+        <button id="btn-interact-touch" class="touch-btn" type="button">USE</button>
+      </div>
+      <button id="btn-jump" class="touch-btn" type="button">JUMP</button>
+    </div>
+  </div>
+
+  <!-- START OVERLAY -->
+  <div id="start-modal" class="modal-overlay">
+    <div class="modal-card">
+      <h1>TENKŌSHI — ODYSSEY: THE SOURCE</h1>
+      <p style="color:#f2a65a; font-weight:600; font-size:13px;">P01 Seventeen → C00 The Boy Before the Machine (3D Vertical Slice)</p>
+      <p>Experience Tenkōshi at seventeen—an ordinary punk skateboarder enjoying golden hour with friends before everything changes.</p>
+      <div class="notice-box">
+        <strong>Development Build Notice:</strong> This live browser build uses articulated 3D development geometry for Tenkōshi, Rin, Kaito, and the early-2000s Explorer while preserving canonical story beats, Project Synapse Human-phase controls, and simultaneous multi-touch support. Production anime rigged GLB meshes and full stitched 1080p cinematics remain open external dependencies.
+      </div>
+      <div class="controls-grid">
+        <div><strong>Move:</strong> WASD / Arrow Keys / Left Thumb</div>
+        <div><strong>Jump / Trick:</strong> Space / Right-Thumb JUMP</div>
+        <div><strong>Orbit Camera:</strong> Drag Screen / Q &amp; E</div>
+        <div><strong>Board / Interact:</strong> Shift (Skate) · E (Talk/Enter)</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="btn-start-new" class="btn-human btn-primary" type="button">Start P01 Skatepark</button>
+        <button id="btn-continue-save" class="btn-human" type="button" style="display:none;">Continue Saved Checkpoint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS / PAUSE MODAL -->
+  <div id="settings-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card">
+      <h2>Settings &amp; Accessibility</h2>
+      <div class="setting-row">
+        <label for="vol-master">Master Volume</label>
+        <input id="vol-master" type="range" min="0" max="100" value="70" />
+      </div>
+      <div class="setting-row">
+        <label for="vol-music">Music Volume</label>
+        <input id="vol-music" type="range" min="0" max="100" value="55" />
+      </div>
+      <div class="setting-row">
+        <label for="vol-sfx">Ambience &amp; Skate SFX</label>
+        <input id="vol-sfx" type="range" min="0" max="100" value="75" />
+      </div>
+      <div class="setting-row">
+        <label for="cam-sens">Camera Sensitivity</label>
+        <input id="cam-sens" type="range" min="30" max="200" value="100" />
+      </div>
+      <div class="setting-row">
+        <label for="opt-captions">Synchronized Captions</label>
+        <input id="opt-captions" type="checkbox" checked />
+      </div>
+      <div class="setting-row">
+        <label for="opt-reduced-motion">Reduced Motion (Gentle Camera)</label>
+        <input id="opt-reduced-motion" type="checkbox" />
+      </div>
+      <div class="setting-row">
+        <label for="opt-touch-always">Show Touch Controls on Desktop</label>
+        <input id="opt-touch-always" type="checkbox" />
+      </div>
+      <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+        <button id="btn-close-settings" class="btn-human btn-primary" type="button">Resume</button>
+        <button id="btn-reset-pos" class="btn-human" type="button">Reset Position</button>
+        <button id="btn-replay-c00" class="btn-human" type="button">Replay P01 Intro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- C00 CINEMATIC SEQUENCE -->
+  <div id="c00-overlay">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#f2a65a;">C00 — THE BOY BEFORE THE MACHINE</span>
+      <span id="c00-shot-label" style="font-size:12px; color:#bfb4a4;">Shot 1 / 6</span>
+    </div>
+    <div id="c00-stage">
+      <div id="c00-visual">
+        <canvas id="c00-canvas" width="760" height="380" style="width:100%; height:100%; display:block;"></canvas>
+      </div>
+      <div id="c00-caption"></div>
+    </div>
+    <div id="c00-controls">
+      <button id="c00-play-pause" class="btn-human btn-primary" type="button">Pause</button>
+      <button id="c00-next" class="btn-human" type="button">Next Shot</button>
+      <button id="c00-restart" class="btn-human" type="button">Restart C00</button>
+      <button id="c00-finish" class="btn-human" type="button">Return to Skatepark</button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const SAVE_KEY = 'tenkoshi_ascendant_3d_v1_p01';
+    const state = {
+      started: false,
+      paused: false,
+      inDialogue: false,
+      inC00: false,
+      onBoard: true,
+      tricksLanded: 0,
+      talkedToRin: false,
+      nearTarget: null,
+      c00Completed: false,
+      settings: {
+        masterVol: 0.7,
+        musicVol: 0.55,
+        sfxVol: 0.75,
+        camSens: 1.0,
+        captions: true,
+        reducedMotion: false,
+        showTouchDesktop: false
+      }
+    };
+
+    // Audio Synthesizer (Web Audio API, starts on user gesture, no Source motif in P01)
+    const audio = {
+      ctx: null,
+      master: null,
+      musicGain: null,
+      sfxGain: null,
+      rollOsc: null,
+      rollGain: null,
+      chordTimer: null,
+      init() {
+        if (this.ctx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+        this.master = this.ctx.createGain();
+        this.musicGain = this.ctx.createGain();
+        this.sfxGain = this.ctx.createGain();
+        this.musicGain.connect(this.master);
+        this.sfxGain.connect(this.master);
+        this.master.connect(this.ctx.destination);
+        this.applyVolumes();
+
+        // Subtle concrete roll noise via filtered oscillator
+        this.rollOsc = this.ctx.createOscillator();
+        this.rollOsc.type = 'triangle';
+        this.rollOsc.frequency.value = 58;
+        this.rollGain = this.ctx.createGain();
+        this.rollGain.gain.value = 0;
+        this.rollOsc.connect(this.rollGain);
+        this.rollGain.connect(this.sfxGain);
+        this.rollOsc.start();
+
+        // Warm golden-hour electronic pad loop (Fmaj7 -> Dm7 -> Bbmaj7 -> C6)
+        const chords = [
+          [174.61, 220.00, 261.63, 329.63],
+          [146.83, 220.00, 261.63, 349.23],
+          [116.54, 174.61, 220.00, 293.66],
+          [130.81, 196.00, 261.63, 329.63]
+        ];
+        let step = 0;
+        const playPad = () => {
+          if (!this.ctx || state.paused || state.inC00) return;
+          const now = this.ctx.currentTime;
+          const notes = chords[step % chords.length];
+          step++;
+          notes.forEach((freq) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.045, now + 0.8);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+            osc.connect(g);
+            g.connect(this.musicGain);
+            osc.start(now);
+            osc.stop(now + 3.9);
+          });
+        };
+        playPad();
+        this.chordTimer = setInterval(playPad, 4000);
+      },
+      applyVolumes() {
+        if (!this.ctx) return;
+        this.master.gain.value = state.settings.masterVol;
+        this.musicGain.gain.value = state.settings.musicVol;
+        this.sfxGain.gain.value = state.settings.sfxVol;
+      },
+      updateRoll(speed, grounded, onBoard) {
+        if (!this.ctx || !this.rollGain) return;
+        const target = (grounded && onBoard && speed > 0.5 && !state.paused && !state.inC00)
+          ? Math.min(0.08, speed * 0.006)
+          : 0;
+        this.rollGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.06);
+        this.rollOsc.frequency.setTargetAtTime(48 + speed * 3.5, this.ctx.currentTime, 0.08);
+      },
+      playPop() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(65, now + 0.11);
+        g.gain.setValueAtTime(0.18, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(g);
+        g.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      },
+      playLand() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(110, now);
+        osc.frequency.exponentialRampToValueAtTime(45, now + 0.09);
+        g.gain.setValueAtTime(0.15, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(g);
+        g.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      },
+      playTone(freq, dur) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.08, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(g);
+        g.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+    };
+
+    // Caption Helper
+    let captionTimer = null;
+    function showCaption(text, ms) {
+      const bar = document.getElementById('caption-bar');
+      if (!state.settings.captions || !text) {
+        bar.style.display = 'none';
+        return;
+      }
+      bar.textContent = text;
+      bar.style.display = 'block';
+      clearTimeout(captionTimer);
+      captionTimer = setTimeout(() => { bar.style.display = 'none'; }, ms || 2800);
+    }
+
+    // Three.js Scene Setup
+    const canvas = document.getElementById('game-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x281e32);
+    scene.fog = new THREE.FogExp2(0x3a2636, 0.011);
+
+    const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.2, 240);
+
+    // 3-band Cel-Shading Gradient Texture (Bleach TYBW / Anime inspired crisp shadow step)
+    const gradData = new Uint8Array([95, 95, 110, 255, 180, 170, 175, 255, 255, 245, 232, 255]);
+    const toonGrad = new THREE.DataTexture(gradData, 3, 1, THREE.RGBAFormat);
+    toonGrad.minFilter = THREE.NearestFilter;
+    toonGrad.magFilter = THREE.NearestFilter;
+    toonGrad.needsUpdate = true;
+
+    function toonMat(hex, opts) {
+      return new THREE.MeshToonMaterial(Object.assign({ color: hex, gradientMap: toonGrad }, opts || {}));
+    }
+
+    // Golden-Hour Lighting
+    const hemiLight = new THREE.HemisphereLight(0xffcfa0, 0x2c2440, 0.85);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xffb870, 1.35);
+    sunLight.position.set(28, 34, -24);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 1024;
+    sunLight.shadow.mapSize.height = 1024;
+    sunLight.shadow.camera.near = 5;
+    sunLight.shadow.camera.far = 110;
+    const d = 34;
+    sunLight.shadow.camera.left = -d;
+    sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d;
+    sunLight.shadow.camera.bottom = -d;
+    scene.add(sunLight);
+
+    // Sunset Sky Sun Disc
+    const sunDisc = new THREE.Mesh(
+      new THREE.CircleGeometry(7, 24),
+      new THREE.MeshBasicMaterial({ color: 0xffb366 })
+    );
+    sunDisc.position.set(60, 28, -95);
+    scene.add(sunDisc);
+
+    // Collision Boxes & Slopes
+    const colliders = []; // { minX, maxX, minZ, maxZ, topY }
+    function addColliderBox(cx, cz, w, d, h) {
+      colliders.push({
+        minX: cx - w / 2, maxX: cx + w / 2,
+        minZ: cz - d / 2, maxZ: cz + d / 2,
+        topY: h
+      });
+    }
+
+    // Concrete Skatepark Ground
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(76, 68),
+      toonMat(0x7c7470)
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const grid = new THREE.GridHelper(68, 17, 0x524b47, 0x615955);
+    grid.position.y = 0.015;
+    scene.add(grid);
+
+    // Distant Hills & Water Tower Silhouette (matching P01-1-park-background.png)
+    const hillMat = new THREE.MeshBasicMaterial({ color: 0x3b2c44 });
+    [-40, 0, 38].forEach((hx, idx) => {
+      const hill = new THREE.Mesh(new THREE.ConeGeometry(28 + idx * 4, 14 + idx * 2, 7), hillMat);
+      hill.position.set(hx, 6, -58);
+      scene.add(hill);
+    });
+    const towerGroup = new THREE.Group();
+    towerGroup.position.set(34, 0, -48);
+    const towerTank = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 3.2, 10), hillMat);
+    towerTank.position.y = 14;
+    const towerLegs = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 2.6, 12, 6), hillMat);
+    towerLegs.position.y = 6;
+    towerGroup.add(towerTank, towerLegs);
+    scene.add(towerGroup);
+
+    // Red-Brick Skatepark Building (Left-Back)
+    const brickBuilding = new THREE.Mesh(new THREE.BoxGeometry(16, 6.2, 10), toonMat(0x8e4238));
+    brickBuilding.position.set(-18, 3.1, -18);
+    brickBuilding.castShadow = true;
+    brickBuilding.receiveShadow = true;
+    scene.add(brickBuilding);
+    addColliderBox(-18, -18, 16, 10, 6.2);
+
+    // Roof trim & graffiti accent panel
+    const roofTrim = new THREE.Mesh(new THREE.BoxGeometry(16.4, 0.35, 10.4), toonMat(0x3b3538));
+    roofTrim.position.set(-18, 6.25, -18);
+    scene.add(roofTrim);
+    const graffiti = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 2.4), new THREE.MeshBasicMaterial({ color: 0xe8b054 }));
+    graffiti.position.set(-18, 2.2, -12.95);
+    scene.add(graffiti);
+
+    // Covered Wooden Bench Shelter
+    const shelterRoof = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.25, 3.8), toonMat(0x4a4340));
+    shelterRoof.position.set(-4, 3.3, -15);
+    shelterRoof.castShadow = true;
+    scene.add(shelterRoof);
+    [-6.8, -1.2].forEach((px) => {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.22, 3.3, 0.22), toonMat(0x3a322d));
+      post.position.set(px, 1.65, -16.5);
+      scene.add(post);
+    });
+    const bench = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.55, 1.1), toonMat(0x8f623d));
+    bench.position.set(-4, 0.28, -14.8);
+    bench.castShadow = true;
+    scene.add(bench);
+    addColliderBox(-4, -14.8, 4.4, 1.1, 0.55);
+
+    // Quarter-Pipe Ramp (Functional Slope Height + Launch)
+    const rampX = 11, rampZ = -10, rampW = 7.5, rampD = 6.5, rampH = 2.4;
+    const rampGeo = new THREE.BoxGeometry(rampW, 0.3, rampD);
+    const rampMesh = new THREE.Mesh(rampGeo, toonMat(0x9b928b));
+    rampMesh.position.set(rampX, rampH * 0.48, rampZ);
+    rampMesh.rotation.x = -Math.atan2(rampH, rampD);
+    rampMesh.castShadow = true;
+    rampMesh.receiveShadow = true;
+    scene.add(rampMesh);
+
+    const rampBack = new THREE.Mesh(new THREE.BoxGeometry(rampW, rampH, 0.5), toonMat(0x524c48));
+    rampBack.position.set(rampX, rampH / 2, rampZ - rampD / 2);
+    rampBack.castShadow = true;
+    scene.add(rampBack);
+
+    const coping = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, rampW, 10), toonMat(0xd4d0cc));
+    coping.rotation.z = Math.PI / 2;
+    coping.position.set(rampX, rampH + 0.05, rampZ - rampD / 2 + 0.15);
+    scene.add(coping);
+
+    // Grindable Concrete Funbox / Ledge in Center
+    const funbox = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.7, 3.2), toonMat(0x8f8882));
+    funbox.position.set(-2, 0.35, 1);
+    funbox.castShadow = true;
+    funbox.receiveShadow = true;
+    scene.add(funbox);
+    addColliderBox(-2, 1, 6.5, 3.2, 0.7);
+
+    // Chain-link Perimeter Posts & Concrete Curbs
+    for (let x = -28; x <= 28; x += 7) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.8, 6), toonMat(0x636368));
+      post.position.set(x, 1.4, -26);
+      scene.add(post);
+    }
+    const curb = new THREE.Mesh(new THREE.BoxGeometry(58, 0.65, 0.5), toonMat(0x99908a));
+    curb.position.set(0, 0.32, -26);
+    scene.add(curb);
+
+    // Utility Poles
+    [-14, 6, 24].forEach((ux) => {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 10, 8), toonMat(0x4c3b2e));
+      pole.position.set(ux, 5, -24);
+      scene.add(pole);
+      const cross = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.16, 0.16), toonMat(0x4c3b2e));
+      cross.position.set(ux, 9.2, -24);
+      scene.add(cross);
+    });
+
+    // Articulated Development Proxy Character Builder (Honest Proxy Geometry)
+    function buildTeenProxy(opts) {
+      const g = new THREE.Group();
+      const hoodieMat = toonMat(opts.hoodie || 0x26242a);
+      const jeansMat = toonMat(opts.jeans || 0x3f5878);
+      const skinMat = toonMat(0xf0c4a0);
+      const hairMat = toonMat(opts.hair || 0xf0c850);
+      const shoeMat = toonMat(0x1e1e22);
+
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.78, 0.34), hoodieMat);
+      torso.position.y = 1.15;
+      torso.castShadow = true;
+      g.add(torso);
+
+      // Skull graphic accent on chest for Tenkoshi
+      if (opts.isTenkoshi) {
+        const skull = new THREE.Mesh(new THREE.CircleGeometry(0.14, 10), new THREE.MeshBasicMaterial({ color: 0xe6e2dc }));
+        skull.position.set(0, 1.16, 0.18);
+        g.add(skull);
+        // Checkered left wristband
+        const band = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.08, 8), new THREE.MeshBasicMaterial({ color: 0xf5f5f5 }));
+        band.position.set(0.4, 0.88, 0);
+        g.add(band);
+      }
+
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.4, 0.38), skinMat);
+      head.position.y = 1.78;
+      head.castShadow = true;
+      g.add(head);
+
+      // Spiky hair proxy
+      const hair = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), hairMat);
+      hair.position.set(0, 1.96, -0.02);
+      hair.scale.set(1.05, 0.85, 1.05);
+      g.add(hair);
+
+      const legL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.72, 0.24), jeansMat);
+      legL.position.set(-0.16, 0.42, 0);
+      legL.castShadow = true;
+      const legR = legL.clone();
+      legR.position.x = 0.16;
+      g.add(legL, legR);
+
+      const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.32), shoeMat);
+      shoeL.position.set(-0.16, 0.06, 0.04);
+      const shoeR = shoeL.clone();
+      shoeR.position.x = 0.16;
+      g.add(shoeL, shoeR);
+
+      const armL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.64, 0.18), hoodieMat);
+      armL.position.set(-0.41, 1.15, 0);
+      const armR = armL.clone();
+      armR.position.x = 0.41;
+      g.add(armL, armR);
+
+      g.userData = { torso, head, legL, legR, armL, armR };
+      return g;
+    }
+
+    // Tenkoshi + Skateboard
+    const playerGroup = new THREE.Group();
+    const tenkoshiMesh = buildTeenProxy({ isTenkoshi: true });
+    playerGroup.add(tenkoshiMesh);
+
+    const boardGroup = new THREE.Group();
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.05, 0.92), toonMat(0xa62c2b));
+    deck.position.y = 0.09;
+    deck.castShadow = true;
+    const grip = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.015, 0.88), toonMat(0x1c1c20));
+    grip.position.y = 0.12;
+    boardGroup.add(deck, grip);
+    [[-0.1, 0.28], [0.1, 0.28], [-0.1, -0.28], [0.1, -0.28]].forEach(([wx, wz]) => {
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.04, 10), toonMat(0xe5b842));
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(wx, 0.045, wz);
+      boardGroup.add(wheel);
+    });
+    playerGroup.add(boardGroup);
+    playerGroup.position.set(-6, 0, 10);
+    scene.add(playerGroup);
+
+    // NPC: Rin (near the bench/brick building)
+    const rinGroup = buildTeenProxy({ hoodie: 0x352c3e, hair: 0x1a1720, jeans: 0x2a2a32 });
+    rinGroup.position.set(-7.5, 0, -11.5);
+    rinGroup.rotation.y = 0.4;
+    scene.add(rinGroup);
+
+    // Early-2000s Ford Explorer + Kaito (Parked near Park Exit)
+    const explorerGroup = new THREE.Group();
+    explorerGroup.position.set(19, 0, 16);
+    explorerGroup.rotation.y = -0.35;
+    const suvBody = new THREE.Mesh(new THREE.BoxGeometry(2.15, 1.05, 4.6), toonMat(0x3a4856));
+    suvBody.position.y = 0.85;
+    suvBody.castShadow = true;
+    const suvCabin = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.82, 2.7), toonMat(0x2d3844));
+    suvCabin.position.set(0, 1.72, -0.2);
+    suvCabin.castShadow = true;
+    const windshield = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 0.68), new THREE.MeshBasicMaterial({ color: 0xffb878 }));
+    windshield.position.set(0, 1.72, 1.16);
+    explorerGroup.add(suvBody, suvCabin, windshield);
+    [[-0.98, 1.4], [0.98, 1.4], [-0.98, -1.4], [0.98, -1.4]].forEach(([wx, wz]) => {
+      const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.28, 14), toonMat(0x161618));
+      tire.rotation.z = Math.PI / 2;
+      tire.position.set(wx, 0.42, wz);
+      explorerGroup.add(tire);
+    });
+    scene.add(explorerGroup);
+    addColliderBox(19, 16, 2.6, 4.8, 2.2);
+
+    const kaitoGroup = buildTeenProxy({ hoodie: 0x1e2024, hair: 0x1c1816, jeans: 0x28323e });
+    kaitoGroup.position.set(16.6, 0, 15.2);
+    kaitoGroup.rotation.y = -1.2;
+    scene.add(kaitoGroup);
+
+    // Player Physics & Camera State
+    const player = {
+      vx: 0, vy: 0, vz: 0,
+      yaw: 0,
+      grounded: true,
+      trickTimer: 0,
+      trickType: 0
+    };
+
+    const camState = {
+      yaw: 0.2,
+      pitch: 0.34,
+      dist: 6.4
+    };
+
+    // Input System (Desktop + Simultaneous Multi-Touch)
+    const keys = {};
+    const touchMove = { active: false, pointerId: null, x: 0, y: 0 };
+    const touchCam = { active: false, pointerId: null, lastX: 0, lastY: 0 };
+    let jumpQueued = false;
+
+    function clearAllInputs() {
+      Object.keys(keys).forEach((k) => { keys[k] = false; });
+      touchMove.active = false;
+      touchMove.pointerId = null;
+      touchMove.x = 0;
+      touchMove.y = 0;
+      const knob = document.getElementById('move-knob');
+      if (knob) knob.style.transform = 'translate(0px, 0px)';
+      touchCam.active = false;
+      touchCam.pointerId = null;
+      jumpQueued = false;
+    }
+
+    window.addEventListener('blur', clearAllInputs);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearAllInputs(); });
+
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (e.code === 'Space') {
+        if (state.inDialogue) { advanceDialogue(); e.preventDefault(); return; }
+        jumpQueued = true;
+        e.preventDefault();
+      }
+      if (e.code === 'KeyE') {
+        if (state.inDialogue) advanceDialogue();
+        else triggerInteract();
+      }
+      if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+        if (state.started && !state.paused && !state.inDialogue && !state.inC00) toggleBoard();
+      }
+      if (e.code === 'Escape') toggleSettings();
+    });
+
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    // Mouse / Touch Camera Drag on Canvas
+    canvas.addEventListener('pointerdown', (e) => {
+      audio.init();
+      if (!state.started || state.paused || state.inC00) return;
+      if (!touchCam.active) {
+        touchCam.active = true;
+        touchCam.pointerId = e.pointerId;
+        touchCam.lastX = e.clientX;
+        touchCam.lastY = e.clientY;
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (touchCam.active && e.pointerId === touchCam.pointerId) {
+        const dx = e.clientX - touchCam.lastX;
+        const dy = e.clientY - touchCam.lastY;
+        touchCam.lastX = e.clientX;
+        touchCam.lastY = e.clientY;
+        const sens = 0.0055 * state.settings.camSens;
+        camState.yaw -= dx * sens;
+        camState.pitch = Math.max(0.12, Math.min(1.05, camState.pitch + dy * sens));
+      }
+      if (touchMove.active && e.pointerId === touchMove.pointerId) {
+        updateMoveStick(e.clientX, e.clientY);
+      }
+    });
+
+    function releasePointer(e) {
+      if (touchCam.active && e.pointerId === touchCam.pointerId) {
+        touchCam.active = false;
+        touchCam.pointerId = null;
+      }
+      if (touchMove.active && e.pointerId === touchMove.pointerId) {
+        touchMove.active = false;
+        touchMove.pointerId = null;
+        touchMove.x = 0;
+        touchMove.y = 0;
+        document.getElementById('move-knob').style.transform = 'translate(0px, 0px)';
+      }
+    }
+    window.addEventListener('pointerup', releasePointer);
+    window.addEventListener('pointercancel', releasePointer);
+
+    // Left Thumb Movement Pad
+    const moveZone = document.getElementById('move-zone');
+    const moveKnob = document.getElementById('move-knob');
+    function updateMoveStick(clientX, clientY) {
+      const rect = moveZone.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const maxR = rect.width * 0.36;
+      let dx = clientX - cx;
+      let dy = clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) {
+        dx = (dx / dist) * maxR;
+        dy = (dy / dist) * maxR;
+      }
+      moveKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      touchMove.x = dx / maxR;
+      touchMove.y = dy / maxR;
+    }
+
+    moveZone.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      audio.init();
+      touchMove.active = true;
+      touchMove.pointerId = e.pointerId;
+      updateMoveStick(e.clientX, e.clientY);
+    });
+
+    // Right Thumb Prominent JUMP + SKATE + USE
+    document.getElementById('btn-jump').addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      audio.init();
+      jumpQueued = true;
+    });
+    document.getElementById('btn-skate').addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      audio.init();
+      toggleBoard();
+    });
+    document.getElementById('btn-interact-touch').addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      audio.init();
+      if (state.inDialogue) advanceDialogue();
+      else triggerInteract();
+    });
+
+    function toggleBoard() {
+      state.onBoard = !state.onBoard;
+      boardGroup.visible = state.onBoard;
+      document.getElementById('mode-pill').textContent = state.onBoard ? 'SKATEBOARD' : 'ON FOOT';
+      audio.playTone(state.onBoard ? 330 : 240, 0.08);
+    }
+
+    // Dialogue System
+    let dlgQueue = [];
+    function startDialogue(lines) {
+      dlgQueue = lines.slice();
+      state.inDialogue = true;
+      clearAllInputs();
+      document.getElementById('dialogue-box').style.display = 'block';
+      advanceDialogue();
+    }
+
+    function advanceDialogue() {
+      if (!dlgQueue.length) {
+        state.inDialogue = false;
+        document.getElementById('dialogue-box').style.display = 'none';
+        updateObjectives();
+        return;
+      }
+      const next = dlgQueue.shift();
+      document.getElementById('dlg-speaker').textContent = next.speaker;
+      document.getElementById('dlg-line').textContent = next.text;
+      showCaption(`${next.speaker}: ${next.text}`, 3200);
+      if (next.onShow) next.onShow();
+    }
+
+    document.getElementById('dlg-next').addEventListener('click', advanceDialogue);
+    document.getElementById('interact-banner').addEventListener('click', triggerInteract);
+
+    function triggerInteract() {
+      if (state.inDialogue || state.paused || state.inC00) return;
+      if (state.nearTarget === 'rin') {
+        startDialogue([
+          { speaker: 'Tenkōshi', text: "Tell me you saw that! Cleanest kickflip off the quarter-pipe all week." },
+          { speaker: 'Rin', text: "You clipped the coping on the way down, Ten. Don't act like that was intentional." },
+          { speaker: 'Tenkōshi', text: "Hey, wheels touched concrete, board stayed under my feet. That counts. Wait till I tell Mom I finally stuck it." },
+          { speaker: 'Rin', text: "Kaito's waving from the Explorer. Come on, sunset's almost gone.", onShow: () => { state.talkedToRin = true; saveProgress(); } }
+        ]);
+      } else if (state.nearTarget === 'explorer') {
+        if (!state.talkedToRin && state.tricksLanded < 1) {
+          startDialogue([
+            { speaker: 'Kaito', text: "Hold up, Ten—get one last run in and check in with Rin before we head out." }
+          ]);
+        } else {
+          startDialogue([
+            { speaker: 'Kaito', text: "Come on, man. We're leaving. Hop in the middle—Aya's got the aux." },
+            { speaker: 'Tenkōshi', text: "Alright, alright, board's coming with me.", onShow: () => { setTimeout(launchC00, 350); } }
+          ]);
+        }
+      }
+    }
+
+    function updateObjectives() {
+      const el = document.getElementById('objective-text');
+      document.getElementById('trick-pill').textContent = `TRICKS: ${state.tricksLanded}`;
+      if (state.tricksLanded < 1) {
+        el.textContent = '1. Practice on your board: ride the quarter-pipe and land a trick (Jump).';
+      } else if (!state.talkedToRin) {
+        el.textContent = '2. Talk to Rin near the brick building & covered bench.';
+      } else {
+        el.textContent = '3. Walk or skate over to Kaito and the parked Ford Explorer.';
+      }
+    }
+
+    // C00 Sequence ("The Boy Before the Machine")
+    const c00Shots = [
+      {
+        title: 'Shot 1 / 6 · Five Occupants (Explorer Cabin)',
+        caption: 'Rin: "You finally landed it?" — Kaito drives, Aya in front passenger, Tenkōshi centered in the rear with his skateboard, Rin and coworker flanking him.',
+        duration: 5000,
+        render(ctx, w, h, t) {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, '#4f2c3f'); g.addColorStop(1, '#1a1520');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          // Rear window sunset
+          ctx.fillStyle = '#f2a65a';
+          ctx.fillRect(w * 0.22, h * 0.14, w * 0.56, h * 0.26);
+          ctx.fillStyle = '#241e29';
+          ctx.fillRect(0, h * 0.44, w, h * 0.56);
+          // 5 silhouettes in exact Explorer seating
+          const seats = [
+            { x: 0.20, y: 0.52, r: 28, label: 'Coworker (Rear L)' },
+            { x: 0.50, y: 0.46, r: 32, label: 'Tenkōshi (Center)', blond: true },
+            { x: 0.80, y: 0.52, r: 28, label: 'Rin (Rear R)' },
+            { x: 0.14, y: 0.72, r: 34, label: 'Aya (Front Pass.)' },
+            { x: 0.86, y: 0.72, r: 34, label: 'Kaito (Driver)' }
+          ];
+          seats.forEach((s) => {
+            ctx.fillStyle = s.blond ? '#f0c850' : '#2a2230';
+            ctx.beginPath();
+            ctx.arc(w * s.x, h * s.y + Math.sin(t * 2 + s.x * 5) * 2, s.r * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#e8dfd4';
+            ctx.font = '12px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(s.label, w * s.x, h * s.y + 38);
+          });
+        }
+      },
+      {
+        title: 'Shot 2 / 6 · Cabin Laughter',
+        caption: 'Tenkōshi: "Eventually. That counts."',
+        duration: 4200,
+        render(ctx, w, h, t) {
+          ctx.fillStyle = '#221a28'; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#ffd180';
+          ctx.beginPath(); ctx.arc(w * 0.5, h * 0.44 + Math.sin(t * 3) * 2, 42, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#a62c2b';
+          ctx.fillRect(w * 0.42, h * 0.72, w * 0.16, 16);
+          ctx.fillStyle = '#e8dfd4'; ctx.font = '13px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Skateboard at his feet · Golden hour radio', w * 0.5, h * 0.88);
+        }
+      },
+      {
+        title: 'Shot 3 / 6 · Quiet by the Window',
+        caption: 'Tenkōshi looks out toward the sunset road. Radio recedes under tire hum.',
+        duration: 4200,
+        render(ctx, w, h, t) {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#5a3245'); g.addColorStop(1, '#121017');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#ffb366';
+          for (let i = 0; i < 5; i++) {
+            const px = ((i * 190 - t * 140) % (w + 100) + w + 100) % (w + 100) - 50;
+            ctx.fillRect(px, h * 0.48, 36, 4);
+          }
+        }
+      },
+      {
+        title: 'Shot 4 / 6 · Sudden Interruption',
+        caption: 'Kaito: "Hold on—"',
+        duration: 2800,
+        render(ctx, w, h, t) {
+          ctx.fillStyle = '#0d0b10'; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = 'rgba(255, 220, 170, 0.28)';
+          ctx.save();
+          ctx.translate(w / 2, h / 2);
+          ctx.rotate(t * 1.4);
+          ctx.fillRect(-w, -18, w * 2, 36);
+          ctx.restore();
+        }
+      },
+      {
+        title: 'Shot 5 / 6 · Distant Roadside Aftermath',
+        caption: 'Distant emergency lights. Four occupants near the vehicle; fifth separated at a distance. No visible injury.',
+        duration: 4500,
+        render(ctx, w, h, t) {
+          ctx.fillStyle = '#0a0b12'; ctx.fillRect(0, 0, w, h);
+          const flash = Math.sin(t * 7) > 0;
+          ctx.fillStyle = flash ? 'rgba(220, 60, 60, 0.35)' : 'rgba(70, 130, 240, 0.35)';
+          ctx.beginPath(); ctx.arc(w * 0.25, h * 0.55, 85, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#252a34'; ctx.fillRect(w * 0.2, h * 0.62, 70, 32);
+        }
+      },
+      {
+        title: 'Shot 6 / 6 · Fade to Black',
+        caption: 'Narration: "At seventeen, the life he understood was interrupted. Survival was only the beginning."',
+        duration: 4500,
+        render(ctx, w, h) {
+          ctx.fillStyle = '#050507'; ctx.fillRect(0, 0, w, h);
+        }
+      }
+    ];
+
+    let c00Idx = 0;
+    let c00Playing = false;
+    let c00Elapsed = 0;
+
+    function launchC00() {
+      state.inC00 = true;
+      state.c00Completed = true;
+      saveProgress();
+      clearAllInputs();
+      c00Idx = 0;
+      c00Elapsed = 0;
+      c00Playing = true;
+      document.getElementById('c00-overlay').style.display = 'flex';
+      document.getElementById('c00-play-pause').textContent = 'Pause';
+      updateC00UI();
+    }
+
+    function updateC00UI() {
+      const shot = c00Shots[c00Idx];
+      document.getElementById('c00-shot-label').textContent = shot.title;
+      document.getElementById('c00-caption').textContent = state.settings.captions ? shot.caption : '';
+    }
+
+    document.getElementById('c00-play-pause').addEventListener('click', () => {
+      c00Playing = !c00Playing;
+      document.getElementById('c00-play-pause').textContent = c00Playing ? 'Pause' : 'Play';
+    });
+    document.getElementById('c00-next').addEventListener('click', () => {
+      if (c00Idx < c00Shots.length - 1) {
+        c00Idx++;
+        c00Elapsed = 0;
+        updateC00UI();
+      } else {
+        closeC00();
+      }
+    });
+    document.getElementById('c00-restart').addEventListener('click', () => {
+      c00Idx = 0; c00Elapsed = 0; c00Playing = true;
+      document.getElementById('c00-play-pause').textContent = 'Pause';
+      updateC00UI();
+    });
+    document.getElementById('c00-finish').addEventListener('click', closeC00);
+
+    function closeC00() {
+      state.inC00 = false;
+      c00Playing = false;
+      document.getElementById('c00-overlay').style.display = 'none';
+      showCaption('P01 Vertical Slice Complete — Ready for P02 (Caregiver Observation)', 4000);
+    }
+
+    // Save / Load (Isolated Namespace)
+    function saveProgress() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify({
+          tricksLanded: state.tricksLanded,
+          talkedToRin: state.talkedToRin,
+          c00Completed: state.c00Completed,
+          pos: { x: playerGroup.position.x, y: playerGroup.position.y, z: playerGroup.position.z }
+        }));
+      } catch (err) {}
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (err) { return null; }
+    }
+
+    const existingSave = loadProgress();
+    if (existingSave) {
+      document.getElementById('btn-continue-save').style.display = 'inline-block';
+    }
+
+    document.getElementById('btn-start-new').addEventListener('click', () => {
+      audio.init();
+      state.started = true;
+      document.getElementById('start-modal').style.display = 'none';
+      updateObjectives();
+    });
+
+    document.getElementById('btn-continue-save').addEventListener('click', () => {
+      audio.init();
+      const s = loadProgress();
+      if (s) {
+        state.tricksLanded = s.tricksLanded || 0;
+        state.talkedToRin = !!s.talkedToRin;
+        state.c00Completed = !!s.c00Completed;
+        if (s.pos) playerGroup.position.set(s.pos.x, s.pos.y, s.pos.z);
+      }
+      state.started = true;
+      document.getElementById('start-modal').style.display = 'none';
+      updateObjectives();
+    });
+
+    // Settings & Pause
+    function toggleSettings(forceOpen) {
+      if (!state.started) return;
+      const modal = document.getElementById('settings-modal');
+      const open = forceOpen !== undefined ? forceOpen : modal.style.display === 'none';
+      modal.style.display = open ? 'flex' : 'none';
+      state.paused = open;
+      clearAllInputs();
+    }
+
+    document.getElementById('btn-settings').addEventListener('click', () => toggleSettings(true));
+    document.getElementById('btn-pause').addEventListener('click', () => toggleSettings(true));
+    document.getElementById('btn-close-settings').addEventListener('click', () => toggleSettings(false));
+    document.getElementById('btn-save').addEventListener('click', () => {
+      saveProgress();
+      showCaption('Checkpoint saved (tenkoshi_ascendant_3d_v1_p01).', 2200);
+    });
+    document.getElementById('btn-reset-pos').addEventListener('click', () => {
+      playerGroup.position.set(-6, 0, 10);
+      player.vx = 0; player.vy = 0; player.vz = 0;
+      toggleSettings(false);
+    });
+    document.getElementById('btn-replay-c00').addEventListener('click', () => {
+      toggleSettings(false);
+      playerGroup.position.set(-6, 0, 10);
+      state.tricksLanded = 0;
+      state.talkedToRin = false;
+      updateObjectives();
+    });
+
+    document.getElementById('vol-master').addEventListener('input', (e) => { state.settings.masterVol = e.target.value / 100; audio.applyVolumes(); });
+    document.getElementById('vol-music').addEventListener('input', (e) => { state.settings.musicVol = e.target.value / 100; audio.applyVolumes(); });
+    document.getElementById('vol-sfx').addEventListener('input', (e) => { state.settings.sfxVol = e.target.value / 100; audio.applyVolumes(); });
+    document.getElementById('cam-sens').addEventListener('input', (e) => { state.settings.camSens = e.target.value / 100; });
+    document.getElementById('opt-captions').addEventListener('change', (e) => { state.settings.captions = e.target.checked; });
+    document.getElementById('opt-reduced-motion').addEventListener('change', (e) => { state.settings.reducedMotion = e.target.checked; });
+
+    function updateTouchVisibility() {
+      const hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.innerWidth <= 900 || state.settings.showTouchDesktop;
+      document.getElementById('touch-controls').style.display = hasTouch ? 'block' : 'none';
+    }
+    document.getElementById('opt-touch-always').addEventListener('change', (e) => {
+      state.settings.showTouchDesktop = e.target.checked;
+      updateTouchVisibility();
+    });
+    updateTouchVisibility();
+
+    // Floor & Ramp Height Query
+    function getSurfaceHeight(x, z, curY) {
+      let floorY = 0;
+      // Quarter-pipe ramp slope
+      if (x >= rampX - rampW / 2 && x <= rampX + rampW / 2 && z >= rampZ - rampD / 2 && z <= rampZ + rampD / 2) {
+        const t = (rampZ + rampD / 2 - z) / rampD;
+        floorY = Math.max(floorY, Math.max(0, Math.min(rampH, t * rampH)));
+      }
+      // Collidable box tops (only stand on top if above or close to top)
+      for (const c of colliders) {
+        if (x >= c.minX && x <= c.maxX && z >= c.minZ && z <= c.maxZ) {
+          if (curY >= c.topY - 0.35) floorY = Math.max(floorY, c.topY);
+        }
+      }
+      return floorY;
+    }
+
+    function resolveHorizontalCollisions(nx, nz, curY) {
+      const r = 0.42;
+      let rx = nx, rz = nz;
+      for (const c of colliders) {
+        if (curY < c.topY - 0.25) {
+          const cx = Math.max(c.minX, Math.min(rx, c.maxX));
+          const cz = Math.max(c.minZ, Math.min(rz, c.maxZ));
+          const dx = rx - cx;
+          const dz = rz - cz;
+          const distSq = dx * dx + dz * dz;
+          if (distSq < r * r) {
+            const dist = Math.sqrt(distSq) || 0.001;
+            const push = (r - dist);
+            rx += (dx / dist) * push;
+            rz += (dz / dist) * push;
+          }
+        }
+      }
+      // Keep inside skatepark perimeter
+      rx = Math.max(-27, Math.min(27, rx));
+      rz = Math.max(-24, Math.min(25, rz));
+      return { x: rx, z: rz };
+    }
+
+    // Main Loop
+    let lastTime = performance.now();
+    const c00Canvas = document.getElementById('c00-canvas');
+    const c00Ctx = c00Canvas.getContext('2d');
+
+    function tick(now) {
+      requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (state.inC00) {
+        if (c00Playing) {
+          c00Elapsed += dt * 1000;
+          if (c00Elapsed >= c00Shots[c00Idx].duration) {
+            if (c00Idx < c00Shots.length - 1) {
+              c00Idx++;
+              c00Elapsed = 0;
+              updateC00UI();
+            } else {
+              c00Playing = false;
+              document.getElementById('c00-play-pause').textContent = 'Play';
+            }
+          }
+        }
+        c00Shots[c00Idx].render(c00Ctx, c00Canvas.width, c00Canvas.height, now * 0.001);
+        return;
+      }
+
+      if (state.started && !state.paused && !state.inDialogue) {
+        // Camera keyboard orbit
+        if (keys['KeyQ']) camState.yaw += 1.8 * dt * state.settings.camSens;
+        if (keys['KeyE']) camState.yaw -= 1.8 * dt * state.settings.camSens;
+
+        // Movement Input Vector
+        let inX = (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0) - (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0);
+        let inZ = (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0) - (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0);
+        if (touchMove.active) {
+          inX += touchMove.x;
+          inZ += touchMove.y;
+        }
+        const inLen = Math.hypot(inX, inZ);
+        if (inLen > 1) { inX /= inLen; inZ /= inLen; }
+
+        const maxSpeed = state.onBoard ? 11.5 : 6.2;
+        const accel = state.onBoard ? 22 : 34;
+        const drag = state.onBoard ? 3.2 : 12.0;
+
+        // Camera-relative horizontal movement
+        const sinY = Math.sin(camState.yaw);
+        const cosY = Math.cos(camState.yaw);
+        const worldDirX = inX * cosY + inZ * sinY;
+        const worldDirZ = -inX * sinY + inZ * cosY;
+
+        if (inLen > 0.05) {
+          player.vx += worldDirX * accel * dt;
+          player.vz += worldDirZ * accel * dt;
+          const targetYaw = Math.atan2(worldDirX, worldDirZ);
+          let diff = targetYaw - player.yaw;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          player.yaw += diff * Math.min(1, dt * 12);
+        } else {
+          player.vx -= player.vx * Math.min(1, drag * dt);
+          player.vz -= player.vz * Math.min(1, drag * dt);
+        }
+
+        const horizSpeed = Math.hypot(player.vx, player.vz);
+        if (horizSpeed > maxSpeed) {
+          player.vx = (player.vx / horizSpeed) * maxSpeed;
+          player.vz = (player.vz / horizSpeed) * maxSpeed;
+        }
+
+        // Jump / Ollie
+        if (jumpQueued && player.grounded) {
+          player.vy = state.onBoard ? 8.8 : 7.4;
+          player.grounded = false;
+          if (state.onBoard) {
+            player.trickTimer = 0.55;
+            audio.playPop();
+          }
+        }
+        jumpQueued = false;
+
+        // Gravity & Vertical Update
+        player.vy -= 21 * dt;
+        const nextX = playerGroup.position.x + player.vx * dt;
+        const nextZ = playerGroup.position.z + player.vz * dt;
+        const resolved = resolveHorizontalCollisions(nextX, nextZ, playerGroup.position.y);
+        playerGroup.position.x = resolved.x;
+        playerGroup.position.z = resolved.z;
+        playerGroup.position.y += player.vy * dt;
+
+        const floorY = getSurfaceHeight(playerGroup.position.x, playerGroup.position.z, playerGroup.position.y);
+        if (playerGroup.position.y <= floorY) {
+          if (!player.grounded && player.vy < -2) {
+            audio.playLand();
+            if (state.onBoard && player.trickTimer > 0) {
+              state.tricksLanded++;
+              updateObjectives();
+              saveProgress();
+              showCaption('Clean landing! Trick count: ' + state.tricksLanded, 2000);
+            }
+          }
+          playerGroup.position.y = floorY;
+          player.vy = 0;
+          player.grounded = true;
+          player.trickTimer = 0;
+          boardGroup.rotation.z = 0;
+        } else {
+          player.grounded = false;
+        }
+
+        if (player.trickTimer > 0) {
+          player.trickTimer = Math.max(0, player.trickTimer - dt);
+          boardGroup.rotation.z += dt * 18;
+        }
+
+        // Character Animation Driven by Actual Physical State
+        playerGroup.rotation.y = player.yaw;
+        const parts = tenkoshiMesh.userData;
+        if (!player.grounded) {
+          parts.legL.rotation.x = -0.35;
+          parts.legR.rotation.x = 0.35;
+          parts.armL.rotation.z = -0.45;
+          parts.armR.rotation.z = 0.45;
+        } else if (state.onBoard) {
+          parts.legL.rotation.x = 0.12;
+          parts.legR.rotation.x = -0.12;
+          const sway = Math.sin(now * 0.005) * Math.min(0.25, horizSpeed * 0.03);
+          parts.armL.rotation.z = -0.22 + sway;
+          parts.armR.rotation.z = 0.22 + sway;
+        } else if (horizSpeed > 0.3) {
+          const cycle = Math.sin(now * 0.012);
+          parts.legL.rotation.x = cycle * 0.55;
+          parts.legR.rotation.x = -cycle * 0.55;
+          parts.armL.rotation.z = -0.1;
+          parts.armR.rotation.z = 0.1;
+        } else {
+          parts.legL.rotation.x = 0;
+          parts.legR.rotation.x = 0;
+          parts.armL.rotation.z = -0.05;
+          parts.armR.rotation.z = 0.05;
+        }
+
+        audio.updateRoll(horizSpeed, player.grounded, state.onBoard);
+
+        // Proximity Interaction Check
+        const distRin = playerGroup.position.distanceTo(rinGroup.position);
+        const distExp = playerGroup.position.distanceTo(explorerGroup.position);
+        const banner = document.getElementById('interact-banner');
+        if (distRin < 3.6) {
+          state.nearTarget = 'rin';
+          banner.textContent = 'Press E / Tap USE to talk to Rin';
+          banner.style.display = 'block';
+        } else if (distExp < 4.8) {
+          state.nearTarget = 'explorer';
+          banner.textContent = 'Press E / Tap USE to board the Explorer (C00)';
+          banner.style.display = 'block';
+        } else {
+          state.nearTarget = null;
+          banner.style.display = 'none';
+        }
+      }
+
+      // Third-Person Follow Camera with Collision Avoidance
+      const targetLook = new THREE.Vector3(
+        playerGroup.position.x,
+        playerGroup.position.y + 1.45,
+        playerGroup.position.z
+      );
+      const desiredCamX = targetLook.x + Math.sin(camState.yaw) * Math.cos(camState.pitch) * camState.dist;
+      const desiredCamY = Math.max(0.6, targetLook.y + Math.sin(camState.pitch) * camState.dist);
+      const desiredCamZ = targetLook.z + Math.cos(camState.yaw) * Math.cos(camState.pitch) * camState.dist;
+
+      const lerpAlpha = state.settings.reducedMotion ? 0.12 : 0.22;
+      camera.position.lerp(new THREE.Vector3(desiredCamX, desiredCamY, desiredCamZ), lerpAlpha);
+      camera.lookAt(targetLook);
+
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      updateTouchVisibility();
+    });
+
+    window.onload = function () {
+      requestAnimationFrame(tick);
+    };
+  })();
+  </script>
+</body>
+</html>

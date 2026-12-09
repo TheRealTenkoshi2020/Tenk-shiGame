@@ -1,0 +1,9 @@
+# Ascendant — recovered Gemini 3D baseline
+
+The owner supplied Gemini's actual P01 HTML export. The untouched original is `ascendant/baseline/P01-original.html`. SHA-256 2e11b78b9df3127f366b27750375f5e616e253d78d0dc4a53c81fc5a7c6405fd; 60,782 bytes; Git blob 52cace88dea98f4442db54dae23c2026d1c1bdf8. GitHub blob identity verified against local uploaded bytes. This is a single-file Three.js r128 application, with a remote CDN dependency. It is not the complete modular source archive or media collection Gemini previously described. Serve with a local HTTP server and Internet access for the pinned CDN. No deployment.
+
+Actual source confirms: one P01 skatepark, procedural box-based character and vehicle models, camera-relative motion, simple collision/height query, joystick/right Jump, dialogue, settings, local save, six canvas storyboard shots for C00 and procedural Web Audio synthesis. No GLB loader, skinned rig, authored animation clips, recorded speech, music files, MP4s, other campaign stages or complete Synapse progression in this export. No source-level evidence of camera obstacle avoidance despite its comment. Do not infer that separately generated Gemini assets are present.
+
+Known source issues for next development: trickTimer is .55s versus ~.84s level-ground flight for 8.8 initial vertical speed and 21 gravity, so a typical flat ollie may not count; Explorer condition uses && rather than ||, allowing either objective to be bypassed; C00 marks completion on launch and returns to skatepark, not P02; E is shared by interaction and camera orbit; settings/board state not persisted. Preserve movement and camera feel while fixing these with tests. No browser test performed in baseline import.
+
+Read docs/CAMPAIGN_MASTER_INDEX.md and odyssey/docs/story/ASCENDANT_II_PRODUCTION.md. The next implementation belongs on this branch, preserving the exact original. No merge or deploy.

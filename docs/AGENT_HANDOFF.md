@@ -325,3 +325,7 @@ Myke provided Gemini's updated capability report and requested detailed takeover
 
 ## 39. Owner selects 3D direction — Ascendant II
 Myke reports Gemini's actual third-person game plays very well but graphics are blocky. Preserve that engine and continue full campaign in this format. Read odyssey/docs/story/ASCENDANT_II_PRODUCTION.md for source recovery, real GLB/rig/animation pipeline, visual reconstruction and campaign checkpoints. Gemini source not yet on GitHub; no code or media claimed changed. Connected Runway mesh generation unavailable; fal is an optional unconnected candidate service, no spending or generation. Gemini delivers source and actual improvements, Kagami QA only, owner selects release. No merge/deploy.
+
+
+## 40. Actual Gemini 3D baseline recovered
+Owner uploaded P01 HTML, preserved byte-exact as ascendant/baseline/P01-original.html on feature/gemini-ascendant-3d. Git blob 52cace88dea98f4442db54dae23c2026d1c1bdf8 matches upload. 60,782 bytes. This single HTML is the real current 3D source, not full modular archive. It uses Three.js r128 remote CDN, block proxy models, canvas C00 and synthesized audio, P01 only. No actual GLB rig or recorded media in this file. Read ascendant/README.md. Preserve baseline and develop separate playable successor. No runtime changes, no deployment.
