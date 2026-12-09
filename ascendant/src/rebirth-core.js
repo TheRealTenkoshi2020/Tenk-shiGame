@@ -59,7 +59,7 @@
   }
   function cameraSweep(origin,dest,boxes){
     let fraction=1;
-      for(const b of boxes){if(b.topY<=0)continue;let near=0,far=1;const pad=.22,lo=[b.minX-pad,-.1,b.minZ-pad],hi=[b.maxX+pad,b.topY+pad,b.maxZ+pad];let hit=true;
+      for(const b of boxes){if(b.topY<=0)continue;let near=0,far=1;const pad=.22,lo=[b.minX-pad,b.minY===undefined?-.1:b.minY-pad,b.minZ-pad],hi=[b.maxX+pad,b.topY+pad,b.maxZ+pad];let hit=true;
         for(let i=0;i<3;i++){const a=origin.getComponent(i),d=dest.getComponent(i)-a;if(Math.abs(d)<1e-8){if(a<lo[i]||a>hi[i]){hit=false;break;}continue;}let n=(lo[i]-a)/d,f=(hi[i]-a)/d;if(n>f)[n,f]=[f,n];near=Math.max(near,n);far=Math.min(far,f);if(near>far){hit=false;break;}}
         if(hit&&far>0&&near<1)fraction=Math.min(fraction,Math.max(.08,near-.035));
       }

@@ -38,3 +38,10 @@ body.reduced-motion .synapse-panel::after{opacity:.2}
 @media(max-height:520px) and (orientation:landscape){.hud-top{flex-wrap:nowrap}.synapse-panel{max-width:52vw!important}.stage-title{font-size:10px}.objective-text{font-size:calc(11px * var(--reading-scale))}.status-strip{margin-top:3px}#move-zone{width:calc(90px * var(--control-size));height:calc(90px * var(--control-size))}#right-actions{gap:5px}.action-row{gap:6px}.touch-btn{width:calc(46px * var(--control-size));height:calc(46px * var(--control-size))}#btn-jump{width:calc(58px * var(--control-size));height:calc(58px * var(--control-size))}#btn-trick{width:calc(48px * var(--control-size));height:calc(48px * var(--control-size))}#hud .center-prompts{margin-bottom:80px}#skate-feedback{bottom:18px;max-width:40vw}#c00-visual{height:55dvh}#c00-caption{font-size:calc(12px * var(--reading-scale));min-height:2em;max-width:90vw}#c00-media-status{display:none}.modal-card{max-height:95dvh;padding:14px 20px}}
 
 .btn-accent:hover{background:var(--hud-accent-2);color:#18151b}
+
+/* Opening presentation: dialogue is already the accessible subtitle surface. */
+body.in-dialogue #caption-bar{display:none!important}
+body.era-RED_SIGNAL{--hud-accent:#c66d68;--hud-accent-2:#e5b1a1;--hud-border:#bd716d}
+body.era-RED_SIGNAL .pill.synapse-badge{border-color:#bd716d;color:#edb7a8}
+#scene-reveal{position:fixed;inset:0;background:#1a2024;z-index:8;pointer-events:none;opacity:0}
+@media(max-height:520px) and (orientation:landscape){body.in-dialogue #dialogue-box{max-height:42dvh}body.in-dialogue .dlg-line{font-size:calc(13px * var(--reading-scale));line-height:1.35}}

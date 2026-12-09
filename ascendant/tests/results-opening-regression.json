@@ -1,0 +1,193 @@
+{
+  "environment": {
+    "browser": "158.0.8127.0",
+    "os": "linux 6.18.64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "renderer": "headless SwiftShader; no physical Android test",
+    "source": "dist",
+    "deviceTests": "not performed"
+  },
+  "checks": [
+    {
+      "name": "startup and all local runtime assets",
+      "pass": true
+    },
+    {
+      "name": "W accelerates; A and D steer in the camera basis",
+      "pass": true
+    },
+    {
+      "name": "momentum continues after release and B brakes",
+      "pass": true
+    },
+    {
+      "name": "independent movement, ollie, timed kickflip and clean landing",
+      "pass": true
+    },
+    {
+      "name": "rail entry, sustained grind, exit and trick credit in the real runtime",
+      "pass": true
+    },
+    {
+      "name": "camera obstruction and gradual recovery",
+      "pass": true
+    },
+    {
+      "name": "bounds and authored bowl surface",
+      "pass": true
+    },
+    {
+      "name": "settings, save, exportable schema and reload",
+      "pass": true
+    },
+    {
+      "name": "save export and valid/invalid import through the actual UI",
+      "pass": true
+    },
+    {
+      "name": "invalid GLB rejected while proxy remains available",
+      "pass": true
+    },
+    {
+      "name": "real skinned GLB loads and animation clips switch",
+      "pass": true
+    },
+    {
+      "name": "P01 gate blocks departure before Rin conversation",
+      "pass": true
+    },
+    {
+      "name": "Rin, departure dialogue, six-shot real-time C00, pause and skip to P02",
+      "pass": true
+    },
+    {
+      "name": "P02 caregiver progression and preserved Red Signal stage",
+      "pass": true
+    },
+    {
+      "name": "preview does not overwrite story checkpoint; all existing chapter builders survive",
+      "pass": true
+    },
+    {
+      "name": "download, withheld consent, explicit consent, aura off and early-era replay",
+      "pass": true
+    },
+    {
+      "name": "static geometry and textures settle across repeated P01 visits",
+      "pass": true
+    },
+    {
+      "name": "phone-landscape layout, touch targets and settings recovery",
+      "pass": true
+    },
+    {
+      "name": "true multi-touch: movement + independent jump + camera; cancellation clears pointers",
+      "pass": true
+    },
+    {
+      "name": "phone-portrait layout, touch targets and settings recovery",
+      "pass": true
+    },
+    {
+      "name": "foldable-landscape layout, touch targets and settings recovery",
+      "pass": true
+    },
+    {
+      "name": "console has no uncaught errors or failed asset loads",
+      "pass": true,
+      "error": ""
+    }
+  ],
+  "performance": [
+    {
+      "viewport": "1280×800",
+      "preset": "performance",
+      "calls": 89,
+      "triangles": 40270,
+      "geometries": 90,
+      "textures": 11,
+      "width": 1280,
+      "height": 800,
+      "meanFrameMs": 221.88059701492537,
+      "p95FrameMs": 866.6999999999971,
+      "staticMeshesBefore": 82,
+      "hiddenIntoBatches": 27,
+      "batches": 3,
+      "artStyle": "Last light",
+      "artFeatures": {
+        "bin": 3,
+        "park-finish": 1
+      }
+    },
+    {
+      "viewport": "phone-landscape 915×412",
+      "preset": "balanced",
+      "calls": 85,
+      "triangles": 32710,
+      "geometries": 116,
+      "textures": 13,
+      "width": 915,
+      "height": 412,
+      "meanFrameMs": 132.02894736842106,
+      "p95FrameMs": 266.7000000000007,
+      "staticMeshesBefore": 82,
+      "hiddenIntoBatches": 27,
+      "batches": 3,
+      "artStyle": "Last light",
+      "artFeatures": {
+        "bin": 3,
+        "park-finish": 1
+      }
+    },
+    {
+      "viewport": "phone-portrait 390×844",
+      "preset": "balanced",
+      "calls": 83,
+      "triangles": 39946,
+      "geometries": 108,
+      "textures": 10,
+      "width": 390,
+      "height": 844,
+      "meanFrameMs": 114.75476190475969,
+      "p95FrameMs": 250,
+      "staticMeshesBefore": 82,
+      "hiddenIntoBatches": 27,
+      "batches": 3,
+      "artStyle": "Last light",
+      "artFeatures": {
+        "bin": 3,
+        "park-finish": 1
+      }
+    },
+    {
+      "viewport": "foldable-landscape 1768×884",
+      "preset": "balanced",
+      "calls": 91,
+      "triangles": 40274,
+      "geometries": 113,
+      "textures": 11,
+      "width": 1768,
+      "height": 884,
+      "meanFrameMs": 341.729411764704,
+      "p95FrameMs": 1349.8999999999996,
+      "staticMeshesBefore": 82,
+      "hiddenIntoBatches": 27,
+      "batches": 3,
+      "artStyle": "Last light",
+      "artFeatures": {
+        "bin": 3,
+        "park-finish": 1
+      }
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "/workspace/screenshots/atmosphere-regression/ascendant-vi-start.png",
+    "/workspace/screenshots/atmosphere-regression/ascendant-vi-opening.png",
+    "/workspace/screenshots/atmosphere-regression/ascendant-vi-c00-cabin.png",
+    "/workspace/screenshots/atmosphere-regression/ascendant-vi-c00-roadside.png",
+    "/workspace/screenshots/atmosphere-regression/ascendant-vi-phone-landscape.png",
+    "/workspace/screenshots/atmosphere-regression/ascendant-vi-phone-portrait.png",
+    "/workspace/screenshots/atmosphere-regression/ascendant-vi-foldable-landscape.png"
+  ]
+}

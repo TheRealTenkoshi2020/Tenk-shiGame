@@ -1,0 +1,883 @@
+{
+  "designation": "Ascendant VI — Opening Atmosphere 6.1",
+  "environment": {
+    "browser": "158.0.8127.0",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "renderer": "Headless Chromium / SwiftShader",
+    "physicalDevice": false
+  },
+  "checks": [
+    {
+      "name": "desktop P01 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "desktop P02 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "desktop P03 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "desktop P04 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "phone P01 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "phone P02 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "phone P03 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "phone P04 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "rehab camera-only ceiling does not block movement or target completion",
+      "pass": true
+    },
+    {
+      "name": "new workshop preserves notebook, calibration, movement practice and record/message gates",
+      "pass": true
+    },
+    {
+      "name": "room resources remain stable after repeated hospital/rehab/workshop visits",
+      "pass": true
+    },
+    {
+      "name": "No uncaught errors or failed assets",
+      "pass": true,
+      "error": ""
+    }
+  ],
+  "scenes": [
+    {
+      "viewport": "desktop",
+      "chapter": "P01",
+      "build": "Ascendant VI — Opening Atmosphere 6.1",
+      "simTime": 2033.333333333337,
+      "era": "HUMAN",
+      "onBoard": true,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        -6,
+        0,
+        10
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          -4.507256084112727,
+          3.3843173897012124,
+          15.846058918758905
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "art": {
+        "style": "Last light",
+        "features": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "render": {
+        "calls": 87,
+        "triangles": 40172,
+        "geometries": 110,
+        "textures": 11,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 196.0250000000021,
+        "p95FrameMs": 416.6999999999998,
+        "staticMeshesBefore": 82,
+        "hiddenIntoBatches": 27,
+        "batches": 3,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "desktop",
+      "chapter": "P02",
+      "build": "Ascendant VI — Opening Atmosphere 6.1",
+      "simTime": 2033.333333333337,
+      "era": "DAMAGED_HUMAN",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        3.2
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          2.1372296917304863,
+          2.7369395954312186,
+          4.785851054911147
+        ],
+        "yaw": 0.42,
+        "fraction": 0.8627643423209495,
+        "distance": 5.521691790854077
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "art": {
+        "style": "The bedside",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "render": {
+        "calls": 63,
+        "triangles": 24414,
+        "geometries": 87,
+        "textures": 16,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 196.044871794873,
+        "p95FrameMs": 566.6999999999999,
+        "staticMeshesBefore": 107,
+        "hiddenIntoBatches": 83,
+        "batches": 9,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "desktop",
+      "chapter": "P03",
+      "build": "Ascendant VI — Opening Atmosphere 6.1",
+      "simTime": 4566.666666666661,
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        6
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          1.0946142984082032,
+          3.141329322632573,
+          12.015371387626082
+        ],
+        "yaw": 0.18,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "art": {
+        "style": "The first steps",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "render": {
+        "calls": 65,
+        "triangles": 28054,
+        "geometries": 77,
+        "textures": 16,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 206.20566037735938,
+        "p95FrameMs": 566.6999999999999,
+        "staticMeshesBefore": 153,
+        "hiddenIntoBatches": 134,
+        "batches": 16,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "desktop",
+      "chapter": "P04",
+      "build": "Ascendant VI — Opening Atmosphere 6.1",
+      "simTime": 4566.666666666661,
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        9
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          0.6629166059109545,
+          2.2821881885632895,
+          12.270270286557139
+        ],
+        "yaw": 0.2,
+        "fraction": 0.545747467779207,
+        "distance": 3.4927837937869253
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "art": {
+        "style": "A room kept awake",
+        "features": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "render": {
+        "calls": 68,
+        "triangles": 30782,
+        "geometries": 77,
+        "textures": 24,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 200.913970588236,
+        "p95FrameMs": 566.6999999999999,
+        "staticMeshesBefore": 257,
+        "hiddenIntoBatches": 223,
+        "batches": 16,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "chapter": "P01",
+      "build": "Ascendant VI — Opening Atmosphere 6.1",
+      "simTime": 983.3333333333325,
+      "era": "HUMAN",
+      "onBoard": true,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        -6,
+        0,
+        10
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          -4.507256084112727,
+          3.3843173897012124,
+          15.846058918758905
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "art": {
+        "style": "Last light",
+        "features": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "render": {
+        "calls": 93,
+        "triangles": 40558,
+        "geometries": 113,
+        "textures": 12,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 162.67878787879073,
+        "p95FrameMs": 616.6999999999998,
+        "staticMeshesBefore": 82,
+        "hiddenIntoBatches": 27,
+        "batches": 3,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "chapter": "P02",
+      "build": "Ascendant VI — Opening Atmosphere 6.1",
+      "simTime": 983.3333333333325,
+      "era": "DAMAGED_HUMAN",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        3.2
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          2.1372296917304863,
+          2.7369395954312186,
+          4.785851054911147
+        ],
+        "yaw": 0.42,
+        "fraction": 0.8627643423209495,
+        "distance": 5.521691790854077
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "art": {
+        "style": "The bedside",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "render": {
+        "calls": 63,
+        "triangles": 24414,
+        "geometries": 87,
+        "textures": 16,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 170.28000000000145,
+        "p95FrameMs": 600,
+        "staticMeshesBefore": 107,
+        "hiddenIntoBatches": 83,
+        "batches": 9,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "chapter": "P03",
+      "build": "Ascendant VI — Opening Atmosphere 6.1",
+      "simTime": 3266.6666666666592,
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        6
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          1.0946142984082032,
+          3.141329322632573,
+          12.015371387626082
+        ],
+        "yaw": 0.18,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "art": {
+        "style": "The first steps",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "render": {
+        "calls": 66,
+        "triangles": 28222,
+        "geometries": 77,
+        "textures": 16,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 153.07551020408258,
+        "p95FrameMs": 600,
+        "staticMeshesBefore": 153,
+        "hiddenIntoBatches": 134,
+        "batches": 16,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "chapter": "P04",
+      "build": "Ascendant VI — Opening Atmosphere 6.1",
+      "simTime": 3266.6666666666592,
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        9
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          0.6629166059109545,
+          2.2821881885632895,
+          12.270270286557139
+        ],
+        "yaw": 0.2,
+        "fraction": 0.545747467779207,
+        "distance": 3.4927837937869253
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": false,
+        "animation": ""
+      },
+      "art": {
+        "style": "A room kept awake",
+        "features": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "render": {
+        "calls": 70,
+        "triangles": 30952,
+        "geometries": 79,
+        "textures": 25,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 142.3548148148155,
+        "p95FrameMs": 600,
+        "staticMeshesBefore": 257,
+        "hiddenIntoBatches": 223,
+        "batches": 16,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    }
+  ],
+  "errors": []
+}

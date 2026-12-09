@@ -366,3 +366,11 @@ Next engineering priority is integrating approved teen/adult character assets an
 
 ### Ascendant VI release receipt
 Runtime commit: `46a538183459b7d99778bf9d749c6e1b7a531555`. Protected preview: https://tenkoshi-ascendant-playtest-lo1jj7inh-vulpes-ignis.vercel.app/ · deployment `dpl_6GwHFw2kn31Q9FamXrR1mnVzCjZU` READY. Remote browser opened P01; 14 served runtime file hashes match source; console clean. Release metadata is in `ascendant/docs/RELEASE_VI.json`. Documentation may advance beyond the runtime commit without changing deployed code. Generate a fresh authorized access link when needed; never commit share tokens or disable protection.
+
+
+## Ascendant VI — Opening Atmosphere 6.1.0 · 2026-12-09
+Myke playtested 6.0.0, said its appearance was much better, and directed continued aesthetic development of the first few levels before the style is used for the remaining game. This authorizes the present P01–P04 visual cycle; it is not approval of a final full-game art template.
+
+Base: `4b757ec4389bc6def9f5de9889995948a860cad6`. Work branch: `feature/ascendant-vi-opening-atmosphere`. Read `ascendant/docs/OPENING_ATMOSPHERE.md`, the 6.1 release receipt and asset registry. New `src/opening-style.js` and `src/opening-atmosphere.js` provide scene palettes, lighting, modular room/prop builders and constrained ambience. P02 now has a proper caregiver room and resting patient, P03 a therapy gym, P04 a furnished workshop with functional physical consoles; P01 receives an additional lived-in detail pass.
+
+Preserve static/dynamic separation when batching: rehab pad materials, console indicators, characters and curtains must remain live. Ceiling blockers are camera-only with a minimum height and must not enter player collision. Keep chapter/proximity/puzzle/consent gates, immediate inputs and isolated preview saves. Current character meshes remain interim. Do not claim that this art reference is final or apply it across every chapter before owner acceptance.

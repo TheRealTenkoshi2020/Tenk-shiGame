@@ -27,3 +27,7 @@ P01 world, terrain, rail and camera depth pass. See docs/ASCENDANT_V.md. No addi
 
 ## Ascendant VI — World Rebirth, 6.0.0
 Current engineering milestone builds directly on Golden Hour. Read [the milestone record](docs/ASCENDANT_VI.md), [testing record](docs/TESTING_VI.md), and [character intake contract](docs/CHARACTER_ASSET_REQUEST.md). Run `npm ci` then `npm run dev` from this directory; build with `npm run build`. Browser runtime dependencies are local. Character/vehicle assets remain explicit placeholders. No completed campaign or production-art claim.
+
+
+## Ascendant VI — Opening Atmosphere 6.1.0
+The active opening aesthetic pass is documented in [OPENING_ATMOSPHERE.md](docs/OPENING_ATMOSPHERE.md). It develops P01/P02/P03/P04 as a working visual reference while preserving the story and mechanics. The release receipt is `docs/RELEASE_6_1.json`. The 6.0.0 and Golden Hour records remain historical references.

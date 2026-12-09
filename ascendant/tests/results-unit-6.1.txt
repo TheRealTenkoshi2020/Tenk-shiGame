@@ -1,0 +1,37 @@
+
+> tenkoshi-ascendant@6.1.0 test
+> node --test tests/*.test.mjs tests/*.test.cjs
+
+✔ continuous story (0.811822ms)
+✔ calibration solvable and recoverable (0.492178ms)
+✔ shelter power (0.381635ms)
+✔ save isolation (0.227341ms)
+✔ continuous terrain (1.780865ms)
+✔ rail (1.140563ms)
+✔ camera (0.533996ms)
+✔ syntax (8.288245ms)
+✔ gates (0.405649ms)
+✔ motor (1.350145ms)
+✔ reject invalid GLB (0.796841ms)
+✔ repeated static builds have identical, verifiable non-recursive manifests (261.346127ms)
+✔ skating accelerates forward, coasts, then brakes (1.732309ms)
+✔ steering moves left/right in the camera basis without instant lateral acceleration (0.286718ms)
+✔ grass slows the board more than concrete (0.887412ms)
+✔ movement speed is stable between 60 and 120 Hz integration (1.905342ms)
+✔ kickflip requires time to finish, rewards clean chains, banks after timeout (0.458585ms)
+✔ oval bowl is continuous and bounded at inner and outer joins (0.387734ms)
+✔ v4 saves migrate without changing the original on read (0.676935ms)
+✔ corrupt saves are retained and failed imports do not overwrite (0.587646ms)
+✔ future schemas and unsafe settings are rejected or bounded (0.540856ms)
+✔ camera shortens at a wall, recovers gradually, remains frame-rate independent (1.995219ms)
+✔ migrating a legacy key leaves legacy data intact and cannot resurrect it after reset (0.768146ms)
+✔ camera orbit around a corner never eases through the padded blocker (9.152297ms)
+✔ ceiling blockers clip high camera rays while leaving the room below clear (0.262944ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 452.386414

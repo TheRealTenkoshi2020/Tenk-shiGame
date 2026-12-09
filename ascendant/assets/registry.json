@@ -84,6 +84,40 @@
       "status": "integrated",
       "runtimeUrl": "vendor/three-r128.min.js",
       "budget": "One local cached dependency; no runtime CDN"
+    },
+    {
+      "id": "opening-atmosphere-6-1",
+      "purpose": "P01 detail, P02 caregiver room, P03 rehabilitation and P04 workshop visual kits",
+      "location": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "source": "Original geometry, UVs and deterministic canvas materials in src/opening-atmosphere.js",
+      "license": "Original project code/assets; no external model/image service used",
+      "version": "6.1.0",
+      "status": "integrated-working-art",
+      "runtimeUrl": null,
+      "budget": "Sampled 63–93 calls, 24k–41k triangles at opening test views; static material batches, disposable room resources",
+      "replacement": "Owner opening review pending; production characters, animation and authored asset refinement remain open"
+    },
+    {
+      "id": "opening-style-reference",
+      "purpose": "Working palette, light, composition and room configuration for the first four scenes",
+      "location": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "source": "Original configuration in src/opening-style.js",
+      "license": "Original project configuration",
+      "version": "6.1.0",
+      "status": "integrated-working-reference",
+      "runtimeUrl": "src/opening-style.js",
+      "budget": "No texture download or remote runtime dependency",
+      "replacement": "Do not roll out across the campaign before the owner accepts this opening standard"
     }
   ]
 }

@@ -56,7 +56,7 @@
     function convert(m){if(!m||!m.isMeshToonMaterial)return m;const k=[m.color.getHex(),m.map?.uuid||'',m.side,m.transparent,m.opacity].join(':');if(cache.has(k))return cache.get(k);
       if(m.map)m.map.encoding=T.sRGBEncoding;
       const n=new T.MeshStandardMaterial({color:m.color,map:m.map,roughness:m.color.getHex()===0xd4d0cc?.4:.9,metalness:m.color.getHex()===0xd4d0cc?.65:0,side:m.side,transparent:m.transparent,opacity:m.opacity});cache.set(k,n);return n;}
-    function visit(o,character=false){character=character||!!o.userData.torso;
+    function visit(o,character=false){if(!o.visible)return;character=character||!!o.userData.torso||o.userData.dynamic===true;
       if(o.isMesh&&!character&&o.material?.side===T.BackSide&&o.parent?.isMesh&&!o.material.isShaderMaterial){o.visible=false;return;}
       if(o.isMesh&&!character){before++;o.material=Array.isArray(o.material)?o.material.map(convert):convert(o.material);}
       for(const child of o.children.slice())visit(child,character);

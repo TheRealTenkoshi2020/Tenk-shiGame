@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Tenkōshi — Odyssey: The Source | Ascendant VI — World Rebirth</title>
+  <title>Tenkōshi — Odyssey: The Source | Ascendant VI — Opening Atmosphere</title>
   <script src="vendor/three-r128.min.js"></script>
   <script src="vendor/GLTFLoader-r128.js"></script>
   <script src="vendor/BufferGeometryUtils-r128.js"></script>
@@ -12,6 +12,8 @@
   <script src="src/rebirth-assets.js"></script>
   <script src="src/rebirth-audio.js"></script>
   <script src="src/rebirth-cinematic.js"></script>
+  <script src="src/opening-style.js"></script>
+  <script src="src/opening-atmosphere.js"></script>
   <style>
     :root {
       --safe-bottom: env(safe-area-inset-bottom, 12px);
@@ -236,6 +238,7 @@
 </head>
 <body class="era-HUMAN">
   <canvas id="game-canvas"></canvas>
+  <div id="scene-reveal" aria-hidden="true"></div>
 
   <div id="hud">
     <div class="hud-top">
@@ -291,7 +294,7 @@
   <div id="start-modal" class="modal-overlay">
     <div class="modal-card">
       <h1>TENKŌSHI — ODYSSEY: THE SOURCE</h1>
-      <p style="color:var(--hud-accent); font-weight:700;">Project Ascendant VI · World Rebirth</p>
+      <p style="color:var(--hud-accent); font-weight:700;">Project Ascendant VI · Opening Atmosphere 6.1</p>
       <p>One more run before sunset. Ride the park, say goodbye to Rin, and meet Kaito by the car.</p>
       <p>Move with WASD or the left pad. Jump with Space or the separate Jump button. While airborne, press T or Kickflip. Hold B or Brake to slow down. Shift toggles your board; drag the view to orbit.</p>
       <p class="build-caption">Development playtest · character models remain temporary. Nine chapter environments are engineering slices.</p>
@@ -380,7 +383,7 @@
     'use strict';
     const WR=globalThis.WorldRebirth;
     const trickRun=new WR.TrickRun(),environmentAudio=new WR.EnvironmentalAudio();
-    let worldMetrics={},cameraMetrics={},brakePointer=null,trickQueued=false,simTime=0,accumulator=0;
+    let worldMetrics={},cameraMetrics={},brakePointer=null,trickQueued=false,simTime=0,accumulator=0,openingArt=null,openingTime=0;
     const frameTimes=[];
 
 
@@ -692,12 +695,12 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       // Tapered jaw, smaller adolescent face, actual facial geometry instead of a textured rectangle.
       volume([[-.135,.055,.068],[-.11,.085,.085],[-.065,.112,.092],[.015,.123,.105],[.09,.115,.098],[.135,.082,.075],[.15,.018,.02]],skin,head);
       const eyes=new THREE.MeshStandardMaterial({color:0xe0d9cc,roughness:.62}),iris=new THREE.MeshStandardMaterial({color:0x505d67,roughness:.55}),brow=new THREE.MeshStandardMaterial({color:0x8d754f,roughness:1});
-      for(const x of [-.052,.052]){ellipsoid(.023,x,.023,.095,1.1,.45,.4,eyes,head);ellipsoid(.011,x,.023,.105,.72,.85,.3,iris,head);const e=ellipsoid(.023,x,.052,.095,1.12,.17,.38,brow,head);e.rotation.z=x<0?-.08:.08;ellipsoid(.025,x<0?-.126:.126,-.004,0,.33,1,.65,skin,head);}
+      for(const x of [-.052,.052]){if(opts.sleeping){ellipsoid(.022,x,.023,.099,1,.10,.26,brow,head);}else{ellipsoid(.023,x,.023,.095,1.1,.45,.4,eyes,head);ellipsoid(.011,x,.023,.105,.72,.85,.3,iris,head);}const e=ellipsoid(.023,x,.052,.095,1.12,.17,.38,brow,head);e.rotation.z=x<0?-.08:.08;ellipsoid(.025,x<0?-.126:.126,-.004,0,.33,1,.65,skin,head);}
       ellipsoid(.032,0,-.012,.109,.38,.95,.67,skin,head);const mouth=ellipsoid(.023,0,-.073,.084,1.1,.13,.28,new THREE.MeshStandardMaterial({color:0x916f62,roughness:1}),head);
       const hairRoot=new THREE.Group();hairRoot.position.y=.092;head.add(hairRoot);ellipsoid(.128,0,.018,-.015,1.02,.68,1.02,hair,hairRoot);
       for(let i=0;i<14;i++){const a=i*2.3999,r=.035+(i%4)*.023;const lock=ellipsoid(.048,Math.cos(a)*r,.032+(i%3)*.011,Math.sin(a)*r,1,.6,1.4,hair,hairRoot);lock.rotation.y=a;lock.rotation.z=.12;}
       const legL=new THREE.Group();legL.position.set(-.105,.82,0);const legR=new THREE.Group();legR.position.set(.105,.82,0);root.add(legL,legR);
-      for(const leg of [legL,legR]){volume([[-.72,.063,.075],[-.40,.066,.075],[-.28,.081,.085],[-.03,.091,.10],[.035,.075,.075]],denim,leg);const shoe=ellipsoid(.105,0,-.74,.035,.8,.55,1.55,rubber,leg);}
+      for(const leg of [legL,legR]){volume([[-.72,.063,.075],[-.40,.066,.075],[-.28,.081,.085],[-.03,.091,.10],[.035,.075,.075]],denim,leg);const shoe=ellipsoid(.105,0,-.74,.035,.8,.55,1.55,rubber,leg);if(opts.sleeping)shoe.visible=false;}
       const armL=new THREE.Group();armL.position.set(-.275,1.35,0);const armR=new THREE.Group();armR.position.set(.275,1.35,0);root.add(armL,armR);
       for(const [arm,side] of [[armL,-1],[armR,1]]){volume([[-.48,.049,.055],[-.30,.060,.062],[-.08,.073,.076],[.04,.066,.068]],cloth,arm);ellipsoid(.065,0,-.535,.012,.68,1,.6,skin,arm);arm.rotation.z=side*.07;}
       // Batch rigid facial/hair surfaces inside the animated head transform.
@@ -744,7 +747,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     /* Superseded importer retained in Git history. */
 // Chapter Environment Builders
     function clearWorld() {
-      section=null;worldTick=null;storyObjects={};player.grind=null;player.rampRide=false;parkMarkers=[];dirLight.position.set(28,36,-24);dirLight.shadow.bias=-.0005;
+      section=null;worldTick=null;storyObjects={};openingArt=null;openingTime=0;hemiLight.intensity=.85;player.grind=null;player.rampRide=false;parkMarkers=[];dirLight.position.set(28,36,-24);dirLight.shadow.bias=-.0005;
       const keep=new Set([texConcrete,texBrick,texWood,texSanctumWater,texAnimeFace,parkTex,toonGrad]);
       WR.disposeTree(worldGroup,keep);while(worldGroup.children.length)worldGroup.remove(worldGroup.children[0]);
       colliders = [];
@@ -773,15 +776,15 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     let section=null,worldTick=null,storyObjects={};
     const color={steel:0x434b59,concrete:0x575960,wood:0x725141,amber:0xe8b66c,red:0xc05d68,blue:0x83b8d5,white:0xbac5ce};
     function objBox(x,y,z,w,h,d,col,solid=false,tex=null){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),toonMat(col,tex?{map:tex}:{}));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;worldGroup.add(m);if(solid)addColliderBox(x,z,w,d,y+h/2);return m}
-    function labelPlate(text,x,y,z,w=2.3,h=.46){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const c=cv.getContext('2d');c.fillStyle='#19222a';c.fillRect(0,0,512,128);c.strokeStyle='#9db0bc';c.lineWidth=5;c.strokeRect(4,4,504,120);c.fillStyle='#f0e9d9';c.font='bold 31px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,256,64,482);const tex=new THREE.CanvasTexture(cv);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));m.position.set(x,y,z);worldGroup.add(m);return m}
+    function labelPlate(text,x,y,z,w=2.3,h=.46){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const c=cv.getContext('2d');c.fillStyle='#19222a';c.fillRect(0,0,512,128);c.strokeStyle='#9db0bc';c.lineWidth=5;c.strokeRect(4,4,504,120);c.fillStyle='#f0e9d9';c.font='bold 31px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,256,64,482);const tex=new THREE.CanvasTexture(cv);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));m.position.set(x,y,z);m.userData.sign=text;worldGroup.add(m);return m}
     function lamp(x,y,z,col){const m=new THREE.Mesh(new THREE.SphereGeometry(.16,12,8),new THREE.MeshBasicMaterial({color:col}));m.position.set(x,y,z);worldGroup.add(m);return m}
-    function station(id,label,x,z,fn,elevation=0){const m=objBox(x,.62+elevation,z,.65,1.24,.56,color.steel);const indicator=lamp(x,1.32+elevation,z,color.amber);labelPlate(label,x,1.76+elevation,z+.32,1.9,.4);interactables.push({id,x,y:elevation,z,radius:1.65,label,fn,indicator});return indicator}
+    function station(id,label,x,z,fn,elevation=0){const m=objBox(x,.62+elevation,z,.65,1.24,.56,color.steel);m.userData.dynamic=true;const indicator=lamp(x,1.32+elevation,z,color.amber);indicator.userData.dynamic=true;labelPlate(label,x,1.76+elevation,z+.32,1.9,.4);interactables.push({id,x,y:elevation,z,radius:1.65,label,fn,indicator,body:m});return indicator}
     function roomDialogue(idx,done){const r=storyData[state.chapter].rooms[idx];const lines=r.dialogue.map(t=>{const i=t.indexOf(':');return i<0?{speaker:'Narration',text:t}:{speaker:t.slice(0,i),text:t.slice(i+1).trim()}});startDialogue(lines);finishDialogueWith(done||(()=>{}))}
     function storyStep(idx,next){if(section.step!==idx)return;roomDialogue(idx,()=>{section.step=next;updateStoryObjective();saveProgress()})}
     function finishStoryChapter(){const ch=nextStory(state.chapter);if(ch){buildChapter(ch);saveProgress()}else{section.complete=true;updateStoryObjective();saveProgress();showCaption('Independent record secured. Next: L02 Rustline Crossing (not yet built).',5000)}}
     function updateStoryObjective(){if(!section)return;const tasks=section.tasks;document.getElementById('objective-text').textContent=section.complete?'Chapter engineering slice complete. L02 not built.':tasks[Math.min(section.step,tasks.length-1)];document.getElementById('trick-pill').textContent='STORY '+Math.min(section.step+1,tasks.length)+'/'+tasks.length}
     function requireStep(n){if(section.step===n)return true;showCaption(section.step<n?'Complete the current objective first.':'Already recorded.',2000);return false}
-    function backdrop(bg,fog,h,sun){scene.background=new THREE.Color(bg);scene.fog=new THREE.FogExp2(fog,.017);hemiLight.color.setHex(h);dirLight.color.setHex(sun);dirLight.intensity=1.15;const floor=new THREE.Mesh(new THREE.PlaneGeometry(26,26),toonMat(0x88827c,{map:texConcrete}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;worldGroup.add(floor)}
+    function backdrop(bg,fog,h,sun){scene.background=new THREE.Color(bg);scene.fog=new THREE.FogExp2(fog,.017);hemiLight.color.setHex(h);dirLight.color.setHex(sun);dirLight.intensity=1.15;const floor=new THREE.Mesh(new THREE.PlaneGeometry(26,26),toonMat(0x88827c,{map:texConcrete}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;floor.userData.openingLegacyFloor=true;worldGroup.add(floor)}
     function lab(){backdrop(0x20252e,0x232831,0xa5bdce,0xd9c6aa);section={step:0,tasks:['Read the experiment notebook, then verify one variable at the calibration panel.','Practice a controlled jump and stop in the marked training bay.','Restore the three logs in chronological order.','Read Himebiari’s first messages.'],cal:calibration({},'reset'),readNote:false,logs:[],jumped:false,stopped:false};
       objBox(-7,1.6,-7,6,3.2,.3,color.steel,true);objBox(-10,1.6,-3,.3,3.2,8,color.steel,true);objBox(7,1.6,-7,7,3.2,.3,color.steel,true);
       objBox(-6,.48,3,4,.96,1.8,color.wood,true,texWood);labelPlate('EXPERIMENT / BASELINE',-6,2.4,2,4,.6);
@@ -955,12 +958,12 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         playerGroup.visible = false; // Unconscious protagonist NEVER walks around!
 
         const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), toonMat(0x283644));
-        floor.rotation.x = -Math.PI / 2; worldGroup.add(floor);
+        floor.rotation.x = -Math.PI / 2;floor.userData.openingLegacyFloor=true;worldGroup.add(floor);
         // Hospital Bed + Unconscious Tenkoshi
         const bed = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.8, 2.6), toonMat(0xcfdbe6));
-        bed.position.set(0, 0.4, 0); worldGroup.add(bed);
+        bed.position.set(0, 0.4, 0);bed.userData.openingReplaced=true;worldGroup.add(bed);
         const patient = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 1.7, 10), toonMat(0x7c98b0));
-        patient.rotation.x = Math.PI / 2; patient.position.set(0, 0.95, 0.1); worldGroup.add(patient);
+        patient.rotation.x = Math.PI / 2;patient.position.set(0,0.95,0.1);patient.userData.openingReplaced=true;worldGroup.add(patient);
 
         // Ayame beside bed (Bleach-blonde mother & researcher)
         const ayame = buildStylizedCharacter({ hoodie: 0x353840, hair: 0xf4dc8c, jeans: 0x2b2d34 });
@@ -968,7 +971,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
 
         // Diagnostic Monitor
         const mon = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.7, 0.2), toonMat(0x1a2634));
-        mon.position.set(1.6, 1.4, -0.8); worldGroup.add(mon);
+        mon.position.set(1.6,1.4,-0.8);mon.userData.openingReplaced=true;worldGroup.add(mon);
 
         playerGroup.position.set(0, 0, 3.2);
         startDialogue([
@@ -987,7 +990,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         state.onBoard = false; boardGroup.visible = false; state.p03TargetsHit = 0;
 
         const floor = new THREE.Mesh(new THREE.PlaneGeometry(34, 28), toonMat(0x46444c, { map: texConcrete }));
-        floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; worldGroup.add(floor);
+        floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;floor.userData.openingLegacyFloor=true;worldGroup.add(floor);
 
         // Parallel Rehab Bars
         [-1.3, 1.3].forEach((bx) => {
@@ -1007,7 +1010,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         interactables.push({ id: 'ayame_rehab', x: -4.5, y: 0, z: 3, radius: 3.5, label: 'Talk to Ayame (Rehab)' });
 
         playerGroup.position.set(0, 0, 6);
-        showCaption('P03 Rehabilitation: Red Signal causes deliberate 110ms motor sluggishness (override available in Settings).', 4500);
+        showCaption('Rehabilitation · take the marked route, then return to Ayame. Controls remain responsive.',4500);
       } else if (storyData[ch]) {
         buildStoryEnvironment(ch);
       } else if (ch === 'L04') {
@@ -1072,7 +1075,13 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         playerGroup.position.set(0, 0, 6);
       }
       if(ch==='P01'){hemiLight.intensity=.72;dirLight.intensity=1.1;dirLight.color.setHex(0xffdfba);texBrick.repeat.set(24,9);WR.buildPark({T:THREE,group:worldGroup,concrete:parkTex,board:boardGroup});worldMetrics=WR.finishPark(THREE,worldGroup);}
-      syncCandidate();applyPresentation();updateUI();
+      if(WR.OPENING_STYLE.chapters[ch]){
+        if(ch!=='P01')worldGroup.traverse(o=>{if(o.userData.openingLegacyFloor||o.userData.openingReplaced||o.userData.sign)o.visible=false;});
+        openingArt=WR.applyOpeningAtmosphere(ch,{T:THREE,group:worldGroup,scene,hemi:hemiLight,sun:dirLight,colliders,addCollider:addColliderBox,buildCharacter:buildStylizedCharacter,rehabPads,interactables});
+        const framing=WR.OPENING_STYLE.chapters[ch].camera;if(framing){camState.yaw=framing.yaw;camState.pitch=framing.pitch;}
+        const merged=WR.finishPark(THREE,worldGroup);worldMetrics={...merged,artStyle:openingArt.style,artFeatures:openingArt.features};
+      }else worldMetrics={};
+      syncCandidate();applyPresentation();updateUI();const reveal=document.getElementById('scene-reveal');for(const a of reveal.getAnimations())a.cancel();if(!state.settings.reducedMotion)reveal.animate([{opacity:.94},{opacity:0}],{duration:420,easing:'ease-out'});
     }
 
     function setEra(era) {
@@ -1097,8 +1106,8 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       };
       document.getElementById('stage-title').textContent = (state.preview?'PREVIEW · ':'')+(titles[state.chapter] || state.chapter);
       document.getElementById('synapse-pill').textContent = synapseConfig?.states?.[state.era]?.label || state.era.replaceAll('_',' ');
-      document.getElementById('mode-pill').textContent = state.onBoard ? 'SKATEBOARD' : 'ON FOOT';
-      document.getElementById('trick-pill').textContent = state.chapter==='P01'?`TRICKS: ${state.tricksLanded} · RAILS: ${state.parkGrinds} · RAMPS: ${state.parkRamps}`:`TRICKS: ${state.tricksLanded}`;
+      document.getElementById('mode-pill').textContent=state.chapter==='P02'?'CAREGIVER VIEW':state.onBoard?'SKATEBOARD':'ON FOOT';document.getElementById('trick-pill').style.display=state.chapter==='P02'?'none':'inline-block';
+      document.getElementById('trick-pill').textContent=state.chapter==='P03'?'RECOVERY '+state.p03TargetsHit+' / 3':state.chapter==='P01'?`TRICKS: ${state.tricksLanded} · RAILS: ${state.parkGrinds} · RAMPS: ${state.parkRamps}`:`TRICKS: ${state.tricksLanded}`;
 
       const obj = document.getElementById('objective-text');
       if(section){updateStoryObjective();return}
@@ -1512,6 +1521,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         }
       }
       for (const c of colliders) {
+        if(c.cameraOnly)continue;
         if (x >= c.minX && x <= c.maxX && z >= c.minZ && z <= c.maxZ && curY >= c.topY - 0.35) {
           floorY = Math.max(floorY, c.topY);
         }
@@ -1523,6 +1533,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       const rad = 0.42;
       let rx = nx, rz = nz;
       for (const c of colliders) {
+        if(c.cameraOnly)continue;
         if (curY < c.topY - 0.25) {
           const cx = Math.max(c.minX, Math.min(rx, c.maxX));
           const cz = Math.max(c.minZ, Math.min(rz, c.maxZ));
@@ -1593,7 +1604,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         if (state.chapter === 'P03') {
           rehabPads.forEach((p) => {
             if (!p.hit && Math.hypot(playerGroup.position.x - p.x, playerGroup.position.z - p.z) < 1.2) {
-              p.hit = true; p.mesh.material.color.setHex(0x76ff5b);
+              p.hit = true; p.mesh.material.color.setHex(0x82b9a0);
               state.p03TargetsHit++; audio.playTone(440 + p.idx * 80, 0.14); updateUI();
               if (state.p03TargetsHit >= 3) {
                 showCaption('Rehabilitation milestone reached. Talk to Ayame to continue.',5000);
@@ -1654,6 +1665,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
       if(state.started&&!state.paused&&!state.inDialogue){accumulator=Math.min(.1,accumulator+dt);while(accumulator>=1/60){simTime+=1000/60;simulate(1/60,simTime);accumulator-=1/60;}}else accumulator=0;
       cameraTarget.set(state.chapter==='P02'?0:playerGroup.position.x,state.chapter==='P02'?1:playerGroup.position.y+1.25,state.chapter==='P02'?0:playerGroup.position.z);
       cameraMetrics=cameraRig.update(camera,cameraTarget,camState,Math.hypot(player.vx,player.vz),colliders,dt,state.settings.reducedMotion);
+      if(openingArt&&!state.paused){openingTime+=dt;openingArt.tick(dt,openingTime,state.settings.reducedMotion);}
       updatePresentation(dt);environmentAudio.attach(audio);environmentAudio.update(dt,player,playerGroup.position,state,camera);audio.master?.gain.setTargetAtTime(state.paused?0:state.settings.masterVol,audio.ctx.currentTime,.03);if(audio.rollGain)audio.rollGain.gain.value=0;
       frameTimes.push(rawDelta*1000);if(frameTimes.length>240)frameTimes.shift();
       renderer.render(scene, camera);
@@ -1682,7 +1694,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
     document.addEventListener('visibilitychange',()=>{if(document.hidden){saveProgress();environmentAudio.pause(true);}else audio.ctx?.resume().catch(()=>{});});
     try{const raw=localStorage.getItem('tenkoshi_ascendant_settings_v6');if(raw)state.settings=WR.settings(JSON.parse(raw));}catch{}syncSettings();
     // Read-only telemetry; mutation hooks exist only for an explicit QA URL.
-    const telemetry=()=>({build:'Ascendant VI — World Rebirth',simTime,chapter:state.chapter,era:state.era,onBoard:state.onBoard,paused:state.paused,dialogue:state.inDialogue,inC00:state.inC00,c00Index:c00Idx,c00Elapsed,c00Playing,parkGrinds:state.parkGrinds,tricks:state.tricksLanded,position:playerGroup.position.toArray(),velocity:[player.vx,player.vy,player.vz],yaw:player.yaw,grounded:player.grounded,grind:player.grind,run:{label:trickRun.label,points:trickRun.points,best:trickRun.best},camera:{position:camera.position.toArray(),yaw:camState.yaw,...cameraMetrics},settings:{...state.settings},assets:{candidate:!!characters.root,animation:characters.active},render:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height,meanFrameMs:frameTimes.reduce((a,b)=>a+b,0)/Math.max(1,frameTimes.length),p95FrameMs:frameTimes.slice().sort((a,b)=>a-b)[Math.floor(frameTimes.length*.95)]||0,...worldMetrics},input:{movementPointer:touchMove.pointerId,cameraPointer:touchCam.pointerId,brakePointer}});
+    const telemetry=()=>({build:'Ascendant VI — Opening Atmosphere 6.1',simTime,chapter:state.chapter,era:state.era,onBoard:state.onBoard,paused:state.paused,dialogue:state.inDialogue,inC00:state.inC00,c00Index:c00Idx,c00Elapsed,c00Playing,parkGrinds:state.parkGrinds,tricks:state.tricksLanded,position:playerGroup.position.toArray(),velocity:[player.vx,player.vy,player.vz],yaw:player.yaw,grounded:player.grounded,grind:player.grind,run:{label:trickRun.label,points:trickRun.points,best:trickRun.best},camera:{position:camera.position.toArray(),yaw:camState.yaw,...cameraMetrics},settings:{...state.settings},assets:{candidate:!!characters.root,animation:characters.active},art:openingArt?{style:openingArt.style,features:openingArt.features}:null,render:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height,meanFrameMs:frameTimes.reduce((a,b)=>a+b,0)/Math.max(1,frameTimes.length),p95FrameMs:frameTimes.slice().sort((a,b)=>a-b)[Math.floor(frameTimes.length*.95)]||0,...worldMetrics},input:{movementPointer:touchMove.pointerId,cameraPointer:touchCam.pointerId,brakePointer}});
     window.__ascendantStatus=telemetry;
     if(new URLSearchParams(location.search).has('qa')){window.__controlsTest={getYaw:()=>player.yaw,getSpeed:()=>Math.hypot(player.vx,player.vz),setKeys:codes=>{Object.keys(keys).forEach(k=>keys[k]=false);for(const k of codes)keys[k]=true;}};window.__ascendantTest={status:telemetry,warp:(x,z,y=0)=>{clearAllInputs();playerGroup.position.set(x,y,z);player.vx=player.vy=player.vz=0;player.grounded=true;cameraRig.reset();},jump:()=>jumpQueued=true,trick:()=>trickQueued=true,interact:id=>{state.nearTarget=interactables.find(q=>q.id===id);triggerInteract();},chapter:ch=>{state.started=true;state.preview=true;buildChapter(ch);},loadModel:async b=>characters.load(new Uint8Array(b).buffer,'QA fixture'),launchC00:()=>launchC00(),resetCamera:()=>{camState.yaw=0;cameraRig.reset();},orbit:(yaw,pitch)=>{camState.yaw=yaw;camState.pitch=pitch;cameraRig.reset();},runState:()=>trickRun};}
     window.onload = function () { requestAnimationFrame(tick); };
