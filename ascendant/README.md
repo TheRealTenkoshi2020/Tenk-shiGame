@@ -11,3 +11,6 @@ Read docs/CAMPAIGN_MASTER_INDEX.md and odyssey/docs/story/ASCENDANT_II_PRODUCTIO
 
 ## Latest recovered export
 See [Ascendant II recovery audit](docs/ASCENDANT_II_RECOVERY.md). The second owner-supplied Gemini HTML is `baseline/Ascendant-II-original.html`; it is now the latest recovered development reference, not a complete campaign or finished art build. Preserve P01 original as rollback.
+
+
+Active successor: ascendant/index.html. See docs/ASCENDANT_III.md. Both original exports unchanged.

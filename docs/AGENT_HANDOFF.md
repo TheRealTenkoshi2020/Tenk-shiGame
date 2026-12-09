@@ -333,3 +333,7 @@ Owner uploaded P01 HTML, preserved byte-exact as ascendant/baseline/P01-original
 
 ## 41. Ascendant II actual source recovered
 Owner supplied second Gemini HTML. Byte-exact preserved at ascendant/baseline/Ascendant-II-original.html on feature/gemini-ascendant-3d (blob 02b8eb88918c8bf5021d9ee134940dfd34135d2d). Six chapter builders, five era CSS states, consent/partial-green/aura, improved proxy geometry. Node syntax passed; no browser verification. Static audit ascendant/docs/ASCENDANT_II_RECOVERY.md documents chronology bypass, replay/aura, trick and interaction bugs and missing 23 stages; no GLB loader or real recorded media. Prior original intact, no runtime changes, no deployment.
+
+
+## 42. Ascendant III — Samira direct development
+Owner grants development control. Active ascendant/index.html implements corrected gates, isolated previews, bounded motor input, nearest interaction, skate landing correction, local animated skinned GLB importer, Synapse CSS. 18 JS source/logic checks passed; no runtime or device test. Six abbreviated chapters, 23 missing; no new mesh/audio/video. fal free allowance excludes mesh and payment unavailable. No deploy. Read ascendant/docs/ASCENDANT_III.md.

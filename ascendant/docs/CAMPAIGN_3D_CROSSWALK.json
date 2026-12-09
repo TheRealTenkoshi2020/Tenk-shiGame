@@ -1,0 +1,868 @@
+[
+  {
+    "id": "P01",
+    "title": "Seventeen",
+    "rooms": [
+      {
+        "id": "P01-1",
+        "name": "The curb",
+        "objective": "Land three ollies at the painted practice marks"
+      },
+      {
+        "id": "P01-2",
+        "name": "The bowl",
+        "objective": "Choose your run-up, land three tricks and reach the raised final ledge"
+      },
+      {
+        "id": "P01-3",
+        "name": "The fence",
+        "objective": "Speak with Rin beside the rail"
+      },
+      {
+        "id": "P01-4",
+        "name": "The parking lot",
+        "objective": "Meet Kaito at the Explorer"
+      }
+    ],
+    "cinematics": [
+      "C00"
+    ],
+    "implementation": "RECOVERED_ABBREVIATED"
+  },
+  {
+    "id": "P02",
+    "title": "The Architecture of Survival",
+    "rooms": [
+      {
+        "id": "P02-1",
+        "name": "Intensive care",
+        "objective": "Listen to the medical team"
+      },
+      {
+        "id": "P02-2",
+        "name": "Research desk",
+        "objective": "A signal is not a person"
+      },
+      {
+        "id": "P02-3",
+        "name": "Mesh chamber",
+        "objective": "The unexpected command"
+      },
+      {
+        "id": "P02-4",
+        "name": "Bedside",
+        "objective": "Read Ayame’s note"
+      }
+    ],
+    "cinematics": [
+      "C01"
+    ],
+    "implementation": "RECOVERED_ABBREVIATED"
+  },
+  {
+    "id": "P03",
+    "title": "The First Step",
+    "rooms": [
+      {
+        "id": "P03-1",
+        "name": "Window light",
+        "objective": "Choose the matching visual target"
+      },
+      {
+        "id": "P03-2",
+        "name": "Parallel rails",
+        "objective": "Reach each rail marker at your own pace"
+      },
+      {
+        "id": "P03-3",
+        "name": "Practice table",
+        "objective": "Arrange the three communication cards"
+      },
+      {
+        "id": "P03-4",
+        "name": "The board",
+        "objective": "Examine the old skateboard"
+      }
+    ],
+    "cinematics": [
+      "C02"
+    ],
+    "implementation": "RECOVERED_ABBREVIATED"
+  },
+  {
+    "id": "P04",
+    "title": "Becoming",
+    "rooms": [
+      {
+        "id": "P04-1",
+        "name": "Workbench",
+        "objective": "One variable at a time — collect both clues, then solve the system"
+      },
+      {
+        "id": "P04-2",
+        "name": "Training room",
+        "objective": "Practice a jump, a guard and a controlled pulse"
+      },
+      {
+        "id": "P04-3",
+        "name": "Night laboratory",
+        "objective": "Restore three diagnostic records in order"
+      },
+      {
+        "id": "P04-4",
+        "name": "A distant voice",
+        "objective": "Read the first messages from Himebiari"
+      }
+    ],
+    "cinematics": [],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "P05",
+    "title": "The City Before the Bond",
+    "rooms": [
+      {
+        "id": "P05-1",
+        "name": "Apartment",
+        "objective": "Review a message and a work note"
+      },
+      {
+        "id": "P05-2",
+        "name": "Service stairs",
+        "objective": "Reach the elevated maintenance access"
+      },
+      {
+        "id": "P05-3",
+        "name": "Training alley",
+        "objective": "Disable the malfunctioning maintenance drone"
+      },
+      {
+        "id": "P05-4",
+        "name": "Street threshold",
+        "objective": "Check the anomalous public display"
+      }
+    ],
+    "cinematics": [],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L01",
+    "title": "The City That Watches",
+    "rooms": [
+      {
+        "id": "L01-1",
+        "name": "Residential alley",
+        "objective": "Read the damaged street terminal"
+      },
+      {
+        "id": "L01-2",
+        "name": "Maintenance market",
+        "objective": "Keep the shelter open — collect both clues, then solve the system"
+      },
+      {
+        "id": "L01-3",
+        "name": "Drainage crossing",
+        "objective": "Reach the independent relay above the waterline"
+      },
+      {
+        "id": "L01-4",
+        "name": "Transit plaza",
+        "objective": "Recover the dispatch record from the security patrol"
+      }
+    ],
+    "cinematics": [
+      "C03"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L02",
+    "title": "Rustline Crossing",
+    "rooms": [
+      {
+        "id": "L02-1",
+        "name": "Freight yard",
+        "objective": "Find the discarded shift record and the locker tag"
+      },
+      {
+        "id": "L02-2",
+        "name": "Moving carriage",
+        "objective": "Cross the service carriage and recover its telemetry"
+      },
+      {
+        "id": "L02-3",
+        "name": "Control gantry",
+        "objective": "Route the freight record — collect both clues, then solve the system"
+      },
+      {
+        "id": "L02-4",
+        "name": "Relay tower",
+        "objective": "Secure the transmission before the purge"
+      }
+    ],
+    "cinematics": [
+      "C04"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L03",
+    "title": "Above the Blind Spots",
+    "rooms": [
+      {
+        "id": "L03-1",
+        "name": "Fire escapes",
+        "objective": "Reach the rooftop receiver"
+      },
+      {
+        "id": "L03-2",
+        "name": "Roof gardens",
+        "objective": "Inspect the garden and listen to its caretaker"
+      },
+      {
+        "id": "L03-3",
+        "name": "Billboard scaffold",
+        "objective": "Cross the maintenance lifts to the blind spot"
+      },
+      {
+        "id": "L03-4",
+        "name": "Observation tower",
+        "objective": "Triangulate the signature — collect both clues, then solve the system"
+      }
+    ],
+    "cinematics": [
+      "C05"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L04",
+    "title": "Checkpoint Nine",
+    "rooms": [
+      {
+        "id": "L04-1",
+        "name": "Inspection concourse",
+        "objective": "Collect the scanner record and an access code"
+      },
+      {
+        "id": "L04-2",
+        "name": "Service bypass",
+        "objective": "Pass the checkpoint without surrender — collect both clues, then solve the system"
+      },
+      {
+        "id": "L04-3",
+        "name": "Warden arena",
+        "objective": "Disable the checkpoint Warden in three phases"
+      },
+      {
+        "id": "L04-4",
+        "name": "Ayame’s study",
+        "objective": "Examine her notebook, chair and workstation, then download the code"
+      }
+    ],
+    "cinematics": [
+      "C06"
+    ],
+    "implementation": "RECOVERED_ABBREVIATED"
+  },
+  {
+    "id": "L05",
+    "title": "Glass Above the Rust",
+    "rooms": [
+      {
+        "id": "L05-1",
+        "name": "Skybridge",
+        "objective": "Cross the elevated maintenance route"
+      },
+      {
+        "id": "L05-2",
+        "name": "Public plaza",
+        "objective": "Read the upper district access notice"
+      },
+      {
+        "id": "L05-3",
+        "name": "Service galleries",
+        "objective": "Compare the two registry copies"
+      },
+      {
+        "id": "L05-4",
+        "name": "Private atrium",
+        "objective": "Allow the imported process to request communication"
+      }
+    ],
+    "cinematics": [
+      "C07"
+    ],
+    "implementation": "RECOVERED_ABBREVIATED"
+  },
+  {
+    "id": "L06",
+    "title": "The Weight of Compliance",
+    "rooms": [
+      {
+        "id": "L06-1",
+        "name": "Registry entrance",
+        "objective": "Toggle Source aura (Q or Aura), then interact with the resonance gate. Turn it off again whenever you wish."
+      },
+      {
+        "id": "L06-2",
+        "name": "Records stacks",
+        "objective": "Restore a person's record — collect both clues, then solve the system"
+      },
+      {
+        "id": "L06-3",
+        "name": "Scanning corridor",
+        "objective": "Cross during scanner cooldowns"
+      },
+      {
+        "id": "L06-4",
+        "name": "Extraction hall",
+        "objective": "Protect the copy until the route opens"
+      }
+    ],
+    "cinematics": [
+      "C08"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L07",
+    "title": "A Place Between Floors",
+    "rooms": [
+      {
+        "id": "L07-1",
+        "name": "Garden paths",
+        "objective": "Sit beside the observation pool"
+      },
+      {
+        "id": "L07-2",
+        "name": "Observation gallery",
+        "objective": "Examine the skyline and the maintenance routes"
+      },
+      {
+        "id": "L07-3",
+        "name": "Private terrace",
+        "objective": "Tell Himebiari what is known and what is not"
+      },
+      {
+        "id": "L07-4",
+        "name": "Quiet departure",
+        "objective": "Agree on the next action"
+      }
+    ],
+    "cinematics": [
+      "C09"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L08",
+    "title": "The Iron Audience",
+    "rooms": [
+      {
+        "id": "L08-1",
+        "name": "Archive vault",
+        "objective": "Collect independent survey fragments"
+      },
+      {
+        "id": "L08-2",
+        "name": "Authentication chamber",
+        "objective": "Authenticate the buried survey — collect both clues, then solve the system"
+      },
+      {
+        "id": "L08-3",
+        "name": "Security lockdown",
+        "objective": "Disable the patrol without losing the records"
+      },
+      {
+        "id": "L08-4",
+        "name": "Guardian hall",
+        "objective": "Defeat the archive guardian"
+      }
+    ],
+    "cinematics": [
+      "C10"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L09",
+    "title": "What the City Buried",
+    "rooms": [
+      {
+        "id": "L09-1",
+        "name": "Storm drains",
+        "objective": "Cross the rising maintenance platforms"
+      },
+      {
+        "id": "L09-2",
+        "name": "Flooded passage",
+        "objective": "Drain the flooded passage — collect both clues, then solve the system"
+      },
+      {
+        "id": "L09-3",
+        "name": "Abandoned workers’ room",
+        "objective": "Recover two original maintenance plates"
+      },
+      {
+        "id": "L09-4",
+        "name": "Sealed shaft",
+        "objective": "Follow the strengthening signal"
+      }
+    ],
+    "cinematics": [
+      "C11"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L10",
+    "title": "The Heart of the Machine",
+    "rooms": [
+      {
+        "id": "L10-1",
+        "name": "Turbine hall",
+        "objective": "Cross the timed service lifts"
+      },
+      {
+        "id": "L10-2",
+        "name": "Cooling gallery",
+        "objective": "Keep the old machine alive — collect both clues, then solve the system"
+      },
+      {
+        "id": "L10-3",
+        "name": "Maintenance schematic",
+        "objective": "Compare the old and unfamiliar notations"
+      },
+      {
+        "id": "L10-4",
+        "name": "Power chamber",
+        "objective": "Secure the route without overloading the machine"
+      }
+    ],
+    "cinematics": [
+      "C12"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L11",
+    "title": "Ink in the Dark",
+    "rooms": [
+      {
+        "id": "L11-1",
+        "name": "Inhabited alcove",
+        "objective": "Speak to a resident"
+      },
+      {
+        "id": "L11-2",
+        "name": "Art passage",
+        "objective": "Examine two drawings and the old wall"
+      },
+      {
+        "id": "L11-3",
+        "name": "Community table",
+        "objective": "Listen to the story of the painted wall"
+      },
+      {
+        "id": "L11-4",
+        "name": "Rest room",
+        "objective": "Recall the sparring memory"
+      }
+    ],
+    "cinematics": [
+      "C13"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L12",
+    "title": "Echoes Below the Map",
+    "rooms": [
+      {
+        "id": "L12-1",
+        "name": "Cavern bridges",
+        "objective": "Reach the first harmonic marking"
+      },
+      {
+        "id": "L12-2",
+        "name": "Harmonic threshold",
+        "objective": "Recover the harmonic pattern — collect both clues, then solve the system"
+      },
+      {
+        "id": "L12-3",
+        "name": "Buried chamber",
+        "objective": "Open the resonant passage"
+      },
+      {
+        "id": "L12-4",
+        "name": "Quiet retreat",
+        "objective": "Choose to take the findings to the Sanctum"
+      }
+    ],
+    "cinematics": [
+      "C14"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L13",
+    "title": "The Threshold of Quiet",
+    "rooms": [
+      {
+        "id": "L13-1",
+        "name": "Boundary tunnel",
+        "objective": "Follow the sheltered path"
+      },
+      {
+        "id": "L13-2",
+        "name": "Water passage",
+        "objective": "Find two reflections without network interference"
+      },
+      {
+        "id": "L13-3",
+        "name": "Shrine approach",
+        "objective": "Pause beneath the quiet arch"
+      },
+      {
+        "id": "L13-4",
+        "name": "Sanctum threshold",
+        "objective": "Enter the sanctuary"
+      }
+    ],
+    "cinematics": [
+      "C15"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L14",
+    "title": "The Sanctum",
+    "rooms": [
+      {
+        "id": "L14-1",
+        "name": "Entrance court",
+        "objective": "Examine the threshold"
+      },
+      {
+        "id": "L14-2",
+        "name": "Reflective waters",
+        "objective": "Align the two complementary signals"
+      },
+      {
+        "id": "L14-3",
+        "name": "Central shrine",
+        "objective": "Discuss the bond"
+      },
+      {
+        "id": "L14-4",
+        "name": "Private alcove",
+        "objective": "Rest before continuing"
+      }
+    ],
+    "cinematics": [
+      "C16"
+    ],
+    "implementation": "RECOVERED_ABBREVIATED"
+  },
+  {
+    "id": "L15",
+    "title": "A World Drawn by Hand",
+    "rooms": [
+      {
+        "id": "L15-1",
+        "name": "Memory gallery",
+        "objective": "Find two details in the unfinished picture"
+      },
+      {
+        "id": "L15-2",
+        "name": "Artwork room",
+        "objective": "Arrange the colors in the order she chose"
+      },
+      {
+        "id": "L15-3",
+        "name": "Family table",
+        "objective": "Listen without correcting the artist"
+      },
+      {
+        "id": "L15-4",
+        "name": "Gallery reflection",
+        "objective": "Tell her what the work means"
+      }
+    ],
+    "cinematics": [
+      "C17"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L16",
+    "title": "Nine Paths of Light",
+    "rooms": [
+      {
+        "id": "L16-1",
+        "name": "Training court",
+        "objective": "Practice jump, guard and pulse"
+      },
+      {
+        "id": "L16-2",
+        "name": "Defense pathway",
+        "objective": "Read the training construct's tells"
+      },
+      {
+        "id": "L16-3",
+        "name": "Resonance chamber",
+        "objective": "Complete the harmonic gate"
+      },
+      {
+        "id": "L16-4",
+        "name": "Interrupted trial",
+        "objective": "Inspect the foreign signal"
+      }
+    ],
+    "cinematics": [
+      "C18"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L17",
+    "title": "The Signal Beneath the Signal",
+    "rooms": [
+      {
+        "id": "L17-1",
+        "name": "Relay neighborhood",
+        "objective": "Find the conflicting transmission and local log"
+      },
+      {
+        "id": "L17-2",
+        "name": "Verification hall",
+        "objective": "Test the accusation — collect both clues, then solve the system"
+      },
+      {
+        "id": "L17-3",
+        "name": "Service grid",
+        "objective": "Avoid the compromised scanners"
+      },
+      {
+        "id": "L17-4",
+        "name": "Signal tower",
+        "objective": "Recover the external route"
+      }
+    ],
+    "cinematics": [
+      "C19"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L18",
+    "title": "The Mirror That Lies",
+    "rooms": [
+      {
+        "id": "L18-1",
+        "name": "Reflection hall",
+        "objective": "Which doorway is physical? — collect both clues, then solve the system"
+      },
+      {
+        "id": "L18-2",
+        "name": "False-route gallery",
+        "objective": "Follow the verified relay order"
+      },
+      {
+        "id": "L18-3",
+        "name": "Interference corridor",
+        "objective": "Cross the independent path"
+      },
+      {
+        "id": "L18-4",
+        "name": "Escape threshold",
+        "objective": "Disable the proxy and leave"
+      }
+    ],
+    "cinematics": [
+      "C20"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L19",
+    "title": "The Truth We Carry",
+    "rooms": [
+      {
+        "id": "L19-1",
+        "name": "Private refuge",
+        "objective": "Explain the interference"
+      },
+      {
+        "id": "L19-2",
+        "name": "Conversation terrace",
+        "objective": "Separate evidence from fear"
+      },
+      {
+        "id": "L19-3",
+        "name": "Memory alcove",
+        "objective": "Find two reminders of what matters"
+      },
+      {
+        "id": "L19-4",
+        "name": "Boundary window",
+        "objective": "Respond to the failing perimeter"
+      }
+    ],
+    "cinematics": [
+      "C21"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L20",
+    "title": "A Breach in the Quiet",
+    "rooms": [
+      {
+        "id": "L20-1",
+        "name": "Damaged perimeter",
+        "objective": "Restore safe access for the refuge"
+      },
+      {
+        "id": "L20-2",
+        "name": "Defense corridor",
+        "objective": "Protect the evacuation passage"
+      },
+      {
+        "id": "L20-3",
+        "name": "Breach chamber",
+        "objective": "Contain the breach — collect both clues, then solve the system"
+      },
+      {
+        "id": "L20-4",
+        "name": "Proxy arena",
+        "objective": "Defeat the three-phase breach proxy"
+      }
+    ],
+    "cinematics": [
+      "C22"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L21",
+    "title": "Before the First Dawn",
+    "rooms": [
+      {
+        "id": "L21-1",
+        "name": "Abstract archive",
+        "objective": "Find two independent records"
+      },
+      {
+        "id": "L21-2",
+        "name": "Spark observation",
+        "objective": "The Seventh Spark — collect both clues, then solve the system"
+      },
+      {
+        "id": "L21-3",
+        "name": "Celestial pathway",
+        "objective": "Align the surviving signatures"
+      },
+      {
+        "id": "L21-4",
+        "name": "Threshold",
+        "objective": "Examine the next record"
+      }
+    ],
+    "cinematics": [
+      "C23"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L22",
+    "title": "The Chosen Key",
+    "rooms": [
+      {
+        "id": "L22-1",
+        "name": "Harmonic pathway",
+        "objective": "Activate the complementary signatures"
+      },
+      {
+        "id": "L22-2",
+        "name": "Memory fragments",
+        "objective": "Recover two incomplete observations"
+      },
+      {
+        "id": "L22-3",
+        "name": "Verification field",
+        "objective": "Evidence is not destiny — collect both clues, then solve the system"
+      },
+      {
+        "id": "L22-4",
+        "name": "Resonant threshold",
+        "objective": "Proceed toward the Directive"
+      }
+    ],
+    "cinematics": [
+      "C24"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L23",
+    "title": "An Unfinished Directive",
+    "rooms": [
+      {
+        "id": "L23-1",
+        "name": "Broken conduits",
+        "objective": "Cross the unstable conduits"
+      },
+      {
+        "id": "L23-2",
+        "name": "Verification trial",
+        "objective": "Restore only what survives — collect both clues, then solve the system"
+      },
+      {
+        "id": "L23-3",
+        "name": "Convergence chamber",
+        "objective": "Observe the response to both minds"
+      },
+      {
+        "id": "L23-4",
+        "name": "Open gate",
+        "objective": "Leave the unanswered question intact"
+      }
+    ],
+    "cinematics": [
+      "C25"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  },
+  {
+    "id": "L24",
+    "title": "Beyond the Thirteenth Dawn",
+    "rooms": [
+      {
+        "id": "L24-1",
+        "name": "Quiet passage",
+        "objective": "Listen to the returning silence"
+      },
+      {
+        "id": "L24-2",
+        "name": "Restored resonance",
+        "objective": "Restore the familiar harmonic"
+      },
+      {
+        "id": "L24-3",
+        "name": "Horizon reflection",
+        "objective": "Review the two surviving records"
+      },
+      {
+        "id": "L24-4",
+        "name": "Homeward threshold",
+        "objective": "Choose the next step"
+      }
+    ],
+    "cinematics": [
+      "C26"
+    ],
+    "implementation": "NOT_IMPLEMENTED_3D"
+  }
+]
