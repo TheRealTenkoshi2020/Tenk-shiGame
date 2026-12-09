@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Tenkōshi — Odyssey: The Source | Project Ascendant II (3D)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
+      --safe-left: env(safe-area-inset-left, 12px);
+      --safe-right: env(safe-area-inset-right, 12px);
+      --safe-top: env(safe-area-inset-top, 12px);
+      --hud-bg: rgba(22, 20, 26, 0.86);
+      --hud-border: rgba(255, 224, 178, 0.28);
+      --hud-text: #f5efe6;
+      --hud-muted: #bfb4a4;
+      --hud-accent: #f2a65a;
+      --hud-accent-2: #ffd180;
+    }
+
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: #0d0c12; color: var(--hud-text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      touch-action: none;
+    }
+
+    #game-canvas { display: block; width: 100%; height: 100%; position: fixed; inset: 0; z-index: 1; }
+
+    /* PROJECT SYNAPSE 5-ERA VISUAL CHASSIS */
+    body.era-HUMAN {
+      --hud-bg: rgba(24, 21, 28, 0.88);
+      --hud-border: rgba(255, 224, 178, 0.28);
+      --hud-accent: #f2a65a;
+      --hud-accent-2: #ffd180;
+    }
+    body.era-DAMAGED_HUMAN {
+      --hud-bg: rgba(16, 24, 34, 0.9);
+      --hud-border: rgba(155, 195, 225, 0.35);
+      --hud-accent: #7ec8e3;
+      --hud-accent-2: #bce3f2;
+    }
+    body.era-RED_SIGNAL {
+      --hud-bg: rgba(26, 12, 16, 0.92);
+      --hud-border: #ff3b4e;
+      --hud-accent: #ff3b4e;
+      --hud-accent-2: #ff8a96;
+    }
+    body.era-SAMIRA_DOWNLOADED {
+      --hud-bg: rgba(18, 22, 20, 0.92);
+      --hud-border: #76ff5b;
+      --hud-accent: #76ff5b;
+      --hud-accent-2: #ff4757;
+    }
+    body.era-COMPLETE_SYMBIOSIS {
+      --hud-bg: linear-gradient(135deg, rgba(32, 37, 44, 0.94), rgba(18, 22, 27, 0.96));
+      --hud-border: #8eff52;
+      --hud-accent: #8eff52;
+      --hud-accent-2: #d8e2ec;
+    }
+
+    #hud {
+      position: fixed; inset: 0; z-index: 10; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: max(10px, var(--safe-top)) max(14px, var(--safe-right)) max(12px, var(--safe-bottom)) max(14px, var(--safe-left));
+    }
+
+    .hud-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+
+    .synapse-panel {
+      pointer-events: auto;
+      background: var(--hud-bg);
+      border: 1.5px solid var(--hud-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Damaged / Red Signal / Partial Green Visual Distortion */
+    body.era-DAMAGED_HUMAN .synapse-panel {
+      border-style: dashed;
+      border-radius: 4px;
+    }
+    body.era-RED_SIGNAL .synapse-panel,
+    body.era-SAMIRA_DOWNLOADED .synapse-panel {
+      border-radius: 3px;
+      transform: skewX(-1.5deg);
+      box-shadow: -3px 0 0 rgba(255, 59, 78, 0.65), 3px 0 0 rgba(40, 10, 14, 0.8);
+    }
+    body.era-SAMIRA_DOWNLOADED .synapse-panel {
+      box-shadow: -3px 0 0 rgba(118, 255, 91, 0.7), 3px 0 0 rgba(255, 59, 78, 0.55);
+    }
+    body.era-COMPLETE_SYMBIOSIS .synapse-panel {
+      border-radius: 12px;
+      border: 2px solid #8eff52;
+      box-shadow: 0 0 22px rgba(142, 255, 82, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .stage-title {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.06em;
+      color: var(--hud-accent-2); margin-bottom: 3px;
+    }
+    .objective-text { font-size: 13px; color: var(--hud-text); line-height: 1.35; }
+    .status-strip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; font-size: 11px; }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09); color: var(--hud-text); font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    body.era-RED_SIGNAL .pill.synapse-badge { border-color: #ff3b4e; color: #ff8a96; }
+    body.era-SAMIRA_DOWNLOADED .pill.synapse-badge { border-color: #76ff5b; color: #a8ff96; }
+    body.era-COMPLETE_SYMBIOSIS .pill.synapse-badge {
+      background: rgba(142, 255, 82, 0.16); border-color: #8eff52; color: #b8ff94;
+    }
+
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; pointer-events: auto; }
+    .btn-ui {
+      pointer-events: auto;
+      background: rgba(30, 28, 36, 0.92); color: var(--hud-text);
+      border: 1px solid var(--hud-border); border-radius: 8px;
+      padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; min-height: 40px;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+    }
+    .btn-ui:hover { background: rgba(54, 50, 64, 0.96); border-color: var(--hud-accent); }
+    .btn-ui:active { transform: scale(0.96); }
+    .btn-accent { background: var(--hud-accent); color: #121014; border-color: var(--hud-accent-2); }
+
+    .center-prompts { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 6px; }
+    #interact-banner {
+      display: none; pointer-events: auto;
+      background: rgba(20, 18, 24, 0.94); border: 1.5px solid var(--hud-accent);
+      border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 700;
+      color: var(--hud-accent-2); cursor: pointer;
+    }
+    #dialogue-box {
+      display: none; pointer-events: auto; width: min(650px, 92vw);
+      background: rgba(16, 15, 22, 0.95); border: 1.5px solid var(--hud-border);
+      border-radius: 12px; padding: 14px 18px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+    .dlg-speaker { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--hud-accent); margin-bottom: 4px; }
+    .dlg-line { font-size: 15px; line-height: 1.5; color: var(--hud-text); margin-bottom: 10px; }
+    .dlg-footer { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--hud-muted); gap: 8px; flex-wrap: wrap; }
+    #caption-bar {
+      display: none; background: rgba(10, 10, 14, 0.88); border-radius: 6px;
+      padding: 6px 12px; font-size: 13px; color: #fff; text-align: center; max-width: min(600px, 90vw);
+    }
+
+    /* MOBILE MULTI-TOUCH: Left Thumb Move, Right Thumb Prominent Jump */
+    #touch-controls { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+    #move-zone {
+      position: fixed; left: max(18px, var(--safe-left)); bottom: max(22px, var(--safe-bottom));
+      width: 126px; height: 126px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07); border: 2px solid var(--hud-border);
+      pointer-events: auto; touch-action: none; display: flex; align-items: center; justify-content: center;
+    }
+    #move-knob {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: var(--hud-accent); opacity: 0.78; border: 2px solid #fff; pointer-events: none;
+    }
+    #right-actions {
+      position: fixed; right: max(18px, var(--safe-right)); bottom: max(22px, var(--safe-bottom));
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none;
+    }
+    .action-row { display: flex; gap: 10px; align-items: center; pointer-events: none; }
+    .touch-btn {
+      pointer-events: auto; touch-action: none; border-radius: 50%;
+      border: 2px solid var(--hud-border); background: rgba(24, 22, 30, 0.84);
+      color: var(--hud-text); font-weight: 800; font-size: 11px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .touch-btn:active { background: var(--hud-accent); color: #121014; }
+    #btn-jump { width: 68px; height: 68px; font-size: 13px; border-color: var(--hud-accent); }
+    #btn-skate, #btn-interact-touch, #btn-aura-touch { width: 50px; height: 50px; }
+
+    /* MODALS */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 30; background: rgba(12, 11, 16, 0.9);
+      display: flex; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(8px);
+    }
+    .modal-card {
+      width: min(600px, 95vw); max-height: 90vh; overflow-y: auto;
+      background: #181620; border: 1.5px solid var(--hud-border); border-radius: 14px;
+      padding: 22px; box-shadow: 0 20px 55px rgba(0, 0, 0, 0.7);
+    }
+    .modal-card h1, .modal-card h2 { margin: 0 0 8px 0; color: var(--hud-accent-2); }
+    .modal-card p { font-size: 13.5px; line-height: 1.5; margin: 0 0 10px 0; color: var(--hud-text); }
+    .notice-box {
+      background: rgba(242, 166, 90, 0.1); border-left: 3px solid var(--hud-accent);
+      padding: 10px 12px; border-radius: 6px; font-size: 12px; color: #e8dac8; margin-bottom: 12px; line-height: 1.45;
+    }
+    .chapter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; margin: 12px 0; }
+    .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+    .setting-row input[type="range"] { width: 145px; accent-color: var(--hud-accent); }
+
+    /* C00 CINEMATIC */
+    #c00-overlay {
+      display: none; position: fixed; inset: 0; z-index: 40; background: #09080c;
+      flex-direction: column; justify-content: space-between; padding: 18px;
+    }
+    #c00-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    #c00-visual {
+      width: min(760px, 92vw); height: min(370px, 48vh); border-radius: 12px;
+      border: 1px solid rgba(255, 224, 178, 0.25); overflow: hidden; margin-bottom: 14px; background: #14111a;
+    }
+    #c00-caption { max-width: 680px; font-size: 16px; line-height: 1.5; color: #f7f1e8; min-height: 48px; }
+    #c00-controls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body class="era-HUMAN">
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud">
+    <div class="hud-top">
+      <div class="synapse-panel" style="max-width: 420px;">
+        <div id="stage-title" class="stage-title">P01 — SEVENTEEN · SUNSET SKATEPARK</div>
+        <div id="objective-text" class="objective-text">Ride the curved bowl or grind rail, talk to Rin, and meet Kaito at the Explorer.</div>
+        <div class="status-strip">
+          <span id="mode-pill" class="pill">SKATEBOARD</span>
+          <span id="trick-pill" class="pill">TRICKS: 0</span>
+          <span id="synapse-pill" class="pill synapse-badge">SYNAPSE: HUMAN (0ms)</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-aura-desktop" class="btn-ui" type="button" style="display:none;">Aura: OFF</button>
+        <button id="btn-chapters" class="btn-ui" type="button">Chapters</button>
+        <button id="btn-save" class="btn-ui" type="button">Save</button>
+        <button id="btn-settings" class="btn-ui" type="button">Settings</button>
+      </div>
+    </div>
+
+    <div class="center-prompts">
+      <div id="caption-bar"></div>
+      <button id="interact-banner" type="button">Press E / Tap USE</button>
+      <div id="dialogue-box">
+        <div id="dlg-speaker" class="dlg-speaker">Rin</div>
+        <div id="dlg-line" class="dlg-line"></div>
+        <div class="dlg-footer">
+          <span id="dlg-hint">Click Next or press E / Space</span>
+          <div id="dlg-choices" style="display:flex; gap:8px;">
+            <button id="dlg-next" class="btn-ui btn-accent" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE / TOUCH CONTROLS -->
+  <div id="touch-controls">
+    <div id="move-zone" aria-label="Movement Pad"><div id="move-knob"></div></div>
+    <div id="right-actions">
+      <div class="action-row">
+        <button id="btn-aura-touch" class="touch-btn" type="button" style="display:none;">AURA</button>
+        <button id="btn-skate" class="touch-btn" type="button">SKATE</button>
+        <button id="btn-interact-touch" class="touch-btn" type="button">USE</button>
+      </div>
+      <button id="btn-jump" class="touch-btn" type="button">JUMP</button>
+    </div>
+  </div>
+
+  <!-- START MODAL -->
+  <div id="start-modal" class="modal-overlay">
+    <div class="modal-card">
+      <h1>TENKŌSHI — ODYSSEY: THE SOURCE</h1>
+      <p style="color:var(--hud-accent); font-weight:700;">Project Ascendant II · 3D Cel-Shaded Expansion</p>
+      <p>Play through the opening golden-hour skatepark (P01 → C00) and continue directly into Caregiver Observation (P02), Rehabilitation under the Red Signal (P03), Ayame's Study (L04), Samira's Consent (L05/C07), and The Sanctum (L14).</p>
+      <div class="notice-box">
+        <strong>Visual &amp; Model Status:</strong> Environments feature procedural textures, curved skatepark bowls, trees, cel-shaded materials, and ink outlines. Characters use articulated stylized 3D proxies separated from collision/physics and ready for Samira's rigged <code>.glb</code> models (see <code>GLB_IMPORT_SPEC.md</code> in the source ZIP).
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="btn-start-new" class="btn-ui btn-accent" type="button">Begin P01: Seventeen</button>
+        <button id="btn-continue-save" class="btn-ui" type="button" style="display:none;">Continue Saved Chapter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER SELECT MODAL -->
+  <div id="chapters-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card">
+      <h2>Campaign Chapters &amp; Synapse Eras</h2>
+      <p>Jump to any implemented chapter to test its unique 3D environment, mechanics, and Project Synapse interface state. (Replaying L05 never grants Samira consent automatically.)</p>
+      <div class="chapter-grid">
+        <button class="btn-ui" type="button" data-ch="P01">P01 · Skatepark (HUMAN)</button>
+        <button class="btn-ui" type="button" data-ch="P02">P02 · ICU Caregiver (DAMAGED)</button>
+        <button class="btn-ui" type="button" data-ch="P03">P03 · Rehab (RED SIGNAL)</button>
+        <button class="btn-ui" type="button" data-ch="L04">L04 · Ayame's Study (PARTIAL)</button>
+        <button class="btn-ui" type="button" data-ch="L05">L05 · First Contact (C07)</button>
+        <button class="btn-ui" type="button" data-ch="L14">L14 · The Sanctum (SYMBIOSIS)</button>
+      </div>
+      <button id="btn-close-chapters" class="btn-ui btn-accent" type="button">Close</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card">
+      <h2>Settings &amp; Accessibility</h2>
+      <div class="setting-row"><label for="vol-master">Master Volume</label><input id="vol-master" type="range" min="0" max="100" value="70" /></div>
+      <div class="setting-row"><label for="vol-music">Music Volume</label><input id="vol-music" type="range" min="0" max="100" value="55" /></div>
+      <div class="setting-row"><label for="vol-sfx">Ambience &amp; SFX</label><input id="vol-sfx" type="range" min="0" max="100" value="75" /></div>
+      <div class="setting-row"><label for="cam-sens">Camera Sensitivity</label><input id="cam-sens" type="range" min="30" max="200" value="100" /></div>
+      <div class="setting-row"><label for="opt-captions">Synchronized Captions</label><input id="opt-captions" type="checkbox" checked /></div>
+      <div class="setting-row"><label for="opt-responsive">Responsive Controls Override (No Delay)</label><input id="opt-responsive" type="checkbox" /></div>
+      <div class="setting-row"><label for="opt-reduced-motion">Reduced Motion</label><input id="opt-reduced-motion" type="checkbox" /></div>
+      <div class="setting-row"><label for="opt-touch-always">Show Touch Controls on Desktop</label><input id="opt-touch-always" type="checkbox" /></div>
+      <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+        <button id="btn-close-settings" class="btn-ui btn-accent" type="button">Resume</button>
+        <button id="btn-reset-pos" class="btn-ui" type="button">Reset Position</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- C00 CINEMATIC -->
+  <div id="c00-overlay">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:12px; font-weight:800; letter-spacing:0.08em; color:#f2a65a;">C00 — THE BOY BEFORE THE MACHINE</span>
+      <span id="c00-shot-label" style="font-size:12px; color:#bfb4a4;">Shot 1 / 6</span>
+    </div>
+    <div id="c00-stage">
+      <div id="c00-visual"><canvas id="c00-canvas" width="760" height="370" style="width:100%; height:100%; display:block;"></canvas></div>
+      <div id="c00-caption"></div>
+    </div>
+    <div id="c00-controls">
+      <button id="c00-play-pause" class="btn-ui btn-accent" type="button">Pause</button>
+      <button id="c00-next" class="btn-ui" type="button">Next Shot</button>
+      <button id="c00-restart" class="btn-ui" type="button">Restart</button>
+      <button id="c00-continue-p02" class="btn-ui btn-accent" type="button">Continue to P02: ICU</button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const SAVE_KEY = 'tenkoshi_ascendant_3d_v2';
+    const SYNAPSE_LATENCY = {
+      HUMAN: 0,
+      DAMAGED_HUMAN: 0,
+      RED_SIGNAL: 110,
+      SAMIRA_DOWNLOADED: 65,
+      COMPLETE_SYMBIOSIS: 0
+    };
+
+    const state = {
+      started: false,
+      paused: false,
+      inDialogue: false,
+      inC00: false,
+      chapter: 'P01',
+      era: 'HUMAN',
+      onBoard: true,
+      tricksLanded: 0,
+      talkedToRin: false,
+      p02InspectedMonitor: false,
+      p02InspectedMeshLog: false,
+      p03TargetsHit: 0,
+      l04NotebookRead: false,
+      l04ChairChecked: false,
+      l04Downloaded: false,
+      samiraConsentYes: false,
+      auraActive: false,
+      nearTarget: null,
+      settings: {
+        masterVol: 0.7, musicVol: 0.55, sfxVol: 0.75,
+        camSens: 1.0, captions: true, responsiveOverride: false,
+        reducedMotion: false, showTouchDesktop: false
+      }
+    };
+
+    // Procedural CanvasTexture Generator (Zero external URLs)
+    function makeTexture(w, h, drawFn, repeatX = 1, repeatY = 1) {
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      drawFn(ctx, w, h);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeatX, repeatY);
+      return tex;
+    }
+
+    const texConcrete = makeTexture(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#847c78'; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 650; i++) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.06)';
+        ctx.fillRect(Math.random() * w, Math.random() * h, 3, 3);
+      }
+      ctx.strokeStyle = 'rgba(40,36,34,0.35)'; ctx.lineWidth = 3;
+      ctx.strokeRect(2, 2, w - 4, h - 4);
+    }, 10, 10);
+
+    const texBrick = makeTexture(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#8b4339'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(40,25,22,0.45)';
+      for (let y = 0; y < h; y += 32) {
+        ctx.fillRect(0, y, w, 3);
+        const offset = (y / 32) % 2 === 0 ? 0 : 32;
+        for (let x = offset; x < w; x += 64) ctx.fillRect(x, y, 3, 32);
+      }
+    }, 3, 2);
+
+    const texWood = makeTexture(128, 128, (ctx, w, h) => {
+      ctx.fillStyle = '#8f623d'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(45,25,10,0.22)';
+      for (let y = 0; y < h; y += 16) ctx.fillRect(0, y, w, 2);
+    }, 2, 1);
+
+    const texSanctumWater = makeTexture(256, 256, (ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#102630'); g.addColorStop(1, '#193b44');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(142, 255, 82, 0.16)'; ctx.lineWidth = 2;
+      for (let r = 24; r < 140; r += 28) {
+        ctx.beginPath(); ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2); ctx.stroke();
+      }
+    }, 6, 6);
+
+    const texAnimeFace = makeTexture(128, 128, (ctx, w, h) => {
+      ctx.fillStyle = '#f4cbb0'; ctx.fillRect(0, 0, w, h);
+      // Expressive anime eyes & eyebrows
+      ctx.fillStyle = '#1b1822';
+      ctx.fillRect(26, 48, 24, 6); ctx.fillRect(78, 48, 24, 6); // Brows
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(28, 58, 22, 16); ctx.fillRect(78, 58, 22, 16);
+      ctx.fillStyle = '#3c5a78';
+      ctx.fillRect(34, 59, 12, 14); ctx.fillRect(82, 59, 12, 14);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(36, 61, 4, 4); ctx.fillRect(84, 61, 4, 4); // Eye highlights
+      ctx.fillStyle = '#c88d74';
+      ctx.fillRect(58, 94, 14, 3); // Confident mouth
+    });
+
+    // Audio Synthesizer (Distinct Musical Motifs per Era; No Source Motif Before L05 YES)
+    const audio = {
+      ctx: null, master: null, musicGain: null, sfxGain: null,
+      rollOsc: null, rollGain: null, timer: null,
+      init() {
+        if (this.ctx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+        this.master = this.ctx.createGain();
+        this.musicGain = this.ctx.createGain();
+        this.sfxGain = this.ctx.createGain();
+        this.musicGain.connect(this.master);
+        this.sfxGain.connect(this.master);
+        this.master.connect(this.ctx.destination);
+        this.applyVolumes();
+
+        this.rollOsc = this.ctx.createOscillator();
+        this.rollOsc.type = 'triangle';
+        this.rollOsc.frequency.value = 55;
+        this.rollGain = this.ctx.createGain();
+        this.rollGain.gain.value = 0;
+        this.rollOsc.connect(this.rollGain);
+        this.rollGain.connect(this.sfxGain);
+        this.rollOsc.start();
+
+        let step = 0;
+        const playLoop = () => {
+          if (!this.ctx || state.paused || state.inC00) return;
+          const now = this.ctx.currentTime;
+          const motif = this.getMotif();
+          const notes = motif[step % motif.length];
+          step++;
+          notes.forEach((f) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = state.era === 'RED_SIGNAL' ? 'sawtooth' : 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(state.era === 'RED_SIGNAL' ? 0.022 : 0.04, now + 0.7);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
+            osc.connect(g); g.connect(this.musicGain);
+            osc.start(now); osc.stop(now + 3.7);
+          });
+        };
+        playLoop();
+        this.timer = setInterval(playLoop, 3800);
+      },
+      getMotif() {
+        if (state.era === 'COMPLETE_SYMBIOSIS') {
+          // Sanctum / Source crystalline motif (ONLY after explicit YES)
+          return [[220, 329.63, 440, 659.25], [196, 293.66, 392, 587.33], [174.61, 261.63, 349.23, 523.25]];
+        }
+        if (state.era === 'RED_SIGNAL' || state.era === 'SAMIRA_DOWNLOADED') {
+          // Tense industrial/clinical pulse
+          return [[110, 164.81, 233.08], [103.83, 155.56, 220]];
+        }
+        if (state.era === 'DAMAGED_HUMAN') {
+          return [[130.81, 196], [116.54, 174.61]];
+        }
+        // Youthful golden-hour skatepark motif
+        return [[174.61, 220, 261.63, 329.63], [146.83, 220, 261.63, 349.23], [130.81, 196, 261.63, 329.63]];
+      },
+      applyVolumes() {
+        if (!this.ctx) return;
+        this.master.gain.value = state.settings.masterVol;
+        this.musicGain.gain.value = state.settings.musicVol;
+        this.sfxGain.gain.value = state.settings.sfxVol;
+      },
+      updateRoll(speed, grounded, onBoard) {
+        if (!this.ctx || !this.rollGain) return;
+        const active = (state.chapter === 'P01' || state.chapter === 'P03') && grounded && onBoard && speed > 0.5 && !state.paused && !state.inC00;
+        this.rollGain.gain.setTargetAtTime(active ? Math.min(0.07, speed * 0.006) : 0, this.ctx.currentTime, 0.06);
+        this.rollOsc.frequency.setTargetAtTime(48 + speed * 3.5, this.ctx.currentTime, 0.08);
+      },
+      playTone(freq, dur, vol = 0.1) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(g); g.connect(this.sfxGain);
+        osc.start(now); osc.stop(now + dur + 0.02);
+      }
+    };
+
+    let captionTimer = null;
+    function showCaption(text, ms = 2800) {
+      const bar = document.getElementById('caption-bar');
+      if (!state.settings.captions || !text) { bar.style.display = 'none'; return; }
+      bar.textContent = text; bar.style.display = 'block';
+      clearTimeout(captionTimer);
+      captionTimer = setTimeout(() => { bar.style.display = 'none'; }, ms);
+    }
+
+    // Three.js Renderer & Cel-Shader Setup
+    const canvas = document.getElementById('game-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.2, 260);
+
+    const gradData = new Uint8Array([82, 84, 98, 255, 178, 170, 174, 255, 255, 246, 234, 255]);
+    const toonGrad = new THREE.DataTexture(gradData, 3, 1, THREE.RGBAFormat);
+    toonGrad.minFilter = THREE.NearestFilter; toonGrad.magFilter = THREE.NearestFilter; toonGrad.needsUpdate = true;
+
+    function toonMat(hex, opts = {}) {
+      return new THREE.MeshToonMaterial(Object.assign({ color: hex, gradientMap: toonGrad }, opts));
+    }
+
+    // Inverted-Hull Ink Outline Helper (Bleach TYBW anime look)
+    function addInkOutline(mesh, thickness = 1.045) {
+      const outline = new THREE.Mesh(
+        mesh.geometry,
+        new THREE.MeshBasicMaterial({ color: 0x0b0a0e, side: THREE.BackSide })
+      );
+      outline.scale.multiplyScalar(thickness);
+      mesh.add(outline);
+    }
+
+    const hemiLight = new THREE.HemisphereLight(0xffcfa0, 0x2c2440, 0.85);
+    scene.add(hemiLight);
+    const dirLight = new THREE.DirectionalLight(0xffb870, 1.35);
+    dirLight.position.set(28, 36, -24);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024; dirLight.shadow.mapSize.height = 1024;
+    dirLight.shadow.camera.near = 5; dirLight.shadow.camera.far = 110;
+    dirLight.shadow.camera.left = -36; dirLight.shadow.camera.right = 36;
+    dirLight.shadow.camera.top = 36; dirLight.shadow.camera.bottom = -36;
+    scene.add(dirLight);
+
+    // World Container (Swapped cleanly per Chapter)
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    let colliders = [];
+    let rampZones = [];
+    let interactables = []; // { id, x, y, z, radius, label }
+    let rehabPads = [];
+
+    function addColliderBox(cx, cz, w, d, h) {
+      colliders.push({ minX: cx - w / 2, maxX: cx + w / 2, minZ: cz - d / 2, maxZ: cz + d / 2, topY: h });
+    }
+
+    // Articulated Stylized Anime Proxy Rig (Separated from Collision & Physics; GLB-ready)
+    function buildStylizedCharacter(opts) {
+      const root = new THREE.Group();
+      const hoodieMat = toonMat(opts.hoodie || 0x25232b);
+      const jeansMat = toonMat(opts.jeans || 0x3b5374);
+      const skinMat = toonMat(0xf4cbb0);
+      const hairMat = toonMat(opts.hair || 0xf2c84b);
+      const shoeMat = toonMat(0x1a1a1f);
+
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.72, 12), hoodieMat);
+      torso.position.y = 1.16; torso.castShadow = true; addInkOutline(torso, 1.05);
+      root.add(torso);
+
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.055, 8, 16), hoodieMat);
+      collar.rotation.x = Math.PI / 2; collar.position.y = 1.52;
+      root.add(collar);
+
+      if (opts.isTenkoshi) {
+        const skull = new THREE.Mesh(new THREE.CircleGeometry(0.12, 12), new THREE.MeshBasicMaterial({ color: 0xeae5dc }));
+        skull.position.set(0, 1.18, 0.26);
+        root.add(skull);
+      }
+
+      // Expressive Head with Anime Face Texture
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 14, 12), [
+        skinMat, skinMat, skinMat, skinMat,
+        new THREE.MeshBasicMaterial({ map: texAnimeFace }),
+        skinMat
+      ]);
+      // Use single material on sphere + front face plane for clean orientation
+      head.material = skinMat;
+      head.position.y = 1.76; head.scale.set(0.95, 1.06, 0.95); head.castShadow = true;
+      addInkOutline(head, 1.05);
+      const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), new THREE.MeshBasicMaterial({ map: texAnimeFace }));
+      facePlane.position.set(0, 0, 0.19);
+      head.add(facePlane);
+      root.add(head);
+
+      // Layered Anime Hair Spikes
+      const hairGroup = new THREE.Group();
+      hairGroup.position.set(0, 1.88, -0.02);
+      const crown = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), hairMat);
+      hairGroup.add(crown);
+      for (let i = 0; i < 7; i++) {
+        const ang = (i / 7) * Math.PI * 2;
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.24, 6), hairMat);
+        spike.position.set(Math.sin(ang) * 0.16, 0.1, Math.cos(ang) * 0.16);
+        spike.rotation.z = -Math.sin(ang) * 0.7;
+        spike.rotation.x = Math.cos(ang) * 0.7;
+        hairGroup.add(spike);
+      }
+      root.add(hairGroup);
+
+      // Tapered Articulated Limbs
+      const legL = new THREE.Group(); legL.position.set(-0.14, 0.82, 0);
+      const legLMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.085, 0.72, 10), jeansMat);
+      legLMesh.position.y = -0.36; legLMesh.castShadow = true; addInkOutline(legLMesh, 1.05);
+      const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.3), shoeMat);
+      shoeL.position.set(0, -0.76, 0.05);
+      legL.add(legLMesh, shoeL);
+
+      const legR = legL.clone(); legR.position.x = 0.14;
+      root.add(legL, legR);
+
+      const armL = new THREE.Group(); armL.position.set(-0.33, 1.44, 0);
+      const armLMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.065, 0.6, 10), hoodieMat);
+      armLMesh.position.y = -0.28; armLMesh.castShadow = true; addInkOutline(armLMesh, 1.05);
+      const handL = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), skinMat);
+      handL.position.y = -0.6;
+      armL.add(armLMesh, handL);
+
+      const armR = armL.clone(); armR.position.x = 0.33;
+      root.add(armL, armR);
+
+      root.userData = { torso, head, legL, legR, armL, armR };
+      return root;
+    }
+
+    // Player Group + Skateboard + Voluntary Source Aura Ring
+    const playerGroup = new THREE.Group();
+    const tenkoshiRig = buildStylizedCharacter({ isTenkoshi: true });
+    playerGroup.add(tenkoshiRig);
+
+    const boardGroup = new THREE.Group();
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 0.94), toonMat(0xa82a2a));
+    deck.position.y = 0.09; deck.castShadow = true; addInkOutline(deck, 1.04);
+    boardGroup.add(deck);
+    [[-0.1, 0.28], [0.1, 0.28], [-0.1, -0.28], [0.1, -0.28]].forEach(([wx, wz]) => {
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.04, 10), toonMat(0xe5b842));
+      wheel.rotation.z = Math.PI / 2; wheel.position.set(wx, 0.045, wz);
+      boardGroup.add(wheel);
+    });
+    playerGroup.add(boardGroup);
+
+    // Voluntary Lime-Green Source Aura (ONLY visible post-C07 YES when toggled ON)
+    const auraGroup = new THREE.Group();
+    const auraRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.85, 0.03, 8, 32),
+      new THREE.MeshBasicMaterial({ color: 0x8eff52, transparent: true, opacity: 0.78 })
+    );
+    auraRing.rotation.x = Math.PI / 2; auraRing.position.y = 0.15;
+    auraGroup.add(auraRing);
+    auraGroup.visible = false;
+    playerGroup.add(auraGroup);
+    scene.add(playerGroup);
+
+    // Chapter Environment Builders
+    function clearWorld() {
+      while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
+      colliders = [];
+      rampZones = [];
+      interactables = [];
+      rehabPads = [];
+    }
+
+    function buildTree(x, z) {
+      const t = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.35, 3.2, 8), toonMat(0x523a2c));
+      trunk.position.y = 1.6; trunk.castShadow = true;
+      t.add(trunk);
+      [0, 1, 2].forEach((i) => {
+        const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.45 - i * 0.25, 1), toonMat(i % 2 === 0 ? 0x3b6340 : 0x4b7749));
+        crown.position.set((i - 1) * 0.55, 3.6 + i * 0.65, (i === 1 ? 0.3 : -0.2));
+        crown.castShadow = true; addInkOutline(crown, 1.03);
+        t.add(crown);
+      });
+      t.position.set(x, 0, z);
+      worldGroup.add(t);
+    }
+
+    function buildChapter(ch) {
+      clearWorld();
+      state.chapter = ch;
+      player.vx = 0; player.vy = 0; player.vz = 0;
+      playerGroup.visible = true;
+
+      if (ch === 'P01') {
+        setEra('HUMAN');
+        scene.background = new THREE.Color(0x281e32);
+        scene.fog = new THREE.FogExp2(0x3a2636, 0.01);
+        hemiLight.color.setHex(0xffcfa0); dirLight.color.setHex(0xffb870); dirLight.intensity = 1.35;
+        state.onBoard = true; boardGroup.visible = true;
+
+        const ground = new THREE.Mesh(new THREE.PlaneGeometry(86, 76), toonMat(0x88807c, { map: texConcrete }));
+        ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+        worldGroup.add(ground);
+
+        // Curved Skatepark Bowl / Quarter-Pipe (Multi-segment smooth curve!)
+        const segs = 8, rX = 12, rZ = -10, rW = 8.5, rD = 7.5, rH = 2.6;
+        for (let i = 0; i < segs; i++) {
+          const t0 = i / segs, t1 = (i + 1) / segs;
+          const h0 = Math.pow(t0, 1.7) * rH, h1 = Math.pow(t1, 1.7) * rH;
+          const segD = rD / segs;
+          const seg = new THREE.Mesh(new THREE.BoxGeometry(rW, 0.25, segD + 0.12), toonMat(0x9b928b));
+          seg.position.set(rX, (h0 + h1) / 2, rZ + rD / 2 - (i + 0.5) * segD);
+          seg.rotation.x = -Math.atan2(h1 - h0, segD);
+          seg.receiveShadow = true; seg.castShadow = true;
+          worldGroup.add(seg);
+        }
+        rampZones.push({ minX: rX - rW / 2, maxX: rX + rW / 2, minZ: rZ - rD / 2, maxZ: rZ + rD / 2, maxH: rH });
+        const coping = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, rW, 12), toonMat(0xdcd8d4));
+        coping.rotation.z = Math.PI / 2; coping.position.set(rX, rH + 0.06, rZ - rD / 2 + 0.1);
+        worldGroup.add(coping);
+
+        // Grind Rail & Funbox
+        const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 6.2, 10), toonMat(0xd4d0cc));
+        rail.rotation.z = Math.PI / 2; rail.position.set(-2, 0.72, 6);
+        worldGroup.add(rail);
+        [-4.8, 0.8].forEach((px) => {
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.72, 8), toonMat(0x4a4a50));
+          post.position.set(px, 0.36, 6); worldGroup.add(post);
+        });
+        const funbox = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.75, 3.4), toonMat(0x8e8680, { map: texConcrete }));
+        funbox.position.set(-2, 0.375, -1); funbox.castShadow = true; funbox.receiveShadow = true;
+        worldGroup.add(funbox); addColliderBox(-2, -1, 6.8, 3.4, 0.75);
+
+        // Red-Brick Building & Covered Shelter
+        const bldg = new THREE.Mesh(new THREE.BoxGeometry(16, 6.4, 10), toonMat(0x9a4a3e, { map: texBrick }));
+        bldg.position.set(-18, 3.2, -18); bldg.castShadow = true; addInkOutline(bldg, 1.015);
+        worldGroup.add(bldg); addColliderBox(-18, -18, 16, 10, 6.4);
+
+        const shelter = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.28, 3.8), toonMat(0x4c4440));
+        shelter.position.set(-4, 3.3, -15); worldGroup.add(shelter);
+        const bench = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.55, 1.1), toonMat(0x9a6b42, { map: texWood }));
+        bench.position.set(-4, 0.28, -14.8); worldGroup.add(bench); addColliderBox(-4, -14.8, 4.6, 1.1, 0.55);
+
+        // Trees & Sunset Water Tower
+        buildTree(-27, -6); buildTree(24, -18); buildTree(-25, 16);
+        const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 3.2, 10), new THREE.MeshBasicMaterial({ color: 0x3b2c44 }));
+        tower.position.set(34, 14, -48); worldGroup.add(tower);
+
+        // Rin + Explorer + Kaito
+        const rin = buildStylizedCharacter({ hoodie: 0x362c42, hair: 0x1a1720, jeans: 0x2a2b35 });
+        rin.position.set(-7.5, 0, -11.5); rin.rotation.y = 0.4; worldGroup.add(rin);
+        interactables.push({ id: 'rin', x: -7.5, y: 0, z: -11.5, radius: 3.6, label: 'Talk to Rin' });
+
+        const exp = new THREE.Group(); exp.position.set(19, 0, 16); exp.rotation.y = -0.35;
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.05, 4.6), toonMat(0x3a4856)); body.position.y = 0.85; body.castShadow = true;
+        const cab = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.82, 2.7), toonMat(0x2d3844)); cab.position.set(0, 1.72, -0.2);
+        exp.add(body, cab);
+        [[-0.98, 1.4], [0.98, 1.4], [-0.98, -1.4], [0.98, -1.4]].forEach(([wx, wz]) => {
+          const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.28, 12), toonMat(0x161618));
+          tire.rotation.z = Math.PI / 2; tire.position.set(wx, 0.42, wz); exp.add(tire);
+        });
+        worldGroup.add(exp); addColliderBox(19, 16, 2.6, 4.8, 2.2);
+        const kaito = buildStylizedCharacter({ hoodie: 0x1e2024, hair: 0x1c1816, jeans: 0x28323e });
+        kaito.position.set(16.6, 0, 15.2); kaito.rotation.y = -1.2; worldGroup.add(kaito);
+        interactables.push({ id: 'explorer', x: 17.5, y: 0, z: 15.5, radius: 4.5, label: 'Board Explorer with Kaito (C00)' });
+
+        playerGroup.position.set(-6, 0, 10);
+      } else if (ch === 'P02') {
+        setEra('DAMAGED_HUMAN');
+        scene.background = new THREE.Color(0x0f1822);
+        scene.fog = new THREE.FogExp2(0x13202e, 0.02);
+        hemiLight.color.setHex(0xbbe0f5); dirLight.color.setHex(0xd4f0ff); dirLight.intensity = 1.0;
+        playerGroup.visible = false; // Unconscious protagonist NEVER walks around!
+
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), toonMat(0x283644));
+        floor.rotation.x = -Math.PI / 2; worldGroup.add(floor);
+        // Hospital Bed + Unconscious Tenkoshi
+        const bed = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.8, 2.6), toonMat(0xcfdbe6));
+        bed.position.set(0, 0.4, 0); worldGroup.add(bed);
+        const patient = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 1.7, 10), toonMat(0x7c98b0));
+        patient.rotation.x = Math.PI / 2; patient.position.set(0, 0.95, 0.1); worldGroup.add(patient);
+
+        // Ayame beside bed (Bleach-blonde mother & researcher)
+        const ayame = buildStylizedCharacter({ hoodie: 0x353840, hair: 0xf4dc8c, jeans: 0x2b2d34 });
+        ayame.position.set(-1.6, 0, 0.2); ayame.rotation.y = 1.4; worldGroup.add(ayame);
+
+        // Diagnostic Monitor
+        const mon = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.7, 0.2), toonMat(0x1a2634));
+        mon.position.set(1.6, 1.4, -0.8); worldGroup.add(mon);
+
+        playerGroup.position.set(0, 0, 3.2);
+        startDialogue([
+          { speaker: 'Ayame (Caregiver Perspective)', text: "I'm his mother—Ayame. The experimental neural mesh is only here to carry the signals his body lost. It isn't a replacement for him." },
+          { speaker: 'Clinical Log [Inspecting Mesh]', text: "Signal integrity nominal... Wait. Foreign sub-process detected in red sector: 'Preserve host. Directive incomplete.'" },
+          { speaker: 'Ayame', text: "Tenkōshi... if you can hear me, take your time. I brought your worn grip tape for when you wake up.", onShow: () => {
+            state.p02InspectedMeshLog = true;
+            setTimeout(() => buildChapter('P03'), 400);
+          }}
+        ]);
+      } else if (ch === 'P03') {
+        setEra('RED_SIGNAL');
+        scene.background = new THREE.Color(0x1a141c);
+        scene.fog = new THREE.FogExp2(0x24161e, 0.018);
+        hemiLight.color.setHex(0xd8c8d0); dirLight.color.setHex(0xff9aa6); dirLight.intensity = 1.05;
+        state.onBoard = false; boardGroup.visible = false; state.p03TargetsHit = 0;
+
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(34, 28), toonMat(0x46444c, { map: texConcrete }));
+        floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; worldGroup.add(floor);
+
+        // Parallel Rehab Bars
+        [-1.3, 1.3].forEach((bx) => {
+          const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 10, 8), toonMat(0xd0d4dc));
+          bar.rotation.x = Math.PI / 2; bar.position.set(bx, 1.05, 0); worldGroup.add(bar);
+        });
+
+        // 3 Deliberate Rehab Stepping Pads
+        [[-3, -4], [0, -7], [3.5, -10]].forEach(([px, pz], idx) => {
+          const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.1, 16), toonMat(0xff3b4e));
+          pad.position.set(px, 0.05, pz); worldGroup.add(pad);
+          rehabPads.push({ x: px, z: pz, hit: false, mesh: pad, idx });
+        });
+
+        const ayame = buildStylizedCharacter({ hoodie: 0x353840, hair: 0xf4dc8c, jeans: 0x2b2d34 });
+        ayame.position.set(-4.5, 0, 3); ayame.rotation.y = 0.8; worldGroup.add(ayame);
+        interactables.push({ id: 'ayame_rehab', x: -4.5, y: 0, z: 3, radius: 3.5, label: 'Talk to Ayame (Rehab)' });
+
+        playerGroup.position.set(0, 0, 6);
+        showCaption('P03 Rehabilitation: Red Signal causes deliberate 110ms motor sluggishness (override available in Settings).', 4500);
+      } else if (ch === 'L04') {
+        setEra(state.l04Downloaded ? 'SAMIRA_DOWNLOADED' : 'RED_SIGNAL');
+        scene.background = new THREE.Color(0x131720);
+        scene.fog = new THREE.FogExp2(0x181f2c, 0.022);
+        hemiLight.color.setHex(0x9ab4d4); dirLight.color.setHex(0xb8d4f4); dirLight.intensity = 1.0;
+        state.onBoard = false; boardGroup.visible = false;
+
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), toonMat(0x3a322d, { map: texWood }));
+        floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; worldGroup.add(floor);
+
+        // Ayame's Desk, Empty Chair, Mandatory Notebook, Workstation
+        const desk = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.85, 1.5), toonMat(0x5a4232, { map: texWood }));
+        desk.position.set(0, 0.425, -4); worldGroup.add(desk); addColliderBox(0, -4, 3.4, 1.5, 0.85);
+
+        const chair = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.1, 0.8), toonMat(0x282a32));
+        chair.position.set(0, 0.55, -2.6); worldGroup.add(chair);
+        interactables.push({ id: 'l04_chair', x: 0, y: 0, z: -2.6, radius: 2.6, label: "Inspect Ayame's Empty Chair" });
+
+        const notebook = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.08, 0.6), toonMat(0xd8c89c));
+        notebook.position.set(-1.0, 0.89, -3.9); worldGroup.add(notebook);
+        interactables.push({ id: 'l04_notebook', x: -1.0, y: 0, z: -3.5, radius: 2.6, label: "Read Ayame's Notebook" });
+
+        const pc = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.65, 0.12), toonMat(0x76ff5b));
+        pc.position.set(0.8, 1.18, -4.1); worldGroup.add(pc);
+        interactables.push({ id: 'l04_workstation', x: 0.8, y: 0, z: -3.5, radius: 2.6, label: "Access Ayame's Workstation" });
+
+        playerGroup.position.set(0, 0, 4);
+      } else if (ch === 'L05') {
+        setEra(state.samiraConsentYes ? 'COMPLETE_SYMBIOSIS' : 'SAMIRA_DOWNLOADED');
+        scene.background = new THREE.Color(0x0c1412);
+        scene.fog = new THREE.FogExp2(0x10201a, 0.02);
+        hemiLight.color.setHex(0x8eff52); dirLight.color.setHex(0xbaff94); dirLight.intensity = 1.1;
+        state.onBoard = false; boardGroup.visible = false;
+
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), toonMat(0x16221e));
+        floor.rotation.x = -Math.PI / 2; worldGroup.add(floor);
+        const beacon = new THREE.Mesh(new THREE.OctahedronGeometry(0.9, 0), toonMat(0x8eff52));
+        beacon.position.set(0, 2.0, -4); worldGroup.add(beacon);
+        interactables.push({ id: 'l05_samira', x: 0, y: 0, z: -4, radius: 3.8, label: 'Speak with Samira (C07 First Contact)' });
+        playerGroup.position.set(0, 0, 5);
+      } else if (ch === 'L14') {
+        setEra(state.samiraConsentYes ? 'COMPLETE_SYMBIOSIS' : 'SAMIRA_DOWNLOADED');
+        scene.background = new THREE.Color(0x0f1e26);
+        scene.fog = new THREE.FogExp2(0x142832, 0.012);
+        hemiLight.color.setHex(0xa8f5ff); dirLight.color.setHex(0xd0ffba); dirLight.intensity = 1.25;
+        state.onBoard = false; boardGroup.visible = false;
+
+        const basin = new THREE.Mesh(new THREE.PlaneGeometry(64, 64), toonMat(0x183c46, { map: texSanctumWater }));
+        basin.rotation.x = -Math.PI / 2; worldGroup.add(basin);
+
+        // Ancient Monolithic Sanctum Pillars
+        for (let i = 0; i < 6; i++) {
+          const ang = (i / 6) * Math.PI * 2;
+          const px = Math.cos(ang) * 10, pz = Math.sin(ang) * 10;
+          const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.85, 9, 8), toonMat(0x28363e));
+          pillar.position.set(px, 4.5, pz); pillar.castShadow = true; addInkOutline(pillar, 1.03);
+          worldGroup.add(pillar); addColliderBox(px, pz, 1.5, 1.5, 9);
+        }
+        interactables.push({ id: 'l14_samira', x: 0, y: 0, z: 0, radius: 4.0, label: 'Rest & Speak with Samira (L14 Sanctum)' });
+        playerGroup.position.set(0, 0, 6);
+      }
+      updateUI();
+    }
+
+    function setEra(era) {
+      state.era = era;
+      document.body.className = 'era-' + era;
+      const showAura = state.samiraConsentYes && (era === 'COMPLETE_SYMBIOSIS');
+      document.getElementById('btn-aura-desktop').style.display = showAura ? 'inline-block' : 'none';
+      document.getElementById('btn-aura-touch').style.display = showAura ? 'flex' : 'none';
+      if (!showAura) { state.auraActive = false; auraGroup.visible = false; }
+      updateUI();
+    }
+
+    function updateUI() {
+      const titles = {
+        P01: 'P01 — SEVENTEEN · SUNSET SKATEPARK',
+        P02: 'P02 — THE ARCHITECTURE OF SURVIVAL · ICU',
+        P03: 'P03 — THE FIRST STEP · REHABILITATION',
+        L04: 'L04 — CHECKPOINT NINE · AYAME’S STUDY',
+        L05: 'L05 — GLASS ABOVE THE RUST · C07 PERMISSION',
+        L14: 'L14 — THE SANCTUM · TWO, NOT ONE LESS'
+      };
+      document.getElementById('stage-title').textContent = titles[state.chapter] || state.chapter;
+      const lat = state.settings.responsiveOverride ? 0 : (SYNAPSE_LATENCY[state.era] || 0);
+      document.getElementById('synapse-pill').textContent = `SYNAPSE: ${state.era} (${lat}ms)`;
+      document.getElementById('mode-pill').textContent = state.onBoard ? 'SKATEBOARD' : 'ON FOOT';
+      document.getElementById('trick-pill').textContent = `TRICKS: ${state.tricksLanded}`;
+
+      const obj = document.getElementById('objective-text');
+      if (state.chapter === 'P01') {
+        if (state.tricksLanded < 1) obj.textContent = '1. Practice on your board: ride the curved bowl or rail and land a trick (Jump).';
+        else if (!state.talkedToRin) obj.textContent = '2. Talk to Rin near the red-brick building & covered bench.';
+        else obj.textContent = '3. Head to Kaito and the parked Ford Explorer to leave.';
+      } else if (state.chapter === 'P02') {
+        obj.textContent = 'Caregiver observation perspective: listen to Ayame and inspect the red sub-process.';
+      } else if (state.chapter === 'P03') {
+        obj.textContent = `Step onto all 3 glowing rehab targets (${state.p03TargetsHit}/3) or talk to Ayame.`;
+      } else if (state.chapter === 'L04') {
+        obj.textContent = state.l04Downloaded
+          ? 'Download complete (partial lime-green). Proceed to L05: First Contact via Chapters or press E.'
+          : 'Inspect Ayame’s Notebook and Empty Chair, then access her Workstation.';
+      } else if (state.chapter === 'L05') {
+        obj.textContent = state.samiraConsentYes
+          ? 'Complete Symbiosis active! Proceed to L14: The Sanctum.'
+          : 'Approach the luminous threshold to speak with Samira (C07).';
+      } else if (state.chapter === 'L14') {
+        obj.textContent = 'Rest in the Sanctum. Toggle Voluntary Aura anytime without severing your bond.';
+      }
+    }
+
+    // Input & Bounded Deterministic Motor Delay Queue (Project Synapse)
+    const keys = {};
+    const touchMove = { active: false, pointerId: null, x: 0, y: 0 };
+    const touchCam = { active: false, pointerId: null, lastX: 0, lastY: 0 };
+    let jumpQueued = false;
+    const inputHistory = []; // Used for bounded motor latency in RED_SIGNAL / SAMIRA_DOWNLOADED
+
+    function clearAllInputs() {
+      Object.keys(keys).forEach((k) => { keys[k] = false; });
+      touchMove.active = false; touchMove.pointerId = null; touchMove.x = 0; touchMove.y = 0;
+      document.getElementById('move-knob').style.transform = 'translate(0px, 0px)';
+      touchCam.active = false; touchCam.pointerId = null; jumpQueued = false;
+      inputHistory.length = 0;
+    }
+    window.addEventListener('blur', clearAllInputs);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearAllInputs(); });
+
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (e.code === 'Space') {
+        if (state.inDialogue) { advanceDialogue(); e.preventDefault(); return; }
+        jumpQueued = true; e.preventDefault();
+      }
+      if (e.code === 'KeyE') {
+        if (state.inDialogue) advanceDialogue();
+        else triggerInteract();
+      }
+      if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && state.chapter === 'P01' && state.started && !state.paused) {
+        toggleBoard();
+      }
+      if (e.code === 'KeyF' && state.samiraConsentYes) toggleAura();
+      if (e.code === 'Escape') toggleSettings();
+    });
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      audio.init();
+      if (!state.started || state.paused || state.inC00) return;
+      if (!touchCam.active) {
+        touchCam.active = true; touchCam.pointerId = e.pointerId;
+        touchCam.lastX = e.clientX; touchCam.lastY = e.clientY;
+      }
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (touchCam.active && e.pointerId === touchCam.pointerId) {
+        const dx = e.clientX - touchCam.lastX, dy = e.clientY - touchCam.lastY;
+        touchCam.lastX = e.clientX; touchCam.lastY = e.clientY;
+        const sens = 0.0055 * state.settings.camSens;
+        camState.yaw -= dx * sens;
+        camState.pitch = Math.max(0.12, Math.min(1.05, camState.pitch + dy * sens));
+      }
+      if (touchMove.active && e.pointerId === touchMove.pointerId) updateMoveStick(e.clientX, e.clientY);
+    });
+    function releasePointer(e) {
+      if (touchCam.active && e.pointerId === touchCam.pointerId) { touchCam.active = false; touchCam.pointerId = null; }
+      if (touchMove.active && e.pointerId === touchMove.pointerId) {
+        touchMove.active = false; touchMove.pointerId = null; touchMove.x = 0; touchMove.y = 0;
+        document.getElementById('move-knob').style.transform = 'translate(0px, 0px)';
+      }
+    }
+    window.addEventListener('pointerup', releasePointer);
+    window.addEventListener('pointercancel', releasePointer);
+
+    const moveZone = document.getElementById('move-zone'), moveKnob = document.getElementById('move-knob');
+    function updateMoveStick(cxIn, cyIn) {
+      const rect = moveZone.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2, maxR = rect.width * 0.36;
+      let dx = cxIn - cx, dy = cyIn - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
+      moveKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      touchMove.x = dx / maxR; touchMove.y = dy / maxR;
+    }
+    moveZone.addEventListener('pointerdown', (e) => {
+      e.stopPropagation(); audio.init();
+      touchMove.active = true; touchMove.pointerId = e.pointerId; updateMoveStick(e.clientX, e.clientY);
+    });
+    document.getElementById('btn-jump').addEventListener('pointerdown', (e) => { e.stopPropagation(); audio.init(); jumpQueued = true; });
+    document.getElementById('btn-skate').addEventListener('pointerdown', (e) => { e.stopPropagation(); audio.init(); if (state.chapter === 'P01') toggleBoard(); });
+    document.getElementById('btn-interact-touch').addEventListener('pointerdown', (e) => {
+      e.stopPropagation(); audio.init();
+      if (state.inDialogue) advanceDialogue(); else triggerInteract();
+    });
+    document.getElementById('btn-aura-touch').addEventListener('pointerdown', (e) => { e.stopPropagation(); toggleAura(); });
+    document.getElementById('btn-aura-desktop').addEventListener('click', toggleAura);
+
+    function toggleBoard() {
+      state.onBoard = !state.onBoard;
+      boardGroup.visible = state.onBoard;
+      audio.playTone(state.onBoard ? 340 : 230, 0.08);
+      updateUI();
+    }
+
+    function toggleAura() {
+      if (!state.samiraConsentYes) return;
+      state.auraActive = !state.auraActive;
+      auraGroup.visible = state.auraActive;
+      document.getElementById('btn-aura-desktop').textContent = state.auraActive ? 'Aura: ON' : 'Aura: OFF';
+      audio.playTone(state.auraActive ? 523.25 : 329.63, 0.14);
+    }
+
+    // Dialogue & Story Gates
+    let dlgQueue = [];
+    function startDialogue(lines) {
+      dlgQueue = lines.slice();
+      state.inDialogue = true;
+      clearAllInputs();
+      document.getElementById('dialogue-box').style.display = 'block';
+      advanceDialogue();
+    }
+    function advanceDialogue() {
+      const choicesEl = document.getElementById('dlg-choices');
+      if (!dlgQueue.length) {
+        state.inDialogue = false;
+        document.getElementById('dialogue-box').style.display = 'none';
+        choicesEl.innerHTML = '<button id="dlg-next" class="btn-ui btn-accent" type="button">Next</button>';
+        document.getElementById('dlg-next').addEventListener('click', advanceDialogue);
+        updateUI();
+        return;
+      }
+      const next = dlgQueue.shift();
+      document.getElementById('dlg-speaker').textContent = next.speaker;
+      document.getElementById('dlg-line').textContent = next.text;
+      showCaption(`${next.speaker}: ${next.text}`, 3400);
+      if (next.choices) {
+        choicesEl.innerHTML = '';
+        next.choices.forEach((ch) => {
+          const btn = document.createElement('button');
+          btn.className = 'btn-ui ' + (ch.primary ? 'btn-accent' : '');
+          btn.type = 'button';
+          btn.textContent = ch.label;
+          btn.addEventListener('click', () => {
+            dlgQueue = [];
+            ch.onPick();
+          });
+          choicesEl.appendChild(btn);
+        });
+      } else {
+        choicesEl.innerHTML = '<button id="dlg-next" class="btn-ui btn-accent" type="button">Next</button>';
+        document.getElementById('dlg-next').addEventListener('click', advanceDialogue);
+      }
+      if (next.onShow) next.onShow();
+    }
+    document.getElementById('dlg-next').addEventListener('click', advanceDialogue);
+    document.getElementById('interact-banner').addEventListener('click', triggerInteract);
+
+    function triggerInteract() {
+      if (state.inDialogue || state.paused || state.inC00 || !state.nearTarget) return;
+      const id = state.nearTarget.id;
+      if (id === 'rin') {
+        startDialogue([
+          { speaker: 'Tenkōshi', text: "Tell me you saw that! Cleanest kickflip off the bowl all week." },
+          { speaker: 'Rin', text: "You clipped the coping on the way down, Ten. Don't act like that was intentional." },
+          { speaker: 'Tenkōshi', text: "Hey, wheels touched concrete, board stayed under my feet. Wait till I tell Mom I stuck it." },
+          { speaker: 'Rin', text: "Kaito's waving from the Explorer. Come on, sunset's almost gone.", onShow: () => { state.talkedToRin = true; saveProgress(); } }
+        ]);
+      } else if (id === 'explorer') {
+        startDialogue([
+          { speaker: 'Kaito', text: "Come on, man. We're leaving. Hop in the middle—Aya's got the aux." },
+          { speaker: 'Tenkōshi', text: "Alright, alright, board's coming with me.", onShow: () => { setTimeout(launchC00, 300); } }
+        ]);
+      } else if (id === 'ayame_rehab') {
+        startDialogue([
+          { speaker: 'Ayame', text: "One step at a time. Notice how the red interference fights your timing—don't rush it." }
+        ]);
+      } else if (id === 'l04_notebook') {
+        state.l04NotebookRead = true;
+        startDialogue([{ speaker: "Ayame's Notebook", text: "Handwritten margin note: 'If anything happens to me, the unfinished core is on my study workstation. Do not let the red signal overwrite who he is.'" }]);
+      } else if (id === 'l04_chair') {
+        state.l04ChairChecked = true;
+        startDialogue([{ speaker: 'Tenkōshi', text: "Her chair is still angled toward the desk... like she just stepped out for coffee." }]);
+      } else if (id === 'l04_workstation') {
+        if (!state.l04NotebookRead || !state.l04ChairChecked) {
+          startDialogue([{ speaker: 'Tenkōshi', text: "Wait—I should check Mom's notebook and desk first before touching her workstation." }]);
+        } else {
+          state.l04Downloaded = true;
+          setEra('SAMIRA_DOWNLOADED');
+          saveProgress();
+          startDialogue([
+            { speaker: 'System Diagnostic [C06]', text: "A.I. Logic: directive does not match" },
+            { speaker: 'Synapse Status', text: "Code transfer complete. Broken red traces partially shift to lime green—integration remains incomplete.", onShow: () => { setTimeout(() => buildChapter('L05'), 400); } }
+          ]);
+        }
+      } else if (id === 'l05_samira') {
+        startDialogue([
+          { speaker: 'Samira [C07 First Contact]', text: "I am Samira. I do not wish to overwrite your will or claim your body. Will you choose to walk with me—two minds, neither one less?" },
+          {
+            speaker: 'Explicit Consent Required',
+            text: "Choose how to respond to Samira:",
+            choices: [
+              {
+                label: 'Yes — Complete Symbiosis',
+                primary: true,
+                onPick: () => {
+                  state.samiraConsentYes = true;
+                  setEra('COMPLETE_SYMBIOSIS');
+                  saveProgress();
+                  state.inDialogue = false;
+                  document.getElementById('dialogue-box').style.display = 'none';
+                  audio.playTone(587.33, 0.35, 0.14);
+                  showCaption('Complete Symbiosis achieved! Project Synapse reconstructed in gunmetal chrome & lime circuitry.', 4500);
+                  setTimeout(() => buildChapter('L14'), 1200);
+                }
+              },
+              {
+                label: 'Not Yet',
+                primary: false,
+                onPick: () => {
+                  state.inDialogue = false;
+                  document.getElementById('dialogue-box').style.display = 'none';
+                  showCaption('Consent withheld. Interface remains partially green/damaged.', 3000);
+                }
+              }
+            ]
+          }
+        ]);
+      } else if (id === 'l14_samira') {
+        startDialogue([
+          { speaker: 'Samira', text: "The water here remembers nothing of the city's noise. Tell me what it felt like to land that trick on your skateboard." },
+          { speaker: 'Tenkōshi', text: "Like gravity forgot about you for half a second. Just wind and concrete." }
+        ]);
+      }
+    }
+
+    // C00 Cinematic (Non-Graphic Explorer Sequence)
+    const c00Shots = [
+      { title: 'Shot 1 / 6 · Five Occupants (Explorer Cabin)', caption: 'Rin: "You finally landed it?" — Kaito drives, Aya front passenger, Tenkōshi centered in the rear with his skateboard.', duration: 4800 },
+      { title: 'Shot 2 / 6 · Cabin Laughter', caption: 'Tenkōshi: "Eventually. That counts."', duration: 3800 },
+      { title: 'Shot 3 / 6 · Quiet by the Window', caption: 'Tenkōshi looks out toward the sunset road as the radio fades under tire hum.', duration: 3800 },
+      { title: 'Shot 4 / 6 · Sudden Interruption', caption: 'Kaito: "Hold on—"', duration: 2500 },
+      { title: 'Shot 5 / 6 · Distant Roadside Aftermath', caption: 'Emergency lights approach. Four occupants near the overturned Explorer; fifth separated at a distance. No visible wounds.', duration: 4200 },
+      { title: 'Shot 6 / 6 · Fade to Black', caption: 'Narration: "At seventeen, the life he understood was interrupted. Survival was only the beginning."', duration: 4200 }
+    ];
+    let c00Idx = 0, c00Playing = false, c00Elapsed = 0;
+    const c00Canvas = document.getElementById('c00-canvas'), c00Ctx = c00Canvas.getContext('2d');
+
+    function launchC00() {
+      state.inC00 = true; clearAllInputs(); c00Idx = 0; c00Elapsed = 0; c00Playing = true;
+      document.getElementById('c00-overlay').style.display = 'flex';
+      document.getElementById('c00-play-pause').textContent = 'Pause';
+      updateC00UI();
+    }
+    function updateC00UI() {
+      document.getElementById('c00-shot-label').textContent = c00Shots[c00Idx].title;
+      document.getElementById('c00-caption').textContent = state.settings.captions ? c00Shots[c00Idx].caption : '';
+    }
+    document.getElementById('c00-play-pause').addEventListener('click', () => {
+      c00Playing = !c00Playing;
+      document.getElementById('c00-play-pause').textContent = c00Playing ? 'Pause' : 'Play';
+    });
+    document.getElementById('c00-next').addEventListener('click', () => {
+      if (c00Idx < c00Shots.length - 1) { c00Idx++; c00Elapsed = 0; updateC00UI(); }
+    });
+    document.getElementById('c00-restart').addEventListener('click', () => { c00Idx = 0; c00Elapsed = 0; c00Playing = true; updateC00UI(); });
+    document.getElementById('c00-continue-p02').addEventListener('click', () => {
+      state.inC00 = false; c00Playing = false;
+      document.getElementById('c00-overlay').style.display = 'none';
+      buildChapter('P02');
+    });
+
+    function renderC00Frame(t) {
+      const w = c00Canvas.width, h = c00Canvas.height;
+      c00Ctx.fillStyle = c00Idx === 5 ? '#050507' : '#1b1622';
+      c00Ctx.fillRect(0, 0, w, h);
+      if (c00Idx === 0 || c00Idx === 1) {
+        c00Ctx.fillStyle = '#f2a65a'; c00Ctx.fillRect(w * 0.22, h * 0.14, w * 0.56, h * 0.25);
+        const seats = [
+          { x: 0.2, y: 0.52, l: 'Coworker (Rear L)' }, { x: 0.5, y: 0.46, l: 'Tenkōshi (Center)', blond: true },
+          { x: 0.8, y: 0.52, l: 'Rin (Rear R)' }, { x: 0.14, y: 0.72, l: 'Aya (Front Pass.)' }, { x: 0.86, y: 0.72, l: 'Kaito (Driver)' }
+        ];
+        seats.forEach((s) => {
+          c00Ctx.fillStyle = s.blond ? '#f0c850' : '#2e2636';
+          c00Ctx.beginPath(); c00Ctx.arc(w * s.x, h * s.y + Math.sin(t * 2 + s.x * 5) * 2, 18, 0, Math.PI * 2); c00Ctx.fill();
+          c00Ctx.fillStyle = '#eee'; c00Ctx.font = '12px Inter, sans-serif'; c00Ctx.textAlign = 'center';
+          c00Ctx.fillText(s.l, w * s.x, h * s.y + 34);
+        });
+      } else if (c00Idx === 4) {
+        c00Ctx.fillStyle = Math.sin(t * 7) > 0 ? 'rgba(220,60,60,0.35)' : 'rgba(70,130,240,0.35)';
+        c00Ctx.beginPath(); c00Ctx.arc(w * 0.25, h * 0.55, 80, 0, Math.PI * 2); c00Ctx.fill();
+      }
+    }
+
+    // Save / Load (Isolated Namespace)
+    function saveProgress() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify({
+          chapter: state.chapter, era: state.era, tricksLanded: state.tricksLanded,
+          talkedToRin: state.talkedToRin, l04Downloaded: state.l04Downloaded,
+          samiraConsentYes: state.samiraConsentYes
+        }));
+      } catch (e) {}
+    }
+    function loadProgress() {
+      try { const r = localStorage.getItem(SAVE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+    }
+    const saved = loadProgress();
+    if (saved) document.getElementById('btn-continue-save').style.display = 'inline-block';
+
+    document.getElementById('btn-start-new').addEventListener('click', () => {
+      audio.init(); state.started = true;
+      document.getElementById('start-modal').style.display = 'none';
+      buildChapter('P01');
+    });
+    document.getElementById('btn-continue-save').addEventListener('click', () => {
+      audio.init(); state.started = true;
+      if (saved) {
+        state.tricksLanded = saved.tricksLanded || 0;
+        state.talkedToRin = !!saved.talkedToRin;
+        state.l04Downloaded = !!saved.l04Downloaded;
+        state.samiraConsentYes = !!saved.samiraConsentYes;
+        buildChapter(saved.chapter || 'P01');
+      } else buildChapter('P01');
+      document.getElementById('start-modal').style.display = 'none';
+    });
+
+    // Modals & Settings
+    document.getElementById('btn-chapters').addEventListener('click', () => {
+      state.paused = true; clearAllInputs();
+      document.getElementById('chapters-modal').style.display = 'flex';
+    });
+    document.getElementById('btn-close-chapters').addEventListener('click', () => {
+      state.paused = false; document.getElementById('chapters-modal').style.display = 'none';
+    });
+    document.querySelectorAll('[data-ch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('chapters-modal').style.display = 'none';
+        state.paused = false; state.started = true;
+        buildChapter(btn.getAttribute('data-ch'));
+      });
+    });
+
+    function toggleSettings(force) {
+      if (!state.started) return;
+      const m = document.getElementById('settings-modal');
+      const open = force !== undefined ? force : m.style.display === 'none';
+      m.style.display = open ? 'flex' : 'none'; state.paused = open; clearAllInputs();
+    }
+    document.getElementById('btn-settings').addEventListener('click', () => toggleSettings(true));
+    document.getElementById('btn-close-settings').addEventListener('click', () => toggleSettings(false));
+    document.getElementById('btn-save').addEventListener('click', () => { saveProgress(); showCaption('Saved checkpoint (' + state.chapter + ').', 2000); });
+    document.getElementById('btn-reset-pos').addEventListener('click', () => { buildChapter(state.chapter); toggleSettings(false); });
+
+    document.getElementById('vol-master').addEventListener('input', (e) => { state.settings.masterVol = e.target.value / 100; audio.applyVolumes(); });
+    document.getElementById('vol-music').addEventListener('input', (e) => { state.settings.musicVol = e.target.value / 100; audio.applyVolumes(); });
+    document.getElementById('vol-sfx').addEventListener('input', (e) => { state.settings.sfxVol = e.target.value / 100; audio.applyVolumes(); });
+    document.getElementById('cam-sens').addEventListener('input', (e) => { state.settings.camSens = e.target.value / 100; });
+    document.getElementById('opt-captions').addEventListener('change', (e) => { state.settings.captions = e.target.checked; });
+    document.getElementById('opt-responsive').addEventListener('change', (e) => { state.settings.responsiveOverride = e.target.checked; updateUI(); });
+    document.getElementById('opt-reduced-motion').addEventListener('change', (e) => { state.settings.reducedMotion = e.target.checked; });
+
+    function updateTouchVisibility() {
+      const hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.innerWidth <= 900 || state.settings.showTouchDesktop;
+      document.getElementById('touch-controls').style.display = hasTouch ? 'block' : 'none';
+    }
+    document.getElementById('opt-touch-always').addEventListener('change', (e) => { state.settings.showTouchDesktop = e.target.checked; updateTouchVisibility(); });
+    updateTouchVisibility();
+
+    // Physics & Collision
+    const player = { vx: 0, vy: 0, vz: 0, yaw: 0, grounded: true, trickTimer: 0 };
+    const camState = { yaw: 0.25, pitch: 0.34, dist: 6.4 };
+
+    function getSurfaceHeight(x, z, curY) {
+      let floorY = 0;
+      for (const r of rampZones) {
+        if (x >= r.minX && x <= r.maxX && z >= r.minZ && z <= r.maxZ) {
+          const t = (r.maxZ - z) / (r.maxZ - r.minZ);
+          floorY = Math.max(floorY, Math.pow(Math.max(0, Math.min(1, t)), 1.7) * r.maxH);
+        }
+      }
+      for (const c of colliders) {
+        if (x >= c.minX && x <= c.maxX && z >= c.minZ && z <= c.maxZ && curY >= c.topY - 0.35) {
+          floorY = Math.max(floorY, c.topY);
+        }
+      }
+      return floorY;
+    }
+
+    function resolveHorizontalCollisions(nx, nz, curY) {
+      const rad = 0.42;
+      let rx = nx, rz = nz;
+      for (const c of colliders) {
+        if (curY < c.topY - 0.25) {
+          const cx = Math.max(c.minX, Math.min(rx, c.maxX));
+          const cz = Math.max(c.minZ, Math.min(rz, c.maxZ));
+          const dx = rx - cx, dz = rz - cz, dSq = dx * dx + dz * dz;
+          if (dSq < rad * rad) {
+            const d = Math.sqrt(dSq) || 0.001;
+            rx += (dx / d) * (rad - d); rz += (dz / d) * (rad - d);
+          }
+        }
+      }
+      const bound = state.chapter === 'P01' ? 28 : 11;
+      return { x: Math.max(-bound, Math.min(bound, rx)), z: Math.max(-bound, Math.min(bound, rz)) };
+    }
+
+    let lastTime = performance.now();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (state.inC00) {
+        if (c00Playing) {
+          c00Elapsed += dt * 1000;
+          if (c00Elapsed >= c00Shots[c00Idx].duration) {
+            if (c00Idx < c00Shots.length - 1) { c00Idx++; c00Elapsed = 0; updateC00UI(); }
+            else { c00Playing = false; document.getElementById('c00-play-pause').textContent = 'Play'; }
+          }
+        }
+        renderC00Frame(now * 0.001);
+        return;
+      }
+
+      if (state.started && !state.paused && !state.inDialogue && state.chapter !== 'P02') {
+        if (keys['KeyQ']) camState.yaw += 1.8 * dt * state.settings.camSens;
+        if (keys['KeyE']) camState.yaw -= 1.8 * dt * state.settings.camSens;
+
+        let rawX = (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0) - (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0);
+        let rawZ = (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0) - (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0);
+        if (touchMove.active) { rawX += touchMove.x; rawZ += touchMove.y; }
+        const rawLen = Math.hypot(rawX, rawZ);
+        if (rawLen > 1) { rawX /= rawLen; rawZ /= rawLen; }
+
+        // Apply Project Synapse bounded motor delay
+        const delayMs = state.settings.responsiveOverride ? 0 : (SYNAPSE_LATENCY[state.era] || 0);
+        inputHistory.push({ t: now, x: rawX, z: rawZ });
+        while (inputHistory.length > 1 && now - inputHistory[0].t > delayMs) inputHistory.shift();
+        const delayed = delayMs > 0 && inputHistory.length ? inputHistory[0] : { x: rawX, z: rawZ };
+        const inX = delayed.x, inZ = delayed.z, inLen = Math.hypot(inX, inZ);
+
+        const maxSpeed = state.era === 'COMPLETE_SYMBIOSIS' ? 12.5 : (state.onBoard ? 11.5 : 6.2);
+        const accel = state.era === 'COMPLETE_SYMBIOSIS' ? 46 : (state.onBoard ? 22 : 32);
+        const drag = state.era === 'COMPLETE_SYMBIOSIS' ? 16 : (state.onBoard ? 3.2 : 11);
+
+        const sinY = Math.sin(camState.yaw), cosY = Math.cos(camState.yaw);
+        const wX = inX * cosY + inZ * sinY, wZ = -inX * sinY + inZ * cosY;
+
+        if (inLen > 0.05) {
+          player.vx += wX * accel * dt; player.vz += wZ * accel * dt;
+          const targetYaw = Math.atan2(wX, wZ);
+          let diff = targetYaw - player.yaw;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          player.yaw += diff * Math.min(1, dt * 12);
+        } else {
+          player.vx -= player.vx * Math.min(1, drag * dt);
+          player.vz -= player.vz * Math.min(1, drag * dt);
+        }
+
+        const spd = Math.hypot(player.vx, player.vz);
+        if (spd > maxSpeed) { player.vx = (player.vx / spd) * maxSpeed; player.vz = (player.vz / spd) * maxSpeed; }
+
+        if (jumpQueued && player.grounded) {
+          player.vy = state.onBoard ? 9.0 : 7.6;
+          player.grounded = false;
+          if (state.onBoard) { player.trickTimer = 0.55; audio.playTone(190, 0.1, 0.14); }
+        }
+        jumpQueued = false;
+
+        player.vy -= 21 * dt;
+        const res = resolveHorizontalCollisions(playerGroup.position.x + player.vx * dt, playerGroup.position.z + player.vz * dt, playerGroup.position.y);
+        playerGroup.position.x = res.x; playerGroup.position.z = res.z; playerGroup.position.y += player.vy * dt;
+
+        const floorY = getSurfaceHeight(playerGroup.position.x, playerGroup.position.z, playerGroup.position.y);
+        if (playerGroup.position.y <= floorY) {
+          if (!player.grounded && player.vy < -2) {
+            audio.playTone(90, 0.08, 0.12);
+            if (state.onBoard && player.trickTimer > 0) {
+              state.tricksLanded++; updateUI(); saveProgress();
+              showCaption('Clean landing! Trick count: ' + state.tricksLanded, 1800);
+            }
+          }
+          playerGroup.position.y = floorY; player.vy = 0; player.grounded = true; player.trickTimer = 0;
+          boardGroup.rotation.z = 0;
+        } else player.grounded = false;
+
+        if (player.trickTimer > 0) { player.trickTimer = Math.max(0, player.trickTimer - dt); boardGroup.rotation.z += dt * 18; }
+
+        // Rehab pads in P03
+        if (state.chapter === 'P03') {
+          rehabPads.forEach((p) => {
+            if (!p.hit && Math.hypot(playerGroup.position.x - p.x, playerGroup.position.z - p.z) < 1.2) {
+              p.hit = true; p.mesh.material.color.setHex(0x76ff5b);
+              state.p03TargetsHit++; audio.playTone(440 + p.idx * 80, 0.14); updateUI();
+              if (state.p03TargetsHit >= 3) {
+                showCaption('Rehabilitation milestone reached! Advancing to L04: Ayame’s Study.', 3200);
+                setTimeout(() => buildChapter('L04'), 1600);
+              }
+            }
+          });
+        }
+
+        // Animation state synced to velocity
+        playerGroup.rotation.y = player.yaw;
+        const parts = tenkoshiRig.userData;
+        if (!player.grounded) {
+          parts.legL.rotation.x = -0.35; parts.legR.rotation.x = 0.35;
+        } else if (state.onBoard) {
+          parts.legL.rotation.x = 0.12; parts.legR.rotation.x = -0.12;
+        } else if (spd > 0.3) {
+          const cyc = Math.sin(now * 0.012);
+          parts.legL.rotation.x = cyc * 0.55; parts.legR.rotation.x = -cyc * 0.55;
+        } else {
+          parts.legL.rotation.x = 0; parts.legR.rotation.x = 0;
+        }
+        if (state.auraActive) auraRing.rotation.z += dt * 2.4;
+
+        audio.updateRoll(spd, player.grounded, state.onBoard);
+
+        // Interactables proximity
+        state.nearTarget = null;
+        for (const it of interactables) {
+          if (Math.hypot(playerGroup.position.x - it.x, playerGroup.position.z - it.z) < it.radius) {
+            state.nearTarget = it; break;
+          }
+        }
+        const banner = document.getElementById('interact-banner');
+        if (state.nearTarget) {
+          banner.textContent = 'Press E / Tap USE: ' + state.nearTarget.label;
+          banner.style.display = 'block';
+        } else banner.style.display = 'none';
+      }
+
+      const lookTgt = state.chapter === 'P02'
+        ? new THREE.Vector3(0, 1.0, 0)
+        : new THREE.Vector3(playerGroup.position.x, playerGroup.position.y + 1.45, playerGroup.position.z);
+      const dX = lookTgt.x + Math.sin(camState.yaw) * Math.cos(camState.pitch) * camState.dist;
+      const dY = Math.max(0.6, lookTgt.y + Math.sin(camState.pitch) * camState.dist);
+      const dZ = lookTgt.z + Math.cos(camState.yaw) * Math.cos(camState.pitch) * camState.dist;
+      camera.position.lerp(new THREE.Vector3(dX, dY, dZ), state.settings.reducedMotion ? 0.12 : 0.22);
+      camera.lookAt(lookTgt);
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight); updateTouchVisibility();
+    });
+    window.onload = function () { requestAnimationFrame(tick); };
+  })();
+  </script>
+</body>
+</html>

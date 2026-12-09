@@ -329,3 +329,7 @@ Myke reports Gemini's actual third-person game plays very well but graphics are 
 
 ## 40. Actual Gemini 3D baseline recovered
 Owner uploaded P01 HTML, preserved byte-exact as ascendant/baseline/P01-original.html on feature/gemini-ascendant-3d. Git blob 52cace88dea98f4442db54dae23c2026d1c1bdf8 matches upload. 60,782 bytes. This single HTML is the real current 3D source, not full modular archive. It uses Three.js r128 remote CDN, block proxy models, canvas C00 and synthesized audio, P01 only. No actual GLB rig or recorded media in this file. Read ascendant/README.md. Preserve baseline and develop separate playable successor. No runtime changes, no deployment.
+
+
+## 41. Ascendant II actual source recovered
+Owner supplied second Gemini HTML. Byte-exact preserved at ascendant/baseline/Ascendant-II-original.html on feature/gemini-ascendant-3d (blob 02b8eb88918c8bf5021d9ee134940dfd34135d2d). Six chapter builders, five era CSS states, consent/partial-green/aura, improved proxy geometry. Node syntax passed; no browser verification. Static audit ascendant/docs/ASCENDANT_II_RECOVERY.md documents chronology bypass, replay/aura, trick and interaction bugs and missing 23 stages; no GLB loader or real recorded media. Prior original intact, no runtime changes, no deployment.

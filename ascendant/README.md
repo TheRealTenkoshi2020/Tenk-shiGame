@@ -7,3 +7,7 @@ Actual source confirms: one P01 skatepark, procedural box-based character and ve
 Known source issues for next development: trickTimer is .55s versus ~.84s level-ground flight for 8.8 initial vertical speed and 21 gravity, so a typical flat ollie may not count; Explorer condition uses && rather than ||, allowing either objective to be bypassed; C00 marks completion on launch and returns to skatepark, not P02; E is shared by interaction and camera orbit; settings/board state not persisted. Preserve movement and camera feel while fixing these with tests. No browser test performed in baseline import.
 
 Read docs/CAMPAIGN_MASTER_INDEX.md and odyssey/docs/story/ASCENDANT_II_PRODUCTION.md. The next implementation belongs on this branch, preserving the exact original. No merge or deploy.
+
+
+## Latest recovered export
+See [Ascendant II recovery audit](docs/ASCENDANT_II_RECOVERY.md). The second owner-supplied Gemini HTML is `baseline/Ascendant-II-original.html`; it is now the latest recovered development reference, not a complete campaign or finished art build. Preserve P01 original as rollback.
