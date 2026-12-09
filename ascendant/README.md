@@ -14,3 +14,7 @@ See [Ascendant II recovery audit](docs/ASCENDANT_II_RECOVERY.md). The second own
 
 
 Active successor: ascendant/index.html. See docs/ASCENDANT_III.md. Both original exports unchanged.
+
+
+## Ascendant IV
+Continuous playable engineering story path P01–P05–L01, with P04/P05/L01 newly authored in 3D; stops before L02. Read docs/ASCENDANT_IV.md. No production art or complete film claims.

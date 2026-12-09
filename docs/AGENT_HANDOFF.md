@@ -337,3 +337,7 @@ Owner supplied second Gemini HTML. Byte-exact preserved at ascendant/baseline/As
 
 ## 42. Ascendant III — Samira direct development
 Owner grants development control. Active ascendant/index.html implements corrected gates, isolated previews, bounded motor input, nearest interaction, skate landing correction, local animated skinned GLB importer, Synapse CSS. 18 JS source/logic checks passed; no runtime or device test. Six abbreviated chapters, 23 missing; no new mesh/audio/video. fal free allowance excludes mesh and payment unavailable. No deploy. Read ascendant/docs/ASCENDANT_III.md.
+
+
+## 43. Ascendant IV — Becoming and Neo-Elysium
+Added P04, P05, L01 to actual 3D game. 12 canon room dialogue groups, fictional calibration, physical training, logs, Himebiari online, curved ramp, moving drone with shutdown, shelter power with moving door/collision. Continuous story through L01; L02 missing. 9/29 engineering slices, 20 absent. 14 executed source/logic assertions; browser/device testing outstanding. New environment geometry functional, final anime artwork and audio pending. No new proxy characters, no paid generation, no deployment. Read ascendant/docs/ASCENDANT_IV.md.

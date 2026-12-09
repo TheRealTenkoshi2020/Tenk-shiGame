@@ -115,7 +115,7 @@
       }
     ],
     "cinematics": [],
-    "implementation": "NOT_IMPLEMENTED_3D"
+    "implementation": "NEW_FUNCTIONAL_3D_SLICE_ART_PENDING"
   },
   {
     "id": "P05",
@@ -143,7 +143,7 @@
       }
     ],
     "cinematics": [],
-    "implementation": "NOT_IMPLEMENTED_3D"
+    "implementation": "NEW_FUNCTIONAL_3D_SLICE_ART_PENDING"
   },
   {
     "id": "L01",
@@ -173,7 +173,7 @@
     "cinematics": [
       "C03"
     ],
-    "implementation": "NOT_IMPLEMENTED_3D"
+    "implementation": "NEW_FUNCTIONAL_3D_SLICE_ART_PENDING"
   },
   {
     "id": "L02",
