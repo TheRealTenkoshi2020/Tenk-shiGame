@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "ownerDirectiveDate": "2026-12-09",
+  "authority": "New references establish intended visual direction alongside the protected original; they do not approve new clothing variants, technical targets, or timeline changes.",
+  "original": {
+    "path": "assets/reference/canonical-tenkoshi.jpg",
+    "sha256": "1c6a5d50a6038a9e1d9d4970bd0091e9da9cdb41800590292453841da936f5da",
+    "status": "protected-original-canonical-artwork"
+  },
+  "references": [
+    {
+      "uploadedName": "35692.png",
+      "path": "assets/reference/tenkoshi-character-design-sheet.webp",
+      "role": "primary-era-and-identity-reference",
+      "sha256": "b855a0e1c99287dc4cd13e5ec3ee4f188847463eeb5cf92acf9b1527beb0dcf2",
+      "bytes": 217478,
+      "format": "image/webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "owner-provided-visual-direction",
+      "preservedWithoutReencoding": true
+    },
+    {
+      "uploadedName": "35693.jpg",
+      "path": "assets/reference/tenkoshi-era-action-reference.webp",
+      "role": "age-and-integrated-action-reference",
+      "sha256": "b66954d3f68d772ae25dfadb6b4fa86893687170c934145f87f76b0273fc1323",
+      "bytes": 108514,
+      "format": "image/webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "owner-provided-visual-direction",
+      "preservedWithoutReencoding": true
+    },
+    {
+      "uploadedName": "35694.jpg",
+      "path": "assets/reference/tenkoshi-street-action-reference.webp",
+      "role": "street-pose-and-equipment-reference",
+      "sha256": "922730829a7f339ed017cda59941fb1645f597518c62abef0b99dc24be19a885",
+      "bytes": 191524,
+      "format": "image/webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "owner-provided-visual-direction",
+      "preservedWithoutReencoding": true
+    },
+    {
+      "uploadedName": "35695.jpg",
+      "path": "assets/reference/tenkoshi-street-expression-reference.webp",
+      "role": "street-expression-and-motion-reference",
+      "sha256": "8a49f40c0652b94ed45839d881d6e197e9b5a3f88a1f98db06964fe53c6ff4e3",
+      "bytes": 169080,
+      "format": "image/webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "owner-provided-visual-direction",
+      "preservedWithoutReencoding": true
+    },
+    {
+      "uploadedName": "35696.jpg",
+      "path": "assets/reference/tenkoshi-synapse-action-reference.webp",
+      "role": "integrated-expression-and-motion-reference",
+      "sha256": "b7ce2818aa9825d75f49abcb4b96694a6ffd53b81cbd8839fb26a517e13a5a4c",
+      "bytes": 146348,
+      "format": "image/webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "owner-provided-visual-direction",
+      "preservedWithoutReencoding": true
+    }
+  ],
+  "proposedOnly": [
+    "new clothing and equipment variants",
+    "40k–80k triangle LOD0 and other printed technical targets",
+    "specific new animation/viseme sets",
+    "weapon, combat or traversal capabilities inferred from illustrated poses"
+  ],
+  "chronology": "P01 remains pre-augmentation. Youthful action poses with lime circuitry or headphones do not authorize those features in P01. Synapse effects and energy tails require the existing integration/consent gates.",
+  "spendUSD": 0
+}
