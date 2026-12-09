@@ -21,7 +21,7 @@
       for(const f of new Set(corners.get(key(i))))if(base.dot(faces[f])>.766)sum.add(faces[f]);
       sum.normalize();n.setXYZ(i,sum.x,sum.y,sum.z);
     }
-    g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeBoundingBox();g.computeBoundingSphere();return g;
+    g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('uv2',new T.Float32BufferAttribute(uv.slice(),2));g.computeBoundingBox();g.computeBoundingSphere();return g;
   }
   function foundryBox(T,bounds,placement){
     const dummy=new T.Object3D();dummy.position.fromArray(placement.position);dummy.rotation.y=(placement.yaw||0)*Math.PI/180;
@@ -58,7 +58,7 @@
       else if(name==='wood')m.map=this.texture('wood');
       else if(['concrete','darkconcrete','rubber','white'].includes(name))m.map=this.texture('grain');
       if(variant==='ceiling'&&name==='white'){m.color.setHex(0xe3dfc8);m.emissive.setHex(0xd4d5bd);m.emissiveIntensity=.38;}
-      this.cache.set(key,m);return m;
+      if(W.artSurfaces&&['P01','P02','P03','P04'].includes(this.chapter)){const family=['steel','trim'].includes(name)?'metal':name==='wood'?'wood':name==='concrete'?'concrete':null;if(family&&!(['P02','P03'].includes(this.chapter)&&family==='metal'))W.artSurfaces.material(m,family);}this.cache.set(key,m);return m;
     }
   }
   class FoundryEnvironment{

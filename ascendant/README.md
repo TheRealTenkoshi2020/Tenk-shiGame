@@ -35,3 +35,7 @@ The active opening aesthetic pass is documented in [OPENING_ATMOSPHERE.md](docs/
 
 ## Kitsune Foundry 01 · 6.2.0
 The current asset-integration cycle continues Opening Atmosphere. Read [the detailed integration report](docs/FOUNDRY_01_INTEGRATION.md), [per-model audit](docs/FOUNDRY_01_ASSET_AUDIT.json) and `docs/RELEASE_FOUNDRY_01.json` for verified source/deployment/test details. 26 original model types in 39 curated placements; existing layouts/story preserved. New environment GLBs have a separate loading/material/batching pipeline from character assets. $0 spent; $25 remains.
+
+
+## Visual Rebirth · 6.3.0
+P01–P04 working art and character integration candidate. Start with [the continuation handoff](docs/CONTINUE_HERE.md), [the detailed report](docs/VISUAL_REBIRTH.md) and the release receipt when present. Preserve the $25 budget and existing gameplay; canonical likeness, natural animation and final artistic acceptance remain open.

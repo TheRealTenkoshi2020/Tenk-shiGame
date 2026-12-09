@@ -1,0 +1,533 @@
+{
+  "version": "6.3.0",
+  "budgetSpentUSD": 0,
+  "sourceAPI": "https://api.polyhaven.com (offline preparation only; unique User-Agent supplied)",
+  "assets": [
+    {
+      "id": "concrete_floor_02",
+      "channel": "Diffuse",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg",
+      "sourceMD5": "1cfee53d2f82fa59726ab7ae6a2e8c09",
+      "sourceSHA256": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+      "sourceBytes": 776097,
+      "runtime": "assets/art63/concrete_floor_02-diffuse.webp",
+      "sha256": "81cd2e93167c902e6d8857d28220ef0425e90a9b5f7aa4546de3bbe5263635ec",
+      "bytes": 336088,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/concrete_floor_02",
+      "modification": "Downsampled, desaturated and compressed contrast/luminance to match the authored game material palette; original surface structure retained."
+    },
+    {
+      "id": "concrete_floor_02",
+      "channel": "nor_gl",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg",
+      "sourceMD5": "c2065fd81f571f4e39163ea5661128fb",
+      "sourceSHA256": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+      "sourceBytes": 192757,
+      "runtime": "assets/art63/concrete_floor_02-nor_gl.jpg",
+      "sha256": "830d282c854f8ed04409b7db39e88c65fbe10a7273389eb6b15cbbc9ab62c6f7",
+      "bytes": 266383,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/concrete_floor_02",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "concrete_floor_02",
+      "channel": "arm",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_arm_1k.jpg",
+      "sourceMD5": "5995ee8efda4e7966a277b3d9049eb2b",
+      "sourceSHA256": "01d80e4cb4eb4605902d1c1362da1c309fdba5907039acddd9226d893bbd8946",
+      "sourceBytes": 146483,
+      "runtime": "assets/art63/concrete_floor_02-arm.jpg",
+      "sha256": "7f5fac0a9b7099a0693c3f7cc7f80f56321f21e7a44448b5fdf3da132dbabb0c",
+      "bytes": 229611,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/concrete_floor_02",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "red_brick",
+      "channel": "Diffuse",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_diff_1k.jpg",
+      "sourceMD5": "269e69449755abd1ede473e634b670e7",
+      "sourceSHA256": "6dea3a2b5a3185ff48d299d182c405a9f787129d79677792db6de4afd81c47f6",
+      "sourceBytes": 766044,
+      "runtime": "assets/art63/red_brick-diffuse.webp",
+      "sha256": "f77dde0ed0eaf132a9c3987b84c687479fb73fc944620d47cc67fc28dc90bddf",
+      "bytes": 210200,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/red_brick",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "red_brick",
+      "channel": "nor_gl",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_nor_gl_1k.jpg",
+      "sourceMD5": "3a49f27fb909b2db794f60bf1ce6659f",
+      "sourceSHA256": "99bd2c60dfdb02b011cc3551bd9ab51d9b0be2807e3ba8f7a53c8a4c945b2f87",
+      "sourceBytes": 1052038,
+      "runtime": "assets/art63/red_brick-nor_gl.jpg",
+      "sha256": "b4d5da7f5a72742aa951b4b889c9df11840efe7541a1ebaf91a433c836e57812",
+      "bytes": 558322,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/red_brick",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "red_brick",
+      "channel": "arm",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_arm_1k.jpg",
+      "sourceMD5": "677d7938c3b7fdb1973af527ecce2077",
+      "sourceSHA256": "803019d7d99ec30066189fae8517aa33f927a0fcaecf185204ce93d33e07e7ab",
+      "sourceBytes": 701031,
+      "runtime": "assets/art63/red_brick-arm.jpg",
+      "sha256": "1637813986d265be4e81f0865f07e1a59bc6306b08b5827546941406c19e58c5",
+      "bytes": 309326,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/red_brick",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "painted_plaster_wall",
+      "channel": "Diffuse",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_diff_1k.jpg",
+      "sourceMD5": "15ba8c1f63a5ab412b1eabe31728540a",
+      "sourceSHA256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c",
+      "sourceBytes": 686726,
+      "runtime": "assets/art63/painted_plaster_wall-diffuse.webp",
+      "sha256": "a4b40dd2d7c64add236ea1370ed2db65af240b49ef2e01cc08dc4a02da7c4ec0",
+      "bytes": 29958,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Amal Kumar": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/painted_plaster_wall",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "painted_plaster_wall",
+      "channel": "nor_gl",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_nor_gl_1k.jpg",
+      "sourceMD5": "43fff290583dbdfc9bfa088a2750e840",
+      "sourceSHA256": "8eb01647d126eb5341e2c325821ad48c8ca11349dbef53447c95422c5d91cc9d",
+      "sourceBytes": 900461,
+      "runtime": "assets/art63/painted_plaster_wall-nor_gl.jpg",
+      "sha256": "9c8dc22b1afd129f42bd99e1402095a2dec0546ceb11d77c7c98be183c86d77d",
+      "bytes": 66396,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Amal Kumar": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/painted_plaster_wall",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "painted_plaster_wall",
+      "channel": "arm",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_arm_1k.jpg",
+      "sourceMD5": "a4c1ff7470669daec9e274d915471246",
+      "sourceSHA256": "2f13ed444e3e8f13087bca0890969d30795ed074bcfb11737d1ad6f5f0b53992",
+      "sourceBytes": 511105,
+      "runtime": "assets/art63/painted_plaster_wall-arm.jpg",
+      "sha256": "2fcefdef306ae897db5bfca653c8c9bd4e1ff1e5659adabbb0a5d60b5ac0f5fc",
+      "bytes": 30806,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Amal Kumar": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/painted_plaster_wall",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "wood_floor",
+      "channel": "Diffuse",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_diff_1k.jpg",
+      "sourceMD5": "b7e927d2bf2f8f103820ff3890c8407c",
+      "sourceSHA256": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789",
+      "sourceBytes": 734493,
+      "runtime": "assets/art63/wood_floor-diffuse.webp",
+      "sha256": "acceac3cd1aef022279ee2f998d2ffb35c144fe021d1474391a2466def39d21c",
+      "bytes": 43050,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Dimitrios Savva": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/wood_floor",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "wood_floor",
+      "channel": "nor_gl",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_nor_gl_1k.jpg",
+      "sourceMD5": "620f174d2c09b579c5d02d37b2106668",
+      "sourceSHA256": "452247f0d0d1b7fc7f8324ff3b6ed60bcc6de1405f4284eeb8d9bce90d4939c2",
+      "sourceBytes": 423303,
+      "runtime": "assets/art63/wood_floor-nor_gl.jpg",
+      "sha256": "e18d0e8b9cf1bb035279cb4e80964b50b70357163e42b4bbf6d924510ae037e7",
+      "bytes": 17407,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Dimitrios Savva": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/wood_floor",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "wood_floor",
+      "channel": "arm",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_arm_1k.jpg",
+      "sourceMD5": "02090ec0443778b85ba3df555236b755",
+      "sourceSHA256": "a84d9457fa35a76cf8a41da8bcef55387230c6b236819de878799585eda76059",
+      "sourceBytes": 447855,
+      "runtime": "assets/art63/wood_floor-arm.jpg",
+      "sha256": "fe11da97478de317c5b3cf19bc29f8f9d1663282d6131490bf866374961828fb",
+      "bytes": 42990,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Dimitrios Savva": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/wood_floor",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "denim_fabric",
+      "channel": "Diffuse",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_diff_1k.jpg",
+      "sourceMD5": "3835b5e277dd99784bfe68d985da14ae",
+      "sourceSHA256": "d6d0254e2c90768482b0be8cfdc16e18117acc92bad00d406fd4b9be24facdec",
+      "sourceBytes": 886486,
+      "runtime": "assets/art63/denim_fabric-diffuse.webp",
+      "sha256": "30711a459cb97939beb3cb563237ccf88eb708ea14a2f1b841c5aedcb216d4e7",
+      "bytes": 97214,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/denim_fabric",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "denim_fabric",
+      "channel": "nor_gl",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_nor_gl_1k.jpg",
+      "sourceMD5": "9008fe723671f9cb3e6d0889eab9adb0",
+      "sourceSHA256": "de0e9c5ed5cce7dacd50a67be16c6d8b8dc036907638e3702729c2f60296094e",
+      "sourceBytes": 474669,
+      "runtime": "assets/art63/denim_fabric-nor_gl.jpg",
+      "sha256": "ad452f6ee3604c6d027b2880097759ffc5682c29d1c350d0dcb78386bf3abca5",
+      "bytes": 70538,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/denim_fabric",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "denim_fabric",
+      "channel": "arm",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_arm_1k.jpg",
+      "sourceMD5": "385c5826b9b3d40d8df051ad79043ff8",
+      "sourceSHA256": "2f46deb1894bff05a9416f89ecdc42a33d8f879f5152d18b2e2dc3b6b675eb8e",
+      "sourceBytes": 223457,
+      "runtime": "assets/art63/denim_fabric-arm.jpg",
+      "sha256": "c203d9011d07283e355235ae89499c6e8c122b08c39ea6bd94e5daba5ff7ad6f",
+      "bytes": 78187,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/denim_fabric",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "metal_plate",
+      "channel": "Diffuse",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg",
+      "sourceMD5": "bd9daf4c04046ca392a38b8df955ed26",
+      "sourceSHA256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+      "sourceBytes": 692234,
+      "runtime": "assets/art63/metal_plate-diffuse.webp",
+      "sha256": "5b9f4ca74fb6a66e3133a62fed4fabda3d60bb9ca5154dd8e3ef677df92b59e7",
+      "bytes": 21986,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/metal_plate",
+      "modification": "Downsampled, desaturated and compressed contrast/luminance to match the authored game material palette; original surface structure retained."
+    },
+    {
+      "id": "metal_plate",
+      "channel": "nor_gl",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_nor_gl_1k.jpg",
+      "sourceMD5": "d379e66130ad6ccff217ac9b13de935d",
+      "sourceSHA256": "994f851a84d52b51e97906021a1b7070ee6eac9a789fef041132268de47d8e6b",
+      "sourceBytes": 770307,
+      "runtime": "assets/art63/metal_plate-nor_gl.jpg",
+      "sha256": "90765af338c064bd900305adafcbbea320d706504bc8d55daaed4970ec5a9004",
+      "bytes": 105151,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/metal_plate",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "metal_plate",
+      "channel": "arm",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_arm_1k.jpg",
+      "sourceMD5": "13f064ffa4863a4170d902f675eb022e",
+      "sourceSHA256": "fc4708b6700a2cc387654b693091dd0ac0cd1797ae803d75c894e62554fbef07",
+      "sourceBytes": 1004043,
+      "runtime": "assets/art63/metal_plate-arm.jpg",
+      "sha256": "d5a780573fd6374f166fd5f6e17987ab1006a2188ecfac2700769cb735676e97",
+      "bytes": 172251,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/metal_plate",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "asphalt_02",
+      "channel": "Diffuse",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+      "sourceMD5": "fa19772d4817754c3efab708c651f5a8",
+      "sourceSHA256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+      "sourceBytes": 731707,
+      "runtime": "assets/art63/asphalt_02-diffuse.webp",
+      "sha256": "054f3b0c2956cbf0afe7c8668da2860d6621851baa2ab6dced3ab76babdc4c7d",
+      "bytes": 110112,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/asphalt_02",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "asphalt_02",
+      "channel": "nor_gl",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+      "sourceMD5": "338da8de636ea36133170578cac82e8e",
+      "sourceSHA256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+      "sourceBytes": 1240122,
+      "runtime": "assets/art63/asphalt_02-nor_gl.jpg",
+      "sha256": "8cab2f8452afeaafb690d9c05c8ea01cf1dee407e9fac7a2cea1ef57b28ed65f",
+      "bytes": 175394,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/asphalt_02",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "asphalt_02",
+      "channel": "arm",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_arm_1k.jpg",
+      "sourceMD5": "33820445f43af5e5ee484674b6939271",
+      "sourceSHA256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf",
+      "sourceBytes": 296770,
+      "runtime": "assets/art63/asphalt_02-arm.jpg",
+      "sha256": "c9c15e6647be37aada3355d5428b97e44ea3d711bca1444d26ca13fadb2419f5",
+      "bytes": 148013,
+      "resolution": [
+        512,
+        512
+      ],
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "assetURL": "https://polyhaven.com/a/asphalt_02",
+      "modification": "1k source downsampled when appropriate; colour WebP, linear data high-quality JPEG; no generation service"
+    },
+    {
+      "id": "industrial_sunset_02_puresky",
+      "channel": "HDRI",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/industrial_sunset_02_puresky_1k.hdr",
+      "sourceMD5": "cd08a2898d4ad890e5f17d94214a6dd7",
+      "sourceSHA256": "0b92b0a2ea3b2489ec9bb7170960c3a10e5e68567d9a3d9622970fd06caf649f",
+      "runtime": "assets/art63/industrial_sunset_02_puresky_1k.hdr",
+      "bytes": 1075650,
+      "sha256": "0b92b0a2ea3b2489ec9bb7170960c3a10e5e68567d9a3d9622970fd06caf649f",
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "author": {
+        "Jarod Guest": "Sky Edits",
+        "Sergej Majboroda": "Original"
+      }
+    },
+    {
+      "id": "denim-neutral",
+      "channel": "Diffuse",
+      "sourceAsset": "denim_fabric",
+      "modification": "Grayscale, compressed luminance range for neutral clinical cloth; original surface structure retained",
+      "runtime": "assets/art63/denim-neutral-diffuse.webp",
+      "bytes": 83948,
+      "sha256": "5d59ac11c4a986619d495e951870c944345837977bb6c46903aa13ee7f0d108c",
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_diff_1k.jpg",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "assetURL": "https://polyhaven.com/a/denim_fabric"
+    },
+    {
+      "id": "industrial_sunset_02_puresky",
+      "channel": "Display sky",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/industrial_sunset_02_puresky_1k.hdr",
+      "sourceSHA256": "0b92b0a2ea3b2489ec9bb7170960c3a10e5e68567d9a3d9622970fd06caf649f",
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "author": {
+        "Jarod Guest": "Sky Edits",
+        "Sergej Majboroda": "Original"
+      },
+      "runtime": "assets/art63/industrial-sunset-sky.jpg",
+      "modification": "Offline ACES/sRGB display conversion and median-radiance environment calibration. Original HDR unchanged.",
+      "sha256": "cb7532044456125db258e2a8e7b102c8e1b4f0dd271cfdb523c819481d2b33c2",
+      "bytes": 50450
+    },
+    {
+      "id": "industrial_sunset_02_puresky",
+      "channel": "Lighting calibration",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/industrial_sunset_02_puresky_1k.hdr",
+      "sourceSHA256": "0b92b0a2ea3b2489ec9bb7170960c3a10e5e68567d9a3d9622970fd06caf649f",
+      "license": "CC0-1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "author": {
+        "Jarod Guest": "Sky Edits",
+        "Sergej Majboroda": "Original"
+      },
+      "runtime": "assets/art63/sky-config.json",
+      "modification": "Offline ACES/sRGB display conversion and median-radiance environment calibration. Original HDR unchanged.",
+      "sha256": "68055cdedf7eb0625f5bf7ddd49f61ba1edfb8b6a77c6a097f2d4fd252a87f40",
+      "bytes": 183
+    }
+  ]
+}

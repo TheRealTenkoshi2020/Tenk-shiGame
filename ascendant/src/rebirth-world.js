@@ -2,7 +2,7 @@
   'use strict';
   function disposeTree(root,protectedTextures=new Set()){
     const geometries=new Set(),materials=new Set(),textures=new Set();
-    root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v&&v.isTexture&&!protectedTextures.has(v)&&!v.userData?.persistent)textures.add(v);}if(o.skeleton&&o.skeleton.dispose)o.skeleton.dispose();});
+    root.traverse(o=>{o.userData.disposed=true;if(o.geometry&&!o.geometry.userData.persistent)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v&&v.isTexture&&!protectedTextures.has(v)&&!v.userData?.persistent)textures.add(v);}if(o.skeleton&&o.skeleton.dispose)o.skeleton.dispose();});
     for(const x of geometries)x.dispose();for(const x of materials)x.dispose();for(const x of textures)x.dispose();
   }
   function buildPark({T,group,concrete,board}){
@@ -55,7 +55,7 @@
     const cache=new Map(),batches=new Map();let before=0;
     function convert(m){if(!m||!m.isMeshToonMaterial)return m;const k=[m.color.getHex(),m.map?.uuid||'',m.side,m.transparent,m.opacity].join(':');if(cache.has(k))return cache.get(k);
       if(m.map)m.map.encoding=T.sRGBEncoding;
-      const n=new T.MeshStandardMaterial({color:m.color,map:m.map,roughness:m.color.getHex()===0xd4d0cc?.4:.9,metalness:m.color.getHex()===0xd4d0cc?.65:0,side:m.side,transparent:m.transparent,opacity:m.opacity});cache.set(k,n);return n;}
+      const n=new T.MeshStandardMaterial({color:m.color,map:m.map,envMapIntensity:.14,roughness:m.color.getHex()===0xd4d0cc?.4:.9,metalness:m.color.getHex()===0xd4d0cc?.65:0,side:m.side,transparent:m.transparent,opacity:m.opacity});cache.set(k,n);return n;}
     function visit(o,character=false){if(!o.visible)return;character=character||!!o.userData.torso||o.userData.dynamic===true;
       if(o.isMesh&&!character&&o.material?.side===T.BackSide&&o.parent?.isMesh&&!o.material.isShaderMaterial){o.visible=false;return;}
       if(o.isMesh&&!character){before++;o.material=Array.isArray(o.material)?o.material.map(convert):convert(o.material);}
@@ -67,7 +67,7 @@
     group.updateMatrixWorld(true);visit(group);
     let removed=0,merged=0;
     for(const list of batches.values()){if(list.length<3)continue;
-      const geos=list.map(m=>{let g=m.geometry.clone();if(g.index)g=g.toNonIndexed();g.applyMatrix4(m.matrixWorld);for(const a of Object.keys(g.attributes))if(!['position','normal','uv'].includes(a))g.deleteAttribute(a);return g;});
+      const geos=list.map(m=>{let g=m.geometry.clone();if(g.index)g=g.toNonIndexed();g.applyMatrix4(m.matrixWorld);if(!g.attributes.uv2&&g.attributes.uv)g.setAttribute('uv2',g.attributes.uv.clone());for(const a of Object.keys(g.attributes))if(!['position','normal','uv','uv2'].includes(a))g.deleteAttribute(a);return g;});
       const g=T.BufferGeometryUtils.mergeBufferGeometries(geos,false);for(const x of geos)x.dispose();if(!g)continue;
       const m=new T.Mesh(g,list[0].material);m.castShadow=true;m.receiveShadow=true;m.name='Static park batch';group.add(m);for(const x of list){x.visible=false;removed++;}merged++;
     }

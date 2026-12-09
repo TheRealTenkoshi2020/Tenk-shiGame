@@ -4,7 +4,7 @@
     {
       "id": "tenkoshi-canonical-adult",
       "purpose": "Canonical adult identity; reference only",
-      "location": "Tenkōshi",
+      "location": "Tenk\u014dshi",
       "source": "Owner-approved artwork recovered unchanged from public/campaign/assets/canonical-tenkoshi.jpg at b9175b1",
       "path": "reference/canonical-tenkoshi.jpg",
       "gitBlob": "3429e3552564fcdef517a803e0f5d097039c2f4f",
@@ -12,20 +12,34 @@
       "version": 1,
       "status": "owner-approved-reference",
       "runtimeUrl": null,
-      "budget": "1536 × 1536 JPEG; never used as moving character",
+      "budget": "1536 \u00d7 1536 JPEG; never used as moving character",
       "replacement": "Protected original; do not overwrite"
     },
     {
       "id": "tenkoshi-teen",
-      "purpose": "P01 rigged teenage protagonist",
-      "location": "P01",
-      "source": null,
-      "license": null,
-      "version": 0,
-      "status": "missing",
-      "runtimeUrl": null,
-      "budget": "Target 20–45k triangles, <12 MiB GLB, 2k maps, mobile LOD",
-      "replacement": "Commission/export age-appropriate model against canonical identity; see docs/CHARACTER_ASSET_REQUEST.md"
+      "purpose": "Opening protagonist, clinical and adult face variants plus shared supporting actor rig",
+      "location": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "C00"
+      ],
+      "source": "Original Blender clothing, hair, skeleton and authored animation; CC0 MakeHuman anatomical head/hand surface data, pinned a8bc2d54ff0ac92e78ff71431b1023eda42bf482; see source-assets/visual-rebirth",
+      "license": "CC0 source surfaces, original project additions. Not owner-approved final likeness.",
+      "version": "6.3.0",
+      "status": "integrated-candidate",
+      "runtimeUrl": "assets/characters/opening-character.glb",
+      "budget": {
+        "trianglesIncludingHiddenWardrobe": 33776,
+        "bytes": 2459292,
+        "deformingBones": 18,
+        "clips": 11,
+        "maximumMap": 512,
+        "lod": "No separate LOD mesh yet; frustum culling and shared geometry active"
+      },
+      "replacement": "Working likeness, garments/hair and authored analytic animation require artistic refinement and owner acceptance. Adult/clinical/NPC variations share skeleton; no motion capture, facial acting, lip sync or distinct approved NPC bodies.",
+      "sha256": "af50b41d5ba5053fa94ccc5fa3a44f2bd1b93b53679040e1161752dd663d5b63"
     },
     {
       "id": "teen-proxy",
@@ -37,7 +51,7 @@
       "status": "integrated-placeholder",
       "runtimeUrl": null,
       "budget": "Jointed procedural meshes; rigid facial/hair surfaces batched by material",
-      "replacement": "Canonical rigged character; adult chapters currently reuse this proxy"
+      "replacement": "Fallback for failed/missing GLB and unchanged P05/later previews; opening uses the integrated candidate."
     },
     {
       "id": "park-rebirth-kit",
@@ -45,11 +59,11 @@
       "location": "P01",
       "source": "Original geometry in src/rebirth-world.js",
       "license": "Original project code/assets",
-      "version": 6,
+      "version": "6.3.0",
       "status": "integrated",
       "runtimeUrl": null,
-      "budget": "Static geometry batching; no downloaded texture dependencies",
-      "replacement": "Art review and authored surface maps still required"
+      "budget": "Static batching; world metre PBR maps from locally cached CC0 sources",
+      "replacement": "Working geometry; distant city and some fixtures remain procedural."
     },
     {
       "id": "opening-c00-staging",
@@ -57,11 +71,11 @@
       "location": "C00",
       "source": "Original procedural staging in src/rebirth-cinematic.js; existing captions retained",
       "license": "Original project code; recovered proxy contributors retained",
-      "version": 6,
+      "version": "6.3.0",
       "status": "integrated-placeholder",
       "runtimeUrl": null,
       "budget": "Separate context created on launch, disposed on exit",
-      "replacement": "Approved character/vehicle assets, facial animation and recorded speech"
+      "replacement": "Opening skin replaces occupant proxies and seated clip is integrated; vehicle, collision effects, facial acting and voices remain provisional."
     },
     {
       "id": "environment-audio",
@@ -77,7 +91,7 @@
     },
     {
       "id": "three-r128",
-      "purpose": "Renderer, GLTF loader, geometry utilities",
+      "purpose": "Renderer, GLTF loader, geometry utilities, RGBE loader and SkeletonUtils (MIT)",
       "source": "npm three@0.128.0; pinned and vendored",
       "license": "MIT; vendor/THREE-LICENSE.txt",
       "version": "0.128.0",
@@ -99,7 +113,7 @@
       "version": "6.1.0",
       "status": "integrated-working-art",
       "runtimeUrl": null,
-      "budget": "Sampled 63–93 calls, 24k–41k triangles at opening test views; static material batches, disposable room resources",
+      "budget": "Sampled 63\u201393 calls, 24k\u201341k triangles at opening test views; static material batches, disposable room resources",
       "replacement": "Owner opening review pending; production characters, animation and authored asset refinement remain open"
     },
     {
@@ -142,6 +156,56 @@
         "remainingUSD": 25
       },
       "replacement": "Procedural starter props, not production-final characters/environment art. Full pack including unused props/layouts preserved in source archive."
+    },
+    {
+      "id": "visual-rebirth-surfaces",
+      "purpose": "PBR surface library: brick, concrete, wood, cloth, plaster normals, industrial metal; asphalt prepared for later use",
+      "location": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "source": "Poly Haven original assets; per-file source, creator, modification and hashes in assets/art63/provenance.json",
+      "license": "CC0-1.0; https://polyhaven.com/license",
+      "version": "6.3.0",
+      "status": "integrated-working-art",
+      "runtimeUrl": "assets/art63/provenance.json",
+      "budget": {
+        "totalBytesIncludingSky": 4329614,
+        "maximumMap": 1024,
+        "spentUSD": 0,
+        "remainingUSD": 25
+      },
+      "replacement": "No KTX2 compression or streaming LOD. Clinical walls retain clean albedo with subtle photographed normals."
+    },
+    {
+      "id": "visual-rebirth-environment",
+      "purpose": "Recessed brick facade, roof/pipe detail, leaf trees, physical window exteriors, bed linen, architecture and workbench detail",
+      "location": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "source": "Original geometry in src/visual-rebirth.js; builds on preserved Golden Hour and Kitsune Foundry placements",
+      "license": "Original project work",
+      "version": "6.3.0",
+      "status": "integrated-working-art",
+      "runtimeUrl": "src/visual-rebirth.js",
+      "budget": "Shared material library, UV2 ambient occlusion, material static batching; measured QA in docs/VISUAL_REBIRTH.md",
+      "replacement": "Distant facades, clinic equipment, workshop stations and props remain stylized working art; not an approved campaign quality standard."
+    },
+    {
+      "id": "visual-rebirth-lighting",
+      "purpose": "HDR environment/reflection lighting and tonemapped display sky, calibrated per-room key/fill lighting",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/industrial_sunset_02_puresky_1k.hdr",
+      "license": "CC0-1.0; credited in assets/art63/provenance.json",
+      "version": "6.3.0",
+      "status": "integrated-working-art",
+      "runtimeUrl": "assets/art63/industrial_sunset_02_puresky_1k.hdr",
+      "budget": "1k HDR, one cached PMREM target, no paid service; one directional shadow",
+      "replacement": "No baked lightmaps, screen-space GI or ray tracing."
     }
   ]
 }

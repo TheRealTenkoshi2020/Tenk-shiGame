@@ -16,7 +16,7 @@
       this.occupants=[];
       // Exactly five staged occupants: Kaito/Aya front, coworker/Tenkōshi/Rin rear.
       const positions=[[-.55,-.7,0x1e2024,0x201a17],[.55,-.7,0x3f383d,0x2b2020],[-.58,.73,0x494640,0x342b23],[0,.73,0x25232b,0xf2c84b],[.58,.73,0x362c42,0x1a1720]];
-      positions.forEach(([x,z,hoodie,hair],i)=>{box(.51,.18,.62,seat,x,1.0,z+.05);box(.5,.68,.15,seat,x,1.32,z+.38);const p=this.buildCharacter({hoodie,hair,jeans:0x3a4654,isTenkoshi:i===3});p.scale.setScalar(.78);p.position.set(x,.67,z);p.rotation.y=Math.PI;p.userData.legL.rotation.x=-1.2;p.userData.legR.rotation.x=-1.2;p.traverse(o=>{if(o.isMesh&&o.material?.side===T.BackSide)o.visible=false;});this.car.add(p);this.occupants.push(p);});
+      positions.forEach(([x,z,hoodie,hair],i)=>{box(.51,.18,.62,seat,x,1.0,z+.05);box(.5,.68,.15,seat,x,1.32,z+.38);const p=this.buildCharacter({hoodie,hair,jeans:0x3a4654,isTenkoshi:i===3,seated:true});p.scale.setScalar(.78);p.position.set(x,.67,z);p.rotation.y=Math.PI;p.userData.legL.rotation.x=-1.2;p.userData.legR.rotation.x=-1.2;p.traverse(o=>{if(o.isMesh&&o.material?.side===T.BackSide)o.visible=false;});this.car.add(p);this.occupants.push(p);});
       const road=box(14,.06,220,mat(0x53565a),0,-.08,-40,this.scene);const verge=box(180,.1,230,mat(0x71745d),0,-.15,-40,this.scene);
       this.markers=new T.Group();this.scene.add(this.markers);for(let i=0;i<40;i++)box(.12,.012,2.3,mat(0xc7b78d),.1,.008,-100+i*5,this.markers);
       for(const x of [-7,7])box(.12,.02,200,mat(0xbab3a4),x,0,-40,this.scene);
