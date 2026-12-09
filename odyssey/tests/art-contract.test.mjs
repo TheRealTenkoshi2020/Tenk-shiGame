@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {artGeometry,validateArtPack,selectArtAction,artFrameIndex} from '../game/src/art-contract.mjs';
+const levels=JSON.parse(readFileSync(new URL('../game/src/campaign.json',import.meta.url)));
+const room=levels[0].rooms[0];
+const sample={version:1,rooms:{[room.id]:{geometry:artGeometry(room),review:'candidate',provenance:'Test fixture only, not an artwork asset',layers:[{path:'assets/production/test.webp',plane:'back',parallax:.35,x:0,y:0,width:1300,height:540,cover:true}]}},characters:{}};
+test('valid coverage and geometry',()=>assert.deepEqual(validateArtPack(sample,levels),[]));
+for(const change of [{geometry:'stale'},{layers:[{...sample.rooms[room.id].layers[0],width:960}]},{layers:[{...sample.rooms[room.id].layers[0],path:'https://example.com/a.png'}]},{layers:[{...sample.rooms[room.id].layers[0],path:'assets/production/../test.webp'}]},{review:'done'},{provenance:''}])test('reject '+JSON.stringify(change),()=>assert.ok(validateArtPack({...sample,rooms:{[room.id]:{...sample.rooms[room.id],...change}}},levels).length));
+test('select motion and preserve era limits',()=>{const w={level:{era:'teen'},ground:true,vx:200,vy:0,landing:0};assert.equal(selectArtAction(w),'skate');assert.equal(selectArtAction({...w,ground:false,vy:-5}),'jump');assert.equal(selectArtAction({...w,ground:false,vy:5}),'fall');assert.equal(selectArtAction({...w,landing:.1}),'land');assert.equal(selectArtAction({...w,level:{era:'rehab'},attack:1}),'walk')});
+test('one-shot, loop, reduced motion frame selection',()=>{const clip={frames:['a','b','c'],fps:10,loop:false};assert.equal(artFrameIndex(clip,2),2);assert.equal(artFrameIndex({...clip,loop:true},.4),1);assert.equal(artFrameIndex(clip,2,true),0)});
+test('checked-in manifest passes schema',()=>assert.deepEqual(validateArtPack(JSON.parse(readFileSync(new URL('../game/src/production-art.json',import.meta.url))),levels),[]));
