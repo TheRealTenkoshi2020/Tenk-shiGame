@@ -1,0 +1,59 @@
+
+> tenkoshi-ascendant@6.4.0 test
+> node --test tests/*.test.mjs tests/*.test.cjs
+
+✔ continuous story (1.119858ms)
+✔ calibration solvable and recoverable (0.354611ms)
+✔ shelter power (1.239849ms)
+✔ save isolation (0.251136ms)
+✔ continuous terrain (0.81578ms)
+✔ rail (0.246874ms)
+✔ camera (0.718492ms)
+✔ syntax (3.502642ms)
+✔ gates (0.296416ms)
+✔ motor (3.353286ms)
+✔ reject invalid GLB (0.342515ms)
+✔ all curated GLBs retain original audited bytes; every placement has a known status, collision policy and asset (3.419624ms)
+✔ normal and UV preparation preserves box corners, dimensions and triangle count (2.506185ms)
+✔ collision respects actual pad top, rotated bounds and suspended camera-only services (1.099397ms)
+✔ imported flat-shading flag is cleared so prepared curved normals reach the shader (3.602686ms)
+✔ late GLB delivery cannot attach props or collision to a chapter that has been left (4.514558ms)
+✔ missing model leaves an existing functional fallback and its collider intact (0.941929ms)
+✔ P01–P04 never show bonded headphones or energy tails, in any era or replay state (1.289943ms)
+✔ bonded equipment needs download, explicit consent and the integrated era; tails also need the voluntary aura (0.187299ms)
+✔ skateboard is independent equipment that follows board state only (2.013078ms)
+✔ chapters map to dedicated wardrobe eras for Samira deliveries (0.146062ms)
+✔ render presets keep the save schema keys and declare budgets; MSAA policy is explicit (0.530666ms)
+✔ light probe projection of a uniform environment yields only the DC term (30.210279ms)
+✔ grade palette stays human-era: no lime/green bond colours in P01–P04 lights (0.237936ms)
+✔ hero board dimensions are physically plausible and stance target sits over the trucks (0.369154ms)
+✔ owner Dec 9 uploads are preserved byte-for-byte, excluded from the runtime build, canonical adult unchanged (17.221879ms)
+✔ registry declares era-specific character slots and independent equipment roles without inventing assets (0.686861ms)
+✔ zero intentional input latency remains in the active 3D controller (1.042984ms)
+✔ repeated static builds have identical, verifiable non-recursive manifests (138.085611ms)
+✔ skating accelerates forward, coasts, then brakes (1.826406ms)
+✔ steering moves left/right in the camera basis without instant lateral acceleration (0.314503ms)
+✔ grass slows the board more than concrete (0.405388ms)
+✔ movement speed is stable between 60 and 120 Hz integration (2.516284ms)
+✔ kickflip requires time to finish, rewards clean chains, banks after timeout (0.47712ms)
+✔ oval bowl is continuous and bounded at inner and outer joins (0.304359ms)
+✔ v4 saves migrate without changing the original on read (0.59274ms)
+✔ corrupt saves are retained and failed imports do not overwrite (0.61507ms)
+✔ future schemas and unsafe settings are rejected or bounded (0.338321ms)
+✔ camera shortens at a wall, recovers gradually, remains frame-rate independent (1.691424ms)
+✔ migrating a legacy key leaves legacy data intact and cannot resurrect it after reset (0.298935ms)
+✔ camera orbit around a corner never eases through the padded blocker (3.529174ms)
+✔ ceiling blockers clip high camera rays while leaving the room below clear (0.255517ms)
+✔ bundled opening GLB is self contained, skinned and within the character budget (33.24183ms)
+✔ opening rig has finite movement, trick and seated animation tracks (9.883929ms)
+✔ age and supporting face variants fit the shared head and wrist anchors (29.365339ms)
+✔ protected canonical artwork is byte identical to the recovered source (1.029943ms)
+✔ every distributed surface and sky file matches its provenance digest with zero spend (13.256142ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.142727

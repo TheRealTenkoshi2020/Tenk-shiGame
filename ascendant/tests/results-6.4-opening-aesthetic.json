@@ -1,0 +1,2248 @@
+{
+  "designation": "Visual Rebirth — Opening regression 6.3",
+  "environment": {
+    "browser": "158.0.8127.0",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "renderer": "Headless Chromium / SwiftShader",
+    "physicalDevice": false,
+    "preset": "balanced"
+  },
+  "checks": [
+    {
+      "name": "desktop P01 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "desktop P02 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "desktop P03 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "desktop P04 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "phone P01 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "phone P02 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "phone P03 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "phone P04 scene and art kit load",
+      "pass": true
+    },
+    {
+      "name": "rehab camera-only ceiling does not block movement or target completion",
+      "pass": true
+    },
+    {
+      "name": "new workshop preserves notebook, calibration, movement practice and record/message gates",
+      "pass": true
+    },
+    {
+      "name": "room resources remain stable after repeated hospital/rehab/workshop visits",
+      "pass": true
+    },
+    {
+      "name": "No uncaught errors or failed assets",
+      "pass": true,
+      "error": ""
+    }
+  ],
+  "scenes": [
+    {
+      "viewport": "desktop",
+      "chapter": "P01",
+      "build": "Ascendant VI — Kitsune Foundry Canonical Motion & Performance / 6.4",
+      "simTime": 1633.333333333335,
+      "era": "HUMAN",
+      "onBoard": true,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        -6,
+        0,
+        10
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          -4.448176949177893,
+          2.521483717088392,
+          16.07743156079246
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": true,
+        "animation": "skate_idle",
+        "bundled": true,
+        "triangles": 33776
+      },
+      "foundry": {
+        "chapter": "P01",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "park-rack--13.2",
+            "asset": "bike_rack",
+            "position": [
+              -13.2,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-rack--11.9",
+            "asset": "bike_rack",
+            "position": [
+              -11.9,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-bench",
+            "asset": "bench",
+            "position": [
+              -16,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-spare-board",
+            "asset": "skateboard",
+            "position": [
+              -16,
+              0.515,
+              -10.1
+            ],
+            "collision": "none",
+            "host": null
+          },
+          {
+            "id": "park-vent",
+            "asset": "vent_unit",
+            "position": [
+              -24,
+              0,
+              -12.35
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-cabinet",
+            "asset": "power_cabinet",
+            "position": [
+              -21.4,
+              0,
+              -12.55
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-pallet",
+            "asset": "pallet",
+            "position": [
+              -18.6,
+              0,
+              -11.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-crate",
+            "asset": "crate",
+            "position": [
+              -18.6,
+              0.195,
+              -11.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-practice-pad",
+            "asset": "manual_pad",
+            "position": [
+              7,
+              0,
+              10
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-drain",
+            "asset": "drain_grate",
+            "position": [
+              9.7,
+              -0.035,
+              5
+            ],
+            "collision": "none",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 8,
+        "triangles": 1856,
+        "cachedAssets": 9,
+        "networkRequests": 9,
+        "receivedBytes": 47880,
+        "signals": {}
+      },
+      "visual": {
+        "chapter": "P01",
+        "features": {
+          "neighborhood-ground-connection": 1,
+          "surface-sign": 1,
+          "branched-leaf-tree": 3,
+          "contact-shadows": 1,
+          "recessed-brick-facade": 1,
+          "layered-roofline": 1,
+          "real-surface-maps": 1
+        },
+        "textures": 17,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 22
+      },
+      "character": {
+        "loaded": true,
+        "actors": 2,
+        "errors": []
+      },
+      "art": {
+        "style": "Last light",
+        "features": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "render": {
+        "calls": 95,
+        "triangles": 100520,
+        "geometries": 109,
+        "textures": 56,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 233.7720930233944,
+        "p95FrameMs": 750,
+        "staticMeshesBefore": 635,
+        "hiddenIntoBatches": 589,
+        "batches": 24,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        },
+        "grade": {
+          "chapter": "P01",
+          "version": "6.4.0",
+          "intent": "Golden hour worth remembering: low amber sun, cool sky fill, warm aerial haze, deeper contrast",
+          "recolored": 3,
+          "points": 0
+        }
+      },
+      "performance": {
+        "preset": "balanced",
+        "ibl": "selective",
+        "probe": true,
+        "probeIntensity": 0.3,
+        "adaptive": false,
+        "scale": 1,
+        "pixelRatio": 1,
+        "emaFrameMs": 16,
+        "resolutionChanges": 0,
+        "shadowType": "PCF",
+        "antialias": true,
+        "selectiveMaterials": 108,
+        "reflectiveMaterials": 26,
+        "casterCulled": 35,
+        "lodHidden": 12,
+        "shadowlessActors": 2
+      },
+      "equipment": {
+        "skateboard": {
+          "visible": true,
+          "loaded": false,
+          "source": "procedural-hero-board",
+          "status": "integrated-working-art",
+          "attached": false,
+          "report": null
+        },
+        "headphones": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "energyTails": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "deckTop": 0.1,
+        "errors": []
+      },
+      "contact": {
+        "active": true,
+        "mode": "solved",
+        "stanceBefore": 0.211,
+        "stanceAfter": 0.34,
+        "thighSpreadRad": 0.173,
+        "centreShift": 0.134,
+        "lift": 0.097,
+        "deckTop": 0.1,
+        "offset": {
+          "x": -0.015828306344463527,
+          "y": 0.09720590818246652,
+          "z": 0.13356247280414912
+        }
+      },
+      "characterEra": "p01-teen",
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "desktop",
+      "chapter": "P02",
+      "build": "Ascendant VI — Kitsune Foundry Canonical Motion & Performance / 6.4",
+      "simTime": 1633.333333333335,
+      "era": "DAMAGED_HUMAN",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        3.2
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          2.030838130403128,
+          2.871109829872249,
+          4.379574682132465
+        ],
+        "yaw": 0.42,
+        "fraction": 1,
+        "distance": 5.376
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": true,
+        "animation": "skate_idle",
+        "bundled": true,
+        "triangles": 33776
+      },
+      "foundry": {
+        "chapter": "P02",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "ward-cart",
+            "asset": "medical_cart",
+            "position": [
+              2.55,
+              0,
+              1.4
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "ward-light--1.9",
+            "asset": "ceiling_light",
+            "position": [
+              -1.9,
+              3.5,
+              -0.5
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "ward-light-1.9",
+            "asset": "ceiling_light",
+            "position": [
+              1.9,
+              3.5,
+              -0.5
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 6,
+        "triangles": 452,
+        "cachedAssets": 11,
+        "networkRequests": 11,
+        "receivedBytes": 60040,
+        "signals": {}
+      },
+      "visual": {
+        "chapter": "P02",
+        "features": {
+          "physical-window-outlook": 1,
+          "contact-shadows": 1,
+          "draped-linen": 1,
+          "architectural-returns": 1,
+          "mapped-clinical-materials": 1
+        },
+        "textures": 20,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 32
+      },
+      "character": {
+        "loaded": true,
+        "actors": 2,
+        "errors": []
+      },
+      "art": {
+        "style": "The bedside",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "render": {
+        "calls": 65,
+        "triangles": 69024,
+        "geometries": 86,
+        "textures": 72,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 265.5506849315885,
+        "p95FrameMs": 1183.3,
+        "staticMeshesBefore": 280,
+        "hiddenIntoBatches": 256,
+        "batches": 14,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        },
+        "grade": {
+          "chapter": "P02",
+          "version": "6.4.0",
+          "intent": "Soft diffuse window light, controlled sterile highlights, readable caregiver staging",
+          "recolored": 0,
+          "points": 1
+        }
+      },
+      "performance": {
+        "preset": "balanced",
+        "ibl": "selective",
+        "probe": true,
+        "probeIntensity": 0.24,
+        "adaptive": false,
+        "scale": 1,
+        "pixelRatio": 1,
+        "emaFrameMs": 16,
+        "resolutionChanges": 0,
+        "shadowType": "PCF",
+        "antialias": true,
+        "selectiveMaterials": 177,
+        "reflectiveMaterials": 46,
+        "casterCulled": 53,
+        "lodHidden": 0,
+        "shadowlessActors": 0
+      },
+      "equipment": {
+        "skateboard": {
+          "visible": true,
+          "loaded": false,
+          "source": "procedural-hero-board",
+          "status": "integrated-working-art",
+          "attached": false,
+          "report": null
+        },
+        "headphones": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "energyTails": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "deckTop": 0.1,
+        "errors": []
+      },
+      "contact": {
+        "active": true,
+        "mode": "solved",
+        "stanceBefore": 0.211,
+        "stanceAfter": 0.34,
+        "thighSpreadRad": 0.173,
+        "centreShift": 0.134,
+        "lift": 0.097,
+        "deckTop": 0.1,
+        "offset": {
+          "x": -0.015828306344463527,
+          "y": 0.09720590818246652,
+          "z": 0.13356247280414912
+        }
+      },
+      "characterEra": "rehabilitation",
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "desktop",
+      "chapter": "P03",
+      "build": "Ascendant VI — Kitsune Foundry Canonical Motion & Performance / 6.4",
+      "simTime": 3966.666666666653,
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        6
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          1.0946142984082032,
+          3.141329322632573,
+          12.015371387626082
+        ],
+        "yaw": 0.18,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": true,
+        "animation": "idle",
+        "bundled": true,
+        "triangles": 33776
+      },
+      "foundry": {
+        "chapter": "P03",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "therapy-assessment-bed",
+            "asset": "clinic_bed",
+            "position": [
+              -8,
+              0,
+              -6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-monitor",
+            "asset": "medical_monitor",
+            "position": [
+              -9.05,
+              0,
+              -6.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-iv",
+            "asset": "iv_stand",
+            "position": [
+              -7,
+              0,
+              -6.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-cart",
+            "asset": "medical_cart",
+            "position": [
+              -9,
+              0,
+              -4.5
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-rest-bench",
+            "asset": "bench",
+            "position": [
+              -7,
+              0,
+              8
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-vent",
+            "asset": "vent_unit",
+            "position": [
+              -11,
+              2.75,
+              -10.7
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 8,
+        "triangles": 1552,
+        "cachedAssets": 14,
+        "networkRequests": 14,
+        "receivedBytes": 85884,
+        "signals": {}
+      },
+      "visual": {
+        "chapter": "P03",
+        "features": {
+          "physical-window-outlook": 1,
+          "curtain": 2,
+          "contact-shadows": 1,
+          "therapy-wainscot": 1,
+          "architectural-returns": 1,
+          "mapped-clinical-materials": 1
+        },
+        "textures": 20,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 40
+      },
+      "character": {
+        "loaded": true,
+        "actors": 1,
+        "errors": []
+      },
+      "art": {
+        "style": "The first steps",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "render": {
+        "calls": 70,
+        "triangles": 73436,
+        "geometries": 93,
+        "textures": 61,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 265.85742574263327,
+        "p95FrameMs": 1166.699999999999,
+        "staticMeshesBefore": 330,
+        "hiddenIntoBatches": 310,
+        "batches": 21,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        },
+        "grade": {
+          "chapter": "P03",
+          "version": "6.4.0",
+          "intent": "Restorative daylight: warmer, lower-key room so the three targets and the walkway read first",
+          "recolored": 6,
+          "points": 0
+        }
+      },
+      "performance": {
+        "preset": "balanced",
+        "ibl": "selective",
+        "probe": true,
+        "probeIntensity": 0.24,
+        "adaptive": false,
+        "scale": 1,
+        "pixelRatio": 1,
+        "emaFrameMs": 16,
+        "resolutionChanges": 0,
+        "shadowType": "PCF",
+        "antialias": true,
+        "selectiveMaterials": 232,
+        "reflectiveMaterials": 61,
+        "casterCulled": 63,
+        "lodHidden": 6,
+        "shadowlessActors": 0
+      },
+      "equipment": {
+        "skateboard": {
+          "visible": false,
+          "loaded": false,
+          "source": "procedural-hero-board",
+          "status": "integrated-working-art",
+          "attached": false,
+          "report": null
+        },
+        "headphones": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "energyTails": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "deckTop": 0.1,
+        "errors": []
+      },
+      "contact": {
+        "active": false
+      },
+      "characterEra": "rehabilitation",
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "desktop",
+      "chapter": "P04",
+      "build": "Ascendant VI — Kitsune Foundry Canonical Motion & Performance / 6.4",
+      "simTime": 3966.666666666653,
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        9
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          0.6629166059109545,
+          2.2821881885632895,
+          12.270270286557139
+        ],
+        "yaw": 0.2,
+        "fraction": 0.545747467779207,
+        "distance": 3.4927837937869253
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": true,
+        "animation": "idle",
+        "bundled": true,
+        "triangles": 33776
+      },
+      "foundry": {
+        "chapter": "P04",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "workshop-rack-8.7",
+            "asset": "server_rack",
+            "position": [
+              11.15,
+              0,
+              -2.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "workshop-rack-9.65",
+            "asset": "server_rack",
+            "position": [
+              11.15,
+              0,
+              -1.65
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "workshop-cable-tray",
+            "asset": "cable_tray",
+            "position": [
+              11,
+              3.6,
+              -1.9
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-service-pipe",
+            "asset": "pipe_small",
+            "position": [
+              10.75,
+              3.3,
+              -1.9
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-vent",
+            "asset": "vent_unit",
+            "position": [
+              11.25,
+              2.8,
+              -4.2
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-junction",
+            "asset": "junction_box",
+            "position": [
+              11.45,
+              1.9,
+              0.2
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 5,
+        "triangles": 1300,
+        "cachedAssets": 18,
+        "networkRequests": 18,
+        "receivedBytes": 110240,
+        "signals": {}
+      },
+      "visual": {
+        "chapter": "P04",
+        "features": {
+          "physical-window-outlook": 1,
+          "contact-shadows": 1,
+          "machined-workbench-details": 1,
+          "architectural-returns": 1,
+          "mapped-clinical-materials": 1
+        },
+        "textures": 20,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 56
+      },
+      "character": {
+        "loaded": true,
+        "actors": 0,
+        "errors": []
+      },
+      "art": {
+        "style": "A room kept awake",
+        "features": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "render": {
+        "calls": 78,
+        "triangles": 62132,
+        "geometries": 107,
+        "textures": 60,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 253.07279411769088,
+        "p95FrameMs": 1100,
+        "staticMeshesBefore": 482,
+        "hiddenIntoBatches": 446,
+        "batches": 22,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        },
+        "grade": {
+          "chapter": "P04",
+          "version": "6.4.0",
+          "intent": "Evening workshop: dim ambient, warm practical pools over the bench and notebook, blue night outside",
+          "recolored": 5,
+          "points": 2
+        }
+      },
+      "performance": {
+        "preset": "balanced",
+        "ibl": "selective",
+        "probe": true,
+        "probeIntensity": 0.24,
+        "adaptive": false,
+        "scale": 1,
+        "pixelRatio": 1,
+        "emaFrameMs": 16,
+        "resolutionChanges": 0,
+        "shadowType": "PCF",
+        "antialias": true,
+        "selectiveMaterials": 268,
+        "reflectiveMaterials": 69,
+        "casterCulled": 64,
+        "lodHidden": 0,
+        "shadowlessActors": 0
+      },
+      "equipment": {
+        "skateboard": {
+          "visible": false,
+          "loaded": false,
+          "source": "procedural-hero-board",
+          "status": "integrated-working-art",
+          "attached": false,
+          "report": null
+        },
+        "headphones": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "energyTails": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "deckTop": 0.1,
+        "errors": []
+      },
+      "contact": {
+        "active": false
+      },
+      "characterEra": "adult-pre-integration",
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "chapter": "P01",
+      "build": "Ascendant VI — Kitsune Foundry Canonical Motion & Performance / 6.4",
+      "simTime": 1333.3333333333337,
+      "era": "HUMAN",
+      "onBoard": true,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        -6,
+        0,
+        10
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          -4.448176949177893,
+          2.521483717088392,
+          16.07743156079246
+        ],
+        "yaw": 0.25,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": true,
+        "animation": "skate_idle",
+        "bundled": true,
+        "triangles": 33776
+      },
+      "foundry": {
+        "chapter": "P01",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "park-rack--13.2",
+            "asset": "bike_rack",
+            "position": [
+              -13.2,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-rack--11.9",
+            "asset": "bike_rack",
+            "position": [
+              -11.9,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-bench",
+            "asset": "bench",
+            "position": [
+              -16,
+              0,
+              -10.1
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-spare-board",
+            "asset": "skateboard",
+            "position": [
+              -16,
+              0.515,
+              -10.1
+            ],
+            "collision": "none",
+            "host": null
+          },
+          {
+            "id": "park-vent",
+            "asset": "vent_unit",
+            "position": [
+              -24,
+              0,
+              -12.35
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-cabinet",
+            "asset": "power_cabinet",
+            "position": [
+              -21.4,
+              0,
+              -12.55
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-pallet",
+            "asset": "pallet",
+            "position": [
+              -18.6,
+              0,
+              -11.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-crate",
+            "asset": "crate",
+            "position": [
+              -18.6,
+              0.195,
+              -11.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-practice-pad",
+            "asset": "manual_pad",
+            "position": [
+              7,
+              0,
+              10
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "park-drain",
+            "asset": "drain_grate",
+            "position": [
+              9.7,
+              -0.035,
+              5
+            ],
+            "collision": "none",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 8,
+        "triangles": 1856,
+        "cachedAssets": 9,
+        "networkRequests": 9,
+        "receivedBytes": 47880,
+        "signals": {}
+      },
+      "visual": {
+        "chapter": "P01",
+        "features": {
+          "neighborhood-ground-connection": 1,
+          "surface-sign": 1,
+          "branched-leaf-tree": 3,
+          "contact-shadows": 1,
+          "recessed-brick-facade": 1,
+          "layered-roofline": 1,
+          "real-surface-maps": 1
+        },
+        "textures": 17,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 22
+      },
+      "character": {
+        "loaded": true,
+        "actors": 2,
+        "errors": []
+      },
+      "art": {
+        "style": "Last light",
+        "features": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "render": {
+        "calls": 105,
+        "triangles": 101076,
+        "geometries": 117,
+        "textures": 57,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 155.69230769223128,
+        "p95FrameMs": 1000.0000000000002,
+        "staticMeshesBefore": 635,
+        "hiddenIntoBatches": 589,
+        "batches": 24,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        },
+        "grade": {
+          "chapter": "P01",
+          "version": "6.4.0",
+          "intent": "Golden hour worth remembering: low amber sun, cool sky fill, warm aerial haze, deeper contrast",
+          "recolored": 3,
+          "points": 0
+        }
+      },
+      "performance": {
+        "preset": "balanced",
+        "ibl": "selective",
+        "probe": true,
+        "probeIntensity": 0.3,
+        "adaptive": false,
+        "scale": 1,
+        "pixelRatio": 1,
+        "emaFrameMs": 16,
+        "resolutionChanges": 0,
+        "shadowType": "PCF",
+        "antialias": true,
+        "selectiveMaterials": 108,
+        "reflectiveMaterials": 26,
+        "casterCulled": 35,
+        "lodHidden": 12,
+        "shadowlessActors": 2
+      },
+      "equipment": {
+        "skateboard": {
+          "visible": true,
+          "loaded": false,
+          "source": "procedural-hero-board",
+          "status": "integrated-working-art",
+          "attached": false,
+          "report": null
+        },
+        "headphones": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "energyTails": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "deckTop": 0.1,
+        "errors": []
+      },
+      "contact": {
+        "active": true,
+        "mode": "solved",
+        "stanceBefore": 0.211,
+        "stanceAfter": 0.34,
+        "thighSpreadRad": 0.173,
+        "centreShift": 0.134,
+        "lift": 0.097,
+        "deckTop": 0.1,
+        "offset": {
+          "x": -0.015828324506598435,
+          "y": 0.0972069286488649,
+          "z": 0.1335624345408135
+        }
+      },
+      "characterEra": "p01-teen",
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "chapter": "P02",
+      "build": "Ascendant VI — Kitsune Foundry Canonical Motion & Performance / 6.4",
+      "simTime": 1333.3333333333337,
+      "era": "DAMAGED_HUMAN",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        3.2
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          2.030838130403128,
+          2.871109829872249,
+          4.379574682132465
+        ],
+        "yaw": 0.42,
+        "fraction": 1,
+        "distance": 5.376
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": true,
+        "animation": "skate_idle",
+        "bundled": true,
+        "triangles": 33776
+      },
+      "foundry": {
+        "chapter": "P02",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "ward-cart",
+            "asset": "medical_cart",
+            "position": [
+              2.55,
+              0,
+              1.4
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "ward-light--1.9",
+            "asset": "ceiling_light",
+            "position": [
+              -1.9,
+              3.5,
+              -0.5
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "ward-light-1.9",
+            "asset": "ceiling_light",
+            "position": [
+              1.9,
+              3.5,
+              -0.5
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 6,
+        "triangles": 452,
+        "cachedAssets": 11,
+        "networkRequests": 11,
+        "receivedBytes": 60040,
+        "signals": {}
+      },
+      "visual": {
+        "chapter": "P02",
+        "features": {
+          "physical-window-outlook": 1,
+          "contact-shadows": 1,
+          "draped-linen": 1,
+          "architectural-returns": 1,
+          "mapped-clinical-materials": 1
+        },
+        "textures": 20,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 32
+      },
+      "character": {
+        "loaded": true,
+        "actors": 2,
+        "errors": []
+      },
+      "art": {
+        "style": "The bedside",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "render": {
+        "calls": 65,
+        "triangles": 69024,
+        "geometries": 86,
+        "textures": 72,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 191.73611111106973,
+        "p95FrameMs": 1000,
+        "staticMeshesBefore": 280,
+        "hiddenIntoBatches": 256,
+        "batches": 14,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        },
+        "grade": {
+          "chapter": "P02",
+          "version": "6.4.0",
+          "intent": "Soft diffuse window light, controlled sterile highlights, readable caregiver staging",
+          "recolored": 0,
+          "points": 1
+        }
+      },
+      "performance": {
+        "preset": "balanced",
+        "ibl": "selective",
+        "probe": true,
+        "probeIntensity": 0.24,
+        "adaptive": false,
+        "scale": 1,
+        "pixelRatio": 1,
+        "emaFrameMs": 16,
+        "resolutionChanges": 0,
+        "shadowType": "PCF",
+        "antialias": true,
+        "selectiveMaterials": 177,
+        "reflectiveMaterials": 46,
+        "casterCulled": 53,
+        "lodHidden": 0,
+        "shadowlessActors": 0
+      },
+      "equipment": {
+        "skateboard": {
+          "visible": true,
+          "loaded": false,
+          "source": "procedural-hero-board",
+          "status": "integrated-working-art",
+          "attached": false,
+          "report": null
+        },
+        "headphones": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "energyTails": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "deckTop": 0.1,
+        "errors": []
+      },
+      "contact": {
+        "active": true,
+        "mode": "solved",
+        "stanceBefore": 0.211,
+        "stanceAfter": 0.34,
+        "thighSpreadRad": 0.173,
+        "centreShift": 0.134,
+        "lift": 0.097,
+        "deckTop": 0.1,
+        "offset": {
+          "x": -0.015828324506598435,
+          "y": 0.0972069286488649,
+          "z": 0.1335624345408135
+        }
+      },
+      "characterEra": "rehabilitation",
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "chapter": "P03",
+      "build": "Ascendant VI — Kitsune Foundry Canonical Motion & Performance / 6.4",
+      "simTime": 3599.9999999999895,
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": false,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        6
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          1.0946142984082032,
+          3.141329322632573,
+          12.015371387626082
+        ],
+        "yaw": 0.18,
+        "fraction": 1,
+        "distance": 6.4
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": true,
+        "animation": "idle",
+        "bundled": true,
+        "triangles": 33776
+      },
+      "foundry": {
+        "chapter": "P03",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "therapy-assessment-bed",
+            "asset": "clinic_bed",
+            "position": [
+              -8,
+              0,
+              -6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-monitor",
+            "asset": "medical_monitor",
+            "position": [
+              -9.05,
+              0,
+              -6.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-iv",
+            "asset": "iv_stand",
+            "position": [
+              -7,
+              0,
+              -6.2
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-cart",
+            "asset": "medical_cart",
+            "position": [
+              -9,
+              0,
+              -4.5
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-rest-bench",
+            "asset": "bench",
+            "position": [
+              -7,
+              0,
+              8
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "therapy-vent",
+            "asset": "vent_unit",
+            "position": [
+              -11,
+              2.75,
+              -10.7
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 8,
+        "triangles": 1552,
+        "cachedAssets": 14,
+        "networkRequests": 14,
+        "receivedBytes": 85884,
+        "signals": {}
+      },
+      "visual": {
+        "chapter": "P03",
+        "features": {
+          "physical-window-outlook": 1,
+          "curtain": 2,
+          "contact-shadows": 1,
+          "therapy-wainscot": 1,
+          "architectural-returns": 1,
+          "mapped-clinical-materials": 1
+        },
+        "textures": 20,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 40
+      },
+      "character": {
+        "loaded": true,
+        "actors": 1,
+        "errors": []
+      },
+      "art": {
+        "style": "The first steps",
+        "features": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "render": {
+        "calls": 72,
+        "triangles": 73664,
+        "geometries": 93,
+        "textures": 61,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 192.88199999997022,
+        "p95FrameMs": 1000,
+        "staticMeshesBefore": 330,
+        "hiddenIntoBatches": 310,
+        "batches": 21,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        },
+        "grade": {
+          "chapter": "P03",
+          "version": "6.4.0",
+          "intent": "Restorative daylight: warmer, lower-key room so the three targets and the walkway read first",
+          "recolored": 6,
+          "points": 0
+        }
+      },
+      "performance": {
+        "preset": "balanced",
+        "ibl": "selective",
+        "probe": true,
+        "probeIntensity": 0.24,
+        "adaptive": false,
+        "scale": 1,
+        "pixelRatio": 1,
+        "emaFrameMs": 16,
+        "resolutionChanges": 0,
+        "shadowType": "PCF",
+        "antialias": true,
+        "selectiveMaterials": 232,
+        "reflectiveMaterials": 61,
+        "casterCulled": 63,
+        "lodHidden": 6,
+        "shadowlessActors": 0
+      },
+      "equipment": {
+        "skateboard": {
+          "visible": false,
+          "loaded": false,
+          "source": "procedural-hero-board",
+          "status": "integrated-working-art",
+          "attached": false,
+          "report": null
+        },
+        "headphones": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "energyTails": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "deckTop": 0.1,
+        "errors": []
+      },
+      "contact": {
+        "active": false
+      },
+      "characterEra": "rehabilitation",
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    },
+    {
+      "viewport": "phone",
+      "chapter": "P04",
+      "build": "Ascendant VI — Kitsune Foundry Canonical Motion & Performance / 6.4",
+      "simTime": 3599.9999999999895,
+      "era": "RED_SIGNAL",
+      "onBoard": false,
+      "paused": false,
+      "dialogue": true,
+      "inC00": false,
+      "c00Index": 0,
+      "c00Elapsed": 0,
+      "c00Playing": false,
+      "parkGrinds": 0,
+      "tricks": 0,
+      "position": [
+        0,
+        0,
+        9
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "grounded": true,
+      "grind": null,
+      "run": {
+        "label": "",
+        "points": 0,
+        "best": 0
+      },
+      "camera": {
+        "position": [
+          0.6629166059109545,
+          2.2821881885632895,
+          12.270270286557139
+        ],
+        "yaw": 0.2,
+        "fraction": 0.545747467779207,
+        "distance": 3.4927837937869253
+      },
+      "settings": {
+        "masterVol": 0.7,
+        "musicVol": 0.55,
+        "sfxVol": 0.75,
+        "environmentVol": 0.6,
+        "dialogueVol": 0.85,
+        "camSens": 1,
+        "camZoom": 6.4,
+        "touchScale": 1,
+        "touchInset": 18,
+        "textScale": 1,
+        "captions": true,
+        "responsiveOverride": false,
+        "reducedMotion": false,
+        "showTouchDesktop": false,
+        "graphics": "balanced"
+      },
+      "assets": {
+        "candidate": true,
+        "animation": "idle",
+        "bundled": true,
+        "triangles": 33776
+      },
+      "foundry": {
+        "chapter": "P04",
+        "status": "ready",
+        "placements": [
+          {
+            "id": "workshop-rack-8.7",
+            "asset": "server_rack",
+            "position": [
+              11.15,
+              0,
+              -2.6
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "workshop-rack-9.65",
+            "asset": "server_rack",
+            "position": [
+              11.15,
+              0,
+              -1.65
+            ],
+            "collision": "solid",
+            "host": null
+          },
+          {
+            "id": "workshop-cable-tray",
+            "asset": "cable_tray",
+            "position": [
+              11,
+              3.6,
+              -1.9
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-service-pipe",
+            "asset": "pipe_small",
+            "position": [
+              10.75,
+              3.3,
+              -1.9
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-vent",
+            "asset": "vent_unit",
+            "position": [
+              11.25,
+              2.8,
+              -4.2
+            ],
+            "collision": "camera",
+            "host": null
+          },
+          {
+            "id": "workshop-junction",
+            "asset": "junction_box",
+            "position": [
+              11.45,
+              1.9,
+              0.2
+            ],
+            "collision": "camera",
+            "host": null
+          }
+        ],
+        "failures": [],
+        "batches": 5,
+        "triangles": 1300,
+        "cachedAssets": 18,
+        "networkRequests": 18,
+        "receivedBytes": 110240,
+        "signals": {}
+      },
+      "visual": {
+        "chapter": "P04",
+        "features": {
+          "physical-window-outlook": 1,
+          "contact-shadows": 1,
+          "machined-workbench-details": 1,
+          "architectural-returns": 1,
+          "mapped-clinical-materials": 1
+        },
+        "textures": 20,
+        "pending": 0,
+        "environment": true,
+        "environmentStops": -1,
+        "visibleSky": true,
+        "skyReady": true,
+        "errors": [],
+        "appliedMaterials": 56
+      },
+      "character": {
+        "loaded": true,
+        "actors": 0,
+        "errors": []
+      },
+      "art": {
+        "style": "A room kept awake",
+        "features": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "render": {
+        "calls": 82,
+        "triangles": 63046,
+        "geometries": 109,
+        "textures": 61,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 189.20583941603664,
+        "p95FrameMs": 966.7000000000007,
+        "staticMeshesBefore": 482,
+        "hiddenIntoBatches": 446,
+        "batches": 22,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        },
+        "grade": {
+          "chapter": "P04",
+          "version": "6.4.0",
+          "intent": "Evening workshop: dim ambient, warm practical pools over the bench and notebook, blue night outside",
+          "recolored": 5,
+          "points": 2
+        }
+      },
+      "performance": {
+        "preset": "balanced",
+        "ibl": "selective",
+        "probe": true,
+        "probeIntensity": 0.24,
+        "adaptive": false,
+        "scale": 1,
+        "pixelRatio": 1,
+        "emaFrameMs": 16,
+        "resolutionChanges": 0,
+        "shadowType": "PCF",
+        "antialias": true,
+        "selectiveMaterials": 268,
+        "reflectiveMaterials": 69,
+        "casterCulled": 64,
+        "lodHidden": 0,
+        "shadowlessActors": 0
+      },
+      "equipment": {
+        "skateboard": {
+          "visible": false,
+          "loaded": false,
+          "source": "procedural-hero-board",
+          "status": "integrated-working-art",
+          "attached": false,
+          "report": null
+        },
+        "headphones": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "energyTails": {
+          "visible": false,
+          "loaded": false,
+          "source": null,
+          "status": "awaiting-delivery",
+          "attached": false,
+          "report": null
+        },
+        "deckTop": 0.1,
+        "errors": []
+      },
+      "contact": {
+        "active": false
+      },
+      "characterEra": "adult-pre-integration",
+      "input": {
+        "movementPointer": null,
+        "cameraPointer": null,
+        "brakePointer": null
+      }
+    }
+  ],
+  "errors": []
+}

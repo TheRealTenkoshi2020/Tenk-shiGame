@@ -1,0 +1,61 @@
+{
+  "designation": "Kitsune Foundry — Canonical Motion & Performance 6.4",
+  "environment": {
+    "browser": "158.0.8127.0",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "renderer": "SwiftShader software rendering",
+    "physicalAndroid": false,
+    "source": "dist"
+  },
+  "checks": [
+    {
+      "name": "P01 human-era equipment: procedural hero board only; no headphones or energy tails",
+      "pass": true
+    },
+    {
+      "name": "P01 foot–board contact: stance over the trucks, soles seated on the deck",
+      "pass": true
+    },
+    {
+      "name": "P01 controls respond within two rendered frames (zero intentional latency) and keeps moving while held",
+      "pass": true
+    },
+    {
+      "name": "P01 ollie leaves and returns to the board with contact re-solved",
+      "pass": true
+    },
+    {
+      "name": "P01 geometry budget within 6.3 (+hero board) at the same view; selective IBL, caster budget and grade active",
+      "pass": true
+    },
+    {
+      "name": "P02 geometry budget within 6.3 (+hero board) at the same view; selective IBL, caster budget and grade active",
+      "pass": true
+    },
+    {
+      "name": "P03 geometry budget within 6.3 (+hero board) at the same view; selective IBL, caster budget and grade active",
+      "pass": true
+    },
+    {
+      "name": "P04 geometry budget within 6.3 (+hero board) at the same view; selective IBL, caster budget and grade active",
+      "pass": true
+    },
+    {
+      "name": "P03 era intake swaps to a registered rehabilitation delivery and falls back to the bundled candidate",
+      "pass": true
+    },
+    {
+      "name": "Bonded headphones load as independent equipment but attach only after download + consent outside the opening",
+      "pass": true
+    },
+    {
+      "name": "Landscape phone 915x412: touch controls shown, contact solved, no overflow, budget active",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "controlSpeeds": {
+    "afterTwoFrames": 2.7579724278583866,
+    "after700ms": 2.7579724278583866
+  }
+}

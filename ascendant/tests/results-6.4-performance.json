@@ -1,0 +1,1761 @@
+{
+  "environment": {
+    "browser": "158.0.8127.0",
+    "os": "linux 6.12.113+",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 8,
+    "renderer": "SwiftShader software rendering (not a physical GPU)",
+    "preset": "balanced",
+    "framesPerSample": 16,
+    "method": "Same as tests/visual-performance.cjs: orbit(.25,.30), 16 RAF intervals after 5 warm-up frames; plus renderCost = mean of 8 synchronous renders with 1px readPixels sync"
+  },
+  "samples": [
+    {
+      "label": "before63",
+      "viewport": "desktop",
+      "chapter": "P01",
+      "meanRAFms": 612.4687500000001,
+      "p95RAFms": 916.5,
+      "frames": 16,
+      "renderCostMs": 389.1875,
+      "render": {
+        "calls": 102,
+        "triangles": 102106,
+        "geometries": 113,
+        "textures": 73,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 335.2660714285715,
+        "p95FrameMs": 916.5,
+        "staticMeshesBefore": 635,
+        "hiddenIntoBatches": 589,
+        "batches": 24,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "profile": {
+        "meshes": 132,
+        "tris": 134810.66666666666,
+        "casters": 95,
+        "casterTris": 129352,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 90,
+            "tris": 40190.666666666664,
+            "casters": 53
+          },
+          "Group [skinned]": {
+            "calls": 42,
+            "tris": 94620,
+            "casters": 42
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 120,
+          "LineBasicMaterial": 1,
+          "MeshBasicMaterial": 11
+        },
+        "textures": [
+          "1024x1024:map:30DC3D",
+          "1024x1024:normalMap:0370B6",
+          "1024x1024:roughnessMap:01CE70",
+          "1024x1024:aoMap:01CE70",
+          "512x128:map:CF2BDF",
+          "512x128:map:9534AD",
+          "512x128:map:C12BE7",
+          "512x512:map:0DB580",
+          "512x512:normalMap:BFB3C1",
+          "512x512:roughnessMap:0A230F",
+          "512x512:aoMap:0A230F",
+          "512x512:map:5E4995",
+          "512x512:map:B23A9D",
+          "512x256:map:71FD32",
+          "512x256:map:27F3B6",
+          "512x512:map:EA0F0B",
+          "512x512:normalMap:46ADFE",
+          "512x512:roughnessMap:02E93F",
+          "512x512:aoMap:02E93F",
+          "512x256:map:74A466",
+          "128x128:map:4D908B",
+          "1024x512:map:D9F9FE",
+          "512x512:normalMap:E13406",
+          "512x512:roughnessMap:E0338D",
+          "512x512:aoMap:E0338D",
+          "512x512:map:FA284E",
+          "512x512:normalMap:4BDAA6",
+          "512x512:roughnessMap:3760D1",
+          "512x512:aoMap:3760D1",
+          "1024x1024:map:945B19",
+          "1024x1024:normalMap:0EF0BD",
+          "1024x1024:roughnessMap:C516BD",
+          "1024x1024:aoMap:C516BD",
+          "128x128:map:F3DD0F"
+        ],
+        "info": {
+          "calls": 102,
+          "triangles": 102106,
+          "geometries": 113,
+          "textures": 73,
+          "programs": 29
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 2
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/before63-desktop-P01.png"
+    },
+    {
+      "label": "before63",
+      "viewport": "desktop",
+      "chapter": "P02",
+      "meanRAFms": 428.1124999999997,
+      "p95RAFms": 2399.9000000000015,
+      "frames": 16,
+      "renderCostMs": 219.94999999925494,
+      "render": {
+        "calls": 65,
+        "triangles": 69024,
+        "geometries": 86,
+        "textures": 69,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 422.54311926605504,
+        "p95FrameMs": 1466.5,
+        "staticMeshesBefore": 280,
+        "hiddenIntoBatches": 256,
+        "batches": 14,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "profile": {
+        "meshes": 67,
+        "tris": 69224,
+        "casters": 59,
+        "casterTris": 69016,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "PointLight"
+        ],
+        "groups": {
+          "Group [skinned]": {
+            "calls": 19,
+            "tris": 53708,
+            "casters": 19
+          },
+          "Group": {
+            "calls": 48,
+            "tris": 15516,
+            "casters": 40
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 62,
+          "MeshBasicMaterial": 5
+        },
+        "textures": [
+          "512x512:map:5E4995",
+          "512x512:map:B23A9D",
+          "256x256:map:4DF2DF",
+          "512x512:map:352B10",
+          "512x512:normalMap:DFAFD8",
+          "512x512:roughnessMap:EC29E6",
+          "512x512:aoMap:EC29E6",
+          "512x512:map:0DB580",
+          "512x512:normalMap:BFB3C1",
+          "512x512:roughnessMap:0A230F",
+          "512x512:aoMap:0A230F",
+          "256x256:map:B599A0",
+          "512x256:map:FBC645",
+          "512x96:map:FAC9A5",
+          "512x256:map:4A93DD",
+          "512x256:map:E54E2C",
+          "128x128:map:369436",
+          "512x512:normalMap:E13406",
+          "512x512:roughnessMap:E0338D",
+          "512x512:aoMap:E0338D",
+          "1024x1024:map:30DC3D",
+          "1024x1024:normalMap:0370B6",
+          "1024x1024:roughnessMap:01CE70",
+          "1024x1024:aoMap:01CE70",
+          "128x128:map:46D72B",
+          "128x128:map:EC5715"
+        ],
+        "info": {
+          "calls": 65,
+          "triangles": 69024,
+          "geometries": 86,
+          "textures": 69,
+          "programs": 31
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 2
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/before63-desktop-P02.png"
+    },
+    {
+      "label": "before63",
+      "viewport": "desktop",
+      "chapter": "P03",
+      "meanRAFms": 362.4875000000002,
+      "p95RAFms": 1299.800000000003,
+      "frames": 16,
+      "renderCostMs": 185.86250000074506,
+      "render": {
+        "calls": 74,
+        "triangles": 76184,
+        "geometries": 93,
+        "textures": 64,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 382.28035714285716,
+        "p95FrameMs": 916.5,
+        "staticMeshesBefore": 330,
+        "hiddenIntoBatches": 310,
+        "batches": 21,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "profile": {
+        "meshes": 82,
+        "tris": 78124,
+        "casters": 68,
+        "casterTris": 77840,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 55,
+            "tris": 18768,
+            "casters": 41
+          },
+          "Group [skinned]": {
+            "calls": 27,
+            "tris": 59356,
+            "casters": 27
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 76,
+          "MeshBasicMaterial": 6
+        },
+        "textures": [
+          "512x512:map:5E4995",
+          "512x512:map:B23A9D",
+          "256x256:map:C0608E",
+          "256x256:map:11DAF3",
+          "512x256:map:F1F57A",
+          "512x256:map:D6F3A4",
+          "512x256:map:465311",
+          "512x256:map:853D70",
+          "512x256:map:684E09",
+          "512x512:map:0DB580",
+          "512x512:normalMap:BFB3C1",
+          "512x512:roughnessMap:0A230F",
+          "512x512:aoMap:0A230F",
+          "512x512:map:352B10",
+          "512x512:normalMap:DFAFD8",
+          "512x512:roughnessMap:EC29E6",
+          "512x512:aoMap:EC29E6",
+          "128x128:map:C3349A",
+          "512x512:normalMap:E13406",
+          "512x512:roughnessMap:E0338D",
+          "512x512:aoMap:E0338D",
+          "1024x1024:map:30DC3D",
+          "1024x1024:normalMap:0370B6",
+          "1024x1024:roughnessMap:01CE70",
+          "1024x1024:aoMap:01CE70",
+          "128x128:map:3311FF",
+          "128x128:map:C9DAD4"
+        ],
+        "info": {
+          "calls": 74,
+          "triangles": 76184,
+          "geometries": 93,
+          "textures": 64,
+          "programs": 24
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 2
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/before63-desktop-P03.png"
+    },
+    {
+      "label": "before63",
+      "viewport": "desktop",
+      "chapter": "P04",
+      "meanRAFms": 312.4812500000007,
+      "p95RAFms": 1150,
+      "frames": 16,
+      "renderCostMs": 257.42500000074506,
+      "render": {
+        "calls": 77,
+        "triangles": 61756,
+        "geometries": 108,
+        "textures": 57,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 349.9526086956522,
+        "p95FrameMs": 916.5,
+        "staticMeshesBefore": 482,
+        "hiddenIntoBatches": 446,
+        "batches": 22,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "profile": {
+        "meshes": 86,
+        "tris": 63426,
+        "casters": 61,
+        "casterTris": 62208,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "PointLight",
+          "PointLight"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 71,
+            "tris": 31330,
+            "casters": 46
+          },
+          "Group [skinned]": {
+            "calls": 15,
+            "tris": 32096,
+            "casters": 15
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 63,
+          "MeshBasicMaterial": 23
+        },
+        "textures": [
+          "512x512:map:0DB580",
+          "512x512:normalMap:BFB3C1",
+          "512x512:roughnessMap:0A230F",
+          "512x512:aoMap:0A230F",
+          "512x256:map:C2A1B5",
+          "512x256:map:00A5DC",
+          "512x256:map:5B64F5",
+          "512x256:map:2B6953",
+          "512x256:map:33DD0F",
+          "512x256:map:C8D78E",
+          "512x256:map:04A39B",
+          "512x256:map:6810D6",
+          "512x256:map:65CDEA",
+          "512x256:map:4568CA",
+          "512x256:map:D8AF29",
+          "512x256:map:A71D86",
+          "512x256:map:5CB2C5",
+          "512x256:map:BC7FA2",
+          "512x256:map:D073A8",
+          "128x128:map:802497",
+          "512x512:normalMap:E13406",
+          "512x512:roughnessMap:E0338D",
+          "512x512:aoMap:E0338D",
+          "512x512:map:FA284E",
+          "512x512:normalMap:4BDAA6",
+          "512x512:roughnessMap:3760D1",
+          "512x512:aoMap:3760D1",
+          "512x512:map:352B10",
+          "512x512:normalMap:DFAFD8",
+          "512x512:roughnessMap:EC29E6",
+          "512x512:aoMap:EC29E6",
+          "1024x1024:map:30DC3D",
+          "1024x1024:normalMap:0370B6",
+          "1024x1024:roughnessMap:01CE70",
+          "1024x1024:aoMap:01CE70",
+          "512x512:map:5E4995",
+          "512x512:map:B23A9D"
+        ],
+        "info": {
+          "calls": 77,
+          "triangles": 61756,
+          "geometries": 108,
+          "textures": 57,
+          "programs": 30
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 2
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/before63-desktop-P04.png"
+    },
+    {
+      "label": "before63",
+      "viewport": "phone",
+      "chapter": "P01",
+      "meanRAFms": 352.07500000000005,
+      "p95RAFms": 749.9000000000015,
+      "frames": 16,
+      "renderCostMs": 234.66249999962747,
+      "render": {
+        "calls": 105,
+        "triangles": 98086,
+        "geometries": 118,
+        "textures": 74,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 219.85,
+        "p95FrameMs": 749.9000000000015,
+        "staticMeshesBefore": 635,
+        "hiddenIntoBatches": 589,
+        "batches": 24,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        }
+      },
+      "profile": {
+        "meshes": 120,
+        "tris": 125722.66666666666,
+        "casters": 83,
+        "casterTris": 120264,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 90,
+            "tris": 40190.666666666664,
+            "casters": 53
+          },
+          "Group [skinned]": {
+            "calls": 30,
+            "tris": 85532,
+            "casters": 30
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 108,
+          "LineBasicMaterial": 1,
+          "MeshBasicMaterial": 11
+        },
+        "textures": [
+          "1024x1024:map:53C81A",
+          "1024x1024:normalMap:72698C",
+          "1024x1024:roughnessMap:B206C1",
+          "1024x1024:aoMap:B206C1",
+          "512x128:map:92CA7F",
+          "512x128:map:1441F7",
+          "512x128:map:6C9336",
+          "512x512:map:382BAC",
+          "512x512:normalMap:60C433",
+          "512x512:roughnessMap:9FCDF9",
+          "512x512:aoMap:9FCDF9",
+          "512x512:map:8A469B",
+          "512x512:map:E4BEFF",
+          "512x256:map:53FFE3",
+          "512x256:map:3D26F6",
+          "512x512:map:7A58A4",
+          "512x512:normalMap:D66D20",
+          "512x512:roughnessMap:7A04D3",
+          "512x512:aoMap:7A04D3",
+          "512x256:map:385517",
+          "128x128:map:8BF7E0",
+          "1024x512:map:21E99E",
+          "512x512:normalMap:8E448C",
+          "512x512:roughnessMap:BC1E5E",
+          "512x512:aoMap:BC1E5E",
+          "512x512:map:601941",
+          "512x512:normalMap:176578",
+          "512x512:roughnessMap:853F17",
+          "512x512:aoMap:853F17",
+          "1024x1024:map:938A8B",
+          "1024x1024:normalMap:8230F0",
+          "1024x1024:roughnessMap:07CFFE",
+          "1024x1024:aoMap:07CFFE",
+          "128x128:map:91C084"
+        ],
+        "info": {
+          "calls": 105,
+          "triangles": 98086,
+          "geometries": 118,
+          "textures": 74,
+          "programs": 30
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 2
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/before63-phone-P01.png"
+    },
+    {
+      "label": "before63",
+      "viewport": "phone",
+      "chapter": "P02",
+      "meanRAFms": 316.64999999999986,
+      "p95RAFms": 1366.6000000000022,
+      "frames": 16,
+      "renderCostMs": 146.67500000074506,
+      "render": {
+        "calls": 66,
+        "triangles": 69036,
+        "geometries": 86,
+        "textures": 69,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 265.6954128440367,
+        "p95FrameMs": 949.8999999999978,
+        "staticMeshesBefore": 280,
+        "hiddenIntoBatches": 256,
+        "batches": 14,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        }
+      },
+      "profile": {
+        "meshes": 67,
+        "tris": 69224,
+        "casters": 59,
+        "casterTris": 69016,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "PointLight"
+        ],
+        "groups": {
+          "Group [skinned]": {
+            "calls": 19,
+            "tris": 53708,
+            "casters": 19
+          },
+          "Group": {
+            "calls": 48,
+            "tris": 15516,
+            "casters": 40
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 62,
+          "MeshBasicMaterial": 5
+        },
+        "textures": [
+          "512x512:map:8A469B",
+          "512x512:map:E4BEFF",
+          "256x256:map:FE7BA5",
+          "512x512:map:4F90EA",
+          "512x512:normalMap:393730",
+          "512x512:roughnessMap:0F20D9",
+          "512x512:aoMap:0F20D9",
+          "512x512:map:382BAC",
+          "512x512:normalMap:60C433",
+          "512x512:roughnessMap:9FCDF9",
+          "512x512:aoMap:9FCDF9",
+          "256x256:map:35345C",
+          "512x256:map:3C377E",
+          "512x96:map:F4C2D9",
+          "512x256:map:2C9CAF",
+          "512x256:map:169EB5",
+          "128x128:map:B81F95",
+          "512x512:normalMap:8E448C",
+          "512x512:roughnessMap:BC1E5E",
+          "512x512:aoMap:BC1E5E",
+          "1024x1024:map:53C81A",
+          "1024x1024:normalMap:72698C",
+          "1024x1024:roughnessMap:B206C1",
+          "1024x1024:aoMap:B206C1",
+          "128x128:map:7BBA64",
+          "128x128:map:F9511E"
+        ],
+        "info": {
+          "calls": 66,
+          "triangles": 69036,
+          "geometries": 86,
+          "textures": 69,
+          "programs": 31
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 2
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/before63-phone-P02.png"
+    },
+    {
+      "label": "before63",
+      "viewport": "phone",
+      "chapter": "P03",
+      "meanRAFms": 292.69375000000036,
+      "p95RAFms": 949.7999999999956,
+      "frames": 16,
+      "renderCostMs": 147.46250000037253,
+      "render": {
+        "calls": 78,
+        "triangles": 76768,
+        "geometries": 93,
+        "textures": 64,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 253.93035714285716,
+        "p95FrameMs": 883.4000000000015,
+        "staticMeshesBefore": 330,
+        "hiddenIntoBatches": 310,
+        "batches": 21,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        }
+      },
+      "profile": {
+        "meshes": 82,
+        "tris": 78124,
+        "casters": 68,
+        "casterTris": 77840,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 55,
+            "tris": 18768,
+            "casters": 41
+          },
+          "Group [skinned]": {
+            "calls": 27,
+            "tris": 59356,
+            "casters": 27
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 76,
+          "MeshBasicMaterial": 6
+        },
+        "textures": [
+          "512x512:map:8A469B",
+          "512x512:map:E4BEFF",
+          "256x256:map:2D2DA4",
+          "256x256:map:D080CA",
+          "512x256:map:4729CC",
+          "512x256:map:1B1118",
+          "512x256:map:891ECD",
+          "512x256:map:A5C0A5",
+          "512x256:map:D8C5BB",
+          "512x512:map:382BAC",
+          "512x512:normalMap:60C433",
+          "512x512:roughnessMap:9FCDF9",
+          "512x512:aoMap:9FCDF9",
+          "512x512:map:4F90EA",
+          "512x512:normalMap:393730",
+          "512x512:roughnessMap:0F20D9",
+          "512x512:aoMap:0F20D9",
+          "128x128:map:D9A506",
+          "512x512:normalMap:8E448C",
+          "512x512:roughnessMap:BC1E5E",
+          "512x512:aoMap:BC1E5E",
+          "1024x1024:map:53C81A",
+          "1024x1024:normalMap:72698C",
+          "1024x1024:roughnessMap:B206C1",
+          "1024x1024:aoMap:B206C1",
+          "128x128:map:CF1C0E",
+          "128x128:map:2D62DC"
+        ],
+        "info": {
+          "calls": 78,
+          "triangles": 76768,
+          "geometries": 93,
+          "textures": 64,
+          "programs": 24
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 2
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/before63-phone-P03.png"
+    },
+    {
+      "label": "before63",
+      "viewport": "phone",
+      "chapter": "P04",
+      "meanRAFms": 257.2750000000001,
+      "p95RAFms": 1016.5999999999985,
+      "frames": 16,
+      "renderCostMs": 147.4874999988824,
+      "render": {
+        "calls": 82,
+        "triangles": 63046,
+        "geometries": 109,
+        "textures": 58,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 239.56244541484716,
+        "p95FrameMs": 883.4000000000015,
+        "staticMeshesBefore": 482,
+        "hiddenIntoBatches": 446,
+        "batches": 22,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        }
+      },
+      "profile": {
+        "meshes": 86,
+        "tris": 63426,
+        "casters": 61,
+        "casterTris": 62208,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "PointLight",
+          "PointLight"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 71,
+            "tris": 31330,
+            "casters": 46
+          },
+          "Group [skinned]": {
+            "calls": 15,
+            "tris": 32096,
+            "casters": 15
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 63,
+          "MeshBasicMaterial": 23
+        },
+        "textures": [
+          "512x512:map:382BAC",
+          "512x512:normalMap:60C433",
+          "512x512:roughnessMap:9FCDF9",
+          "512x512:aoMap:9FCDF9",
+          "512x256:map:F4E889",
+          "512x256:map:B229BF",
+          "512x256:map:23BAAB",
+          "512x256:map:6062F5",
+          "512x256:map:4ED1F8",
+          "512x256:map:1A9A55",
+          "512x256:map:35B49C",
+          "512x256:map:880BCC",
+          "512x256:map:AC1F01",
+          "512x256:map:11D445",
+          "512x256:map:1B2902",
+          "512x256:map:E849C5",
+          "512x256:map:490711",
+          "512x256:map:72C188",
+          "512x256:map:01AA4B",
+          "128x128:map:9ED9E2",
+          "512x512:normalMap:8E448C",
+          "512x512:roughnessMap:BC1E5E",
+          "512x512:aoMap:BC1E5E",
+          "512x512:map:601941",
+          "512x512:normalMap:176578",
+          "512x512:roughnessMap:853F17",
+          "512x512:aoMap:853F17",
+          "512x512:map:4F90EA",
+          "512x512:normalMap:393730",
+          "512x512:roughnessMap:0F20D9",
+          "512x512:aoMap:0F20D9",
+          "1024x1024:map:53C81A",
+          "1024x1024:normalMap:72698C",
+          "1024x1024:roughnessMap:B206C1",
+          "1024x1024:aoMap:B206C1",
+          "512x512:map:8A469B",
+          "512x512:map:E4BEFF"
+        ],
+        "info": {
+          "calls": 82,
+          "triangles": 63046,
+          "geometries": 109,
+          "textures": 58,
+          "programs": 30
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 2
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/before63-phone-P04.png"
+    },
+    {
+      "label": "after64",
+      "viewport": "desktop",
+      "chapter": "P01",
+      "meanRAFms": 290.6125,
+      "p95RAFms": 616.6000000000004,
+      "frames": 16,
+      "renderCostMs": 270.69999999925494,
+      "render": {
+        "calls": 96,
+        "triangles": 100552,
+        "geometries": 110,
+        "textures": 56,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 221.51960784325414,
+        "p95FrameMs": 666.6000000000004,
+        "staticMeshesBefore": 635,
+        "hiddenIntoBatches": 589,
+        "batches": 24,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        },
+        "grade": {
+          "chapter": "P01",
+          "version": "6.4.0",
+          "intent": "Golden hour worth remembering: low amber sun, cool sky fill, warm aerial haze, deeper contrast",
+          "recolored": 3,
+          "points": 0
+        }
+      },
+      "profile": {
+        "meshes": 120,
+        "tris": 130152.66666666666,
+        "casters": 56,
+        "casterTris": 61810,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "Light"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 90,
+            "tris": 41740.666666666664,
+            "casters": 50
+          },
+          "Group [skinned]": {
+            "calls": 30,
+            "tris": 88412,
+            "casters": 6
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 108,
+          "LineBasicMaterial": 1,
+          "MeshBasicMaterial": 11
+        },
+        "textures": [
+          "1024x1024:map:FC59B1",
+          "1024x1024:normalMap:8BFC11",
+          "1024x1024:roughnessMap:7A59EA",
+          "1024x1024:aoMap:7A59EA",
+          "512x128:map:0AF909",
+          "512x128:map:63DDC6",
+          "512x128:map:E56DBA",
+          "512x512:map:0BC53C",
+          "512x512:normalMap:1A6383",
+          "512x512:roughnessMap:79CCD3",
+          "512x512:aoMap:79CCD3",
+          "512x512:map:42EB2B",
+          "512x512:map:67C936",
+          "512x256:map:D6DB09",
+          "512x256:map:77DFEE",
+          "512x512:map:9A90EF",
+          "512x512:normalMap:D9F50B",
+          "512x512:roughnessMap:CEEDED",
+          "512x512:aoMap:CEEDED",
+          "512x256:map:23352C",
+          "128x128:map:696657",
+          "1024x512:map:009904",
+          "512x512:normalMap:C0BA9F",
+          "512x512:roughnessMap:C7FAB2",
+          "512x512:aoMap:C7FAB2",
+          "512x512:map:55DFFE",
+          "512x512:normalMap:7EC168",
+          "512x512:roughnessMap:175B51",
+          "512x512:aoMap:175B51",
+          "1024x1024:map:382DB3",
+          "1024x1024:normalMap:62D2C0",
+          "1024x1024:roughnessMap:26747F",
+          "1024x1024:aoMap:26747F",
+          "128x128:map:F198D8",
+          "128x128:map:4E8AF1",
+          "128x512:map:AE4202",
+          "8x64:map:CF77B0"
+        ],
+        "info": {
+          "calls": 96,
+          "triangles": 100552,
+          "geometries": 110,
+          "textures": 56,
+          "programs": 33
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 1
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/after64-desktop-P01.png"
+    },
+    {
+      "label": "after64",
+      "viewport": "desktop",
+      "chapter": "P02",
+      "meanRAFms": 309.35625000000005,
+      "p95RAFms": 1366.7000000000007,
+      "frames": 16,
+      "renderCostMs": 163.4249999988824,
+      "render": {
+        "calls": 65,
+        "triangles": 69024,
+        "geometries": 86,
+        "textures": 72,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 279.45576923082655,
+        "p95FrameMs": 1166.6,
+        "staticMeshesBefore": 280,
+        "hiddenIntoBatches": 256,
+        "batches": 14,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        },
+        "grade": {
+          "chapter": "P02",
+          "version": "6.4.0",
+          "intent": "Soft diffuse window light, controlled sterile highlights, readable caregiver staging",
+          "recolored": 0,
+          "points": 1
+        }
+      },
+      "profile": {
+        "meshes": 67,
+        "tris": 69224,
+        "casters": 50,
+        "casterTris": 63720,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "PointLight",
+          "Light"
+        ],
+        "groups": {
+          "Group [skinned]": {
+            "calls": 19,
+            "tris": 53708,
+            "casters": 10
+          },
+          "Group": {
+            "calls": 48,
+            "tris": 15516,
+            "casters": 40
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 62,
+          "MeshBasicMaterial": 5
+        },
+        "textures": [
+          "512x512:map:42EB2B",
+          "512x512:map:67C936",
+          "256x256:map:BEE749",
+          "512x512:map:8AC853",
+          "512x512:normalMap:D624BA",
+          "512x512:roughnessMap:00AF3C",
+          "512x512:aoMap:00AF3C",
+          "512x512:map:0BC53C",
+          "512x512:normalMap:1A6383",
+          "512x512:roughnessMap:79CCD3",
+          "512x512:aoMap:79CCD3",
+          "256x256:map:2C79CF",
+          "512x256:map:540111",
+          "512x96:map:61F80C",
+          "512x256:map:EC6ABC",
+          "512x256:map:00939B",
+          "128x128:map:2450AB",
+          "512x512:normalMap:C0BA9F",
+          "512x512:roughnessMap:C7FAB2",
+          "512x512:aoMap:C7FAB2",
+          "1024x1024:map:FC59B1",
+          "1024x1024:normalMap:8BFC11",
+          "1024x1024:roughnessMap:7A59EA",
+          "1024x1024:aoMap:7A59EA",
+          "128x128:map:2A645C",
+          "128x128:map:4DF43E"
+        ],
+        "info": {
+          "calls": 65,
+          "triangles": 69024,
+          "geometries": 86,
+          "textures": 72,
+          "programs": 37
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 1
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/after64-desktop-P02.png"
+    },
+    {
+      "label": "after64",
+      "viewport": "desktop",
+      "chapter": "P03",
+      "meanRAFms": 255.20000000000027,
+      "p95RAFms": 1166.5999999999985,
+      "frames": 16,
+      "renderCostMs": 134.9375,
+      "render": {
+        "calls": 68,
+        "triangles": 73080,
+        "geometries": 93,
+        "textures": 61,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 265.00736196322674,
+        "p95FrameMs": 750,
+        "staticMeshesBefore": 330,
+        "hiddenIntoBatches": 310,
+        "batches": 21,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        },
+        "grade": {
+          "chapter": "P03",
+          "version": "6.4.0",
+          "intent": "Restorative daylight: warmer, lower-key room so the three targets and the walkway read first",
+          "recolored": 6,
+          "points": 0
+        }
+      },
+      "profile": {
+        "meshes": 76,
+        "tris": 75020,
+        "casters": 51,
+        "casterTris": 67516,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "Light"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 55,
+            "tris": 18768,
+            "casters": 40
+          },
+          "Group [skinned]": {
+            "calls": 21,
+            "tris": 56252,
+            "casters": 11
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 70,
+          "MeshBasicMaterial": 6
+        },
+        "textures": [
+          "512x512:map:42EB2B",
+          "512x512:map:67C936",
+          "256x256:map:0FAD36",
+          "256x256:map:9CD903",
+          "512x256:map:F98100",
+          "512x256:map:18C71E",
+          "512x256:map:1BA791",
+          "512x256:map:51DB57",
+          "512x256:map:10EDE6",
+          "512x512:map:0BC53C",
+          "512x512:normalMap:1A6383",
+          "512x512:roughnessMap:79CCD3",
+          "512x512:aoMap:79CCD3",
+          "512x512:map:8AC853",
+          "512x512:normalMap:D624BA",
+          "512x512:roughnessMap:00AF3C",
+          "512x512:aoMap:00AF3C",
+          "128x128:map:AF11BB",
+          "512x512:normalMap:C0BA9F",
+          "512x512:roughnessMap:C7FAB2",
+          "512x512:aoMap:C7FAB2",
+          "1024x1024:map:FC59B1",
+          "1024x1024:normalMap:8BFC11",
+          "1024x1024:roughnessMap:7A59EA",
+          "1024x1024:aoMap:7A59EA",
+          "128x128:map:4C0147",
+          "128x128:map:AE4313"
+        ],
+        "info": {
+          "calls": 68,
+          "triangles": 73080,
+          "geometries": 93,
+          "textures": 61,
+          "programs": 26
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 1
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/after64-desktop-P03.png"
+    },
+    {
+      "label": "after64",
+      "viewport": "desktop",
+      "chapter": "P04",
+      "meanRAFms": 278.1125000000002,
+      "p95RAFms": 1166.5999999999985,
+      "frames": 16,
+      "renderCostMs": 188.0750000011176,
+      "render": {
+        "calls": 77,
+        "triangles": 61756,
+        "geometries": 108,
+        "textures": 60,
+        "width": 1100,
+        "height": 720,
+        "meanFrameMs": 248.26188340809847,
+        "p95FrameMs": 750,
+        "staticMeshesBefore": 482,
+        "hiddenIntoBatches": 446,
+        "batches": 22,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        },
+        "grade": {
+          "chapter": "P04",
+          "version": "6.4.0",
+          "intent": "Evening workshop: dim ambient, warm practical pools over the bench and notebook, blue night outside",
+          "recolored": 5,
+          "points": 2
+        }
+      },
+      "profile": {
+        "meshes": 86,
+        "tris": 63426,
+        "casters": 51,
+        "casterTris": 56464,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "PointLight",
+          "PointLight",
+          "Light"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 71,
+            "tris": 31330,
+            "casters": 45
+          },
+          "Group [skinned]": {
+            "calls": 15,
+            "tris": 32096,
+            "casters": 6
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 63,
+          "MeshBasicMaterial": 23
+        },
+        "textures": [
+          "512x512:map:0BC53C",
+          "512x512:normalMap:1A6383",
+          "512x512:roughnessMap:79CCD3",
+          "512x512:aoMap:79CCD3",
+          "512x256:map:CC131A",
+          "512x256:map:5C8E33",
+          "512x256:map:224F05",
+          "512x256:map:06A3E7",
+          "512x256:map:81D726",
+          "512x256:map:8DCCED",
+          "512x256:map:EC6E0A",
+          "512x256:map:8A4992",
+          "512x256:map:9E3BEB",
+          "512x256:map:1F0C6B",
+          "512x256:map:215134",
+          "512x256:map:A0259E",
+          "512x256:map:0368FC",
+          "512x256:map:D6FC12",
+          "512x256:map:B151A9",
+          "128x128:map:C41CD6",
+          "512x512:normalMap:C0BA9F",
+          "512x512:roughnessMap:C7FAB2",
+          "512x512:aoMap:C7FAB2",
+          "512x512:map:55DFFE",
+          "512x512:normalMap:7EC168",
+          "512x512:roughnessMap:175B51",
+          "512x512:aoMap:175B51",
+          "512x512:map:8AC853",
+          "512x512:normalMap:D624BA",
+          "512x512:roughnessMap:00AF3C",
+          "512x512:aoMap:00AF3C",
+          "1024x1024:map:FC59B1",
+          "1024x1024:normalMap:8BFC11",
+          "1024x1024:roughnessMap:7A59EA",
+          "1024x1024:aoMap:7A59EA",
+          "512x512:map:42EB2B",
+          "512x512:map:67C936"
+        ],
+        "info": {
+          "calls": 77,
+          "triangles": 61756,
+          "geometries": 108,
+          "textures": 60,
+          "programs": 36
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 1
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/after64-desktop-P04.png"
+    },
+    {
+      "label": "after64",
+      "viewport": "phone",
+      "chapter": "P01",
+      "meanRAFms": 255.2,
+      "p95RAFms": 383.1999999999998,
+      "frames": 16,
+      "renderCostMs": 187.30000000074506,
+      "render": {
+        "calls": 105,
+        "triangles": 101076,
+        "geometries": 117,
+        "textures": 57,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 176.96896551719,
+        "p95FrameMs": 549.8999999999996,
+        "staticMeshesBefore": 635,
+        "hiddenIntoBatches": 589,
+        "batches": 24,
+        "artStyle": "Last light",
+        "artFeatures": {
+          "bin": 3,
+          "park-finish": 1
+        },
+        "grade": {
+          "chapter": "P01",
+          "version": "6.4.0",
+          "intent": "Golden hour worth remembering: low amber sun, cool sky fill, warm aerial haze, deeper contrast",
+          "recolored": 3,
+          "points": 0
+        }
+      },
+      "profile": {
+        "meshes": 120,
+        "tris": 130152.66666666666,
+        "casters": 56,
+        "casterTris": 61810,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "Light"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 90,
+            "tris": 41740.666666666664,
+            "casters": 50
+          },
+          "Group [skinned]": {
+            "calls": 30,
+            "tris": 88412,
+            "casters": 6
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 108,
+          "LineBasicMaterial": 1,
+          "MeshBasicMaterial": 11
+        },
+        "textures": [
+          "1024x1024:map:E60443",
+          "1024x1024:normalMap:A3FED1",
+          "1024x1024:roughnessMap:CCCF37",
+          "1024x1024:aoMap:CCCF37",
+          "512x128:map:CD3205",
+          "512x128:map:874A86",
+          "512x128:map:D797FB",
+          "512x512:map:1AD4B3",
+          "512x512:normalMap:2C4E11",
+          "512x512:roughnessMap:C0452E",
+          "512x512:aoMap:C0452E",
+          "512x512:map:68654A",
+          "512x512:map:58CA06",
+          "512x256:map:105130",
+          "512x256:map:FB368C",
+          "512x512:map:894930",
+          "512x512:normalMap:810534",
+          "512x512:roughnessMap:DF6357",
+          "512x512:aoMap:DF6357",
+          "512x256:map:931739",
+          "128x128:map:6D3C41",
+          "1024x512:map:C77CA4",
+          "512x512:normalMap:F5D48F",
+          "512x512:roughnessMap:0C88DA",
+          "512x512:aoMap:0C88DA",
+          "512x512:map:12D7F9",
+          "512x512:normalMap:0C2D80",
+          "512x512:roughnessMap:8D5DA0",
+          "512x512:aoMap:8D5DA0",
+          "1024x1024:map:D3BF7B",
+          "1024x1024:normalMap:78D62E",
+          "1024x1024:roughnessMap:98082B",
+          "1024x1024:aoMap:98082B",
+          "128x128:map:4CCB1C",
+          "128x128:map:E15695",
+          "128x512:map:4AACB0",
+          "8x64:map:A9804F"
+        ],
+        "info": {
+          "calls": 105,
+          "triangles": 101076,
+          "geometries": 117,
+          "textures": 57,
+          "programs": 34
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 1
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/after64-phone-P01.png"
+    },
+    {
+      "label": "after64",
+      "viewport": "phone",
+      "chapter": "P02",
+      "meanRAFms": 262.4937500000001,
+      "p95RAFms": 999.9000000000015,
+      "frames": 16,
+      "renderCostMs": 100.83750000037253,
+      "render": {
+        "calls": 66,
+        "triangles": 69036,
+        "geometries": 86,
+        "textures": 72,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 214.64700854698307,
+        "p95FrameMs": 816.5999999999985,
+        "staticMeshesBefore": 280,
+        "hiddenIntoBatches": 256,
+        "batches": 14,
+        "artStyle": "The bedside",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "task-lamp": 1,
+          "grip-tape-keepsake": 1,
+          "surface-sign": 3,
+          "curtain": 2,
+          "plant": 1,
+          "patient-resting": 1,
+          "caregiver-room": 1
+        },
+        "grade": {
+          "chapter": "P02",
+          "version": "6.4.0",
+          "intent": "Soft diffuse window light, controlled sterile highlights, readable caregiver staging",
+          "recolored": 0,
+          "points": 1
+        }
+      },
+      "profile": {
+        "meshes": 67,
+        "tris": 69224,
+        "casters": 50,
+        "casterTris": 63720,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "PointLight",
+          "Light"
+        ],
+        "groups": {
+          "Group [skinned]": {
+            "calls": 19,
+            "tris": 53708,
+            "casters": 10
+          },
+          "Group": {
+            "calls": 48,
+            "tris": 15516,
+            "casters": 40
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 62,
+          "MeshBasicMaterial": 5
+        },
+        "textures": [
+          "512x512:map:68654A",
+          "512x512:map:58CA06",
+          "256x256:map:D77D13",
+          "512x512:map:78EF19",
+          "512x512:normalMap:4F60F4",
+          "512x512:roughnessMap:794296",
+          "512x512:aoMap:794296",
+          "512x512:map:1AD4B3",
+          "512x512:normalMap:2C4E11",
+          "512x512:roughnessMap:C0452E",
+          "512x512:aoMap:C0452E",
+          "256x256:map:75DF57",
+          "512x256:map:EF8012",
+          "512x96:map:E79070",
+          "512x256:map:0F09D4",
+          "512x256:map:11C3C4",
+          "128x128:map:6C4E6D",
+          "512x512:normalMap:F5D48F",
+          "512x512:roughnessMap:0C88DA",
+          "512x512:aoMap:0C88DA",
+          "1024x1024:map:E60443",
+          "1024x1024:normalMap:A3FED1",
+          "1024x1024:roughnessMap:CCCF37",
+          "1024x1024:aoMap:CCCF37",
+          "128x128:map:5BFC8F",
+          "128x128:map:D53150"
+        ],
+        "info": {
+          "calls": 66,
+          "triangles": 69036,
+          "geometries": 86,
+          "textures": 72,
+          "programs": 37
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 1
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/after64-phone-P02.png"
+    },
+    {
+      "label": "after64",
+      "viewport": "phone",
+      "chapter": "P03",
+      "meanRAFms": 188.53125000000023,
+      "p95RAFms": 1249.9000000000015,
+      "frames": 16,
+      "renderCostMs": 96.33750000037253,
+      "render": {
+        "calls": 72,
+        "triangles": 73664,
+        "geometries": 93,
+        "textures": 61,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 192.9584269662754,
+        "p95FrameMs": 616.5999999999985,
+        "staticMeshesBefore": 330,
+        "hiddenIntoBatches": 310,
+        "batches": 21,
+        "artStyle": "The first steps",
+        "artFeatures": {
+          "room-shell": 1,
+          "chair": 2,
+          "surface-sign": 5,
+          "plant": 2,
+          "therapy-space": 1
+        },
+        "grade": {
+          "chapter": "P03",
+          "version": "6.4.0",
+          "intent": "Restorative daylight: warmer, lower-key room so the three targets and the walkway read first",
+          "recolored": 6,
+          "points": 0
+        }
+      },
+      "profile": {
+        "meshes": 76,
+        "tris": 75020,
+        "casters": 51,
+        "casterTris": 67516,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "Light"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 55,
+            "tris": 18768,
+            "casters": 40
+          },
+          "Group [skinned]": {
+            "calls": 21,
+            "tris": 56252,
+            "casters": 11
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 70,
+          "MeshBasicMaterial": 6
+        },
+        "textures": [
+          "512x512:map:68654A",
+          "512x512:map:58CA06",
+          "256x256:map:82F108",
+          "256x256:map:1FEB11",
+          "512x256:map:19A151",
+          "512x256:map:3FB5A4",
+          "512x256:map:C9F76E",
+          "512x256:map:E5EC18",
+          "512x256:map:3F0C6B",
+          "512x512:map:1AD4B3",
+          "512x512:normalMap:2C4E11",
+          "512x512:roughnessMap:C0452E",
+          "512x512:aoMap:C0452E",
+          "512x512:map:78EF19",
+          "512x512:normalMap:4F60F4",
+          "512x512:roughnessMap:794296",
+          "512x512:aoMap:794296",
+          "128x128:map:03C347",
+          "512x512:normalMap:F5D48F",
+          "512x512:roughnessMap:0C88DA",
+          "512x512:aoMap:0C88DA",
+          "1024x1024:map:E60443",
+          "1024x1024:normalMap:A3FED1",
+          "1024x1024:roughnessMap:CCCF37",
+          "1024x1024:aoMap:CCCF37",
+          "128x128:map:A480D0",
+          "128x128:map:870A37"
+        ],
+        "info": {
+          "calls": 72,
+          "triangles": 73664,
+          "geometries": 93,
+          "textures": 61,
+          "programs": 26
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 1
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/after64-phone-P03.png"
+    },
+    {
+      "label": "after64",
+      "viewport": "phone",
+      "chapter": "P04",
+      "meanRAFms": 149.99374999999964,
+      "p95RAFms": 283.40000000000146,
+      "frames": 16,
+      "renderCostMs": 142.17500000074506,
+      "render": {
+        "calls": 82,
+        "triangles": 63046,
+        "geometries": 109,
+        "textures": 61,
+        "width": 915,
+        "height": 412,
+        "meanFrameMs": 185.6870833333333,
+        "p95FrameMs": 616.5999999999985,
+        "staticMeshesBefore": 482,
+        "hiddenIntoBatches": 446,
+        "batches": 22,
+        "artStyle": "A room kept awake",
+        "artFeatures": {
+          "room-shell": 1,
+          "task-lamp": 2,
+          "chair": 2,
+          "surface-sign": 15,
+          "plant": 1,
+          "functional-console": 7,
+          "workshop": 1
+        },
+        "grade": {
+          "chapter": "P04",
+          "version": "6.4.0",
+          "intent": "Evening workshop: dim ambient, warm practical pools over the bench and notebook, blue night outside",
+          "recolored": 5,
+          "points": 2
+        }
+      },
+      "profile": {
+        "meshes": 86,
+        "tris": 63426,
+        "casters": 51,
+        "casterTris": 56464,
+        "lights": [
+          "HemisphereLight",
+          "DirectionalLight*",
+          "PointLight",
+          "PointLight",
+          "Light"
+        ],
+        "groups": {
+          "Group": {
+            "calls": 71,
+            "tris": 31330,
+            "casters": 45
+          },
+          "Group [skinned]": {
+            "calls": 15,
+            "tris": 32096,
+            "casters": 6
+          }
+        },
+        "materials": {
+          "MeshStandardMaterial": 63,
+          "MeshBasicMaterial": 23
+        },
+        "textures": [
+          "512x512:map:1AD4B3",
+          "512x512:normalMap:2C4E11",
+          "512x512:roughnessMap:C0452E",
+          "512x512:aoMap:C0452E",
+          "512x256:map:9ACAC2",
+          "512x256:map:D8EF51",
+          "512x256:map:148E42",
+          "512x256:map:78DC14",
+          "512x256:map:37F778",
+          "512x256:map:C733DC",
+          "512x256:map:08E8E2",
+          "512x256:map:1F2B68",
+          "512x256:map:B73A2B",
+          "512x256:map:26D8F7",
+          "512x256:map:C2243F",
+          "512x256:map:2F6BE4",
+          "512x256:map:AB8841",
+          "512x256:map:F2D3B7",
+          "512x256:map:DF10C4",
+          "128x128:map:FE8606",
+          "512x512:normalMap:F5D48F",
+          "512x512:roughnessMap:0C88DA",
+          "512x512:aoMap:0C88DA",
+          "512x512:map:12D7F9",
+          "512x512:normalMap:0C2D80",
+          "512x512:roughnessMap:8D5DA0",
+          "512x512:aoMap:8D5DA0",
+          "512x512:map:78EF19",
+          "512x512:normalMap:4F60F4",
+          "512x512:roughnessMap:794296",
+          "512x512:aoMap:794296",
+          "1024x1024:map:E60443",
+          "1024x1024:normalMap:A3FED1",
+          "1024x1024:roughnessMap:CCCF37",
+          "1024x1024:aoMap:CCCF37",
+          "512x512:map:68654A",
+          "512x512:map:58CA06"
+        ],
+        "info": {
+          "calls": 82,
+          "triangles": 63046,
+          "geometries": 109,
+          "textures": 61,
+          "programs": 36
+        },
+        "pixelRatio": 1,
+        "shadow": {
+          "enabled": true,
+          "size": 1024,
+          "type": 1
+        }
+      },
+      "screenshot": "/workspace/ascendant-work/shots/after64-phone-P04.png"
+    }
+  ],
+  "errors": []
+}

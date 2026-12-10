@@ -1,0 +1,5 @@
+
+> tenkoshi-ascendant@6.4.0 typecheck
+> node scripts/check.cjs
+
+JavaScript syntax and local import checks passed (JavaScript project, no TypeScript compiler).
