@@ -352,12 +352,13 @@
       "status": "integrated-working-art",
       "runtimeUrl": null,
       "budget": {
-        "triangles": "~2.9k",
+        "triangles": "<3,500 (browser contract)",
         "drawCalls": 7,
         "maps": "3 canvas textures <=128x512"
       },
       "contract": "docs/CHARACTER_ASSET_REQUEST.md#era-specific-deliveries-and-independent-equipment-64",
-      "replacement": "Board GLB: deck top defines foot contact height; never parented to the character"
+      "replacement": "Board GLB: deck top defines foot contact height; never parented to the character",
+      "ownerReview": "owner testing pending (gameplay, visuals, performance)"
     },
     {
       "id": "equipment-headphones",
@@ -415,7 +416,8 @@
       "status": "integrated",
       "runtimeUrl": "src/motion-performance.js",
       "budget": "No new assets",
-      "replacement": "Device profiling on the owner's Galaxy Z Fold still required"
+      "replacement": "Device profiling on the owner's Galaxy Z Fold still required",
+      "ownerReview": "owner testing pending (gameplay, visuals, performance)"
     },
     {
       "id": "canonical-grade-6-4",
@@ -432,7 +434,8 @@
       "status": "integrated-working-art",
       "runtimeUrl": "src/canonical-grade.js",
       "budget": "Uniform/colour changes only; no extra lights or passes",
-      "replacement": "Proposal for Myke's template review"
+      "replacement": "Proposal for Myke's template review",
+      "ownerReview": "owner testing pending (gameplay, visuals, performance)"
     }
   ]
 }
