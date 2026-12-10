@@ -33,7 +33,7 @@
       "sha256": "c6f1d87431f97d59a574798bed52531305066fbcdcc865f76f91f106ff3c51c8",
       "status": "owner-supplied-visual-reference",
       "reencoded": false,
-      "confirmedHeritage": "part skunk demon"
+      "confirmedHeritage": "half demon; skunk-demon traits"
     },
     {
       "character": "Tsuyumi",
@@ -48,7 +48,8 @@
       "bytes": 197110,
       "sha256": "a6e9a91b2842ab48c57a57762812e16a534850ac61f317cf9ffc3323cd3bf6a5",
       "status": "owner-supplied-visual-reference",
-      "reencoded": false
+      "reencoded": false,
+      "confirmedEnhancements": "cybernetic enhancements acquired through trauma in life"
     },
     {
       "character": "Mitensai / Miranda",
@@ -63,7 +64,8 @@
       "bytes": 335516,
       "sha256": "f8484e91f13657193b32b7362cfb7e342cad59aa93005bb60aa645f0f18240f8",
       "status": "owner-supplied-visual-reference",
-      "reencoded": false
+      "reencoded": false,
+      "confirmedHeritage": "half demon; Siamese cat-demon traits"
     },
     {
       "character": "Tenkōshi, seventeen",
@@ -96,9 +98,37 @@
   "spendUSD": 0,
   "changesRuntime": false,
   "confirmedCanon": {
+    "authority": "Explicit owner corrections in this conversation",
     "himebiari": {
-      "heritage": "part skunk demon",
-      "authority": "Explicit owner correction in this conversation"
-    }
+      "heritage": "half demon; skunk-demon traits",
+      "children": [
+        "Tsuyumi",
+        "Mitensai"
+      ]
+    },
+    "mitensai": {
+      "heritage": "half demon; Siamese cat-demon traits",
+      "parents": [
+        "Tenkōshi",
+        "Himebiari"
+      ]
+    },
+    "tenkoshi": {
+      "enhancements": "cybernetic enhancements acquired through trauma in life",
+      "daughterTogetherWithHimebiari": "Mitensai",
+      "stepdaughter": "Tsuyumi",
+      "familyBond": "He sees Tsuyumi as his daughter."
+    },
+    "tsuyumi": {
+      "enhancements": "cybernetic enhancements acquired through trauma in life",
+      "mother": "Himebiari",
+      "stepfather": "Tenkōshi",
+      "familyBond": "Tenkōshi regards her as his daughter."
+    },
+    "interpretationRules": [
+      "Preserve the stated half-demon identities; do not invent ancestry or recalculate fractions from the family relationships.",
+      "Do not invent a specific traumatic event or mechanism for Tsuyumi’s enhancements.",
+      "Preserve established Tenkōshi trauma chronology and the separate later download/consent gates."
+    ]
   }
 }
