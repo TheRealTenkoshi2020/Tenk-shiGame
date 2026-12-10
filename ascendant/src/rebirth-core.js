@@ -5,7 +5,7 @@
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   const damp=(a,b,rate,dt)=>a+(b-a)*(1-Math.exp(-rate*dt));
   const angle=x=>Math.atan2(Math.sin(x),Math.cos(x));
-  const PRESETS={performance:{dpr:1,shadows:false,shadowSize:512},balanced:{dpr:1.35,shadows:true,shadowSize:1024},high:{dpr:1.75,shadows:true,shadowSize:1536},cinematic:{dpr:2,shadows:true,shadowSize:2048}};
+  const PRESETS={performance:{dpr:1,shadows:false,shadowSize:512,ibl:'probe',aa:false,adaptive:true,minScale:.6,shadowType:'pcf'},balanced:{dpr:1.35,shadows:true,shadowSize:1024,ibl:'selective',aa:'lowdpr',adaptive:true,minScale:.7,shadowType:'pcf'},high:{dpr:1.75,shadows:true,shadowSize:1536,ibl:'full',aa:true,adaptive:false},cinematic:{dpr:2,shadows:true,shadowSize:2048,ibl:'full',aa:true,adaptive:false}};
   function surfaceAt(x,z){if(z>24||x>13&&z>12)return 'asphalt';if(Math.abs(x)>21||z<-22||z>20)return 'grass';return 'concrete';}
   function bowlHeight(x,z){const r=Math.hypot((x+12)/5,(z-12)/4);if(r>=1.16||r<=.32)return 0;const u=r<.86?(r-.32)/.54:(1.16-r)/.30;return 1.35*(.5-.5*Math.cos(Math.PI*clamp(u,0,1)));}
   function skateStep(p,ix,iz,camYaw,dt,opt={}){
