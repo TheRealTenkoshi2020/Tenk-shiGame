@@ -11,3 +11,6 @@ What 6.4 added: lossless owner reference originals (`assets/reference/owner-uplo
 Preview: **deployed** as a Vercel *preview* (not production, no promotion, no alias change) to project `tenkoshi-ascendant-playtest`, team `vulpes-ignis`: deployment `dpl_GUUDeXBU55FpwHM9hm3AdZEZU6hL`, state READY, https://tenkoshi-ascendant-playtest-ovf1ylpzg-vulpes-ignis.vercel.app/ . Vercel Authentication (SSO, all deployments) stays on; sign in with the Vulpes Ignis account to open it. Built from `npm run build` at `e7566b1` (runtime `f256ec9`); `build-manifest.json` and a source file were hash-checked against the build. The 6.3 preview `dpl_De9UDY6gtw2Zweg7kaxk9ccr8RDM` is retained.
 
 Next: Myke's playtest and template decision → apply his notes → Samira's era GLBs via registry `runtimeUrl` + `review-candidate` → redeploy a preview to the same project (upload by SHA1 through the Vercel connector; never production without Myke).
+
+## Sandbox preview correction — 2026-12-10
+The interactive sandbox was still opening the older 2D Odyssey page. That was the wrong build. The 6.4 static app from this branch (`2bef98d`, runtime `f256ec9`) is now what the sandbox root opens, served from its own `index.html` with relative assets. No gameplay, asset, or release change. Owner testing is still pending. Do not treat the sandbox routing fix as a playtest.
