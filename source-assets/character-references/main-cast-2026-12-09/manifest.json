@@ -32,7 +32,8 @@
       "bytes": 181072,
       "sha256": "c6f1d87431f97d59a574798bed52531305066fbcdcc865f76f91f106ff3c51c8",
       "status": "owner-supplied-visual-reference",
-      "reencoded": false
+      "reencoded": false,
+      "confirmedHeritage": "part skunk demon"
     },
     {
       "character": "Tsuyumi",
@@ -89,10 +90,15 @@
     "New wardrobe and printed technical targets are proposals. Existing runtime intake limits remain unchanged."
   ],
   "unresolvedLabels": [
-    "Himebiari is labeled human with a skunk tail on this sheet; this conflicts with earlier cat-demon lineage and remains unconfirmed.",
     "The teen sheet depicts headphones and prints an 80k–120k triangle target; neither overrides the current era gates or intake budget.",
     "Samira tail thumbnails have inconsistent numbering; the stated nine-tail design must not be reduced or duplicated from those labels."
   ],
   "spendUSD": 0,
-  "changesRuntime": false
+  "changesRuntime": false,
+  "confirmedCanon": {
+    "himebiari": {
+      "heritage": "part skunk demon",
+      "authority": "Explicit owner correction in this conversation"
+    }
+  }
 }
