@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "ownerSupplyDate": "2026-12-09",
+  "purpose": "Main cast reference artwork only; no runtime model or canon-mechanic change",
+  "runtimeBaseline": "6.4.0 / f256ec9f6e710613fbd6ccc8b5a07602d9a450f4",
+  "references": [
+    {
+      "character": "Samira Inari",
+      "file": "samira-inari.webp",
+      "uploadedName": "35705.jpg",
+      "sourceLibraryFileId": "libfile_9435c1cd25c4819187f7db766eb9add7",
+      "mediaType": "image/webp",
+      "dimensions": [
+        864,
+        1536
+      ],
+      "bytes": 300000,
+      "sha256": "47724be30a3fc2d09d6b2c3118038abf4c8288a7e08163397185d89b9cd9ed26",
+      "status": "owner-supplied-visual-reference",
+      "reencoded": false
+    },
+    {
+      "character": "Himebiari",
+      "file": "himebiari.webp",
+      "uploadedName": "35715.png",
+      "sourceLibraryFileId": "libfile_d4a59c865190819187f26cd7960425ce",
+      "mediaType": "image/webp",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "bytes": 181072,
+      "sha256": "c6f1d87431f97d59a574798bed52531305066fbcdcc865f76f91f106ff3c51c8",
+      "status": "owner-supplied-visual-reference",
+      "reencoded": false
+    },
+    {
+      "character": "Tsuyumi",
+      "file": "tsuyumi.webp",
+      "uploadedName": "35716.png",
+      "sourceLibraryFileId": "libfile_809b7790bb348191bf9e018dc4dc8e1c",
+      "mediaType": "image/webp",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "bytes": 197110,
+      "sha256": "a6e9a91b2842ab48c57a57762812e16a534850ac61f317cf9ffc3323cd3bf6a5",
+      "status": "owner-supplied-visual-reference",
+      "reencoded": false
+    },
+    {
+      "character": "Mitensai / Miranda",
+      "file": "mitensai.webp",
+      "uploadedName": "35717.png",
+      "sourceLibraryFileId": "libfile_257f1bd6aba08191aeae30011111a1c1",
+      "mediaType": "image/webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 335516,
+      "sha256": "f8484e91f13657193b32b7362cfb7e342cad59aa93005bb60aa645f0f18240f8",
+      "status": "owner-supplied-visual-reference",
+      "reencoded": false
+    },
+    {
+      "character": "Tenkōshi, seventeen",
+      "file": "tenkoshi-teen.webp",
+      "uploadedName": "35718.png",
+      "sourceLibraryFileId": "libfile_048ef56c44788191a9b8867edceaa626",
+      "mediaType": "image/webp",
+      "dimensions": [
+        1536,
+        1152
+      ],
+      "bytes": 231896,
+      "sha256": "c1443b1ebc64da18358a7fb34e4ed3ef8a1f38a3d10842964ff890a96e0434a6",
+      "status": "owner-supplied-visual-reference",
+      "reencoded": false
+    }
+  ],
+  "approvalRule": "Supply as reference does not approve every caption, wardrobe variant, printed specification, ability or chronology change. Existing canon and explicit owner corrections remain authoritative.",
+  "constraints": [
+    "Samira has no in-game appearance, dialogue, aura, motif or resonance before the established code download.",
+    "Tenkōshi has no adult skating. P01 remains age 17 and pre-augmentation.",
+    "Existing headphone, circuitry and voluntary energy-tail gates are unchanged.",
+    "Mitensai is 14, half Siamese cat-demon, wears rounded hexagonal glasses, has no tattoos, and creates through a paintbrush on paper.",
+    "New wardrobe and printed technical targets are proposals. Existing runtime intake limits remain unchanged."
+  ],
+  "unresolvedLabels": [
+    "Himebiari is labeled human with a skunk tail on this sheet; this conflicts with earlier cat-demon lineage and remains unconfirmed.",
+    "The teen sheet depicts headphones and prints an 80k–120k triangle target; neither overrides the current era gates or intake budget.",
+    "Samira tail thumbnails have inconsistent numbering; the stated nine-tail design must not be reduced or duplicated from those labels."
+  ],
+  "spendUSD": 0,
+  "changesRuntime": false
+}
