@@ -20,7 +20,26 @@
         1024
       ],
       "status": "owner-provided-visual-direction",
-      "preservedWithoutReencoding": true
+      "preservedWithoutReencoding": true,
+      "highFidelitySource": {
+        "path": "assets/reference/owner-upload-2026-12-09/tenkoshi-character-design-sheet.png",
+        "origin": "owner upload Dec 9 2026 (Myke, Kagami work chat)",
+        "uploadedAttachmentName": "b862b6b03ae31acdb43d3e2209810d35da8942356a5542b2b5ce349b85effeb0.png",
+        "sha256": "6256af7aff2813da4a84ece63480b06ec3a129dc3ca98312e26afb8f016f95aa",
+        "bytes": 2456650,
+        "format": "image/png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "preservedWithoutReencoding": true,
+        "sameImageAs": "assets/reference/tenkoshi-character-design-sheet.webp",
+        "matchMethod": "96x64 greyscale MSE < 0.5 against the WebP copy (other pairs > 1000)",
+        "runtime": false,
+        "note": "Higher-resolution/lossless original of the same artwork; excluded from the static build (reference only).",
+        "sha256MatchesRecordedHandoff": true
+      },
+      "canonStatus": "primary owner design reference; P01 (teen, 17) and rehabilitation columns guide era wardrobe and palette; adult post-integration column agrees with canonical-tenkoshi.jpg; newly illustrated outfits and printed technical specs remain proposals until Myke approves"
     },
     {
       "uploadedName": "35693.jpg",
@@ -34,7 +53,25 @@
         1024
       ],
       "status": "owner-provided-visual-direction",
-      "preservedWithoutReencoding": true
+      "preservedWithoutReencoding": true,
+      "highFidelitySource": {
+        "path": "assets/reference/owner-upload-2026-12-09/tenkoshi-era-action-reference.jpg",
+        "origin": "owner upload Dec 9 2026 (Myke, Kagami work chat)",
+        "uploadedAttachmentName": "ae314f29ee1b2b3d3e9b1a55606088eb6d24fe8869c17fccafcf0eaab6e3fbb7.jpg",
+        "sha256": "15067047f793cb27c81c1ce034b4d92dba0ecd2779c962bb8655732309134fba",
+        "bytes": 531794,
+        "format": "image/jpeg",
+        "dimensions": [
+          1728,
+          1152
+        ],
+        "preservedWithoutReencoding": true,
+        "sameImageAs": "assets/reference/tenkoshi-era-action-reference.webp",
+        "matchMethod": "96x64 greyscale MSE < 0.5 against the WebP copy (other pairs > 1000)",
+        "runtime": false,
+        "note": "Higher-resolution/lossless original of the same artwork; excluded from the static build (reference only)."
+      },
+      "canonStatus": "proposal / pose & motion reference only; pre-integration canon conflicts noted (teen-haired figure shown with neural headphones, lime circuitry, lime energy effects and/or firearms). Not canon for P01-P04; nothing Samira-associated exists before the code download and consent gates."
     },
     {
       "uploadedName": "35694.jpg",
@@ -48,7 +85,25 @@
         1024
       ],
       "status": "owner-provided-visual-direction",
-      "preservedWithoutReencoding": true
+      "preservedWithoutReencoding": true,
+      "highFidelitySource": {
+        "path": "assets/reference/owner-upload-2026-12-09/tenkoshi-street-action-reference.jpg",
+        "origin": "owner upload Dec 9 2026 (Myke, Kagami work chat)",
+        "uploadedAttachmentName": "107dfdc5a87fd59a0093c454eb40ebdebcf96288e5b07787de0486a0b810d34c.jpg",
+        "sha256": "dfb6d2364da8bba66d1311e9b4870cb71f3d3e8db0b6ebf141319f18d3b470fa",
+        "bytes": 764344,
+        "format": "image/jpeg",
+        "dimensions": [
+          1728,
+          1152
+        ],
+        "preservedWithoutReencoding": true,
+        "sameImageAs": "assets/reference/tenkoshi-street-action-reference.webp",
+        "matchMethod": "96x64 greyscale MSE < 0.5 against the WebP copy (other pairs > 1000)",
+        "runtime": false,
+        "note": "Higher-resolution/lossless original of the same artwork; excluded from the static build (reference only)."
+      },
+      "canonStatus": "proposal / pose & motion reference only; pre-integration canon conflicts noted (teen-haired figure shown with neural headphones, lime circuitry, lime energy effects and/or firearms). Not canon for P01-P04; nothing Samira-associated exists before the code download and consent gates."
     },
     {
       "uploadedName": "35695.jpg",
@@ -62,7 +117,25 @@
         1024
       ],
       "status": "owner-provided-visual-direction",
-      "preservedWithoutReencoding": true
+      "preservedWithoutReencoding": true,
+      "highFidelitySource": {
+        "path": "assets/reference/owner-upload-2026-12-09/tenkoshi-street-expression-reference.jpg",
+        "origin": "owner upload Dec 9 2026 (Myke, Kagami work chat)",
+        "uploadedAttachmentName": "6961b6b1b9d522da5186a11099f0923036511ccf8ca026816a746d27c89d85fa.jpg",
+        "sha256": "6d2b1223e4d8b7270567f09a9507ad7069d0a159dfbf36e17452ef0d724a77d9",
+        "bytes": 708139,
+        "format": "image/jpeg",
+        "dimensions": [
+          1728,
+          1152
+        ],
+        "preservedWithoutReencoding": true,
+        "sameImageAs": "assets/reference/tenkoshi-street-expression-reference.webp",
+        "matchMethod": "96x64 greyscale MSE < 0.5 against the WebP copy (other pairs > 1000)",
+        "runtime": false,
+        "note": "Higher-resolution/lossless original of the same artwork; excluded from the static build (reference only)."
+      },
+      "canonStatus": "proposal / pose & motion reference only; pre-integration canon conflicts noted (teen-haired figure shown with neural headphones, lime circuitry, lime energy effects and/or firearms). Not canon for P01-P04; nothing Samira-associated exists before the code download and consent gates."
     },
     {
       "uploadedName": "35696.jpg",
@@ -76,7 +149,25 @@
         1024
       ],
       "status": "owner-provided-visual-direction",
-      "preservedWithoutReencoding": true
+      "preservedWithoutReencoding": true,
+      "highFidelitySource": {
+        "path": "assets/reference/owner-upload-2026-12-09/tenkoshi-synapse-action-reference.jpg",
+        "origin": "owner upload Dec 9 2026 (Myke, Kagami work chat)",
+        "uploadedAttachmentName": "1fe07c92913d538b74f6723713afd561ef963eeed4e3630e9d05a9bf5a138f45.jpg",
+        "sha256": "832e067527845684c0a74900d3c557d82efc216a6721f11e741afe8479832ecc",
+        "bytes": 634076,
+        "format": "image/jpeg",
+        "dimensions": [
+          1728,
+          1152
+        ],
+        "preservedWithoutReencoding": true,
+        "sameImageAs": "assets/reference/tenkoshi-synapse-action-reference.webp",
+        "matchMethod": "96x64 greyscale MSE < 0.5 against the WebP copy (other pairs > 1000)",
+        "runtime": false,
+        "note": "Higher-resolution/lossless original of the same artwork; excluded from the static build (reference only)."
+      },
+      "canonStatus": "proposal / pose & motion reference only; pre-integration canon conflicts noted (teen-haired figure shown with neural headphones, lime circuitry, lime energy effects and/or firearms). Not canon for P01-P04; nothing Samira-associated exists before the code download and consent gates."
     }
   ],
   "proposedOnly": [
@@ -86,5 +177,6 @@
     "weapon, combat or traversal capabilities inferred from illustrated poses"
   ],
   "chronology": "P01 remains pre-augmentation. Youthful action poses with lime circuitry or headphones do not authorize those features in P01. Synapse effects and energy tails require the existing integration/consent gates.",
-  "spendUSD": 0
+  "spendUSD": 0,
+  "canonicalReferenceStatusUpdated": "2026-12-09 (Kagami, Canonical Motion & Performance milestone)"
 }

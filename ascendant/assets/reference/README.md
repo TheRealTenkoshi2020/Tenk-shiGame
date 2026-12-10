@@ -24,3 +24,13 @@ Newly illustrated clothing variants and printed technical specifications, includ
 The skateboard, headphones and energy tails must be separately controllable equipment/effects, never permanently fused into the body mesh. New body GLBs must keep technological effects separable or use controllable material channels. Baked imagery that contradicts an era requires art review; an importer cannot determine canon from pixels.
 
 Samira is developing dedicated 3D character assets separately. This preparation work spends $0 and does not generate or purchase replacement assets. See ../../docs/CHARACTER_ASSET_REQUEST.md for the intake adapter contract and its distinction from proposed production targets.
+
+## Owner upload, December 9, 2026 — higher-fidelity originals
+
+Myke re-supplied the same five artworks in the Kagami work chat. They are stored byte-for-byte in `owner-upload-2026-12-09/` (PNG design sheet 1536×1024, SHA-256 `6256af7a…f95aa`, which matches the hash recorded in the master handoff; four JPEG action sheets at 1728×1152). Each was matched to its WebP copy above by image comparison; the manifest's `highFidelitySource` field records path, upload name, SHA-256, bytes, dimensions and origin. They are reference-only and are excluded from the static build (`scripts/build.cjs`), so they never ship to players.
+
+Status by sheet:
+- **Character design sheet** — primary owner design reference. Its P01 (seventeen: hoodie, ripped jeans, skate shoes, no circuitry/headphones) and rehabilitation columns guide era wardrobe and palette. Newly illustrated outfits and printed technical targets remain proposals.
+- **Four action sheets** — *proposal / pose & motion reference only; pre-integration canon conflicts noted.* Several show the teenage-haired figure with neural headphones, lime circuitry, lime energy or firearms. None of that is authorized before the code download and explicit consent; they are not canon for P01–P04.
+
+`canonical-tenkoshi.jpg` is unchanged (SHA-256 `1c6a5d50…36f5da`).
