@@ -5,12 +5,35 @@
   "repository": "TheRealTenkoshi2020/Tenk-shiGame",
   "branch": "feature/ascendant-vi-visual-rebirth",
   "baseHeadFound": "004111d4a9e8c0bf18bd3e642f8d76b35a6ea297",
-  "recordedBaseline": {"runtime63": "abb330f58d5d289af23220d5a662b694631be014", "docs63": "fbde36fd2589d2f2d893a84bf30e3b9122f633bd", "rollback62": "90535fabf407fd7a2cb29a12f5e79e372042a205"},
+  "recordedBaseline": {
+    "runtime63": "abb330f58d5d289af23220d5a662b694631be014",
+    "docs63": "fbde36fd2589d2f2d893a84bf30e3b9122f633bd",
+    "rollback62": "90535fabf407fd7a2cb29a12f5e79e372042a205"
+  },
   "runtimeCommit": "f256ec9f6e710613fbd6ccc8b5a07602d9a450f4",
   "runtimeTree": "7369b79f851adec9d5ab4eba92b4cab78caa2a45",
-  "status": "candidate — owner testing pending (gameplay, visuals, performance)",
-  "deployment": {"vercel": "not deployed: no Vercel CLI or authenticated project link on the build machine; no tokens sought", "localPreview": "static build served from the build machine on port 8090 (/workspace/ascendant-work/preview-6.4), build-manifest 86 files", "protected63PreviewRetained": "https://tenkoshi-ascendant-playtest-o777andil-vulpes-ignis.vercel.app/"},
-  "budget": {"spentUSD": 0, "remainingUSD": 25},
+  "status": "candidate — protected preview deployed (READY); owner testing pending (gameplay, visuals, performance)",
+  "deployment": {
+    "vercel": "preview deployment, target preview (null), no production target, no promotion, no alias changes; project/settings/env/domains untouched",
+    "team": "vulpes-ignis (team_vDQ8UWvYYS17P7J1dIjdbm2k)",
+    "project": "tenkoshi-ascendant-playtest (prj_putpvHAOTP7HfkUvYwbqbFJAXeUq)",
+    "deploymentId": "dpl_GUUDeXBU55FpwHM9hm3AdZEZU6hL",
+    "url": "https://tenkoshi-ascendant-playtest-ovf1ylpzg-vulpes-ignis.vercel.app/",
+    "state": "READY",
+    "createdAt": "2026-12-09 19:53 America/Chicago (CST)",
+    "method": "87 files uploaded by SHA1 from a fresh `npm run build` of commit e7566b1 (dist); metadata githubCommitSha e7566b12a4e95b33d75353608bd83eedb79e7112 (runtime f256ec9)",
+    "protection": "Vercel Authentication (ssoProtection, deploymentType all) still enabled; unauthenticated request returns 302 to login; password protection off",
+    "verification": "build-manifest.json and src/canonical-grade.js fetched from the protected URL are byte-identical (SHA1) to dist; index.html served 200 with the 6.4 title",
+    "previous63Preview": {
+      "id": "dpl_De9UDY6gtw2Zweg7kaxk9ccr8RDM",
+      "url": "https://tenkoshi-ascendant-playtest-o777andil-vulpes-ignis.vercel.app/",
+      "note": "retained, unchanged"
+    }
+  },
+  "budget": {
+    "spentUSD": 0,
+    "remainingUSD": 25
+  },
   "changes": [
     "Owner Dec 9 reference originals preserved byte-for-byte (reference-only, excluded from build); four action sheets marked proposal / pose & motion reference only with pre-integration canon conflicts",
     "Render budget: selective IBL (SH light probe from the existing CC0 HDR; reflection map only on metal/glass), PCF + MSAA policy per preset, shadow-caster budget, actor detail LOD, adaptive resolution (Performance/Balanced, not in QA)",
@@ -18,8 +41,85 @@
     "Procedural hero skateboard (original) and foot-board contact solver (stance over trucks, centred, soles on deck)",
     "P01–P04 light/material grade (proposal for owner review)"
   ],
-  "automatedChecks": {"note": "Run before the owner switched to self-testing; not a substitute for owner playtest", "unit": "47/47", "typecheck": "pass", "browserSequentialSwiftShader": {"browser": "22/22", "openingAesthetic": "12/12", "foundry": "16/16", "visualRebirth": "13/13", "motionPerformance": "11/11"}, "files": "tests/results-6.4-*.json, tests/results-unit-6.4.txt"},
-  "performanceSoftwareRendered": {"label": "SwiftShader, 1100x720 DPR1 Balanced, same orbit/method as 6.3 table; not phone FPS; owner device testing pending", "renderMsDesktop": {"P01": [389.2, 270.7], "P02": [219.9, 163.4], "P03": [185.9, 134.9], "P04": [257.4, 188.1]}, "meanRafMsDesktop": {"P01": [612.5, 290.6], "P02": [428.1, 309.4], "P03": [362.5, 255.2], "P04": [312.5, 278.1]}, "callsTrianglesDesktop": {"P01": ["102/102106", "96/100552"], "P02": ["65/69024", "65/69024"], "P03": ["74/76184", "68/73080"], "P04": ["77/61756", "77/61756"]}},
-  "ownerTestingPending": ["gameplay feel and all P01–P04 gates on device", "visual acceptance of the P01–P04 template and hero board", "Galaxy Z Fold performance", "audio"],
-  "limitations": ["Triangles and draw calls roughly flat; savings are per-pixel shading", "No new character art; bundled opening-character.glb remains the candidate", "Hero board and grade are working art, not approved"]
+  "automatedChecks": {
+    "note": "Run before the owner switched to self-testing; not a substitute for owner playtest",
+    "unit": "47/47",
+    "typecheck": "pass",
+    "browserSequentialSwiftShader": {
+      "browser": "22/22",
+      "openingAesthetic": "12/12",
+      "foundry": "16/16",
+      "visualRebirth": "13/13",
+      "motionPerformance": "11/11"
+    },
+    "files": "tests/results-6.4-*.json, tests/results-unit-6.4.txt"
+  },
+  "performanceSoftwareRendered": {
+    "label": "SwiftShader, 1100x720 DPR1 Balanced, same orbit/method as 6.3 table; not phone FPS; owner device testing pending",
+    "renderMsDesktop": {
+      "P01": [
+        389.2,
+        270.7
+      ],
+      "P02": [
+        219.9,
+        163.4
+      ],
+      "P03": [
+        185.9,
+        134.9
+      ],
+      "P04": [
+        257.4,
+        188.1
+      ]
+    },
+    "meanRafMsDesktop": {
+      "P01": [
+        612.5,
+        290.6
+      ],
+      "P02": [
+        428.1,
+        309.4
+      ],
+      "P03": [
+        362.5,
+        255.2
+      ],
+      "P04": [
+        312.5,
+        278.1
+      ]
+    },
+    "callsTrianglesDesktop": {
+      "P01": [
+        "102/102106",
+        "96/100552"
+      ],
+      "P02": [
+        "65/69024",
+        "65/69024"
+      ],
+      "P03": [
+        "74/76184",
+        "68/73080"
+      ],
+      "P04": [
+        "77/61756",
+        "77/61756"
+      ]
+    }
+  },
+  "ownerTestingPending": [
+    "gameplay feel and all P01–P04 gates on device",
+    "visual acceptance of the P01–P04 template and hero board",
+    "Galaxy Z Fold performance",
+    "audio"
+  ],
+  "limitations": [
+    "Triangles and draw calls roughly flat; savings are per-pixel shading",
+    "No new character art; bundled opening-character.glb remains the candidate",
+    "Hero board and grade are working art, not approved"
+  ]
 }
