@@ -31,7 +31,7 @@
   const BOARD={length:.81,width:.21,wheelbase:.362,kickStart:.215,tip:.405,kick:.058,concave:.007,thickness:.012,top:.100,wheelRadius:.0265};
   function canvasTexture(T,w,h,draw,repeat){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;if(repeat)t.repeat.set(repeat[0],repeat[1]);t.anisotropy=4;return t;}
   function seeded(n){let s=n>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
-  function deckGeometries(T){const B=BOARD,nx=12,nz=64,half=B.length/2,round=B.width/2,straight=half-round;
+  function deckGeometries(T){const B=BOARD,nx=8,nz=40,half=B.length/2,round=B.width/2,straight=half-round;
     const hw=z=>{const a=Math.abs(z);return a<=straight?B.width/2:Math.max(.006,B.width/2*Math.sqrt(Math.max(0,1-Math.pow((a-straight)/round,2))));};
     const kick=z=>{const s=Math.min(1,Math.max(0,(Math.abs(z)-B.kickStart)/(B.tip-B.kickStart)));return B.kick*Math.pow(s,1.6);};
     const y=(u,z)=>{const s=Math.min(1,Math.max(0,(Math.abs(z)-B.kickStart)/(B.tip-B.kickStart)));return B.top+B.concave*u*u*(1-s)+kick(z);};
@@ -56,8 +56,8 @@
       const pin=new T.CylinderGeometry(.0042,.0042,.036,8);pin.rotateX(-s*.5);pin.translate(0,under-.022,z-s*.010);truck.push(pin);
       for(const dy of [.014,.030]){const b=new T.CylinderGeometry(.011,.011,.009,10);b.rotateX(-s*.5);b.translate(0,under-dy,z-s*.008);bush.push(b);}
       // Both wheels of one axle share a mesh so they can spin together around the axle.
-      const profile=[[.009,-.016],[.019,-.016],[.0245,-.013],[.0265,-.007],[.0265,.007],[.0245,.013],[.019,.016],[.009,.016]].map(([r,h])=>new T.Vector2(r,h));
-      const pair=[];for(const x of [-.0905,.0905]){const w=new T.LatheGeometry(profile,16);w.rotateZ(Math.PI/2);w.translate(x,0,0);pair.push(w);const hub=new T.CylinderGeometry(.009,.009,.033,10);hub.rotateZ(Math.PI/2);hub.translate(x,0,0);pair.push(hub);}
+      const profile=[[.009,-.016],[.021,-.016],[.0262,-.010],[.0262,.010],[.021,.016],[.009,.016]].map(([r,h])=>new T.Vector2(r,h));
+      const pair=[];for(const x of [-.0905,.0905]){const w=new T.LatheGeometry(profile,12);w.rotateZ(Math.PI/2);w.translate(x,0,0);pair.push(w);const hub=new T.CylinderGeometry(.009,.009,.033,8);hub.rotateZ(Math.PI/2);hub.translate(x,0,0);pair.push(hub);}
       const wheel=new T.Mesh(merge(T,pair),mats.urethane);wheel.name='HeroBoard:Wheels'+(s<0?'Rear':'Front');wheel.position.set(0,B.wheelRadius,z);wheel.castShadow=true;board.add(wheel);wheels.push(wheel);}
     add(merge(T,truck),mats.metal,'HeroBoard:Trucks');add(merge(T,bush),mats.bushing,'HeroBoard:Bushings').castShadow=false;
     board.userData={...board.userData,heroBoard:true,version:'6.4.0',deckTop:B.top,deckTopKick:B.top+B.kick,wheelRadius:B.wheelRadius,wheels,dims:{...B},source:'procedural-hero-board'};

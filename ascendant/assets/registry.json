@@ -4,7 +4,7 @@
     {
       "id": "tenkoshi-canonical-adult",
       "purpose": "Canonical adult identity; reference only",
-      "location": "Tenk\u014dshi",
+      "location": "Tenkōshi",
       "source": "Owner-approved artwork recovered unchanged from public/campaign/assets/canonical-tenkoshi.jpg at b9175b1",
       "path": "reference/canonical-tenkoshi.jpg",
       "gitBlob": "3429e3552564fcdef517a803e0f5d097039c2f4f",
@@ -12,7 +12,7 @@
       "version": 1,
       "status": "owner-approved-reference",
       "runtimeUrl": null,
-      "budget": "1536 \u00d7 1536 JPEG; never used as moving character",
+      "budget": "1536 × 1536 JPEG; never used as moving character",
       "replacement": "Protected original; do not overwrite"
     },
     {
@@ -113,7 +113,7 @@
       "version": "6.1.0",
       "status": "integrated-working-art",
       "runtimeUrl": null,
-      "budget": "Sampled 63\u201393 calls, 24k\u201341k triangles at opening test views; static material batches, disposable room resources",
+      "budget": "Sampled 63–93 calls, 24k–41k triangles at opening test views; static material batches, disposable room resources",
       "replacement": "Owner opening review pending; production characters, animation and authored asset refinement remain open"
     },
     {
@@ -206,6 +206,233 @@
       "runtimeUrl": "assets/art63/industrial_sunset_02_puresky_1k.hdr",
       "budget": "1k HDR, one cached PMREM target, no paid service; one directional shadow",
       "replacement": "No baked lightmaps, screen-space GI or ray tracing."
+    },
+    {
+      "id": "tenkoshi-reference-set-2026-12-09",
+      "purpose": "Owner design sheet (primary) and four action/expression sheets; lossless originals of the WebP set",
+      "location": "Reference only",
+      "source": "Owner upload Dec 9 2026 (Myke, Kagami work chat); see assets/reference/tenkoshi-reference-manifest.json",
+      "path": "reference/owner-upload-2026-12-09/",
+      "license": "Owner-provided project reference; no third-party rights audit claimed",
+      "version": 1,
+      "status": "owner-provided-reference",
+      "runtimeUrl": null,
+      "budget": "Excluded from the static build",
+      "replacement": "Design sheet guides P01/rehabilitation wardrobe and palette; the four action sheets are proposal / pose & motion reference only with pre-integration canon conflicts noted"
+    },
+    {
+      "id": "character-p01-teen",
+      "characterEra": "p01-teen",
+      "purpose": "Teen Tenkōshi at seventeen (P01): hoodie, ripped jeans, skate shoes; no circuitry, headphones or tails",
+      "location": [
+        "P01"
+      ],
+      "source": "Dedicated character asset in production by Samira (separate workstream)",
+      "license": "To be recorded at delivery",
+      "version": 0,
+      "status": "awaiting-delivery",
+      "runtimeUrl": null,
+      "budget": {
+        "format": "self-contained GLB, Y-up, +Z forward, metres",
+        "triangles": "target 20–45k (intake rejects >100k)",
+        "maps": "<=2048 preferred, reject >4096",
+        "requiredClips": [
+          "idle",
+          "walk",
+          "run",
+          "skate",
+          "ollie",
+          "fall",
+          "land"
+        ]
+      },
+      "contract": "docs/CHARACTER_ASSET_REQUEST.md#era-specific-deliveries-and-independent-equipment-64",
+      "replacement": "Set status to review-candidate (or integrated after Myke approves) and a relative runtimeUrl; the bundled opening-character.glb remains the fallback"
+    },
+    {
+      "id": "character-rehabilitation",
+      "characterEra": "rehabilitation",
+      "purpose": "Rehabilitation wardrobe (clinical), recovery-consistent build",
+      "location": [
+        "P02",
+        "P03"
+      ],
+      "source": "Dedicated character asset in production by Samira (separate workstream)",
+      "license": "To be recorded at delivery",
+      "version": 0,
+      "status": "awaiting-delivery",
+      "runtimeUrl": null,
+      "budget": {
+        "format": "self-contained GLB, Y-up, +Z forward, metres",
+        "triangles": "target 20–45k (intake rejects >100k)",
+        "maps": "<=2048 preferred, reject >4096",
+        "requiredClips": [
+          "idle",
+          "walk",
+          "run",
+          "skate",
+          "ollie",
+          "fall",
+          "land"
+        ]
+      },
+      "contract": "docs/CHARACTER_ASSET_REQUEST.md#era-specific-deliveries-and-independent-equipment-64",
+      "replacement": "Set status to review-candidate (or integrated after Myke approves) and a relative runtimeUrl; the bundled opening-character.glb remains the fallback"
+    },
+    {
+      "id": "character-adult-pre-integration",
+      "characterEra": "adult-pre-integration",
+      "purpose": "Young adult before the bond (P04 onward): period clothing, prior-to-consent technology only",
+      "location": [
+        "P04",
+        "P05",
+        "L01"
+      ],
+      "source": "Dedicated character asset in production by Samira (separate workstream)",
+      "license": "To be recorded at delivery",
+      "version": 0,
+      "status": "awaiting-delivery",
+      "runtimeUrl": null,
+      "budget": {
+        "format": "self-contained GLB, Y-up, +Z forward, metres",
+        "triangles": "target 20–45k (intake rejects >100k)",
+        "maps": "<=2048 preferred, reject >4096",
+        "requiredClips": [
+          "idle",
+          "walk",
+          "run",
+          "skate",
+          "ollie",
+          "fall",
+          "land"
+        ]
+      },
+      "contract": "docs/CHARACTER_ASSET_REQUEST.md#era-specific-deliveries-and-independent-equipment-64",
+      "replacement": "Set status to review-candidate (or integrated after Myke approves) and a relative runtimeUrl; the bundled opening-character.glb remains the fallback"
+    },
+    {
+      "id": "character-synapse-integrated",
+      "characterEra": "synapse-integrated",
+      "purpose": "Fully integrated adult (only after download and explicit consent): canonical adult reference",
+      "location": [
+        "COMPLETE_SYMBIOSIS chapters"
+      ],
+      "source": "Dedicated character asset in production by Samira (separate workstream)",
+      "license": "To be recorded at delivery",
+      "version": 0,
+      "status": "awaiting-delivery",
+      "runtimeUrl": null,
+      "budget": {
+        "format": "self-contained GLB, Y-up, +Z forward, metres",
+        "triangles": "target 20–45k (intake rejects >100k)",
+        "maps": "<=2048 preferred, reject >4096",
+        "requiredClips": [
+          "idle",
+          "walk",
+          "run",
+          "skate",
+          "ollie",
+          "fall",
+          "land"
+        ]
+      },
+      "contract": "docs/CHARACTER_ASSET_REQUEST.md#era-specific-deliveries-and-independent-equipment-64",
+      "replacement": "Set status to review-candidate (or integrated after Myke approves) and a relative runtimeUrl; the bundled opening-character.glb remains the fallback"
+    },
+    {
+      "id": "equipment-skateboard",
+      "equipmentRole": "skateboard",
+      "purpose": "Independent skateboard on the board/physics transform",
+      "location": [
+        "P01"
+      ],
+      "source": "6.4 procedural hero board in src/equipment-rig.js (original); a dedicated GLB may replace it via runtimeUrl",
+      "license": "Original project code",
+      "version": "6.4.0",
+      "status": "integrated-working-art",
+      "runtimeUrl": null,
+      "budget": {
+        "triangles": "~2.9k",
+        "drawCalls": 7,
+        "maps": "3 canvas textures <=128x512"
+      },
+      "contract": "docs/CHARACTER_ASSET_REQUEST.md#era-specific-deliveries-and-independent-equipment-64",
+      "replacement": "Board GLB: deck top defines foot contact height; never parented to the character"
+    },
+    {
+      "id": "equipment-headphones",
+      "equipmentRole": "headphones",
+      "purpose": "Neural-interface headphones attached to the head bone",
+      "location": [
+        "COMPLETE_SYMBIOSIS chapters only"
+      ],
+      "source": "Awaiting dedicated asset (Samira)",
+      "license": "To be recorded at delivery",
+      "version": 0,
+      "status": "awaiting-delivery",
+      "runtimeUrl": null,
+      "attachOffset": null,
+      "budget": {
+        "triangles": "<=30k intake limit",
+        "maps": "<=2048"
+      },
+      "contract": "docs/CHARACTER_ASSET_REQUEST.md#era-specific-deliveries-and-independent-equipment-64",
+      "replacement": "Gate: download + explicit consent + COMPLETE_SYMBIOSIS; never in P01–P04 or earlier replays"
+    },
+    {
+      "id": "equipment-energy-tails",
+      "equipmentRole": "energyTails",
+      "purpose": "Spectral Kitsune energy tails, independent effect attached to the hips bone",
+      "location": [
+        "COMPLETE_SYMBIOSIS chapters only, voluntary aura on"
+      ],
+      "source": "Awaiting dedicated asset (Samira)",
+      "license": "To be recorded at delivery",
+      "version": 0,
+      "status": "awaiting-delivery",
+      "runtimeUrl": null,
+      "attachOffset": null,
+      "budget": {
+        "triangles": "<=30k intake limit",
+        "maps": "<=2048",
+        "animation": "optional embedded clips play on the equipment's own mixer"
+      },
+      "contract": "docs/CHARACTER_ASSET_REQUEST.md#era-specific-deliveries-and-independent-equipment-64",
+      "replacement": "Gate: download + explicit consent + aura enabled; separate visibility/material control"
+    },
+    {
+      "id": "render-budget-6-4",
+      "purpose": "Selective IBL light probe, PCF/AA preset policy, shadow-caster budget, actor detail LOD, adaptive resolution",
+      "location": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "source": "Original code in src/motion-performance.js; probe projected from the existing CC0 industrial_sunset_02_puresky HDR",
+      "license": "Original project code",
+      "version": "6.4.0",
+      "status": "integrated",
+      "runtimeUrl": "src/motion-performance.js",
+      "budget": "No new assets",
+      "replacement": "Device profiling on the owner's Galaxy Z Fold still required"
+    },
+    {
+      "id": "canonical-grade-6-4",
+      "purpose": "Coordinated P01–P04 light and material grade",
+      "location": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "source": "Original code in src/canonical-grade.js",
+      "license": "Original project code",
+      "version": "6.4.0",
+      "status": "integrated-working-art",
+      "runtimeUrl": "src/canonical-grade.js",
+      "budget": "Uniform/colour changes only; no extra lights or passes",
+      "replacement": "Proposal for Myke's template review"
     }
   ]
 }
