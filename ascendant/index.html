@@ -21,6 +21,7 @@
   <script src="src/visual-rebirth.js"></script>
   <script src="src/foundry-environment.js"></script>
   <script src="src/motion-performance.js"></script>
+  <script src="src/canonical-grade.js"></script>
   <style>
     :root {
       --safe-bottom: env(safe-area-inset-bottom, 12px);
@@ -1102,7 +1103,7 @@ const SAVE_KEY = 'tenkoshi_ascendant_3d_v4';
         openingArt=WR.applyOpeningAtmosphere(ch,{T:THREE,group:worldGroup,scene,hemi:hemiLight,sun:dirLight,colliders,addCollider:addColliderBox,buildCharacter:buildStylizedCharacter,rehabPads,interactables});
         const artPass=artSurfaces.finish(ch,{T:THREE,group:worldGroup,scene,hemi:hemiLight,sun:dirLight,colliders,addCollider:addColliderBox,legacyMaps:{park:parkTex,concrete:texConcrete,brick:texBrick,wood:texWood}});
         const framing=WR.OPENING_STYLE.chapters[ch].camera;if(framing){camState.yaw=framing.yaw;camState.pitch=framing.pitch;}
-        const merged=WR.finishPark(THREE,worldGroup);worldMetrics={...merged,artStyle:openingArt.style,artFeatures:openingArt.features};
+        const merged=WR.finishPark(THREE,worldGroup);const grade=WR.applyCanonicalGrade(ch,{T:THREE,group:worldGroup,scene,hemi:hemiLight,sun:dirLight,renderer});worldMetrics={...merged,artStyle:openingArt.style,artFeatures:openingArt.features,grade};
       }else worldMetrics=ch==='P05'?WR.finishPark(THREE,worldGroup):{};
       foundry.enter(ch,{group:worldGroup,colliders});
       syncCandidate();applyPresentation();updateUI();const reveal=document.getElementById('scene-reveal');for(const a of reveal.getAnimations())a.cancel();if(!state.settings.reducedMotion)reveal.animate([{opacity:.94},{opacity:0}],{duration:420,easing:'ease-out'});
