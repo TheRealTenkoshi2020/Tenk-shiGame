@@ -14,3 +14,6 @@ Next: Myke's playtest and template decision → apply his notes → Samira's era
 
 ## Sandbox preview correction — 2026-12-10
 The interactive sandbox was still opening the older 2D Odyssey page. That was the wrong build. The 6.4 static app from this branch (`2bef98d`, runtime `f256ec9`) is now what the sandbox root opens, served from its own `index.html` with relative assets. No gameplay, asset, or release change. Owner testing is still pending. Do not treat the sandbox routing fix as a playtest.
+
+## Opening surfaces — 2026-12-10
+Known backlog, not a new campaign template. P03 no longer shows the pale shell vinyl as the floor: a darker linoleum covers it and the walking lane stays on top. P04's bench and message desk are cabinets with one top; the second board that stacked on them is gone. Notebook, lamp and book heights are unchanged. No colliders, gates, saves or later chapters were changed. Checks: `node scripts/check.cjs` and `node --test tests/opening-surfaces.test.mjs`. Not a playtest. No deploy.

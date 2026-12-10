@@ -10,6 +10,7 @@
       if(kind==='wood'){for(let i=0;i<85;i++){const xx=r()*256;x.strokeStyle='rgba(75,52,31,'+(.025+r()*.05)+')';x.lineWidth=.3+r();x.beginPath();x.moveTo(xx,0);for(let y=0;y<=256;y+=16)x.lineTo(xx+Math.sin(y*.025+i)*2,y);x.stroke();}x.fillStyle='rgba(54,43,29,.14)';x.fillRect(0,0,1,256);}
       if(kind==='linen'){x.strokeStyle='rgba(126,123,113,.075)';x.lineWidth=.5;for(let i=0;i<256;i+=3){x.beginPath();x.moveTo(i,0);x.lineTo(i,256);x.moveTo(0,i);x.lineTo(256,i);x.stroke();}}
       if(kind==='vinyl'){x.fillStyle='rgba(94,111,105,.09)';x.fillRect(0,0,1,256);x.fillRect(0,0,256,1);}
+      if(kind==='linoleum'){x.fillStyle='#5c6158';x.fillRect(0,0,256,256);x.strokeStyle='rgba(28,30,26,.45)';x.lineWidth=2;for(let i=0;i<=256;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,256);x.moveTo(0,i);x.lineTo(256,i);x.stroke();}x.fillStyle='rgba(20,18,14,.08)';for(let i=0;i<40;i++)x.fillRect(r()*256,r()*256,18,2);}
       const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=2;this.textures.set(kind,t);return t;}
     mat(name,color,options={}){if(this.materials.has(name))return this.materials.get(name);const o={color,roughness:.89,...options};if(o.texture){o.map=this.texture(o.texture);delete o.texture;}const m=new this.T.MeshStandardMaterial(o);const family=W.artSurfaces?.family(name,options.texture,this.style);if(family)W.artSurfaces.material(m,family);this.materials.set(name,m);return m;}
     add(g,m,x=0,y=0,z=0,parent=this.group){const o=new this.T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=!m.transparent;o.receiveShadow=true;if(m.transparent)o.userData.dynamic=true;parent.add(o);return o;}
@@ -64,8 +65,10 @@
     k.plant(3.65,-4.25,.85);k.print('CARE / OBSERVATION','RETAIN THE ORIGINAL RECORD',1.4,.50,-3.8,2.3,-5.16);k.box(.7,.025,.3,k.mat('small-table',p.wood),3.35,.6,2.3);k.chair(3.3,2.8,-.6);
     k.count('patient-resting');k.count('caregiver-room');return patient;
   }
-  function rehabilitation(k,c){const T=k.T,p=k.style.palette;k.shell(k.style.room,c.addCollider);const steel=k.mat('rehab-steel',p.steel,{metalness:.62,roughness:.36}),rubber=k.mat('walk-rubber',0x859d91,{texture:'rubber'}),timber=k.mat('oak',p.wood,{texture:'wood'});
-    k.floor(3.8,12,rubber,0,.45,.025);for(const x of [-1.3,1.3])for(const z of [-4.5,-1.5,1.5,4.5]){k.tube([x,.06,z],[x,1.05,z],.035,steel);k.rounded(.24,.045,.30,k.mat('rubber-foot',0x6b7b74),x,.05,z,.03);}
+  function rehabilitation(k,c){const T=k.T,p=k.style.palette;k.shell(k.style.room,c.addCollider);const steel=k.mat('rehab-steel',p.steel,{metalness:.62,roughness:.36}),rubber=k.mat('walk-rubber',0x5d6b62,{texture:'rubber',roughness:.94}),timber=k.mat('oak',p.wood,{texture:'wood'});
+    // The shell vinyl is the pale clinical plane. Cover it with a darker linoleum so the room reads as a floor, not a white slab. Colliders stay on the shell.
+    const {w,d}=k.style.room;k.floor(w-.2,d-.2,k.mat('therapy-floor',0x6a675c,{texture:'linoleum',roughness:.94}),0,0,.02);k.count('therapy-floor');
+    k.floor(3.8,12,rubber,0,.45,.03);for(const x of [-1.3,1.3])for(const z of [-4.5,-1.5,1.5,4.5]){k.tube([x,.06,z],[x,1.05,z],.035,steel);k.rounded(.24,.045,.30,k.mat('rubber-foot',0x6b7b74),x,.05,z,.03);}
     // Windows, timber wall rails, storage and therapy furniture define the room's purpose.
     for(const x of [-11.48,11.48]){k.box(.10,.14,21,timber,x,1.08,-.4);k.box(.13,.065,21,steel,x,1.15,-.4);}
     for(const z of [-7.4,-1.3,5.0]){const frame=k.rounded(3.4,1.75,.065,k.mat('side-window',0xb1c7c2,{roughness:.55}),-11.64,2.35,z,.10);frame.rotation.y=Math.PI/2;const rail=k.box(.16,.08,3.6,steel,-11.5,1.46,z);}
@@ -82,8 +85,10 @@
     c.addCollider(8,-6.8,4.9,.62,2.4);c.addCollider(8.25,6.25,4.5,.8,.73);for(const x of [8,9.5])c.addCollider(x,1,1.12,1.12,1.12);k.count('therapy-space');
   }
   function laboratory(k,c){const T=k.T,p=k.style.palette;k.shell(k.style.room,c.addCollider,true);const wood=k.mat('workbench-oak',p.wood,{texture:'wood'}),steel=k.mat('lab-steel',p.steel,{metalness:.5,roughness:.52}),paper=k.mat('paper',0xd6cfb8),ink=k.mat('instrument-case',0x35454c,{roughness:.8});
-    // Existing workbench, calibration and evidence coordinates are kept exactly.
-    k.box(4.14,.10,1.9,wood,-6,1.015,3);for(const x of [-7.75,-4.25]){k.box(.10,.9,1.5,steel,x,.45,3);k.box(.17,.05,1.65,steel,x,.05,3);}
+    // One cabinet and one top. The working surface stays at y=1.07 so the notebook, books and lamp keep their places. No second slab.
+    const carcass=k.mat('bench-carcass',0x3c4744,{roughness:.86});
+    k.box(3.72,.62,1.55,carcass,-6,.48,3);k.box(3.55,.09,1.42,k.mat('toe-kick',0x242a28),-6,.07,3.08);
+    k.box(4.22,.055,2.02,wood,-6,1.042,3);k.count('built-counter');
     k.taskLamp(-7.2,1.08,2.63);k.chair(-6,4.25,0);
     k.rounded(.65,.25,.45,ink,-6.2,1.2,2.7,.03);k.print('BASELINE','ORIGINAL / RETAINED',.49,.16,-6.2,1.21,2.94,{bg:'#26383f',ink:'#d2c6a6'});
     for(let i=0;i<5;i++)k.book(-7.8+i*.22,1.08,2.33,[0x777f78,0x9a8166,0x596d70][i%3],.16,.24+i%2*.05);
@@ -94,7 +99,7 @@
     for(let i=0;i<18;i++){const x=-9.3+(i%6)*.84,y=.44+Math.floor(i/6)*.6;for(let j=0;j<3;j++)k.book(x+j*.19,y,-6.18,[0x7c8e85,0x967d63,0x576e76][(i+j)%3],.14,.31+(i%3)*.025);}
     // Pinned working charts give the archive a physical location without inventing discoveries.
     k.box(5.6,1.4,.055,k.mat('pinboard',0x716b58,{roughness:1}),7,2.7,-6.79);for(let i=0;i<5;i++){const x=4.9+i*1.03;k.print(i===2?'ORIGINAL LOG':'OBSERVATION',i===2?'DO NOT SYNCHRONIZE':'ONE VARIABLE / ONE RECORD',.85,1.04,x,2.7,-6.75,{bg:'#c7c5ae',ink:'#4c5b59'});}
-    k.box(3.12,.09,1.27,wood,7,1.02,-5);k.chair(7,-3.8,0);k.taskLamp(7.9,1.1,-5.2);k.rounded(.86,.52,.12,ink,6.6,1.43,-5.1,.04);k.print('MESSAGE WINDOW','A CONVERSATION LEFT OPEN',.72,.38,6.6,1.43,-5.02,{bg:'#2c4149',ink:'#c2c9b7'});
+    k.box(2.72,.56,1.02,carcass,7,.46,-5);k.box(3.22,.055,1.4,wood,7,1.042,-5);k.count('built-counter');k.chair(7,-3.8,0);k.taskLamp(7.9,1.1,-5.2);k.rounded(.86,.52,.12,ink,6.6,1.43,-5.1,.04);k.print('MESSAGE WINDOW','A CONVERSATION LEFT OPEN',.72,.38,6.6,1.43,-5.02,{bg:'#2c4149',ink:'#c2c9b7'});
     k.plant(10.2,-10.8,1.15);k.box(.46,1.8,1.3,k.mat('locker',0x697b7b),10.9,.9,7.5);k.print('RESEARCH / ORIGINALS','KEEP THE FAILURE PAGES',2.9,.55,8.7,2.95,-12.64,{bg:'#b5b69f',ink:'#405251'});
     // Purpose-built physical consoles replace the old bright marker pillars.
     for(const target of c.interactables){if(!target.body)continue;target.body.visible=false;if(target.indicator){target.indicator.scale.setScalar(.3);target.indicator.position.y=1.24;target.indicator.position.z+=.14;}

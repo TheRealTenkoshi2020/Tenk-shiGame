@@ -65,7 +65,8 @@
         for(const z of [-7.4,-1.3,5]){for(const xx of [-.65,.65])k.box(.08,1.72,.12,steel,-11.51,2.35,z+xx);}
         this.contacts(k,[[-8,-6,1.5,2.6],[-9,-4.5,.95,.85],[8.25,6.25,5.2,1.4],[8,-6.8,5.4,1.2],[8,1,1.8,1.8],[9.5,1,1.8,1.8]],.24);k.count('therapy-wainscot');
       }else{
-        for(const [x,z,w,d] of [[-6,3,4.15,1.9],[7,-5,3.12,1.27]]){k.rounded(w,.07,d,wood,x,1.04,z,.04);for(let i=0;i<3;i++){const xx=x-w*.28+i*w*.28;k.rounded(w*.24,.22,.08,steel,xx,.74,z+d/2+.07,.025);k.tube([xx-.09,.76,z+d/2+.13],[xx+.09,.76,z+d/2+.13],.012,trim);}}
+        // Drawer fronts only. A second board here stacked on the cabinet and read as a slab.
+        for(const [x,z,w,d] of [[-6,3,3.7,1.55],[7,-5,2.7,1.02]]){for(let i=0;i<3;i++){const xx=x-w*.28+i*w*.28;k.rounded(w*.22,.16,.045,steel,xx,.58,z+d/2+.04,.02);k.tube([xx-.07,.58,z+d/2+.09],[xx+.07,.58,z+d/2+.09],.011,trim);}}
         const cork=k.mat('toolboard',0x70634e,{roughness:.95});k.rounded(2.5,1.1,.10,cork,-11.45,2.15,1.0,.04).rotation.y=Math.PI/2;
         for(let i=0;i<6;i++){const z=.1+i*.32;k.tube([-11.36,1.91,z],[-11.36,2.48,z],.015,steel);k.add(new T.TorusGeometry(.06,.014,5,12),steel,-11.34,2.49,z).rotation.y=Math.PI/2;}
         for(const light of c.group.children)if(light.isPointLight)light.intensity=Math.min(.55,light.intensity*1.4);
